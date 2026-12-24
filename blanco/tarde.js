@@ -33,7 +33,7 @@ let hayGL=false;
   const acaba=()=>{anda=false;fin=true;rot('Otro día');texto('#h-voz',cuenta())};
   const tic=t=>{if(!anda)return;const d=Math.min(400,t-ant);ant=t;h=Math.min(21,h+d/1000*14/DURA);dime();if(Math.abs(h-fh)>.045)pinta();if(h>=21)acaba();else requestAnimationFrame(tic)};
   const corre=()=>{if(anda||calma)return;anda=true;fin=false;rot('Parar el reloj');ant=performance.now();requestAnimationFrame(tic)};
-  const m=new Mano(cv,{W,H,percance:{s:'horas',tipos:['gota','salpica','manga']},fondo:Q({blanco:7,ocre:2.2,sombra:.6}),ancho:()=>+$('#h-ancho').value*PX(),prepara:m=>{m.S.luz=[-.6,-.5,.6];dibujo()},
+  const m=new Mano(cv,{W,H,percance:{s:'horas'},fondo:Q({blanco:7,ocre:2.2,sombra:.6}),ancho:()=>+$('#h-ancho').value*PX(),prepara:m=>{m.S.luz=[-.6,-.5,.6];dibujo()},
     empieza:(m,x,y)=>{if(!c.listo)return false;if(guiada){guiada=false;texto('#h-voz','');corre()}if(!empezado){empezado=true;corre()}R=m.R();m.pincel.moja(color(x/W,y/H),1,0)},
     gesto:{baja:(x,y,p,r)=>{marca(x,y,r);m.pincel.baja(m.S,x,y,p,r,0)},mueve:(x,y,p)=>{marca(x,y,R);m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()},acaba:()=>{if((calma||fin)&&!guiada)texto('#h-voz',cuenta())}});
   const nuevo=()=>{m.cola=[];m.S?.limpia();hechas.fill(0);h=7;fin=false;empezado=false;guiada=false;anda=false;rot('Poner el reloj');texto('#h-voz','');dime();pinta()};
@@ -128,7 +128,7 @@ let hayGL=false;
   $('#s-colores').innerHTML=Object.entries(C).map(([n,[t,k,c]])=>`<button data-n="${n}" class="tarro" style="--c:rgb(${c})" aria-pressed="false">${t}<small>${k}</small></button>`).join('')+'<button id="s-puro" class="tarro" style="--c:#fff" aria-pressed="false">Blanco puro<small>&nbsp;</small></button>';
   $('#s-colores').onclick=e=>{const b=e.target.closest('button');if(!b)return;calla();if(b.id==='s-puro'){busco=true;texto('#s-voz','De ese no queda. Toca la sábana donde lo pondrías y miramos.')}else{busco=false;cual=b.dataset.n;texto('#s-voz','')}pal()};
   const Tn={},q=n=>Tn[n]||=tono(C[n][2]);
-  const m=new Mano(cv,{W,H,percance:{s:'mediodia',tipos:['gota','manga']},fondo:Q({ocre:4,blanco:5,sombra:.8}),ancho:()=>+$('#s-ancho').value*PX(),
+  const m=new Mano(cv,{W,H,percance:{s:'mediodia'},fondo:Q({ocre:4,blanco:5,sombra:.8}),ancho:()=>+$('#s-ancho').value*PX(),
     prepara:m=>{zona=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)zona[y*W+x]=dentro(x,y)?1:0;const r=azar(12),L=[],J=a=>(r()-.5)*2*a;m.S.luz=[.62,-.5,.6];
       for(let i=0;i<200;i++){const y=(i*.56984%1)*H*.80,x=(i*.75488%1)*W*1.1-30,t=y/H/.8,c=t<.12?[150+J(8),196+J(8),226]:[mez(38,96,t)+J(16),mez(104,168,t)+J(16),mez(168,186,t)+J(12)];L.push({q0:c,R:t<.12?24:15,l:.9,p:[[x-60,y+J(5),.7],[x,y+J(4),.8],[x+60,y+J(5),.6]]})}
       for(let i=0;i<34;i++){const y=H*(.14+r()*.6),x=r()*W;L.push({q0:[236,240,232],R:5+y/H*6,l:1.1,p:[[x-16-r()*24,y,.4],[x,y+J(2),.7],[x+16+r()*20,y+J(3),.3]]})}

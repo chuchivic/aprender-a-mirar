@@ -29,7 +29,7 @@ const compara=()=>{if(!ahora)return;const a=Memoria.get('antes'),par=$('#q-par')
 {const a=Memoria.get('antes');if(a)p1.querySelector('.dicho').textContent=`La última vez dijiste: ${nombre(a)}.`}
 
 /* tus accidentes */
-const DONDE={llama:'en el limón de la llama',horas:'pintando las horas',mediodia:'en la sábana'},QUE={gota:'Un goteo',salpica:'Una salpicadura',manga:'Un mangazo'};
+const DONDE={llama:'en el limón de la llama',horas:'pintando las horas',mediodia:'en la sábana'},QUE={espatula:'Un golpe de espátula',seco:'Una pincelada seca',borde:'Un borde perdido',/* de antes */gota:'Un goteo',salpica:'Una salpicadura',manga:'Un mangazo'};
 const guardados=()=>{const L=Memoria.get('percances')||[];$('#q-percances').hidden=!L.length;$('#q-lista').replaceChildren(...L.map(p=>{const f=document.createElement('figure'),i=new Image,c=document.createElement('figcaption');i.src=p.i;i.alt='';i.width=i.height=360;c.textContent=`${QUE[p.t]||'Algo'}, ${DONDE[p.s]||'por ahí'}.`;f.append(i,c);return f}))};
 addEventListener('percance',guardados);guardados();
 

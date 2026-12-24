@@ -20,8 +20,8 @@ Ratón, dedo, lápiz con presión o teclado (flechas y Espacio). Lo que pintas n
 
 - `pintura.js`: el motor de óleo. Cada punto guarda color y grosor; los pigmentos se mezclan como pintura y no como luz. Lo comparte con «El color inocente».
 - `mano.js`: pintar con dedo, ratón, lápiz o teclado en cualquier lienzo.
-- `sonido.js`: el roce, la espátula, las gotas, la llama y el viento, sintetizados. Apagado al entrar.
-- `percance.js`: las gotas, las salpicaduras y la manga, y lo que se guarda en el aparato.
+- `sonido.js`: el roce, la espátula, la llama y el viento, sintetizados. Apagado al entrar.
+- `percance.js`: los accidentes, al modo de Richard Schmid (un golpe de espátula, una pincelada seca, un borde perdido), y lo que se guarda en el aparato.
 - `cuarto.js`: la habitación con una luz que se mueve.
 - `noche.js`, `ventana.js` y `tarde.js`: las secciones.
 - `final.js`: la pregunta, la comparación y los blancos de los maestros.
