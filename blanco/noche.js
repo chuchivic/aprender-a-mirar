@@ -23,7 +23,8 @@ let dir=[-.62,-.55,.56];
   const a=(e,sube)=>{const r=cv.getBoundingClientRect();tocada=true;$('#aviso-llama').classList.add('mudo');q=[lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top-(sube?58:0))/r.height,.04,.86)];pide()};
   let id=null;
   $('#s-llama').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(!e.target.closest('a,button'))a(e)}else if(e.pointerId===id)a(e,true)});
-  const baja=e=>{id=e.pointerId;a(e,e.pointerType!=='mouse');try{e.currentTarget.setPointerCapture(id)}catch{}};for(const el of[asa,cv]){el.addEventListener('pointerdown',baja);el.addEventListener('pointerup',()=>id=null);el.addEventListener('pointercancel',()=>id=null)}
+  /* con el dedo sobre el cuadro aún no se sabe si vas a mover la llama o a bajar la página: se espera al gesto */
+  let quieta=false,q0;const baja=e=>{id=e.pointerId;q0=q;quieta=e.pointerType==='touch'&&e.currentTarget===cv;if(!quieta)a(e,e.pointerType!=='mouse');try{e.currentTarget.setPointerCapture(id)}catch{}};for(const el of[asa,cv]){el.addEventListener('pointerdown',baja);el.addEventListener('pointerup',e=>{if(quieta&&id===e.pointerId)a(e,true);id=null});el.addEventListener('pointercancel',()=>{if(id!=null){q=q0;pide()}id=null})}
   asa.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D)return;e.preventDefault();tocada=true;$('#aviso-llama').classList.add('mudo');q=[lim(q[0]+D[0]*.03,.02,.98),lim(q[1]+D[1]*.04,.04,.86)];pide()});
   if(calma){p=q=[.3,.36]}
   new IntersectionObserver(e=>{ve=e[0].isIntersecting;pide()}).observe(cv);
@@ -64,8 +65,8 @@ let dir=[-.62,-.55,.56];
     const T=c.toca(...uv);
     const g=an.value*Math.PI/180,s=[Math.sin(g)*.95,.62,Math.cos(g)*.55+.28],m=Math.hypot(...s);c.mira=T;c.X=s.map(v=>-v/m);c.L=T.map((v,i)=>v+s[i]/m*7);c.ancho=aa.value/100*.16;c.dibuja();asa.style.left=uv[0]*100+'%';asa.style.top=uv[1]*100+'%'};
   const c=new Cuarto(cv,{al:()=>pide()});Object.assign(c,{llama:0,tinte:[1.02,.80,.52]});
-  const a=e=>{const r=cv.getBoundingClientRect();uv=[lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top)/r.height,.05,.95)];pide()};let id=null;
-  for(const el of[asa,cv]){el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;a(e);try{el.setPointerCapture(id)}catch{}});el.addEventListener('pointermove',e=>{if(e.pointerId===id)a(e)});el.addEventListener('pointerup',()=>id=null);el.addEventListener('pointercancel',()=>id=null)}
+  const a=e=>{const r=cv.getBoundingClientRect();uv=[lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top)/r.height,.05,.95)];pide()};let id=null,u0,quieto=false;
+  for(const el of[asa,cv]){el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;u0=uv;quieto=e.pointerType==='touch'&&el===cv;if(!quieto)a(e);try{el.setPointerCapture(id)}catch{}});el.addEventListener('pointermove',e=>{if(e.pointerId===id)a(e)});el.addEventListener('pointerup',e=>{if(quieto&&id===e.pointerId)a(e);id=null});el.addEventListener('pointercancel',()=>{if(id!=null){uv=u0;pide()}id=null})}
   asa.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D||!uv)return;e.preventDefault();uv=[lim(uv[0]+D[0]*.025,.02,.98),lim(uv[1]+D[1]*.035,.05,.95)];pide()});
   an.oninput=aa.oninput=pide;
   const oscuro=x=>{const t=document.createElement('canvas');t.width=200;t.height=146;const k=t.getContext('2d',{willReadFrequently:true});k.drawImage(x,0,0,200,146);const d=k.getImageData(0,0,200,146).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]*.2126+d[i+1]*.7152+d[i+2]*.0722<40)n++;return Math.round(n/292)};

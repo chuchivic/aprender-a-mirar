@@ -17,7 +17,7 @@ const pasa=(m,sec,tipo,x,y,q,libre)=>{const S=m.S,p=TIPOS[tipo](S,x,y,q),R=p.caj
   const suelta=f=>{const z=S.zona;if(libre)S.zona=null;const r=f();S.zona=z;return r};
   if(tipo!=='manga')window.Sonido?.gota();
   const paso=()=>{let r=true;for(let i=0;i<(calma?1e3:1)&&r;i++)r=suelta(p.paso);if(r)requestAnimationFrame(paso);else{despues=copia(S,R);ofrece()}};
-  const ofrece=()=>{const e=document.createElement('div');e.className='percance';if((R[1]+R[3])/2>S.H/2)e.classList.add('arriba');e.innerHTML='<span role="status"></span><button>Taparlo</button><button>Me lo quedo</button>';m.cv.parentNode.append(e);
+  const ofrece=()=>{const e=document.createElement('div');e.className='percance';if((R[1]+R[3])/2>S.H/2)e.classList.add('arriba');e.innerHTML='<span role="status"></span><button>Taparlo</button><button>Me lo quedo</button>';const M=matchMedia('(max-width:800px),(max-height:480px)').matches;M?m.cv.parentNode.after(e):m.cv.parentNode.append(e);
     const[t,no,si]=e.children;requestAnimationFrame(()=>t.textContent=DICE[tipo]);const adios=s=>{const f=e.contains(document.activeElement);no.remove();si.remove();t.textContent=s;if(f)m.cv.focus({preventScroll:true});setTimeout(()=>e.remove(),2600)};
     /* tapar devuelve solo lo que no hayas repintado después */
     no.onclick=()=>{const[a,b,c,d]=R,w=c-a;for(let Y=b;Y<d;Y++)for(let X=a;X<c;X++){const i=Y*S.W+X,j=(Y-b)*w+X-a;if(S.h[i]!==despues.h[j]||antes.h[j]===despues.h[j]&&antes.k[j*C]===despues.k[j*C])continue;S.h[i]=antes.h[j];for(let o=0;o<C;o++)S.k[i*C+o]=antes.k[j*C+o]}S.sucio(...R);adios('Tapado. Aquí no ha pasado nada.')};

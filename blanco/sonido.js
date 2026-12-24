@@ -10,6 +10,8 @@ const viento=v=>{aire=v;if(c)vg.gain.setTargetAtTime(v?.16:0,c.currentTime,v?.7:
 /* cada aviso dura un instante: si la mano para, el roce se apaga solo */
 const roce=(v,tono=1500)=>{if(!c)return;const t=c.currentTime;rf.frequency.setTargetAtTime(tono*(.75+Math.min(v,3)*.22),t,.04);rg.gain.cancelScheduledValues(t);rg.gain.setTargetAtTime(Math.min(v,2.2)*.085,t,.03);rg.gain.setTargetAtTime(0,t+.09,.05)};
 b.onclick=()=>{if(c){c.close();c=null;clearTimeout(ll)}else try{enciende()}catch{c=null}b.setAttribute('aria-pressed',!!c)};
+/* en móvil el botón se aparta al bajar y vuelve al subir */
+let y0=scrollY;addEventListener('scroll',()=>{const d=scrollY-y0;if(Math.abs(d)<8)return;b.classList.toggle('fuera',d>0&&scrollY>innerHeight*.4);y0=scrollY},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():c.resume()});
 new IntersectionObserver(e=>{fuego=e[0].isIntersecting;chispa()},{threshold:.25}).observe(document.querySelector('#s-llama'));
 return{roce,viento,gota(){if(c)golpe(520+Math.random()*160,1250,.09,.16)},raspa(){if(!c)return;for(let i=0;i<9;i++)setTimeout(()=>roce(2.2,3400),i*55)},get si(){return!!c}}})();
