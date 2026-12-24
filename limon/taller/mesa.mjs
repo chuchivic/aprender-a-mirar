@@ -1,5 +1,5 @@
-/* Taller: pinta la mesa vacía y la piel del limón con blanco/pintura.js y las deja en ../escena/.
-   node taller/mesa.mjs alta|ancha|piel [salida]     (necesita ImageMagick: convert)
+/* Taller: pinta la mesa vacía y la piel del limón y de la jarra con blanco/pintura.js y las deja en ../escena/.
+   node taller/mesa.mjs alta|ancha|piel|jarra [salida]     (necesita ImageMagick: convert)
    Aquí no se pinta ninguna luz: solo el color de las cosas, el relieve del óleo y el centro de cada
    pincelada. La luz la calcula mesa.js en directo, una por pincelada. */
 import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import os from 'node:os';
@@ -12,8 +12,8 @@ const v3={s:(a,b)=>a.map((v,i)=>v-b[i]),d:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n
 
 /* ---- cámaras: alto = altura del encuadre a distancia 1 ---- */
 const FZ=3.1,CANTO=.17;
-const E={alta:{W:960,H:1700,cam:[0,4.0,8.9],mira:[0,.98,0],alto:.70},ancha:{W:1600,H:1000,cam:[0,3.3,8.4],mira:[0,.62,0],alto:.55},piel:{W:768,H:512}}[modo];
-const{W,H}=E,w=W/2,h=H/2,PIEL=modo==='piel';
+const E={alta:{W:960,H:1700,cam:[0,4.0,8.9],mira:[0,.98,0],alto:.70},ancha:{W:1600,H:1000,cam:[0,3.3,8.4],mira:[0,.62,0],alto:.55},piel:{W:768,H:512},jarra:{W:640,H:768}}[modo];
+const{W,H}=E,w=W/2,h=H/2,JARRA=modo==='jarra',PIEL=JARRA||modo==='piel';/* desarrollos: a lo ancho, el eje; a lo alto, la vuelta entera */
 const C=PIEL?null:(()=>{const ad=v3.n(v3.s(E.mira,E.cam)),de=v3.n(v3.x(ad,[0,1,0])),ar=v3.x(de,ad),a=E.alto*W/H;return{cam:E.cam,ad,de:de.map(v=>v*a),ar:ar.map(v=>v*E.alto),fz:FZ,canto:CANTO}})();
 const pant=p=>{const q=v3.s(p,C.cam),z=v3.d(q,C.ad);return[(v3.d(q,C.de)/z/v3.d(C.de,C.de)+.5)*W,(.5-v3.d(q,C.ar)/z/v3.d(C.ar,C.ar))*H]};
 
@@ -21,7 +21,9 @@ const pant=p=>{const q=v3.s(p,C.cam),z=v3.d(q,C.ad);return[(v3.d(q,C.de)/z/v3.d(
 const ID=new Uint8Array(w*h),AL=new Float32Array(w*h*3),AN=new Float32Array(w*h);
 const TABLA=.74,ra=n=>azar(n*7919+13)();
 for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=j*w+i,X=(i+.5)/w,Y=(j+.5)/h;let al,an,id;
-  if(PIEL){const u=(X-.5)*2.34,t=Y*6.2832,s=.5+.5*Math.sin(u*3.1+Math.sin(t)*1.3),q=.5+.5*Math.sin(t*2+u*2.2);
+  if(JARRA){const y=X*1.3,t=Y*6.2832,s=.5+.5*Math.sin(y*19+Math.sin(t*2)*.5),q=.5+.5*Math.sin(t*3+y*4),c=mez(.84,1.14,s*.55+q*.45);
+    al=[.62*c,mez(.21,.29,q)*c,mez(.085,.135,s)*c];if(y>1.19)al=al.map(v=>v*1.18);id=1;an=1.57+.16*Math.sin(t*2+y*5)}
+  else if(PIEL){const u=(X-.5)*2.34,t=Y*6.2832,s=.5+.5*Math.sin(u*3.1+Math.sin(t)*1.3),q=.5+.5*Math.sin(t*2+u*2.2);
     al=[mez(.86,.98,s),mez(.63,.76,s*.6+q*.4),mez(.035,.085,q)];const v=lim((Math.abs(u)-.80)/.24,0,1);al=al.map((c,b)=>mez(c,[.62,.60,.07][b],v*.75));if(u<-.95)al=[.30,.33,.09];
     id=1;an=1.57+.5*Math.sin(t*2+u*3)}
   else{const d=C.ad.map((v,b)=>v+C.de[b]*(X-.5)+C.ar[b]*(.5-Y)),tp=-C.cam[2]/d[2],tm=-C.cam[1]/d[1],tc=(FZ-C.cam[2])/d[2],zm=C.cam[2]+d[2]*tm,yc=C.cam[1]+d[1]*tc;
@@ -37,11 +39,11 @@ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const n=j*w+i,X=(i+.5)/w,Y=(j+.5)/h;let
 /* ---- paleta y pinceladas (como en blanco/taller/ventana.mjs) ---- */
 const f3=v=>v>.008856?Math.cbrt(v):7.787*v+16/116;
 const lab=c=>{const x=f3((c[0]*.4124+c[1]*.3576+c[2]*.1805)/.9505),y=f3(c[0]*.2126+c[1]*.7152+c[2]*.0722),z=f3((c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.089);return[116*y-16,500*(x-y),200*(y-z)]};
-const PAL=PIEL?['amarillo','amarillo','amarillo','ocre','naranja','viridiana','sombra','blanco']:['ocre','sombra','sombra','bermellon','laca','viridiana','ultramar','negro','blanco','blanco'];
+const PAL=JARRA?['ocre','ocre','bermellon','bermellon','laca','sombra','sombra','blanco','naranja']:PIEL?['amarillo','amarillo','amarillo','ocre','naranja','viridiana','sombra','blanco']:['ocre','sombra','sombra','bermellon','laca','viridiana','ultramar','negro','blanco','blanco'];
 const G=(()=>{const r=azar(6),L=[];for(let i=0;i<9000;i++){const o={},k=1+(r()*3|0);for(let j=0;j<k;j++)o[PAL[r()*PAL.length|0]]=Math.pow(r(),2.2)+.004;const q=mezcla(o);L.push([lab(lineal(q)),q])}return L})();
 const cache=new Map,busca=c=>{const l=lab(c),k=l.map(v=>Math.round(v/1.5)).join();let m=cache.get(k);if(m)return m;let b=1e9;for(const g of G){const d=(g[0][0]-l[0])**2+(g[0][1]-l[1])**2+(g[0][2]-l[2])**2;if(d<b){b=d;m=g[1]}}cache.set(k,m);return m};
 const falso={getContext:t=>t==='2d'?{}:null,addEventListener(){}};
-const S=new Superficie(falso,W,H,{fondo:mezcla(PIEL?{ocre:3,amarillo:4}:{ocre:2,sombra:4,blanco:1})});
+const S=new Superficie(falso,W,H,{fondo:mezcla(JARRA?{ocre:3,bermellon:2,sombra:2}:PIEL?{ocre:3,amarillo:4}:{ocre:2,sombra:4,blanco:1})});
 const QX=new Uint16Array(w*h),QY=new Uint16Array(w*h),r=azar(21),J=a=>(r()-.5)*2*a,pin=new Pincel;let total=0;
 const capa=(R,paso,largo,carga,borde)=>{const P=[];for(let y=-paso/2;y<H+paso;y+=paso)for(let x=-paso/2;x<W+paso;x+=paso)P.push([x+J(paso*.5),y+J(paso*.5),r()]);P.sort((a,b)=>a[2]-b[2]);
   for(const[x,y]of P){if(r()<borde)continue;const X=lim(x,1,W-2),Y=lim(y,1,H-2),n=(Y/2|0)*w+(X/2|0),id=ID[n];

@@ -25,8 +25,10 @@ h1{font:400 clamp(35px,5.4vw,70px)/1.02 var(--h);letter-spacing:-.01em;margin:6p
 #pista.sale{opacity:1}
 .asa{position:absolute;translate:-50% -50%;background:none;border:0;padding:0;width:56px;height:72px;border-radius:50%;pointer-events:none}
 .asa:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
-a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){#voz.entra{animation:entra .5s both}@keyframes entra{from{opacity:0;translate:0 6px}}}
+#entra{position:absolute;left:var(--g);bottom:max(12px,env(safe-area-inset-bottom));min-height:48px;max-width:calc(100% - 2*var(--g));padding:6px 22px 9px;border:0;border-radius:15px 12px 16px 11px/12px 16px 11px 15px;background:#f5d63a;color:#1d2219;font:500 20px/1.2 "EB Garamond",Garamond,Georgia,serif;cursor:pointer}
+#entra[hidden],.asa[hidden]{display:none}
+a:focus-visible,#entra:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#voz.entra{animation:entra .5s both}#entra{animation:entra .6s both}@keyframes entra{from{opacity:0;translate:0 6px}}}
 @media(max-height:480px){h1{font-size:30px;margin-top:0}#voz{font-size:20px;margin-top:4px}}
 </style>
 </head>
@@ -39,8 +41,10 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     <p id="voz" aria-live="polite">Arrástralo por la mesa.</p>
   </header>
   <button class="asa" id="asa-limon" aria-label="El limón. Muévelo con las flechas."></button>
+  <button class="asa" id="asa-jarra" hidden aria-label="La jarra. Muévela con las flechas; con Intro, se gira."></button>
   <button class="asa" id="asa-luz" aria-label="La llama. Muévela con las flechas."></button>
   <p id="pista">Toca la pared y mueve también la luz.</p>
+  <button id="entra" hidden>Que entre la jarra</button>
 </main>
 <script src="mesa.js"></script>
 <script src="juego.js"></script>
