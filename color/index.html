@@ -96,7 +96,7 @@ button:disabled{opacity:.4;cursor:default}
 .lado{display:grid;gap:14px}.cuadro{background:var(--p)}
 @media(min-width:900px){section.par{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(48px,6vw,80px);align-items:center}section.par.d{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.par.d .lado{order:-1}.par h2{font-size:42px}.par .regla{grid-template-columns:auto minmax(0,1fr) 4em}}
 @media(max-width:899px){.lado{display:contents}.lado>*{order:2}.lado>h2,.lado>h2+p{order:-1}}
-@media(max-width:700px){.abajo{grid-template-columns:minmax(0,1fr)}.ancho>.cuadro{height:72vw}#juntos>.cuadro{height:94vw}.ancho>h2,.ancho>p{max-width:100%}}
+@media(max-width:700px){#c-voz{min-height:5.8em}.abajo{grid-template-columns:minmax(0,1fr)}.ancho>.cuadro{height:72vw}#juntos>.cuadro{height:94vw}.ancho>h2,.ancho>p{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.pegotes img{transition:none}}
 #telas{z-index:0}.pared{background:#bdbdbb}
 </style>
@@ -122,10 +122,10 @@ button:disabled{opacity:.4;cursor:default}
   <p>París, años 1820. La fábrica de tapices de los Gobelinos tiene un problema: los clientes se quejan de sus negros. En las sombras de los paños azules y violetas se ven flojos.</p>
   <p>Chevreul dirige los tintes. Investiga tú por él.</p>
   <div class="cuadro tela" style="aspect-ratio:1000/520"><canvas role="img" aria-label="Dos paños tejidos con la misma sombra negra: el de la queja, azul y violeta, y el tuyo, que puedes cambiar"></canvas></div>
+  <p class="voz" id="c-voz" aria-live="polite">El paño de la derecha es el tuyo. ¿Qué hace falta para que el negro reviva?</p>
   <div class="grupo"><p id="c-l1">Cambia la lana negra</p><div class="fila" id="c-lana" role="group" aria-labelledby="c-l1"><button data-n="0" aria-pressed="true">Gobelinos</button><button data-n="1" aria-pressed="false">Otro taller</button><button data-n="2" aria-pressed="false">El mejor tinte del extranjero</button></div></div>
   <div class="grupo"><p id="c-l2">Cambia los vecinos</p><div class="pegotes" id="c-vecino" role="group" aria-labelledby="c-l2"></div></div>
   <button class="lleno solo" id="c-tira">Tirar de la hebra</button>
-  <p class="voz" id="c-voz" aria-live="polite">El paño de la derecha es el tuyo. ¿Qué hace falta para que el negro reviva?</p>
 </section>
 
 <section class="oleo caso ancho" id="encajes">
