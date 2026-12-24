@@ -2,12 +2,14 @@
 
 Cuatro experiencias interactivas sobre dibujo y pintura, para el navegador. Sin compilación ni dependencias.
 
-1. **Trazo**: con qué se dibuja. Cuatro siglos de tizas, plumas y aguadas.
-2. **Pensar a mano**: para qué se dibuja. Una hoja y seis ejercicios.
-3. **El color inocente**: por qué un color cambia según su vecino. De Chevreul al óleo.
-4. **¿De qué color es lo blanco?**: qué hace la luz con las cosas. De la vela al mediodía.
+1. **[Trazo](trazo/)**: con qué se dibuja. Cuatro siglos de tizas, plumas y aguadas.
+2. **[Pensar a mano](pensar-a-mano/)**: para qué se dibuja. Una hoja y seis ejercicios.
+3. **[El color inocente](color/)**: por qué un color cambia según su vecino. De Chevreul al óleo.
+4. **[¿De qué color es lo blanco?](blanco/)**: qué hace la luz con las cosas. De la vela al mediodía.
 
-Por ahora aquí solo está la portada. Las experiencias siguen en [Cacharros](https://github.com/chuchivic/cacharros) hasta la mudanza.
+**Pruébalas:** https://chuchivic.github.io/aprender-a-mirar/
+
+Nacieron en [Cacharros](https://github.com/chuchivic/cacharros), donde las direcciones antiguas redirigen aquí. Los créditos de las obras están dentro de cada página.
 
 ## Portada
 
