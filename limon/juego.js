@@ -41,7 +41,7 @@ function paso(t){pid=0;const crudo=t-ant,dt=Math.min(40,crudo||16);ant=t;if(!m.l
   const k=calma?1:1-Math.exp(-dt/85);luz=luz.map((v,i)=>v+(quiere[i]-v)*k);encendida+=(1-encendida)*(calma?1:1-Math.exp(-dt/500));
   brasa+=(llamaMeta-brasa)*(calma?1:1-Math.exp(-dt/(llamaMeta?90:420)));
   m.L=donde(...luz,k);m.fuerza=4*encendida*(calma?1:1+.045*Math.sin(T*8.3)+.035*Math.sin(T*21+1)+.03*Math.sin(T*3.1));m.llama=brasa*encendida;m.t=calma?0:T;
-  m.M=[limon.pos[0],RA,limon.pos[1]];m.hay=jarra.hay?1:0;m.J=[jarra.pos[0],0,jarra.pos[1]];m.yawJ=jarra.giro;m.inc=jarra.inc;Juego.antes?.(dt);m.dibuja();coloca();nombra(dt);
+  m.M=[limon.pos[0],RA,limon.pos[1]];m.hay=jarra.hay?1:0;m.J=[jarra.pos[0],0,jarra.pos[1]];m.yawJ=jarra.giro;m.inc=jarra.inc;for(const f of Juego.antes)f(dt);m.dibuja();coloca();nombra(dt);
   if(!calma||limon.meta||jarra.meta||Math.abs(llamaMeta-brasa)>.01||Juego.vivo)pide()}
 /* rueda sobre su eje largo; al empujarlo, el eje se va cruzando con el camino */
 function gira(dx,dz){const d=Math.hypot(dx,dz);if(d<1e-7)return;const c=Math.cos(m.yaw),s=Math.sin(m.yaw);m.rueda+=(-s*dx+c*dz)/RA;const lado=Math.abs(dx)/d,a=.22+.82*lado;m.yaw+=(a-m.yaw)*(1-Math.exp(-d*.85))}
@@ -60,12 +60,12 @@ const que=(x,y,g)=>{const l=enLimon(x,y,2),j=enJarra(x,y,2);if(l&&j)return limon
 const empieza=()=>{if(!tocado){tocado=true;limon.meta=null;limon.vel=[0,0]}};
 const lleva=()=>{const{o,x,y,ox,oy}=agarra,sx=(x+ox)/W,sy=(y+oy)/H;let p=m.corta(sx,Math.max(sy,.05),1,o.y);if(m.rayo(sx,sy)[1]>=-.02)p=[0,0,o.za];const z=lim(p[2],o.za,o.zb()),[a,b]=topes(o,z);o.meta=[lim(xEn(sx,z,o.y),a,b),z]};
 const punto=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointerdown',e=>{if(!m.listo||agarra||e.button>0)return;const[x,y]=punto(e),dedo=e.pointerType==='touch',o=que(x,y,dedo?26:10);empieza();try{cv.setPointerCapture(e.pointerId)}catch{}
+cv.addEventListener('pointerdown',e=>{if(!m.listo||agarra||e.button>0)return;const[x,y]=punto(e),dedo=e.pointerType==='touch',libre=etapa==='mesa',o=libre?que(x,y,dedo?26:10):null;empieza();if(!libre&&Juego.toca?.(x,y,dedo))return;try{cv.setPointerCapture(e.pointerId)}catch{}
   if(o){const c=en(o);o.fuera=false;agarra={id:e.pointerId,o,x,y,ox:c[0]*W-x,oy:c[1]*H-y,dedo,p0:[...o.pos],t:performance.now(),d:0}}
   else{agarra={id:e.pointerId,x,y,oy:dedo?-58:0};luzTocada=true;llamaMeta=1;habla();alumbra()}
   cv.classList.add('coge');pide()});
 const alumbra=()=>{quiere=[lim(agarra.x/W,-.02,1.02),lim((agarra.y+agarra.oy)/H,.05,.80)]};
-cv.addEventListener('pointermove',e=>{const[x,y]=punto(e);if(!agarra){if(e.pointerType==='mouse'&&m.listo)cv.classList.toggle('encima',!!que(x,y,10));return}if(e.pointerId!==agarra.id)return;
+cv.addEventListener('pointermove',e=>{const[x,y]=punto(e);if(!agarra){if(e.pointerType==='mouse'&&m.listo)cv.classList.toggle('encima',!!(etapa==='mesa'?que(x,y,10):Juego.sobre?.(x,y)));return}if(e.pointerId!==agarra.id)return;
   const d=Math.hypot(x-agarra.x,y-agarra.y);agarra.x=x;agarra.y=y;
   if(!agarra.o)alumbra();else{agarra.d+=d;if(agarra.d<6)return;/* con el dedo, las cosas se van asomando por encima para que no las tape */const s=-agarra.o.sube;if(agarra.dedo&&agarra.oy>s)agarra.oy=Math.max(s,agarra.oy-d*.55);lleva()}pide()});
 const suelta=e=>{if(!agarra||e.pointerId!==agarra.id)return;const{o,p0,d,t}=agarra;agarra=null;cv.classList.remove('coge');
@@ -133,12 +133,12 @@ function avisa(){let t='';if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)en
   if(t)pista.textContent=t;pista.classList.toggle('sale',!!t)}
 
 /* lo que usan las partes siguientes (marco.js) */
-window.Juego={limon,jarra,en,di,pide,calma,frases:{},vivo:false,get m(){return m},get W(){return W},get H(){return H},
+window.Juego={antes:[],toca:null,xEn,avisar:avisa,limon,jarra,en,di,pide,calma,frases:{},vivo:false,get m(){return m},get W(){return W},get H(){return H},
   /* f: la función que nombra lo que se ve; sin ella, las cosas vuelven a moverse */
-  parte(n,f,t){etapa=n;lector=f||null;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
+  parte(n,f,t){etapa=n;lector=f||null;tocado=true;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
   habla};
 /* ---- empezar ---- */
-m=new Mesa(cv,()=>{W=cv.clientWidth;H=cv.clientHeight;if(!empezado){empezado=true;limon.pos=[xEn(.70,1.35),1.35];if(calma)luz=[...quiere];setTimeout(()=>{if(!luzTocada){llamaMeta=0;pide()}},calma?0:3200);document.body.classList.add('lista')}
+m=new Mesa(cv,()=>{W=cv.clientWidth;H=cv.clientHeight;if(!empezado){empezado=true;limon.pos=[xEn(.70,1.35),1.35];if(calma)luz=[...quiere];setTimeout(()=>{if(!luzTocada){llamaMeta=0;pide()}},calma?0:3200);document.body.classList.add('lista');Juego.salta?.()}
   else for(const o of[limon,jarra])if(o.hay&&!o.fuera){const[a,b]=topes(o,o.pos[1]);o.pos[0]=lim(o.pos[0],a,b)}pide()});
 m.falla=()=>di('No he podido traer la pintura. Prueba a recargar la página.');
 if(!m.gl)di('Este navegador no puede encender la luz de este cuadro (necesita WebGL 2).');
