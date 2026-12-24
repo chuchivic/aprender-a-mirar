@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Medio limón</title>
+<!-- Pinta img/medio-limon.webp: medio limón a pinceladas, sobre fondo transparente. -->
+<body style="margin:0;background:#f5d63a"><canvas width="1200" height="1200"></canvas>
+<script>
+{
+const g=document.querySelector('canvas').getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,j=a=>(r()-.5)*2*a;
+const mez=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+/* una pincelada: un haz de cerdas, cada una con su tono */
+const pin=(P,w,c,d=9,al=.92)=>{const n=Math.max(4,w/2.1|0),q=j(d);for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*w,k=q+j(d)+(Math.abs(o)>w*.42?-d:0);g.strokeStyle=`rgba(${c.map(v=>Math.max(0,Math.min(255,v+k))|0)},${al})`;g.lineWidth=2.6+r()*1.4;g.beginPath();
+ const a=r()*.07,b=1-r()*.1;for(let t=0;t<=6;t++){const u=(a+(b-a)*t/6)*(P.length-1),m=Math.min(P.length-2,u|0),f=u-m,x=P[m][0]+(P[m+1][0]-P[m][0])*f,y=P[m][1]+(P[m+1][1]-P[m][1])*f,dx=P[m+1][0]-P[m][0],dy=P[m+1][1]-P[m][1],L=Math.hypot(dx,dy)||1;g.lineTo(x-dy/L*o,y+dx/L*o)}g.stroke()}};
+const X=570,Y=570,E=.95,polar=(a,R)=>[X+Math.cos(a)*R,Y+Math.sin(a)*R*E],luz=a=>.5+.5*Math.cos(a-3.95);/* la luz viene de arriba a la izquierda */
+const arco=(a,l,R)=>[0,1,2,3].map(i=>polar(a+(i/3-.5)*l,R));
+g.lineCap='butt';
+/* el canto: la cáscara que se ve por debajo */
+for(let i=0;i<520;i++){const a=.8+j(1.75),d=r()*78*Math.cos((a-.8)/1.8*1.5);const[x,y]=polar(a,500);const P=arco(a,.24,500).map(p=>[p[0]+d*.8,p[1]+d*.85]);pin(P,26,mez([226,158,20],[176,104,22],d/78),10)}
+/* cáscara */
+for(let i=0;i<420;i++){const a=i/420*6.283*3;pin(arco(a,.22,507+j(9)),20,mez([222,160,16],[255,226,64],luz(a)),10)}
+/* albedo: casi blanco, y lila en la sombra */
+g.fillStyle='#efe8d8';g.beginPath();g.ellipse(X,Y,492,492*E,0,0,7);g.fill();
+for(let i=0;i<900;i++){const a=r()*6.283,R=486*Math.sqrt(r());pin(arco(a,Math.min(.9,70/Math.max(R,60)),R),20,mez([214,205,214],[255,250,226],luz(a)*.8+r()*.2),5)}
+/* nueve gajos, ninguno igual */
+let a0=.18;const G=[.72,.66,.75,.62,.74,.7,.68,.76,.65],T=G.reduce((x,y)=>x+y);
+for(const w0 of G){const w=w0/T*6.283,m=a0+w/2,R1=440+j(9),R0=52+j(12);a0+=w;
+ g.save();g.beginPath();const h=w/2;const e=R=>Math.max(0,h-13/R);
+ g.moveTo(...polar(m,R0));for(let k=0;k<=8;k++){const R=R0+16+(R1-46-R0-16)*k/8;g.lineTo(...polar(m-e(R),R))}for(let k=0;k<=10;k++){const t=k/10*2-1;g.lineTo(...polar(m+t*e(R1)*.94,R1-26*Math.pow(Math.abs(t),5)))}for(let k=8;k>=0;k--){const R=R0+16+(R1-46-R0-16)*k/8;g.lineTo(...polar(m+e(R),R))}g.closePath();g.clip();
+ const L=luz(m);g.fillStyle='#dfaa20';g.fillRect(0,0,1200,1200);
+ /* las bolsitas de zumo: van hacia el centro */
+ for(let i=0;i<230;i++){const u=Math.sqrt(r()),R=R0+u*(R1-R0),a=m+j(h),l=46+r()*74,b=a+(m-a)*.12,q=r();
+  const c=q<.2?[214,164,24]:q<.55?[240,200,40]:q<.86?[250,220,66]:[255,240,142];pin([polar(b,R-l/2),polar((a+b)/2,R),polar(a,R+l/2)],13+r()*9,mez(mez(c,[168,124,52],.2),c,L),9)}
+ /* brillo mojado */
+ for(let i=0;i<3+L*6;i++){const R=R0+80+r()*(R1-R0-120),a=m-h*.35+j(h*.35),l=16+r()*34;pin([polar(a,R),polar(a+.004,R+l)],4+r()*4,[255,252,224],4)}
+ g.restore();
+ /* borde de la telilla */
+ for(let k=0;k<9;k++){const a=m-h,R=80+k*38;pin([polar(a,R),polar(a+j(.012),R+50)],10,mez([226,214,196],[255,249,222],L),5)}}
+for(let i=0;i<34;i++){const a=r()*6.283;pin(arco(a,1.1,8+r()*34),13,[250+j(5),243+j(6),212+j(12)],5)}
+/* dos pepitas */
+for(const[a,R]of[[2.72,170],[5.62,205]]){const[x,y]=polar(a,R),D=(o,q,w,c)=>pin([polar(a+o,R-q),polar(a+o*1.6,R),polar(a+o,R+q)],w,c,5);D(.05,38,30,[150,94,30]);D(0,36,30,[226,204,150]);D(-.03,24,12,[252,242,208])}
+document.title='ya';
+}
+</script>

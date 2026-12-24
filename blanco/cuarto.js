@@ -2,6 +2,7 @@
    de la escena; aquí se calcula la luz en directo. Cada pincelada toma una sola luz, la de su centro, y por eso
    sigue pareciendo pintada. */
 window.Cuarto=(()=>{
+const AQUI=document.currentScript.src.replace(/[^/]*$/,'');/* también la usa la portada, desde otra carpeta */
 const VS=`#version 300 es
 in vec2 p;uniform vec4 E;out vec2 u;void main(){vec2 q=p*.5+.5;u=E.xy+vec2(q.x,1.-q.y)*E.zw;gl_Position=vec4(p,0,1);}`;
 const LUZ=`#version 300 es
@@ -36,7 +37,7 @@ void main(){vec2 e=1./t,v=(P-u)*vec2(asp,1.);vec3 L=normalize(vec3(v/max(length(
   o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1);}`;
 const HUECO={ancha:[.1625,.0948,.4221,.6063],alta:[.1346,.0965,.649,.4617]},TAM={ancha:[1600,1000],alta:[960,1700]};
 const cache={};
-const imagen=async s=>{let q='escena/'+s;try{const r=await fetch(q);if(r.ok)q=URL.createObjectURL(await r.blob())}catch{}return new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=q})};
+const imagen=async s=>{let q=AQUI+'escena/'+s;try{const r=await fetch(q);if(r.ok)q=URL.createObjectURL(await r.blob())}catch{}return new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=q})};
 const CAM={ancha:{cam:[-.25,2.05,7.4],ad:[-.02278775,-.12466242,-.9919374],de:[.9873938,0,-.02268337],ar:[-.00176735,.61246865,-.07693181],O:[-.67,-.02,.35],T:[3,1.5,2.1],limon:[.28,.306,1.5]},
   alta:{cam:[.05,2.7,8.6],ad:[-.00805059,-.14721077,-.98907238],de:[.40321245,0,-.00328196],ar:[-.00085556,.70626627,-.10511174],O:[-1.33,-.02,.35],T:[3,1.68,2.1],limon:[-.38,.341,1.62]}};
 const trae=m=>cache[m]||=Promise.all(['fondo','normal','trazo','volumen','color','relieve'].map(n=>imagen(`${m}-${n}.webp`)).concat(imagen('hoja-dia.webp'),imagen('hoja-relieve.webp')));

@@ -7,7 +7,10 @@ const PX=()=>innerWidth<800?.8:1;
 /* ---------- 1. la llama ---------- */
 let dir=[-.62,-.55,.56];
 {
-  const cv=$('#llama'),asa=$('#asa-llama');let c,p=[.12,.3],q=[...p],tocada=false,ve=false,pid=0,t0=0,u=0;
+  const cv=$('#llama'),asa=$('#asa-llama');let c,p=[.12,.3],tocada=false,ve=false,pid=0,t0=0,u=0;
+  /* si se viene de la portada, la llama sigue donde estaba */
+  try{const v=JSON.parse(sessionStorage.getItem('llama'));sessionStorage.removeItem('llama');if(v?.length===2&&v.every(Number.isFinite)){p=v;tocada=true}}catch{}
+  let q=[...p];
   const pide=()=>{if(!pid&&ve)pid=requestAnimationFrame(paso)};
   const paso=t=>{pid=0;const dt=Math.min(60,t-u||16);if(dt<14&&!calma)return pide();u=t;t0+=dt/1000;if(!c.listo)return;
     if(!tocada&&!calma){q=[.16+.10*Math.sin(t0*.45),.32+.05*Math.sin(t0*.7)]}

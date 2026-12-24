@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
 <style>
+@view-transition{navigation:auto}
 :root{--f:#15100b;--t:#efe0c6;--g:max(5vw,20px);--h:"IM Fell Double Pica","EB Garamond",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -159,7 +160,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 #creditos{background:#2a2430;color:#ece6da;padding:clamp(60px,8vw,110px) var(--g)}#creditos .caja{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,6vw,100px);max-width:1200px;margin:auto}#creditos h3{font-size:28px;margin-top:36px}#creditos div>h3:first-child{margin-top:0}#creditos p{max-width:38em}
 @media(max-width:800px){#creditos .caja,.pregunta .caja,#h-obras,#h-taller,#z-obra,#z-taller,#z-truco,#z-verdad,#d-obra,#s-obra,#s-taller,#s-bata,.obra-ancha .caja,.taller,.taller.vuelta,#latour .caja,#v-texto,#r-texto,#f-par.dos{grid-template-columns:minmax(0,1fr)}.taller.vuelta .tela{order:0}.tela{width:calc(100% - 28px)}
   .mandos p{padding-right:96px}.mandos{bottom:auto;top:clamp(20px,5vh,44px)}#latour figure{max-width:78%}.voz{min-height:0}#q-blancos{grid-template-columns:repeat(2,minmax(0,1fr))}#h-ve{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;max-width:none;align-items:center}#h-obras figure:first-child,#s-bata .tira{max-width:78%}#z-taller .tela{width:calc(100% - 28px)}#s-taller .tela{width:calc(100% - 28px)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -307,7 +308,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
   <div id="q-blancos"></div>
   <p>No te fíes del todo. La foto cambia los colores, el barniz viejo amarillea y tu pantalla hace lo suyo.</p>
   <p id="q-cierre">Mira una sábana junto a una ventana a tres horas distintas.</p>
-  <p><a href="../limon/">Y ahora, ¿dónde pongo el limón?</a></p>
+  <p>Ya has visto la luz. Ahora coge un lápiz: <a href="../trazo/">Trazo</a> va de con qué se dibuja.</p>
 </div></section>
 </main>
 <footer id="creditos"><div class="caja">
