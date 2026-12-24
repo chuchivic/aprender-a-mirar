@@ -41,7 +41,7 @@ function paso(t){pid=0;const crudo=t-ant,dt=Math.min(40,crudo||16);ant=t;if(!m.l
   const k=calma?1:1-Math.exp(-dt/85);luz=luz.map((v,i)=>v+(quiere[i]-v)*k);encendida+=(1-encendida)*(calma?1:1-Math.exp(-dt/500));
   brasa+=(llamaMeta-brasa)*(calma?1:1-Math.exp(-dt/(llamaMeta?90:420)));
   m.L=donde(...luz,k);m.fuerza=4*encendida*(calma?1:1+.045*Math.sin(T*8.3)+.035*Math.sin(T*21+1)+.03*Math.sin(T*3.1));m.llama=brasa*encendida;m.t=calma?0:T;
-  m.M=[limon.pos[0],RA,limon.pos[1]];m.hay=jarra.hay?1:0;m.J=[jarra.pos[0],0,jarra.pos[1]];m.yawJ=jarra.giro;m.inc=jarra.inc;for(const f of Juego.antes)f(dt);m.dibuja();coloca();nombra(dt);
+  m.M=[limon.pos[0],RA,limon.pos[1]];m.hay=jarra.hay?1:0;m.J=[jarra.pos[0],0,jarra.pos[1]];m.yawJ=jarra.giro;m.inc=jarra.inc;for(const f of Juego.antes)f(dt);if(!Juego.tapada)m.dibuja();coloca();nombra(dt);
   if(!calma||limon.meta||jarra.meta||Math.abs(llamaMeta-brasa)>.01||Juego.vivo)pide()}
 /* rueda sobre su eje largo; al empujarlo, el eje se va cruzando con el camino */
 function gira(dx,dz){const d=Math.hypot(dx,dz);if(d<1e-7)return;const c=Math.cos(m.yaw),s=Math.sin(m.yaw);m.rueda+=(-s*dx+c*dz)/RA;const lado=Math.abs(dx)/d,a=.22+.82*lado;m.yaw+=(a-m.yaw)*(1-Math.exp(-d*.85))}
@@ -135,7 +135,7 @@ function avisa(){let t='';if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)en
 /* lo que usan las partes siguientes (marco.js) */
 window.Juego={antes:[],toca:null,xEn,avisar:avisa,limon,jarra,en,di,pide,calma,frases:{},vivo:false,get m(){return m},get W(){return W},get H(){return H},
   /* f: la función que nombra lo que se ve; sin ella, las cosas vuelven a moverse */
-  parte(n,f,t){etapa=n;lector=f||null;tocado=true;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
+  parte(n,f,t){etapa=n;Juego.tapada=n==='pared'||n==='maestros';lector=f||null;tocado=true;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
   habla};
 /* ---- empezar ---- */
 m=new Mesa(cv,()=>{W=cv.clientWidth;H=cv.clientHeight;if(!empezado){empezado=true;limon.pos=[xEn(.70,1.35),1.35];if(calma)luz=[...quiere];setTimeout(()=>{if(!luzTocada){llamaMeta=0;pide()}},calma?0:3200);document.body.classList.add('lista');Juego.salta?.()}
