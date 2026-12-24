@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aprender a mirar</title>
-<meta name="claude:search" content="Portada de una serie de siete experiencias interactivas sobre dibujo y pintura: Trazo, Sin línea, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Quien quiera dibuja un limón de memoria al empezar y otro al terminar, y los ve juntos. Debajo, qué se hace en cada una.">
+<meta name="claude:search" content="Portada de una serie de siete experiencias interactivas sobre dibujo y pintura: Trazo, Sin línea, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Quien quiera dibuja un limón de memoria, luego otro, y los ve juntos. Debajo, qué se hace en cada una.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Siete experiencias sobre dibujo y pintura para probar con el dedo: la línea, la mancha, el tanteo, el color, la luz, el sitio y, al final, mirar.">
 <meta property="og:title" content="Aprender a mirar">
@@ -206,11 +206,11 @@ JA.addEventListener('pointermove',e=>{gira();const r=JA.getBoundingClientRect(),
 /* de la noche al día */
 const B=$('#blanco .img');B.addEventListener('pointermove',e=>{const r=B.getBoundingClientRect();B.style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')});
 
-/* ---- los dos limones: el primero, desde el pie, si se quiere; el segundo, en #final, adonde lleva «Quedarse» ---- */
+/* ---- los dos limones: el primero, desde el pie, si se quiere; el segundo, en #final ---- */
 const L=Limones,ini=$('#inicio'),mio=$('#mio');let dentroYa=false,parar=[];
 const llega=()=>{if(!dentroYa){dentroYa=true;entra()}};
 const pl=$('#p-limon');
-const cuelga=()=>{mio.hidden=!L.primero;$('.prueba').hidden=!L.ultimo;pl.hidden=false;pl.textContent=L.ultimo?'Borrar mis limones':L.primero?'Borrar mi limón':'Dibujar mi limón';if(L.primero)requestAnimationFrame(()=>L.pinta(mio.firstChild,L.primero.S))};
+const cuelga=()=>{mio.hidden=!L.primero;$('.prueba').hidden=!L.primero;$('.prueba span').textContent=L.ultimo?'Ya has dibujado dos limones.':'Ya has dibujado un limón.';$('.prueba a').textContent=L.ultimo?'Verlos juntos':'Dibujar otro';pl.hidden=false;pl.textContent=L.ultimo?'Borrar mis limones':L.primero?'Borrar mi limón':'Dibujar mi limón';if(L.primero)requestAnimationFrame(()=>L.pinta(mio.firstChild,L.primero.S))};
 const h1=L.hoja($('#tuyo canvas'),S=>{$('#t-ya').hidden=$('#t-des').hidden=!S.length;$('#t-no').hidden=!!S.length});
 const pasa=()=>{ini.classList.remove('dibuja');cuelga();llega();scrollTo(0,0)};
 $('#t-des').onclick=()=>h1.deshaz();$('#t-no').onclick=()=>{L.salta();pasa()};
@@ -231,7 +231,7 @@ const saca=()=>{h1.vacia();ini.classList.add('dibuja');scrollTo(0,0)};
 const segura=(b,f)=>{let t=0,antes='';b.addEventListener('click',()=>{if(b===pl&&!L.primero)return saca();if(t){clearTimeout(t);t=0;b.textContent=antes;return f()}antes=b.textContent;b.textContent='¿Seguro? Se pierde';t=setTimeout(()=>{t=0;b.textContent=antes},4000)})};
 segura($('#f-bor'),olvida);segura(pl,olvida);
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(L.primero&&!mio.hidden)L.pinta(mio.firstChild,L.primero.S);if(!$('#juntos').hidden){parar.forEach(f=>f());if(L.primero)L.pinta(c1,L.primero.S);if(L.ultimo)L.pinta(c2,L.ultimo.S)}},200)});
-const vista=()=>{const f=location.hash==='#final';$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;if(f)juntos(!!L.ultimo);else{juntos(false);if(L.primero)ini.classList.remove('dibuja');if(!ini.classList.contains('dibuja')){cuelga();llega()}}scrollTo(0,0)};
+const vista=()=>{const f=location.hash==='#final';$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;if(f&&!L.primero)return void(location.hash='inicio');if(f)juntos(!!L.ultimo);else{juntos(false);if(L.primero)ini.classList.remove('dibuja');if(!ini.classList.contains('dibuja')){cuelga();llega()}}scrollTo(0,0)};
 addEventListener('hashchange',vista);vista();
 }
 </script>
