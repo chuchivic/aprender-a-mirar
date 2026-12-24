@@ -9,15 +9,15 @@ const caja=(x0,y0,x1,y1,r)=>[Math.min(x0,x1)-r,Math.min(y0,y1)-r,Math.max(x0,x1)
 /* recorre los puntos a menos de r de (x,y) donde se puede pintar */
 const disco=(S,x,y,r,f)=>{for(let Y=Math.max(1,Math.ceil(y-r));Y<=Math.min(S.H-2,y+r);Y++)for(let X=Math.max(1,Math.ceil(x-r));X<=Math.min(S.W-2,x+r);X++){const n=Y*S.W+X;if((X-x)**2+(Y-y)**2<r*r&&!(S.zona&&!S.zona[n]))f(n,X,Y)}};
 /* arrastra una hoja o un pincel de (x0,y0) a lo largo de l, con ángulo a y medio ancho R. Solo deja pintura donde toca: lo alto de la tela y de lo ya pintado.
-   carga: cuánta lleva · gasta: cuánta pierde al final · roto: cuánto se abren las cerdas · canto: 1 si un lado queda nítido y con reborde */
-const barrido=(S,x0,y0,a,l,R,q,{carga,gasta,roto,canto,h,comba=0,n=14})=>{const u=S.W/720,c=Math.cos(a),s=Math.sin(a),lado=F()<.5?-1:1,N=Math.ceil(R*2)+1,hoja=new Float32Array(N*C),raya=new Float32Array(N),punta=new Float32Array(N),f=F()*6,hecho=new Set,bk=Math.abs(comba);
-  for(let i=0,p=0;i<N;i++){for(let b=0;b<C;b++)hoja[i*C+b]=q[b];if(i%Math.max(1,Math.round(2*u))===0)p=F();raya[i]=.25*Math.sin(i/u*.35+f)+.2*Math.sin(i/u*.9+f*2)+.55*p;punta[i]=(Math.sin(i/u*.3+f)*3+p*4)*u*(canto?.6:1.6)}
+   carga: cuánta lleva · gasta: cuánta pierde al final · roto: cuánto se abren las cerdas · canto: 1 si un lado queda nítido y con reborde · afila: cuánto se estrecha */
+const barrido=(S,x0,y0,a,l,R,q,{carga,gasta,roto,canto,h,afila=0,comba=0,n=14})=>{const u=S.W/720,c=Math.cos(a),s=Math.sin(a),lado=F()<.5?-1:1,N=Math.ceil(R*2)+1,hoja=new Float32Array(N*C),raya=new Float32Array(N),punta=new Float32Array(N),f=F()*6,hecho=new Set,bk=Math.abs(comba);
+  for(let i=0,p=0;i<N;i++){for(let b=0;b<C;b++)hoja[i*C+b]=q[b];if(i%Math.max(1,Math.round(2*u))===0)p=F();raya[i]=.25*Math.sin(i/u*.35+f)+.2*Math.sin(i/u*.9+f*2)+.55*p;punta[i]=(Math.sin(i/u*.3+f)*3+p*4)*u*(canto?.6:1.6)+(canto?0:Math.abs(i/R-1)**2*14*u)}
   const M=Math.round(3*u),K=caja(x0,y0,x0+c*l,y0+s*l,R+bk+4*u);let k=0;
   return{caja:K,paso(){const d0=l*k/n,d1=l*++k/n,m=(d0+d1)/2,L=[];
     disco(S,x0+c*m,y0+s*m,R+bk+l/n+2,(j,X,Y)=>{const dx=X-x0,dy=Y-y0,d=dx*c+dy*s,v=(dy*c-dx*s-comba*Math.sin(d/l*Math.PI))*lado;if(d<d0||d>=d1||v<-R||v>R||hecho.has(j))return;hecho.add(j);
       const i=Math.round(v+R),pico=S.h[j]-(S.h[Math.max(0,j-M)]+S.h[Math.min(S.h.length-1,j+M)]+S.h[Math.max(0,j-M*S.W)]+S.h[Math.min(S.h.length-1,j+M*S.W)])/4;if(d>punta[i])L.push([d,v,j,(TR[(Y&255)*256+(X&255)]-.55)*.7*Math.max(.35,1-S.h[j]*1.5)+lim(pico*2.6,-.6,.6)])});
     L.sort((p,r)=>p[0]-r[0]);
-    for(const[d,v,j,alto]of L){const i=Math.round(v+R),w=v/R,t=d/l,o=i*C,J=j*C,hj=S.h[j],fuera=canto?Math.max(0,w)**3:Math.abs(w)**4,pone=lim((carga-gasta*t*t-.5*fuera-raya[i]*roto*(.4+.6*t)+alto)*3,0,1);
+    for(const[d,v,j,alto]of L){const i=Math.round(v+R),t=d/l,w=v/R/(1-afila*t),o=i*C,J=j*C,hj=S.h[j],fuera=canto?Math.max(0,w)**3:w**4,pone=lim((carga-gasta*t*t-.5*fuera-raya[i]*roto*(.4+.6*t)+alto)*3,0,1);
       if(hj>.02)for(let b=0;b<C;b++)hoja[o+b]+=(S.k[J+b]-hoja[o+b])*.007;
       if(pone<=.03)continue;const H=h*(.75+.6*raya[i])+(canto&&w<-.88?.3*(1-t*.6):0);
       for(let b=0;b<C;b++)S.k[J+b]=hj<.01?hoja[o+b]:mez(S.k[J+b],hoja[o+b],pone);S.h[j]=canto?mez(hj,H,pone):hj+H*pone}
@@ -27,7 +27,7 @@ const TIPOS={
   /* un golpe plano: un canto queda nítido y el otro se rompe */
   espatula(S,x,y,q){const u=S.W/720,l=(125+F()*70)*u,a=(F()<.5?0:Math.PI)+(F()<.5?-1:1)*(.2+F()*.8);return barrido(S,x-Math.cos(a)*l*.35,y-Math.sin(a)*l*.35,a,l,(15+F()*9)*u,q,{carga:1.15,gasta:1.15,roto:.55,canto:1,h:.26,comba:(F()-.5)*8*u})},
   /* dos o tres pasadas con el pincel casi sin pintura: el color se queda en lo alto */
-  seco(S,x,y,q){const u=S.W/720,a=F()*6.28,T=[];for(let i=0,m=2+F()*2|0;i<m;i++){const l=(105+F()*75)*u,g=a+(i%2?Math.PI:0)+(F()-.5)*.4,o=(i-(m-1)/2)*30*u,X=x-Math.sin(a)*o+(F()-.5)*30*u,Y=y+Math.cos(a)*o+(F()-.5)*30*u;T.push(barrido(S,X-Math.cos(g)*l/2,Y-Math.sin(g)*l/2,g,l,(13+F()*9)*u,q,{carga:.62,gasta:.55,roto:.85,canto:0,h:.13,comba:(F()-.5)*26*u,n:9}))}
+  seco(S,x,y,q){const u=S.W/720,a=F()*6.28,T=[];for(let i=0,m=2+F()*2|0;i<m;i++){const l=(105+F()*75)*u,g=a+(F()-.5)*.45,o=(i-(m-1)/2)*30*u,X=x-Math.sin(a)*o+(F()-.5)*30*u,Y=y+Math.cos(a)*o+(F()-.5)*30*u;T.push(barrido(S,X-Math.cos(g)*l/2,Y-Math.sin(g)*l/2,g,l,(13+F()*9)*u,q,{carga:.62,gasta:.55,roto:.85,canto:0,h:.13,afila:.55,comba:(F()-.5)*26*u,n:9}))}
     return{caja:[0,1,2,3].map(i=>Math[i<2?'min':'max'](...T.map(t=>t.caja[i]))),paso(){if(!T[0].paso())T.shift();return T.length>0}}},
   /* una pasada blanda por donde más corta: la pintura se va detrás y el borde desaparece */
   borde(S,x,y){const u=S.W/720,R=(20+F()*8)*u,l=(75+F()*35)*u,en=(X,Y)=>Math.round(lim(Y,0,S.H-1))*S.W+Math.round(lim(X,0,S.W-1));S.pinta();
