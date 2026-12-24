@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Aprender a mirar</title>
-<meta name="claude:search" content="Portada de una serie de cinco experiencias interactivas sobre dibujo y pintura: Trazo, Pensar a mano, El color inocente, ¿De qué color es lo blanco? y Quedarse. Un bodegón con un limón y una jarra se ve de cuatro maneras a la vez, en línea, en tanteo, en hilos de color y en luz, y cada franja se ensancha al tocarla. Debajo, qué se hace en cada una.">
+<meta name="claude:search" content="Portada de una serie de seis experiencias interactivas sobre dibujo y pintura: Trazo, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de cuatro maneras a la vez, en línea, en tanteo, en hilos de color y en luz, y cada franja se ensancha al tocarla. Debajo, qué se hace en cada una.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Cinco experiencias sobre dibujo y pintura para probar con el dedo: la línea, el tanteo, el color, la luz y, al final, mirar.">
+<meta name="description" content="Seis experiencias sobre dibujo y pintura para probar con el dedo: la línea, el tanteo, el color, la luz, el sitio y, al final, mirar.">
 <meta property="og:title" content="Aprender a mirar">
 <meta property="og:description" content="Un limón y una jarra, mirados de cuatro maneras.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/portada.jpg">
@@ -47,6 +47,7 @@ header p{max-width:19em;font-size:clamp(18px,1.6vw,22px)}
 #pensar .img{padding:clamp(20px,4vw,60px);display:grid;place-items:center}#pensar img{position:static;height:auto;box-shadow:0 26px 50px -18px #000c;rotate:-1.6deg}
 #color{background:#d6d6d4;color:#1d1d1c;--b:#1d1d1c;--c:#fff}
 #blanco{background:#15100b;color:#efe0c6;--b:#efe0c6;--c:#15100b}#blanco img{object-position:70% 80%}#blanco .dia{clip-path:inset(0 0 0 var(--x,58%))}#blanco .img{touch-action:pan-y}
+#limon{background:#1b2620;color:#f6ead0;--b:#f5d63a;--c:#1b2620}#limon .img{touch-action:pan-y}#limon img{object-position:50% 100%}
 #quedarse{background:#35352b;color:#ece7da;--b:#ddd8c8;--c:#25251d}
 .fuera{padding:clamp(56px,8vw,120px) var(--g);display:grid;gap:20px;background:var(--l);color:#2a2348}
 .fuera h2{max-width:13em}.fuera p{font-size:22px}
@@ -62,7 +63,7 @@ footer a{display:inline-block;padding-block:8px}
 <body>
 <main>
 <div id="inicio">
-  <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de cuatro maneras. Cinco experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
+  <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de cuatro maneras. Seis experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
   <div id="cuadro" role="img" aria-label="El mismo bodegón en cuatro franjas: a sanguina, a carbón con muchas líneas de tanteo, tejido con hilos de color y pintado al óleo con luz de mediodía"></div>
   <div class="modos" role="group" aria-label="Maneras de mirar"></div>
   <div id="dice"><p aria-live="polite"></p><a class="ir"></a></div>
@@ -83,6 +84,10 @@ footer a{display:inline-block;padding-block:8px}
 <section class="pieza" id="blanco">
   <div class="img"><img src="img/noche.webp" alt="El bodegón de noche"><img class="dia" src="img/ancha-luz.webp" alt="El mismo bodegón de día, con sombras violetas"></div>
   <div><h2>¿De qué color es lo blanco?</h2><p class="q">¿Qué hace la luz con las cosas?</p><p>Un paño blanco, de la vela al mediodía. Empiezas a oscuras con una llama, pasas por Caravaggio, Velázquez y Monet, y terminas al sol de Sorolla. Pasa el dedo por el cuadro para que se haga de día.</p><a class="ir" href="blanco/">Entrar en lo blanco</a></div>
+</section>
+<section class="pieza" id="limon">
+  <div class="img"><img src="img/mesa/3.webp" alt="Una mesa a oscuras, un limón y la luz de una llama. El limón cambia de sitio al pasar el dedo" loading="lazy"></div>
+  <div><h2>¿Dónde pongo el limón?</h2><p class="q">¿Qué cambia si lo mueves?</p><p>Un limón, una mesa y una llama. Mueves las cosas, luego el marco, y después desmontas un Cézanne, un Hokusai y un Degas. Pasa el dedo por la mesa.</p><a class="ir" href="limon/">Entrar en el limón</a></div>
 </section>
 <section class="pieza" id="quedarse">
   <div class="img"><img src="img/pared.webp" alt="Una pared en penumbra con el hueco de un cuadro y la luz de una ventana" loading="lazy"></div>
@@ -128,6 +133,12 @@ const teje=()=>{const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.cl
  g.strokeStyle=`rgb(${G})`;g.lineWidth=27;g.beginPath();for(let x=-20;x<=w+20;x+=6)g.lineTo(x,Y(x));g.stroke();
  g.lineWidth=1.6;for(let x=-20;x<w+20;x+=7){g.strokeStyle='#6a696899';g.beginPath();g.moveTo(x,Y(x)+12);g.quadraticCurveTo(x+4,Y(x),x+13,Y(x+13)-12);g.stroke();g.strokeStyle='#aaa9a688';g.beginPath();g.moveTo(x+3,Y(x+3)+11);g.quadraticCurveTo(x+7,Y(x),x+16,Y(x+16)-11);g.stroke()}};
 const ro=new ResizeObserver(teje);ro.observe(cv);
+
+/* el limón cambia de sitio: nueve fotos de la misma mesa, que se cargan al acercarse */
+const ME=$('#limon .img'),mi=ME.querySelector('img');let fotos=null;
+const trae=()=>{fotos??=Array.from({length:9},(_,k)=>{const i=new Image;i.src=`img/mesa/${k}.webp`;return i})};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){trae();o.disconnect()}},{rootMargin:'300px'}).observe(ME);
+ME.addEventListener('pointermove',e=>{trae();const r=ME.getBoundingClientRect(),z=Math.max(r.width/900,r.height/700),k=Math.max(0,Math.min(8,Math.round(((e.clientX-r.left-r.width/2)/z+370)/92)));if(fotos[k].complete&&!mi.src.endsWith(`/${k}.webp`))mi.src=fotos[k].src});
 
 /* de la noche al día */
 const B=$('#blanco .img');B.addEventListener('pointermove',e=>{const r=B.getBoundingClientRect();B.style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')});

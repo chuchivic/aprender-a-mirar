@@ -1,12 +1,13 @@
 # Aprender a mirar
 
-Cinco experiencias interactivas sobre dibujo y pintura, para el navegador. Sin compilación ni dependencias.
+Seis experiencias interactivas sobre dibujo y pintura, para el navegador. Sin compilación ni dependencias.
 
 1. **[Trazo](trazo/)**: con qué se dibuja. Cuatro siglos de tizas, plumas y aguadas.
 2. **[Pensar a mano](pensar-a-mano/)**: para qué se dibuja. Una hoja y seis ejercicios.
 3. **[El color inocente](color/)**: por qué un color cambia según su vecino. De Chevreul al óleo.
 4. **[¿De qué color es lo blanco?](blanco/)**: qué hace la luz con las cosas. De la vela al mediodía.
-5. **[Quedarse](cuadro/)**: solo mirar. Diez minutos ante un cuadro de Vermeer.
+5. **[¿Dónde pongo el limón?](limon/)**: qué cambia cuando mueves las cosas. Una mesa, una llama y tres maestros desmontados.
+6. **[Quedarse](cuadro/)**: solo mirar. Diez minutos ante un cuadro de Vermeer.
 
 **Pruébalas:** https://chuchivic.github.io/aprender-a-mirar/
 
@@ -15,6 +16,8 @@ Las cuatro primeras nacieron en [Cacharros](https://github.com/chuchivic/cacharr
 ## Portada
 
 `index.html` enseña un mismo bodegón en cuatro franjas: línea, tanteo, color y luz. Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. La versión al óleo viene de «¿De qué color es lo blanco?»; las otras tres se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena.
+
+Las nueve mesas de `img/mesa/` son capturas de «¿Dónde pongo el limón?».
 
 La pared de «Quedarse» (`img/pared.webp` y `portada/quedarse.jpg`) se dibuja con `taller/pared.html`.
 
