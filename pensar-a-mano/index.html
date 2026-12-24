@@ -46,6 +46,7 @@ nav button.hecho{opacity:1}
 #nota .que{font:italic 400 27px/1.22 var(--t)}
 #nota .aux{font-size:17px;color:#54361f}#nota h2 small{font:400 17px var(--b);letter-spacing:0;margin-left:10px;color:#54361f;white-space:nowrap}
 .fila{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px;align-items:center}
+#nota .mat{gap:7px}#nota .mat button{padding-inline:11px}
 #libre{position:relative;pointer-events:none!important}
 .tono{display:flex;gap:8px;margin-top:17px}
 .tono button{width:46px;padding:0;border:2px solid #0000;border-radius:50%;background:var(--c)}
@@ -116,13 +117,16 @@ const N=256,grano=(()=>{const r=azar(7),a=Float32Array.from({length:N*N},r),b=ne
 const gr=(x,y)=>grano[((y*1.3|0)&255)*N+((x*1.3|0)&255)];
 const COLORES=[['Sanguina','#a63d20'],['Azul','#2d5080'],['Verde','#4c6b35'],['Ocre','#b27a1d'],['Ciruela','#77375a']];
 /* w ancho mínimo, pw lo que añade la presión, n granos por paso, a opacidad, g papel que cubre */
-const TIPO={carbon:{c:'#241c18',w:1,pw:4.4,n:20,a:.4,g:.38,s:1.05},tinta:{linea:1,c:'#2b1a10',w:.6,pw:2.3},color:{w:1.6,pw:6.2,n:27,a:.38,g:.42,s:1.15}};
+const TIPO={carbon:{c:'#241c18',w:1,pw:4.4,n:20,a:.4,g:.38,s:1.05},tinta:{linea:1,c:'#2b1a10',w:.6,pw:2.3},color:{w:1.6,pw:6.2,n:27,a:.38,g:.42,s:1.15},
+/* la barra tumbada: mancha ancha, siempre con la misma inclinación, como al arrastrarla de lado */
+barra:{b:25,c:'#241c18',n:84,a:.2,g:.36,s:1.6}};
 const E={v:1,col:0,S:[],H:[],hechos:[],fase:0,t:0,W:0,A:0,ap:0};   /* todo lo que se guarda */
 const tinte=u=>u==='color'?COLORES[E.col][1]:TIPO[u].c;
 
-function pincelada(c,s,alfa){const T=TIPO[s.u],r=azar(s.s),col=tinte(s.u);let q=null,m=null,pq=0,resto=0;const e=T.linea?.7:1.2;
+function pincelada(c,s,alfa){const T=TIPO[s.u],r=azar(s.s),col=tinte(s.u);let q=null,m=null,pq=0,resto=0;const e=T.linea?.7:T.b?2.2:1.2;
   const punto=(x,y,p)=>{c.fillStyle=col;const P=lim(p,0,1);
     if(T.linea){c.globalAlpha=.94*alfa;c.beginPath();c.arc(x,y,T.w+T.pw*P*P,0,6.3);c.fill();return}
+    if(T.b){const n=T.n*(.55+P*.6);c.globalAlpha=T.a*(.6+.6*P)*alfa;for(let i=0;i<n;i++){const u=r()*2-1,v=(r()*2-1)*5,f=u*T.b,X=x+f*.82+v*.57,Y=y-f*.57+v*.82;if(Math.abs(u)>.8&&r()>.55)continue;if(gr(X*.8,Y*.8)<T.g+.36*P)c.fillRect(X-.75,Y-.75,T.s,T.s)}return}
     const w=T.w+T.pw*P*P,n=T.n*(.35+P*.75),z=T.s;c.globalAlpha=T.a*(.55+.6*P)*alfa;
     for(let i=0;i<n;i++){const u=r()*6.283,v=Math.sqrt(r())*w,X=x+Math.cos(u)*v,Y=y+Math.sin(u)*v;if(gr(X,Y)<T.g+.34*P)c.fillRect(X-z/2,Y-z/2,z,z)}};
   const tramo=(A,C,B,p0,p1)=>{const L=Math.hypot(C[0]-A[0],C[1]-A[1])+Math.hypot(B[0]-C[0],B[1]-C[1]);if(!L)return;let l=e-resto;
@@ -147,7 +151,7 @@ const mat=(c,b,m)=>c.setTransform(b[0]*m[0],b[0]*m[1],b[0]*m[2],b[0]*m[3],b[0]*m
 const baseM=()=>[M.width/E.W,0,0],baseV=()=>[cam.k*D,cam.x*D,cam.y*D];
 const pt=(m,p)=>[m[0]*p[0]+m[2]*p[1]+m[4],m[1]*p[0]+m[3]*p[1]+m[5]];
 function caja(s){if(s.bb)return s.bb;const b=[1e9,1e9,-1e9,-1e9];for(const p of s.p){const q=pt(s.m,p);b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1])}
-  const g=9*Math.hypot(s.m[0],s.m[1]);return s.bb=[b[0]-g,b[1]-g,b[2]+g,b[3]+g]}
+  const g=(s.u==='barra'?29:9)*Math.hypot(s.m[0],s.m[1]);return s.bb=[b[0]-g,b[1]-g,b[2]+g,b[3]+g]}
 const toca=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
 function pinta(c,base,s){const a=alfa(s);if(!a)return;mat(c,base,s.m);const b=pincelada(c,s,a);for(const p of s.p)b.pon(p[0],p[1],p[2]);const u=s.p.at(-1);b.fin(u[0],u[1])}
 function todo(c,base,bb){const cv0=c.canvas;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.save();
@@ -179,7 +183,7 @@ function guarda(){clearTimeout(gd);gd=setTimeout(()=>{E.t=ahora();try{localStora
 
 /* ---------- sonido ---------- */
 let au=null,gan,fil;
-const roce=v=>{if(!au)return;fil.frequency.setTargetAtTime((U==='tinta'?4300:1000)*(.8+Math.min(v,3)*.25),au.currentTime,.03);gan.gain.setTargetAtTime(Math.min(v,2.5)*.075,au.currentTime,.03)};
+const roce=v=>{if(!au)return;fil.frequency.setTargetAtTime((U==='tinta'?4300:U==='barra'?620:1000)*(.8+Math.min(v,3)*.25),au.currentTime,.03);gan.gain.setTargetAtTime(Math.min(v,2.5)*.075,au.currentTime,.03)};
 function sonido(b){if(au){au.close();au=null}else try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
   const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null}
   b.textContent=au?'Silenciar':'Oír el roce'}
@@ -217,11 +221,11 @@ V.addEventListener('keydown',e=>{if(document.body.classList.contains('sola')){so
 V.addEventListener('focus',()=>document.body.classList.toggle('teclado',V.matches(':focus-visible')&&!a&&performance.now()-pul>300));
 V.addEventListener('blur',()=>{document.body.classList.remove('teclado');if(tecla){if(a)cierra();punta.className='';tecla=false}});
 
-/* goma: quita líneas enteras y deja su huella */
+/* goma: quita trazos enteros y deja su huella */
 let devolver=false;
 function raspa(x0,y0,x1,y1){const A=aMundo(x0,y0),B=aMundo(x1,y1),R=17/cam.k,bb=[Math.min(A[0],B[0])-R,Math.min(A[1],B[1])-R,Math.max(A[0],B[0])+R,Math.max(A[1],B[1])+R];let u=null;
   E.S.forEach((s,i)=>{if(!s||s.oc||!!s.q!==devolver||!toca(caja(s),bb))return;const n=Math.max(1,Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/R));
-    let ant=null;const da=s.p.some(p=>{const q=pt(s.m,p),o=ant||q;ant=q;const L=(q[0]-o[0])**2+(q[1]-o[1])**2;for(let j=0;j<=n;j++){const c=[mez(A[0],B[0],j/n),mez(A[1],B[1],j/n)],t=L?lim(((c[0]-o[0])*(q[0]-o[0])+(c[1]-o[1])*(q[1]-o[1]))/L,0,1):0;if(Math.hypot(c[0]-mez(o[0],q[0],t),c[1]-mez(o[1],q[1],t))<R)return true}return false});
+    const G=R+(s.u==='barra'?16*Math.hypot(s.m[0],s.m[1]):0);let ant=null;const da=s.p.some(p=>{const q=pt(s.m,p),o=ant||q;ant=q;const L=(q[0]-o[0])**2+(q[1]-o[1])**2;for(let j=0;j<=n;j++){const c=[mez(A[0],B[0],j/n),mez(A[1],B[1],j/n)],t=L?lim(((c[0]-o[0])*(q[0]-o[0])+(c[1]-o[1])*(q[1]-o[1]))/L,0,1):0;if(Math.hypot(c[0]-mez(o[0],q[0],t),c[1]-mez(o[1],q[1],t))<G)return true}return false});
     if(da){s.q=devolver?0:1;suceso(devolver?'r':'q',{i});const b=caja(s);u=u?[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])]:[...b]}});
   if(u){rehaz(u);roce(1.5)}}
 
@@ -239,8 +243,8 @@ function ejemplo(i,z,uno){const L=[],w=z[2]-z[0],h=z[3]-z[1],pon=(u,K,q=z,a=1,v=
     for(let k=0;k<7;k++){const x=X(.3+r()*.4),y=Y(.35+r()*.3);pon('tinta',Array.from({length:34},(_,j)=>[x+Math.cos(j*.7+k)*(4+j*.22)+r()*4,y+Math.sin(j*.7+k)*(4+j*.2)+r()*4]),q(2),1,.4)}}
   if(i===1){const c=uno?1:E.ap?4:3,f=uno?1:E.ap?3:4;for(let n=0;n<(uno?1:10);n++)pajaro(n).forEach((K,j)=>pon(j===0||n>6?'color':'carbon',K,parte(z,c,f,n)))}
   if(i===2)pon('tinta',suave(MANO.map(([x,y],j)=>[x+Math.sin(j*2.3)*2.5+8,y+Math.cos(j*1.7)*2]),7),z,1,.8);
-  if(i===3){pon('carbon',suave([[12,60],[30,36],[58,34],[76,52],[58,70],[32,68],[10,42]],10),z,1,.85);pon('color',aro(63,48,2.4,2.4));pon('color',suave([[42,36],[48,22],[58,34]],7));pon('color',suave([[70,57],[65,60],[60,58]],5));pon('color',aro(86,38,2,2));pon('color',aro(90,27,3,3))}
-  if(i===4)[[-7,.16],[4,.32],[0,1]].forEach(([d,a])=>cara(d).forEach(K=>pon(a===1?'carbon':'color',K,z,a)));
+  if(i===3){pon('carbon',suave([[12,60],[30,36],[58,34],[76,52],[58,70],[32,68],[10,42]],10),z,1,.85);pon('color',aro(63,48,2.4,2.4));pon('color',suave([[42,36],[48,22],[58,34]],7));pon('color',suave([[70,57],[65,60],[60,58]],5));pon('barra',suave([[30,60],[44,64],[60,63],[70,57]],8),z,.8,.5);pon('color',aro(86,38,2,2));pon('color',aro(90,27,3,3))}
+  if(i===4)[[-7,.16],[4,.32],[0,1]].forEach(([d,a])=>cara(d).forEach(K=>pon(a===1?'carbon':'color',K,z,a)));pon('barra',suave([[63,24],[69,40],[67,56],[59,72]],9),z,.8,.55);
   return L}
 let muestrario=0;
 function pasa(L,ms,fin){const id=++muestrario,N=L.reduce((x,s)=>x+s.p.length,0);let i=0,j=0,n=0,b=null;const t0=performance.now(),cu=t=>{if(id!==muestrario)return;const q=quieto||!ms?N:Math.min(N,(t-t0)/ms*N);
@@ -272,7 +276,7 @@ const nota=$('#nota'),carpeta=$('#carpeta'),nav=$('nav');let tic=0;
 const B=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=()=>f(b);return b};
 const fila=(...b)=>{const d=document.createElement('div');d.className='fila';d.append(...b.filter(Boolean));return d};
 function escribe(html,...n){nota.innerHTML=html;nota.append(...n.filter(Boolean),E.fase?B(au?'Silenciar':'Oír el roce',sonido,'son'):'');nota.scrollTop=0}
-function utiles(){const f=fila();f.setAttribute('role','group');f.setAttribute('aria-label','Material');for(const[u,n]of[['carbon','Carbón'],['tinta','Tinta'],['color',COLORES[E.col][0]]]){const b=B(n,()=>{U=u;[...f.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});b.setAttribute('aria-pressed',U===u);f.append(b)}return f}
+function utiles(sin){if(sin&&U==='barra')U='carbon';const f=fila();f.classList.add('mat');f.setAttribute('role','group');f.setAttribute('aria-label','Material');for(const[u,n]of[['carbon','Carbón'],...(sin?[]:[['barra','Mancha']]),['tinta','Tinta'],['color',COLORES[E.col][0]]]){const b=B(n,()=>{U=u;[...f.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});b.setAttribute('aria-pressed',U===u);f.append(b)}return f}
 const mios=(f)=>E.S.filter(s=>s&&!s.c&&f(s));
 const largo=s=>{let L=0;for(let i=1;i<s.p.length;i++)L+=Math.hypot(s.p[i][0]-s.p[i-1][0],s.p[i][1]-s.p[i-1][1]);return L};
 const dura=s=>s.p.at(-1)[3];
@@ -304,22 +308,22 @@ function soltar(z){const Q=[['Rabia','Recuerda algo que te enfadó y raya la hoj
     escribe(`<h2>Soltar${de6(1)}</h2><p class="que">${Q[n][0]}.</p><p>${Q[n][1]}</p>`,utiles(),fila(B(n<2?'Ahora, '+Q[n+1][0].toLowerCase():'Ya está',()=>n<2?va(n+1):acaba(),'ll'),n?null:enseña(0)));ir(r)};
   const acaba=()=>{const r=Q.map(([n])=>{const l=mios(s=>s.z===0&&s.e==='tu '+n.toLowerCase()),t=l.reduce((x,s)=>x+dura(s),0);return{n:n.toLowerCase(),c:l.length,v:t?l.reduce((x,s)=>x+largo(s),0)/t:0}}),con=r.filter(x=>x.c),rap=[...con].sort((x,y)=>y.v-x.v)[0];
     const de={rabia:'la de la rabia',calma:'la de la calma',miedo:'la del miedo'},el={rabia:'La rabia',calma:'La calma',miedo:'El miedo'};
-    ir(z);listo(0,con.length<2?'La línea ya dice algo antes de parecerse a nada.':`${con.map((x,i)=>el[x.n]+(i?', ':' tiene ')+plural(x.c,'línea','líneas')).join('. ')}. La mano más rápida fue ${de[rap.n]}.`)};
+    ir(z);listo(0,con.length<2?'La línea ya dice algo antes de parecerse a nada.':`${con.map((x,i)=>el[x.n]+(i?', ':' tiene ')+plural(x.c,'trazo','trazos')).join('. ')}. La mano más rápida fue ${de[rap.n]}.`)};
   va(0)}
 
 function buscar(z){const F=['Un pájaro','Una silla','Un gato','Alguien que corre'],T=[15,12,10,8,6,5,4,3,2,1],c=E.ap?4:3,f=E.ap?3:4;let n=0,fig=0,sin=false,t0=0,corre=false;const ini=E.H.length;
   const va=()=>{etq=`tu ${F[fig].toLowerCase().replace(/^una? /,'')} número ${n+1}`;corre=false;entra({z:1,abre(){if(!corre&&!sin){corre=true;t0=performance.now();tic=setInterval(marca,60)}}},'dibuja');
-    escribe(`<h2>Buscar${de6(2)}</h2><p class="que">${F[fig]}${n?`. Dibujo ${n+1} de 10.`:', diez veces.'}</p><p>${sin?'A tu ritmo.':n?plural(T[n],'segundo','segundos')+'.':'Dibújalo de memoria. Tienes 15 segundos, y cada vez tendrás menos. El reloj arranca cuando tocas la hoja.'}</p>`,sin?null:Object.assign(document.createElement('div'),{id:'reloj',innerHTML:'<i></i>'}),utiles(),
+    escribe(`<h2>Buscar${de6(2)}</h2><p class="que">${F[fig]}${n?`. Dibujo ${n+1} de 10.`:', diez veces.'}</p><p>${sin?'A tu ritmo.':n?plural(T[n],'segundo','segundos')+(n===5?'. Prueba a mancharlo, sin contorno.':'.'):'Dibújalo de memoria. Tienes 15 segundos, y cada vez tendrás menos. El reloj arranca cuando tocas la hoja.'}</p>`,sin?null:Object.assign(document.createElement('div'),{id:'reloj',innerHTML:'<i></i>'}),utiles(),
       fila(B(n<9?'Siguiente':'Ya está',pasa,'ll'),n?null:B('Otra figura',()=>{fig=(fig+1)%F.length;va()}),n||fig?null:enseña(1,parte(z,c,f,0)),B(sin?'Con reloj':'Sin reloj',()=>{sin=!sin;va()})));ir(parte(z,c,f,n),n?420:850)};
   const marca=()=>{const q=1-(performance.now()-t0)/T[n]/1000,b=$('#reloj i');if(b)b.style.transform=`scaleX(${Math.max(0,q)})`;if(q<=0)pasa()};
   const pasa=()=>{clearInterval(tic);if(a)cierra();if(++n<10)va();else acaba()};
   const acaba=()=>{const ids=new Set(E.H.slice(ini).filter(h=>h.k==='s').map(h=>h.i)),k=j=>E.S.filter((s,i)=>s&&ids.has(i)&&s.e.endsWith(' '+j)).length,p=k(1),u=k(10);ir(z);
-    listo(1,p&&u?`La primera vez usaste ${plural(p,'línea','líneas')}. La última, ${u}. Busca en cuál de las diez está lo que querías decir.`:'Repetir no es copiar. Busca en cuál está lo que querías decir.')};
+    listo(1,p&&u?`La primera vez usaste ${plural(p,'trazo','trazos')}. La última, ${u}. Busca en cuál de las diez está lo que querías decir.`:'Repetir no es copiar. Busca en cuál está lo que querías decir.')};
   va()}
 
 function preguntar(z){const Q=['Tu otra mano','Lo que tengas más cerca','La ventana, o lo que se vea por ella','Tus zapatos'];let n=0;
   const va=()=>{etq='tu dibujo a ciegas';entra({z:2,cierra(){boton.disabled=false;boton.style.opacity=1}},'ciego');const boton=B('Mirar la hoja',ver,'ll');if(!mios(s=>s.oc).length){boton.disabled=true;boton.style.opacity=.55}
-    escribe(`<h2>Preguntar${de6(3)}</h2><p class="que">${Q[n]}, sin mirar la pantalla.</p><p>Recorre el borde despacio con los ojos y deja que la mano vaya detrás. La línea no se verá hasta que pulses «Mirar la hoja».</p>`,utiles(),fila(boton,B('Otra cosa',()=>{n=(n+1)%Q.length;va()}),n?null:enseña(2)));ir(z)};
+    escribe(`<h2>Preguntar${de6(3)}</h2><p class="que">${Q[n]}, sin mirar la pantalla.</p><p>Recorre el borde despacio con los ojos y deja que la mano vaya detrás. La línea no se verá hasta que pulses «Mirar la hoja».</p>`,utiles(true),fila(boton,B('Otra cosa',()=>{n=(n+1)%Q.length;va()}),n?null:enseña(2)));ir(z)};
   const ver=()=>{if(a)cierra();const l=mios(s=>s.oc);modo='nada';punta.className='';let i=0;const t=l.reduce((x,s)=>x+dura(s),0)/1000;
     escribe('<h2>Preguntar</h2><p class="que">Esto es lo que vieron tus ojos.</p>');
     const uno=()=>{const s=l[i++];if(!s){guarda();setTimeout(()=>{if(E.fase===3&&carpeta.hidden)listo(2,`Has dibujado ${plural(Math.max(1,Math.round(t)),'segundo','segundos')} sin ver la hoja. Estará descolocado, y en algún trozo hay algo que no sabías.`)},quieto?600:2600);return}delete s.oc;rehaz(caja(s));setTimeout(uno,quieto?0:Math.min(420,1800/l.length))};uno()};
@@ -341,7 +345,7 @@ function encontrar(z){let q=null;const hay=()=>mios(s=>s.z===3).length;
   const otro=B('Otro trozo',()=>{if(!hay()){pon();guarda()}});
   etq='lo que encontraste';entra({z:3,cierra(){otro.hidden=true}},'dibuja');
   if(!E.S.some(s=>s&&s.c))pon();else otro.hidden=true;
-  escribe(`<h2>Encontrar${de6(4)}</h2><p class="que">¿Una cara, un animal, un paisaje?</p><p>Es un trozo de tus propios dibujos, girado y ampliado. Añade lo que falte para que otra persona también lo vea.</p>`,utiles(),fila(B('Ya está',()=>{ir(z);listo(3,q?.de?`Eso que has encontrado salió de ${q.de}, girado ${q.g} grados.`:'Lo que has encontrado ya estaba ahí. Faltaba mirarlo.')},'ll'),otro));ir(z)}
+  escribe(`<h2>Encontrar${de6(4)}</h2><p class="que">¿Una cara, un animal, un paisaje?</p><p>Es un trozo de tus propios dibujos, girado y ampliado. Añade lo que falte, con línea o con mancha, para que otra persona también lo vea.</p>`,utiles(),fila(B('Ya está',()=>{ir(z);listo(3,q?.de?`Eso que has encontrado salió de ${q.de}, girado ${q.g} grados.`:'Lo que has encontrado ya estaba ahí. Faltaba mirarlo.')},'ll'),otro));ir(z)}
 
 function insistir(z){let n=E.S.reduce((x,s)=>s&&s.z===4?Math.max(x,s.n||1):x,1);
   const va=()=>{etq='tu rostro';entra({z:4,cierra(s){s.n=n;capa.disabled=false;capa.style.opacity=1}},'dibuja');const capa=B('Otra capa encima',()=>{const ids=[];E.S.forEach((s,i)=>{if(s&&s.z===4){s.f=(s.n===n)?.3:.15;ids.push([i,s.f])}});suceso('g',{ids});rehaz(z);n++;guarda();va()});
@@ -352,9 +356,9 @@ function insistir(z){let n=E.S.reduce((x,s)=>s&&s.z===4?Math.max(x,s.n||1):x,1);
 function decidir(){let v=0;const V6=[entera(),...[0,1,2,3,4].map(zona)];if(!mios(s=>!s.oc).length){entra({},'nada');escribe('<h2>Decidir</h2><p class="que">Todavía no hay nada que quitar.</p><p>Llena un poco la hoja y vuelve.</p>',fila(B('Ir a Soltar',()=>verbo(0),'ll')));ir(entera());return}
   entra({goma:()=>cuenta()},'goma');
   const cuenta=()=>{const t=E.S.filter(s=>s&&!s.oc),q=t.filter(s=>!s.q).length;$('#cta').textContent=`Quedan ${q} de ${t.length}.`;return[q,t.length]};
-  const dv=B('Devolver líneas',b=>{devolver=!devolver;b.setAttribute('aria-pressed',devolver)});dv.setAttribute('aria-pressed',false);
+  const dv=B('Devolver trazos',b=>{devolver=!devolver;b.setAttribute('aria-pressed',devolver)});dv.setAttribute('aria-pressed',false);
   escribe(`<h2>Decidir${de6(6)}</h2><p class="que">Ahora solo puedes quitar.</p><p>Pasa ${DEDO} por encima de lo que sobre y se irá. Para cuando todo lo que quede haga falta. <span id="cta" aria-live="polite"></span></p>`,
-    fila(B('Acercarme',b=>{v=(v+1)%6;b.textContent=v===5?'Ver la hoja entera':v?'Siguiente zona':'Acercarme';ir(V6[v])}),dv,B('Ya está',()=>{const[q,t]=cuenta();ir(entera());listo(5,q===t?'No has quitado nada. También es una decisión.':q?`De ${plural(t,'línea','líneas')} te has quedado con ${q}. Las que faltan han dejado huella.`:'La hoja está vacía, y aun así se nota que ha pasado algo.')},'ll')));cuenta();ir(entera())}
+    fila(B('Acercarme',b=>{v=(v+1)%6;b.textContent=v===5?'Ver la hoja entera':v?'Siguiente zona':'Acercarme';ir(V6[v])}),dv,B('Ya está',()=>{const[q,t]=cuenta();ir(entera());listo(5,q===t?'No has quitado nada. También es una decisión.':q?`De ${plural(t,'trazo','trazos')} te has quedado con ${q}. Los que faltan han dejado huella.`:'La hoja está vacía, y aun así se nota que ha pasado algo.')},'ll')));cuenta();ir(entera())}
 
 /* ---------- los maestros, siempre después de tu intento ---------- */
 function muestra(i,dato){clearInterval(tic);modo='nada';punta.className='';

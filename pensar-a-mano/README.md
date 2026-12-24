@@ -11,13 +11,15 @@ Una sola hoja y seis ejercicios cortos para usar el dibujo como forma de pensar.
 - **Insistir**: una cara de memoria, capa sobre capa.
 - **Decidir**: solo se puede quitar.
 
+Se dibuja con carbón, tinta, un color propio o una barra tumbada que mancha (menos en Preguntar, que va de recorrer el borde).
+
 Después de cada ejercicio aparecen dos dibujos de maestros que pensaban de forma parecida.
 
 Ratón, dedo o lápiz digital, con presión si el aparato la da. Teclado: flechas para trazar, Espacio para apoyar o levantar. La hoja se guarda solo en el navegador.
 
 Todo está en un único `index.html`, sin compilación ni dependencias. Los trazos se guardan como puntos con su tiempo: de ahí salen la película final y los trozos girados. Las tipografías vienen de Google Fonts.
 
-Es la hermana de [Trazo](../trazo/), que va de los materiales.
+Viene después de [Trazo](../trazo/), que va de la línea, y de [Sin línea](../sin-linea/), que va de la mancha.
 
 ## Origen e imágenes
 
