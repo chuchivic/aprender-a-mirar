@@ -21,12 +21,15 @@ function pinta(){const[c,W,H]=ajusta(cv);c.fillStyle=NEUTROCSS;c.fillRect(0,0,W,
 const pon=v=>{t=lim(v,0,1);pinta();if(t>.98&&!vista){vista=true;fin()}};
 function fin(){$('#preg').textContent='Era la misma hebra';
   $('#dice').textContent=(elegido==='n'?'Tenías razón, aunque tu ojo no lo viera así. ':'')+'Un solo gris, de punta a punta. Devuelve las telas: ya lo sabes y volverá a engañarte.';$('#tira').textContent='Devolver las telas'}
+/* con las telas puestas otra vez */
+const vuelta=()=>{$('#preg').textContent='¿Y ahora?';$('#dice').textContent='Ya sabes que es la misma hebra. ¿Las ves iguales? Sigue bajando: ahí empieza el caso.';$('#tira').textContent='Tirar de la hebra'};
+const estado=()=>{if(vista)t>.5?fin():vuelta()};
 $('#elige').onclick=e=>{const r=e.target.dataset.r;if(!r)return;elegido=r;$('#elige').hidden=true;$('#tira').hidden=false;
   $('#preg').textContent=r==='n'?'¿Seguro?':r==='i'?'La de la izquierda, entonces':'La de la derecha, entonces';$('#dice').textContent='Compruébalo. Tira de la hebra y las telas se apartan.';$('#tira').focus({preventScroll:true})};
-$('#tira').onclick=()=>{para();const abre=t<.5;para=anima(t,abre?1:0,1500,pon,()=>{$('#tira').textContent=abre?'Devolver las telas':'Tirar de la hebra'})};
+$('#tira').onclick=()=>{para();const abre=t<.5;para=anima(t,abre?1:0,1500,pon,estado)};
 let x0=null,t0;caja.onpointerdown=e=>{if(!elegido)return;para();x0=e.clientX;t0=t;caja.setPointerCapture(e.pointerId)};
 caja.onpointermove=e=>{if(x0!=null)pon(t0+(t0>.5?-1:1)*Math.abs(e.clientX-x0)/(caja.clientWidth*.45))};
-caja.onpointerup=caja.onpointercancel=()=>{if(x0==null)return;x0=null;if(vista)$('#tira').textContent=t>.5?'Devolver las telas':'Tirar de la hebra'};
+caja.onpointerup=caja.onpointercancel=()=>{if(x0==null)return;x0=null;estado()};
 new ResizeObserver(pinta).observe(caja);
 }
 
