@@ -2,7 +2,7 @@
 {
 const $=s=>document.querySelector(s),calma=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a,b)=>Math.max(a,Math.min(b,v));
 const cv=$('#cuadro'),asaF=$('#asa-luz'),voz=$('#voz'),pista=$('#pista'),entra=$('#entra'),{LA,RA,K}=Mesa;
-let m,W=1,H=1,pid=0,ant=0,T=0,tocado=false,movidos=0,luzTocada=false,jarraMovida=0,girada=false,empezado=false,hasta=0;
+let m,W=1,H=1,pid=0,ant=0,T=0,tocado=false,movidos=0,luzTocada=false,jarraMovida=0,girada=false,empezado=false,hasta=0,etapa='mesa',lector=null;
 /* las cosas: dónde están (x,z), a qué velocidad van y a dónde las lleva la mano.
    k y c: la goma que las une al dedo; f y g: lo que frena la madera */
 const cosa=o=>({pos:[0,1.35],vel:[0,0],meta:null,hay:true,fuera:false,...o});
@@ -41,8 +41,8 @@ function paso(t){pid=0;const crudo=t-ant,dt=Math.min(40,crudo||16);ant=t;if(!m.l
   const k=calma?1:1-Math.exp(-dt/85);luz=luz.map((v,i)=>v+(quiere[i]-v)*k);encendida+=(1-encendida)*(calma?1:1-Math.exp(-dt/500));
   brasa+=(llamaMeta-brasa)*(calma?1:1-Math.exp(-dt/(llamaMeta?90:420)));
   m.L=donde(...luz,k);m.fuerza=4*encendida*(calma?1:1+.045*Math.sin(T*8.3)+.035*Math.sin(T*21+1)+.03*Math.sin(T*3.1));m.llama=brasa*encendida;m.t=calma?0:T;
-  m.M=[limon.pos[0],RA,limon.pos[1]];m.hay=jarra.hay?1:0;m.J=[jarra.pos[0],0,jarra.pos[1]];m.yawJ=jarra.giro;m.inc=jarra.inc;m.dibuja();coloca();nombra(dt);
-  if(!calma||limon.meta||jarra.meta||Math.abs(llamaMeta-brasa)>.01)pide()}
+  m.M=[limon.pos[0],RA,limon.pos[1]];m.hay=jarra.hay?1:0;m.J=[jarra.pos[0],0,jarra.pos[1]];m.yawJ=jarra.giro;m.inc=jarra.inc;Juego.antes?.(dt);m.dibuja();coloca();nombra(dt);
+  if(!calma||limon.meta||jarra.meta||Math.abs(llamaMeta-brasa)>.01||Juego.vivo)pide()}
 /* rueda sobre su eje largo; al empujarlo, el eje se va cruzando con el camino */
 function gira(dx,dz){const d=Math.hypot(dx,dz);if(d<1e-7)return;const c=Math.cos(m.yaw),s=Math.sin(m.yaw);m.rueda+=(-s*dx+c*dz)/RA;const lado=Math.abs(dx)/d,a=.22+.82*lado;m.yaw+=(a-m.yaw)*(1-Math.exp(-d*.85))}
 /* la llama vive en un plano sobre la mesa; si baja mucho, se acerca a quien mira en vez de hundirse.
@@ -88,7 +88,7 @@ function coloca(){const c=en(limon),d=m.pant([limon.pos[0]+LA,RA,limon.pos[1]]),
   const l=m.pant(m.L);asaF.style.cssText=`left:${l[0]*W}px;top:${l[1]*H}px`}
 
 /* ---- entra la jarra, por el lado que deja libre el limón ---- */
-entra.addEventListener('click',()=>{entra.hidden=true;const der=en(limon)[0]<.5,z=1.25;jarra.hay=true;jarra.asa.hidden=false;jarra.giro=jarra.giroA=der?-.35:Math.PI+.35;
+entra.addEventListener('click',()=>{entra.hidden=true;if(jarra.hay){Juego.marco();return}const der=en(limon)[0]<.5,z=1.25;jarra.hay=true;jarra.asa.hidden=false;jarra.giro=jarra.giroA=der?-.35:Math.PI+.35;
   jarra.pos=[xEn(der?1.45:-.45,z),z];jarra.meta=[xEn(der?.70:.30,z),z];jarra.fuera=true;if(calma)jarra.pos=[...jarra.meta];
   cv.setAttribute('aria-label','Una mesa de madera a oscuras con un limón y una jarra de barro, pintados al óleo. Se iluminan con una llama.');
   zona='llega';hasta=calma?Infinity:T+3.4;di('¿Cuándo se hablan y cuándo se ignoran?');avisa();jarra.asa.focus({preventScroll:true});pide()});
@@ -126,12 +126,17 @@ function juntos(){const l=en(limon),j=en(jarra),rl=Math.abs(m.pant([limon.pos[0]
   if(!atras&&a<rJ*.9)return'delante';if(h<.035)return'tocan';if(h<.24)return'casi';
   if(Math.min(l[0],1-l[0])<rl*.62||Math.min(j[0],1-j[0])<rJ*.62)return'marcha';if(h>(m.m==='alta'?1.05:1.9))return'ignoran';
   return Math.cos(jarra.giro)*Math.sign(dx)>.5?'asa':'hablan'}
-function nombra(dt){if(!tocado||T<hasta)return;const z=jarra.hay?juntos():solo();if(z!==nueva){nueva=z;espera=0}espera+=dt;const quieto=Math.hypot(...limon.vel)+Math.hypot(...jarra.vel)<.5;if((espera>(quieto?160:420)||calma)&&z!==zona){zona=z;di(FRASES[z])}}
+function nombra(dt){if(!tocado||T<hasta)return;const z=lector?lector():jarra.hay?juntos():solo();if(!z)return;if(z!==nueva){nueva=z;espera=0}espera+=dt;const quieto=Math.hypot(...limon.vel)+Math.hypot(...jarra.vel)<.5;if((espera>(quieto?160:420)||calma)&&z!==zona){zona=z;di(FRASES[z]||Juego.frases[z])}}
 function di(t){if(voz.textContent===t)return;voz.classList.remove('entra');void voz.offsetWidth;voz.textContent=t;voz.classList.add('entra')}
 /* abajo, una sola cosa cada vez: la luz, la jarra, que la jarra se gira */
-function avisa(){let t='';if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)entra.hidden=false;else if(movidos>=2)t='Toca la pared y mueve también la luz.'}else if(!girada&&jarraMovida>=2)t='Toca la jarra y se da la vuelta.';
+function avisa(){let t='';if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)entra.hidden=false;else if(movidos>=2)t='Toca la pared y mueve también la luz.'}else if(etapa==='mesa'&&(jarraMovida>=5||girada&&jarraMovida>=3)){entra.textContent='Traer un marco';entra.hidden=false}else if(etapa==='mesa'&&!girada&&jarraMovida>=2)t='Toca la jarra y se da la vuelta.';
   if(t)pista.textContent=t;pista.classList.toggle('sale',!!t)}
 
+/* lo que usan las partes siguientes (marco.js) */
+window.Juego={limon,jarra,en,di,pide,calma,frases:{},vivo:false,get m(){return m},get W(){return W},get H(){return H},
+  /* f: la función que nombra lo que se ve; sin ella, las cosas vuelven a moverse */
+  parte(n,f,t){etapa=n;lector=f||null;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
+  habla};
 /* ---- empezar ---- */
 m=new Mesa(cv,()=>{W=cv.clientWidth;H=cv.clientHeight;if(!empezado){empezado=true;limon.pos=[xEn(.70,1.35),1.35];if(calma)luz=[...quiere];setTimeout(()=>{if(!luzTocada){llamaMeta=0;pide()}},calma?0:3200);document.body.classList.add('lista')}
   else for(const o of[limon,jarra])if(o.hay&&!o.fuera){const[a,b]=topes(o,o.pos[1]);o.pos[0]=lim(o.pos[0],a,b)}pide()});

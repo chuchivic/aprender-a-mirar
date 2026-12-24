@@ -9,10 +9,10 @@ const K=1.08;/* tamaño de la jarra */
 const PJ=[[-.05,.2],[0,.25],[.12,.36],[.38,.47],[.66,.42],[.9,.26],[1.06,.215],[1.2,.25],[1.27,.29],[1.4,.29]];
 const rj=y=>{let i=1;while(i<PJ.length-3&&PJ[i+1][0]<y)i++;const[a,b,c,d]=[PJ[i-1],PJ[i],PJ[i+1],PJ[i+2]],t=Math.max(0,Math.min(1,(y-b[0])/(c[0]-b[0])));return.5*(2*b[1]+(c[1]-a[1])*t+(2*a[1]-5*b[1]+4*c[1]-d[1])*t*t+(3*b[1]-a[1]-3*c[1]+d[1])*t**3)};
 const VS=`#version 300 es
-in vec2 p;uniform vec4 E;out vec2 u;void main(){vec2 q=p*.5+.5;u=E.xy+vec2(q.x,1.-q.y)*E.zw;gl_Position=vec4(p,0,1);}`;
+in vec2 p;uniform highp vec4 E;out vec2 u;void main(){vec2 q=p*.5+.5;u=E.xy+vec2(q.x,1.-q.y)*E.zw;gl_Position=vec4(p,0,1);}`;
 const FS=`#version 300 es
 precision highp float;in vec2 u;out vec4 o;
-uniform sampler2D CO,RE,TZ,PC,PR,PT,JC,JR,JT,JP;uniform vec3 J;uniform vec2 giroJ,inc;uniform float hay;
+uniform sampler2D CO,RE,TZ,PC,PR,PT,JC,JR,JT,JP;uniform vec3 J;uniform vec2 giroJ,inc;uniform float hay,velo;uniform highp vec4 E,marco;
 uniform vec3 cam,ad,de,ar,L,M,tinte,amb;uniform vec2 giro,P,t;uniform float rueda,fuerza,llama,tiempo,asp,fz,canto,px;
 const float LA=${LA},K=${K},PI=3.14159265;
 vec3 li(vec3 c){return pow(c,vec3(2.2));}
@@ -115,6 +115,8 @@ void main(){
     float an=.36*sqrt(clamp((y+.55)/.5,0.,1.))*pow(clamp((1.35-y)/1.5,0.,1.),.85),dd=abs(q.x-on)-an,ll=smoothstep(.09,-.06,dd)*step(-.6,y)*step(y,1.4);
     vec3 fu=mix(vec3(1.,.93,.66),vec3(1.,.62,.18),clamp(y*.75-.1,0.,1.));fu=mix(vec3(.30,.32,.75),fu,smoothstep(-.55,-.1,y));c=mix(c,fu*1.1,ll*ver);
     c+=vec3(1.,.52,.18)*(exp(-length(q)*.75)*.30+exp(-length(q)*.17)*.04)*llama;}
+  /* lo que queda fuera del marco se apaga */
+  if(velo>0.){vec2 w=(u-E.xy)/E.zw;float f=(w.x<marco.x||w.x>marco.z||w.y<marco.y||w.y>marco.w)?velo:0.;c=mix(c,vec3(dot(c,vec3(.3,.5,.2)))*vec3(.17,.20,.20),f);}
   o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1);}`;
 /* las cámaras salen de escena/alta.json y escena/ancha.json */
 const TAM={alta:[960,1700],ancha:[1600,1000]},cache={};
@@ -124,7 +126,7 @@ const trae=m=>cache[m]||=Promise.all([fetch(`escena/${m}.json`).then(r=>r.json()
 const piel=()=>cache.piel||=Promise.all(['piel','jarra'].flatMap(p=>['color','relieve','trazo'].map(n=>imagen(`${p}-${n}.webp`))));
 const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),D3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 class M{
-  constructor(cv,al){Object.assign(this,{cv,al,L:[-1,1.6,1.8],M:[.2,RA,1.5],yaw:.5,rueda:0,J:[0,0,1.2],yawJ:-.35,inc:[0,0],hay:0,fuerza:0,tinte:[1.05,.64,.29],amb:[.020,.030,.034],llama:0,t:0,escala:1});
+  constructor(cv,al){Object.assign(this,{cv,al,L:[-1,1.6,1.8],M:[.2,RA,1.5],yaw:.5,rueda:0,J:[0,0,1.2],yawJ:-.35,inc:[0,0],hay:0,velo:0,marco:[0,0,1,1],fuerza:0,tinte:[1.05,.64,.29],amb:[.020,.030,.034],llama:0,t:0,escala:1});
     this.gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!this.gl)return;this.prepara();
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.listo=false});cv.addEventListener('webglcontextrestored',()=>{this.prepara();this.m='';this.mide()});
     new ResizeObserver(()=>this.mide()).observe(cv)}
@@ -146,8 +148,12 @@ class M{
   corta(x,y,eje,val){const d=this.rayo(x,y),k=(val-this.c.cam[eje])/d[eje];return this.c.cam.map((c,i)=>c+d[i]*k)}
   uv(p){const{cam,ad,de,ar}=this.c,q=p.map((v,i)=>v-cam[i]),z=D3(q,ad);return[D3(q,de)/z/D3(de,de)+.5,.5-D3(q,ar)/z/D3(ar,ar)]}
   pant(p){const[u,v]=this.uv(p);return[(u-this.vista[0])/this.vista[2],(v-this.vista[1])/this.vista[3]]}
+  /* pinta solo un trozo (x0,y0,x1,y1 de la pantalla), a su propio tamaño, y lo devuelve en un lienzo aparte */
+  recorta([a,b,c,d],lado){const{cv,vista,velo,llama,fuerza}=this,w0=cv.width,h0=cv.height,r=(c-a)*cv.clientWidth/((d-b)*cv.clientHeight),o=document.createElement('canvas');o.width=Math.round(r>1?lado:lado*r);o.height=Math.round(r>1?lado/r:lado);
+    cv.width=o.width;cv.height=o.height;this.vista=[vista[0]+a*vista[2],vista[1]+b*vista[3],(c-a)*vista[2],(d-b)*vista[3]];this.velo=0;this.llama=0;/* colgado, con un foco encima */this.fuerza*=1.3;this.dibuja();o.getContext('2d').drawImage(cv,0,0);
+    cv.width=w0;cv.height=h0;Object.assign(this,{vista,velo,llama,fuerza});this.dibuja();return o}
   dibuja(){if(!this.listo)return;const g=this.gl,{cv,U,c}=this,[w,h]=TAM[this.m];g.viewport(0,0,cv.width,cv.height);g.uniform4f(U('E'),...this.vista);for(const n of['cam','ad','de','ar'])g.uniform3fv(U(n),c[n]);for(const n of['L','M','J','tinte','amb'])g.uniform3fv(U(n),this[n]);
-    g.uniform2f(U('giroJ'),Math.cos(this.yawJ),Math.sin(this.yawJ));g.uniform2f(U('inc'),...this.inc);g.uniform1f(U('hay'),this.hay);
+    g.uniform2f(U('giroJ'),Math.cos(this.yawJ),Math.sin(this.yawJ));g.uniform2f(U('inc'),...this.inc);g.uniform1f(U('hay'),this.hay);g.uniform1f(U('velo'),this.velo);g.uniform4f(U('marco'),...this.marco);
     g.uniform2f(U('giro'),Math.cos(this.yaw),Math.sin(this.yaw));g.uniform2f(U('P'),...this.uv(this.L));g.uniform2f(U('t'),w,h);g.uniform1f(U('rueda'),this.rueda%(2*Math.PI));g.uniform1f(U('fuerza'),this.fuerza);g.uniform1f(U('llama'),this.llama);g.uniform1f(U('tiempo'),this.t);g.uniform1f(U('asp'),w/h);g.uniform1f(U('fz'),c.fz);
     g.drawArrays(g.TRIANGLES,0,3)}
 }
