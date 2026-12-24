@@ -18,7 +18,7 @@ Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron
 
 `index.html` enseña un mismo bodegón en siete franjas: línea, mancha, tanteo, color, luz, sitio (el limón se mueve) y quietud (se aclara si no se toca nada). Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. La versión al óleo viene de «¿De qué color es lo blanco?»; las `sitio` se pintan con su programa, `blanco/taller/ventana.mjs`, cambiando la posición del limón; línea, tanteo e hilos se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena, y la mancha con `taller/mancha.py`.
 
-Al llegar, la portada pide dibujar un limón de memoria (se puede saltar). «Quedarse» termina en `index.html#final`, donde se dibuja otro y los dos se ven juntos. `limones.js` lleva la hoja, el trazo y la memoria: los dibujos se quedan en `localStorage` (clave `mi-limon`).
+Desde el pie de la portada se puede dibujar un limón de memoria. «Quedarse» termina en `index.html#final`, donde se dibuja otro y los dos se ven juntos. `limones.js` lleva la hoja, el trazo y la memoria: los dibujos se quedan en `localStorage` (clave `mi-limon`).
 
 En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hacia dónde baja la superficie y se busca la altura que mejor encaja, con el contorno fijo. La jarra de tiza se pinta con `taller/jarra.py`. Los once giros de `img/gira/` son capturas suyas.
 

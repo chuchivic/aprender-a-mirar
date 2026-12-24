@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aprender a mirar</title>
-<meta name="claude:search" content="Portada de una serie de siete experiencias interactivas sobre dibujo y pintura: Trazo, Sin línea, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Al llegar se dibuja un limón de memoria; al terminar la serie, otro, y los dos se ven juntos. Debajo, qué se hace en cada una.">
+<meta name="claude:search" content="Portada de una serie de siete experiencias interactivas sobre dibujo y pintura: Trazo, Sin línea, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Quien quiera dibuja un limón de memoria al empezar y otro al terminar, y los ve juntos. Debajo, qué se hace en cada una.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Siete experiencias sobre dibujo y pintura para probar con el dedo: la línea, la mancha, el tanteo, el color, la luz, el sitio y, al final, mirar.">
 <meta property="og:title" content="Aprender a mirar">
@@ -85,9 +85,8 @@ button.ir{font-family:inherit;border:0;cursor:pointer}button.hilo{font:inherit;c
 <body>
 <main>
 <div id="inicio">
-  <script>try{const l=JSON.parse(localStorage.getItem('mi-limon'))||{};if(!l.primero&&!l.salta)document.getElementById('inicio').classList.add('dibuja')}catch{document.getElementById('inicio').classList.add('dibuja')}</script>
   <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de siete maneras. Siete experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
-  <div id="tuyo"><p>Antes de entrar, dibuja un limón. De memoria, como te salga.</p>
+  <div id="tuyo"><p>Dibuja un limón. De memoria, como te salga.</p>
     <div class="hoja"><canvas tabindex="0" role="img" aria-label="Hoja en blanco. Con teclado: flechas para mover el lápiz, espacio para apoyarlo o levantarlo."></canvas></div>
     <div class="fila"><button class="ir" id="t-ya" hidden>Este es mi limón</button><button class="hilo" id="t-des" hidden>Deshacer</button><button class="hilo" id="t-no">Ahora no</button></div></div>
   <div id="marco">
@@ -207,13 +206,13 @@ JA.addEventListener('pointermove',e=>{gira();const r=JA.getBoundingClientRect(),
 /* de la noche al día */
 const B=$('#blanco .img');B.addEventListener('pointermove',e=>{const r=B.getBoundingClientRect();B.style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')});
 
-/* ---- los dos limones: el primero, al llegar; el segundo, en #final, adonde lleva «Quedarse» ---- */
+/* ---- los dos limones: el primero, desde el pie, si se quiere; el segundo, en #final, adonde lleva «Quedarse» ---- */
 const L=Limones,ini=$('#inicio'),mio=$('#mio');let dentroYa=false,parar=[];
 const llega=()=>{if(!dentroYa){dentroYa=true;entra()}};
 const pl=$('#p-limon');
 const cuelga=()=>{mio.hidden=!L.primero;$('.prueba').hidden=!L.ultimo;pl.hidden=false;pl.textContent=L.ultimo?'Borrar mis limones':L.primero?'Borrar mi limón':'Dibujar mi limón';if(L.primero)requestAnimationFrame(()=>L.pinta(mio.firstChild,L.primero.S))};
 const h1=L.hoja($('#tuyo canvas'),S=>{$('#t-ya').hidden=$('#t-des').hidden=!S.length;$('#t-no').hidden=!!S.length});
-const pasa=()=>{ini.classList.remove('dibuja');cuelga();llega()};
+const pasa=()=>{ini.classList.remove('dibuja');cuelga();llega();scrollTo(0,0)};
 $('#t-des').onclick=()=>h1.deshaz();$('#t-no').onclick=()=>{L.salta();pasa()};
 $('#t-ya').onclick=()=>{const a=$('#tuyo .hoja').getBoundingClientRect();L.pon('primero',h1.S);pasa();scrollTo(0,0);
  if(!quieto)requestAnimationFrame(()=>{const b=mio.getBoundingClientRect(),z=a.width/b.width;mio.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) rotate(3deg) scale(${z})`},{transform:'none'}],{duration:1100,easing:'cubic-bezier(.5,0,.2,1)'})})};
@@ -225,9 +224,11 @@ const juntos=si=>{$('#juntos').hidden=$('#f-fin').hidden=!si;$('#otra').hidden=$
  $('#final h2').textContent=si?(uno?'Tu limón':'Tus dos limones'):'Dibuja otra vez un limón';if(si){if(L.primero)d1.textContent=L.fecha(L.primero.t);if(L.ultimo)d2.textContent=L.fecha(L.ultimo.t);requestAnimationFrame(corre)}else if(!L.primero)$('#final h2').textContent='Dibuja un limón'};
 $('#f-des').onclick=()=>h2.deshaz();$('#f-ya').onclick=()=>{L.pon(L.primero?'ultimo':'primero',h2.S);juntos(true);$('#final h2').focus({preventScroll:true});scrollTo(0,0)};
 $('#f-rep').onclick=corre;$('#f-otro').onclick=()=>{h2.vacia();juntos(false)};
-const olvida=()=>{L.borra();h1.vacia();h2.vacia();ini.classList.add('dibuja');mio.hidden=true;if(location.hash==='#final')location.hash='inicio';else scrollTo(0,0)};
+const olvida=()=>{L.borra();h1.vacia();h2.vacia();if(location.hash==='#final')location.hash='inicio';else cuelga()};
+/* la hoja solo se abre si se pide, desde el pie */
+const saca=()=>{h1.vacia();ini.classList.add('dibuja');scrollTo(0,0)};
 /* borrar pide un segundo toque */
-const segura=(b,f)=>{let t=0,antes='';b.addEventListener('click',()=>{if(b===pl&&!L.primero)return f();if(t){clearTimeout(t);t=0;b.textContent=antes;return f()}antes=b.textContent;b.textContent='¿Seguro? Se pierde';t=setTimeout(()=>{t=0;b.textContent=antes},4000)})};
+const segura=(b,f)=>{let t=0,antes='';b.addEventListener('click',()=>{if(b===pl&&!L.primero)return saca();if(t){clearTimeout(t);t=0;b.textContent=antes;return f()}antes=b.textContent;b.textContent='¿Seguro? Se pierde';t=setTimeout(()=>{t=0;b.textContent=antes},4000)})};
 segura($('#f-bor'),olvida);segura(pl,olvida);
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(L.primero&&!mio.hidden)L.pinta(mio.firstChild,L.primero.S);if(!$('#juntos').hidden){parar.forEach(f=>f());if(L.primero)L.pinta(c1,L.primero.S);if(L.ultimo)L.pinta(c2,L.ultimo.S)}},200)});
 const vista=()=>{const f=location.hash==='#final';$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;if(f)juntos(!!L.ultimo);else{juntos(false);if(L.primero)ini.classList.remove('dibuja');if(!ini.classList.contains('dibuja')){cuelga();llega()}}scrollTo(0,0)};

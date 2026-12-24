@@ -468,7 +468,7 @@ function entonces() {
 }
 
 /* El final: fuera de aquí. */
-/* La portada guarda el limón que se dibuja al llegar (../limones.js). */
+/* La portada guarda el limón que se dibuja desde su pie (../limones.js). */
 const otroLimon = () => { try { return !!JSON.parse(localStorage.getItem('mi-limon'))?.primero } catch { return false } };
 function final() {
   capa.replaceChildren(); cam = {x: .5, y: .5, z: 1}; destino = null; lienzo.classList.remove('dentro');
