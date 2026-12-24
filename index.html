@@ -52,6 +52,13 @@ h1{font-size:clamp(62px,min(11.4vw,20vh),190px);line-height:.88;letter-spacing:-
 .dice h2{font-size:clamp(28px,3vw,42px)}.dice h2+p{margin-top:8px}.dice p{font-size:20px;max-width:40em}
 .dice .con{grid-template-columns:168px minmax(0,1fr) auto}.dice img{width:168px;height:118px;object-fit:cover;display:block}
 
+/* que se puede bajar */
+#baja{position:absolute;right:calc(var(--g) - 10px);bottom:max(12px,env(safe-area-inset-bottom));white-space:nowrap;z-index:2;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;font:italic 400 22px/1.1 var(--t);text-decoration:none;text-shadow:0 1px 10px #0d0906c0}
+.abierto #baja{text-shadow:none}#baja:hover span{text-decoration:underline;text-underline-offset:4px}
+#baja svg{flex:none;width:22px;height:36px;fill:none;stroke:var(--l);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:baja 2.2s ease-in-out infinite}
+@keyframes baja{0%,60%,100%{transform:none}30%{transform:translateY(7px)}}
+@media(min-width:641px){.dice{padding-bottom:62px}}
+
 /* aún queda zumo */
 #zumo{position:relative;background:var(--l);color:#2a2348;padding:clamp(56px,8vw,120px) 0 clamp(60px,8vw,120px);overflow:clip}
 #zumo :focus-visible{outline-color:#2a2348}
@@ -88,13 +95,15 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
 .dice .con{grid-template-columns:112px minmax(0,1fr)}.dice img{width:112px;height:112px}.dice .con .ir{grid-column:1/-1;justify-self:start}
 .propinas{grid-template:none/minmax(0,1fr);gap:54px}.propinas article{grid-row:auto;grid-template-rows:auto;gap:18px}.propinas .vista{height:62vw}}
 @media(max-width:640px){
+#fijo:not(.abierto) #baja{flex-direction:column;gap:6px;bottom:max(20px,env(safe-area-inset-bottom))}
+.abierto #baja{bottom:clamp(20px,3.4vh,36px);min-height:50px;font-size:19px;gap:8px}.dice>*{align-content:space-between!important}
 .modos button,.modos button:first-child{text-align:center;padding:10px 0;font-size:17px;min-height:50px}
 .dice>*{grid-template-columns:minmax(0,1fr);justify-items:start}.dice .con{grid-template-columns:84px minmax(0,1fr);gap:12px 16px}.dice img{width:84px;height:104px}.dice p{font-size:18px;line-height:1.35}.dice h2{font-size:27px}
 #hola .fila{gap:4px 22px}
 .alto{grid-template-columns:minmax(0,1fr);align-content:start;padding-bottom:88vw}.alto img{width:104vw;right:-26vw;top:auto;bottom:-10vw;translate:none}}
 @media(max-width:700px){#juntos{grid-template-columns:minmax(0,1fr);gap:14px}#juntos .hoja{width:min(100%,calc(28svh*1.25))}#juntos figure{gap:4px}#juntos figcaption{font-size:16px}#juntos figcaption b{display:inline;font-size:20px;margin-right:8px}}
 @media(max-height:520px){.dice img{display:none}.dice .con{grid-template-columns:minmax(0,1fr) auto}#hola p{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}@view-transition{navigation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 </style>
 </head>
 <body>
@@ -113,6 +122,7 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
       <div class="modos" role="group" aria-label="Las cinco paradas"></div>
       <div class="dice" aria-live="polite"></div>
     </div>
+    <a id="baja" href="#recorrido"><span>Baja, hay más</span><svg viewBox="0 0 22 36" aria-hidden="true"><path d="M11.5 2C10 12 12.4 21 11 33M2.5 24.5C6 27 9 30 11 33.5c1.6-3.800 4.500-7 8.5-9.5"/></svg></a>
   </div>
   <div id="recorrido"></div>
 </div>
@@ -154,7 +164,7 @@ const M=[
  ['Tanteo','tanteo','Pensar a mano','Para qué se dibuja. Una hoja y seis ejercicios cortos. No hace falta saber dibujar.','pensar-a-mano/','img/pensar.jpg'],
  ['Color','hilos','El color inocente','Por qué un color cambia según su vecino. Empiezas con una hebra gris y acabas pintando al óleo.','color/','color/obras/vangogh-detalle.jpg']],N=M.length;
 $('.modos').innerHTML=M.map(m=>`<button aria-pressed="false">${m[0]}</button>`).join('');
-$('.dice').innerHTML=`<div class="ve"><div><h2>Un limón, cinco maneras de mirarlo</h2><p>Este es el recorrido entero, en orden. Toca una franja y se abre.</p></div><a class="ir" href="blanco/">Empezar por la luz</a></div>`+
+$('.dice').innerHTML=`<div class="ve"><div><h2>Un limón, cinco maneras de mirarlo</h2><p>Este es el recorrido entero, en orden. Toca una franja y se abre.</p></div><a class="ir" href="blanco/">Empezar</a></div>`+
  M.map(m=>`<div class="con"><img src="${m[5]}" alt="" loading="lazy"><div><h2>${m[2]}</h2><p>${m[3]}</p></div><a class="ir" href="${m[4]}">Entrar</a></div>`).join('');
 const bs=[...document.querySelectorAll('.modos button')],ds=[...$('.dice').children];
 
@@ -176,7 +186,7 @@ const recorta=()=>{const v=c?.vista;if(!v)return;const X=x=>v[0]+x*v[2];F.forEac
 c=new Cuarto(cv,{al:()=>{encaja();pide()}});
 const lleva=(e,sube)=>{const r=esc.getBoundingClientRect();tocada=true;aviso.classList.add('mudo');q=[lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top-(sube?58:0))/r.height,.04,.86)];pide()};
 let id=null;
-fijo.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(!e.target.closest('a,button,#panel'))lleva(e)}else if(e.pointerId===id)lleva(e,true)});
+fijo.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){/* el navegador avisa a veces sin que nadie mueva nada */if((tocada||e.movementX||e.movementY)&&!e.target.closest('a,button,#panel'))lleva(e)}else if(e.pointerId===id)lleva(e,true)});
 for(const el of[asa,cv]){el.addEventListener('pointerdown',e=>{if(P>.5)return;id=e.pointerId;lleva(e,e.pointerType!=='mouse');try{el.setPointerCapture(id)}catch{}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>id=null)}
 const FL={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
 asa.addEventListener('keydown',e=>{const D=FL[e.key];if(!D)return;e.preventDefault();if(!tocada)q=[...p];tocada=true;aviso.classList.add('mudo');q=[lim(q[0]+D[0]*.03,.02,.98),lim(q[1]+D[1]*.04,.04,.86)];pide()});
@@ -193,7 +203,8 @@ const anda=()=>{raf=0;let m=0;Z=Z.map((v,k)=>{const d=meta[k]-v;m=Math.max(m,Mat
 const abre=k=>{foco=k;const f=fijo.clientWidth<700?.075:.055;meta=k<0?reparto():Array.from({length:N-1},(_,j)=>j<k?f*(j+1):1-f*(N-1-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));ds.forEach((d,j)=>d.classList.toggle('ve',j===k+1));if(!raf)raf=requestAnimationFrame(anda);pide()};
 bs.forEach((b,k)=>b.addEventListener('click',()=>abre(foco===k?-1:k)));
 esc.addEventListener('click',e=>{if(P<.9)return;const r=esc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,k=B.filter(v=>x>=v).length;abre(foco===k?-1:k)});
-const baja=()=>{const h=fijo.clientHeight,y=lim(scrollY/h,0,1);let n=calma?+(y>.5):y;if(n>.985)n=1;if(n===P)return;const antes=P;P=n;fijo.style.setProperty('--p',P);fijo.classList.toggle('abierto',P>.6);fijo.classList.toggle('asoma',P>0);if(!antes)encaja();if(P<.3&&foco>=0)abre(-1);abiertas();pide()};
+const flecha=$('#baja'),dedo=matchMedia('(pointer:coarse)').matches;const sigue=()=>{const z=P>.6;flecha.hash=z?'zumo':'recorrido';flecha.firstChild.textContent=z?'Aún queda zumo':dedo?'Desliza':'Baja, hay más'};
+const baja=()=>{const h=fijo.clientHeight,y=lim(scrollY/h,0,1);let n=calma?+(y>.5):y;if(n>.985)n=1;if(n===P)return;const antes=P;P=n;fijo.style.setProperty('--p',P);fijo.classList.toggle('abierto',P>.6);fijo.classList.toggle('asoma',P>0);sigue();if(!antes)encaja();if(P<.3&&foco>=0)abre(-1);abiertas();pide()};
 const mide=()=>{ALTO=$('#panel').offsetHeight;fijo.style.setProperty('--alto',ALTO+'px');if(foco<0){meta=reparto();Z=[...meta]}abiertas();encaja()};
 addEventListener('scroll',baja,{passive:true});const roP=new ResizeObserver(mide);roP.observe($('#panel'));roP.observe(fijo);
 /* las imágenes de las franjas se traen cuando la llama ya está encendida */
@@ -232,8 +243,8 @@ let enFinal=false;
 const vista=()=>{const f=location.hash==='#final';if(f&&!L.primero)return void(location.hash='zumo');$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;
  if(f){juntos(!!L.ultimo);scrollTo(0,0)}else{juntos(false);cuelga();if(enFinal&&location.hash)$(location.hash)?.scrollIntoView()}enFinal=f};
 addEventListener('hashchange',vista);vista();
-for(const a of document.querySelectorAll('a[href="#recorrido"]'))a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#recorrido');scrollTo({top:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
-baja();
+for(const a of[$('#hola .hilo'),flecha])a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);scrollTo({top:a.hash==='#zumo'?$('#zumo').offsetTop:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
+sigue();baja();
 }
 </script>
 </body>
