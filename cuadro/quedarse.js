@@ -1,6 +1,7 @@
 /* Quedarse. Una sala, un cuadro y una voz que habla poco.
    El cuadro se pinta en un lienzo del tamaño de la pantalla; al acercarse cambia
-   el trozo de foto que se copia, nunca el tamaño del lienzo. */
+   el trozo de foto que se copia, nunca el tamaño del lienzo. De cerca se piden
+   solo las baldosas de la foto grande que caen dentro. */
 {
 const $ = s => document.querySelector(s);
 const sala = $('#sala'), sitio = $('#sitio'), lienzo = $('#cuadro'), voz = $('#voz'), capa = $('#marcas'), mira = $('#mira'), luz = $('#luz');
@@ -19,7 +20,13 @@ foto.src = 'obra/cuadro.webp';
 const lista = foto.decode();
 lista.catch(() => {});
 const cx = lienzo.getContext('2d');
-let cam = {x: .5, y: .5, z: 1}, destino = null, senal = null;
+let cam = {x: .5, y: .5, z: 1}, destino = null, senal = null, viaje = null;
+const GRANDE = {w: 3240, h: 3660, bw: 810, bh: 915}, baldosas = {};
+function baldosa(i, j) {
+  const k = `${j}${i}`;
+  if (!baldosas[k]) { const b = baldosas[k] = new Image(); b.onload = () => pinta(); b.src = `obra/t${k}.webp` }
+  return baldosas[k];
+}
 
 function encaja(c) {
   const m = .5 / c.z;
@@ -30,6 +37,14 @@ function pinta() {
   const W = lienzo.width, H = lienzo.height, w = foto.naturalWidth / cam.z, h = foto.naturalHeight / cam.z;
   cx.imageSmoothingQuality = 'high';
   cx.drawImage(foto, cam.x * foto.naturalWidth - w / 2, cam.y * foto.naturalHeight - h / 2, w, h, 0, 0, W, H);
+  if (cam.z * W > foto.naturalWidth * 1.15) {
+    const e = cam.z * W / GRANDE.w, x0 = cam.x * GRANDE.w - W / e / 2, y0 = cam.y * GRANDE.h - H / e / 2;
+    for (let j = Math.max(0, Math.floor(y0 / GRANDE.bh)); j < 4 && j * GRANDE.bh < y0 + H / e; j++)
+      for (let i = Math.max(0, Math.floor(x0 / GRANDE.bw)); i < 4 && i * GRANDE.bw < x0 + W / e; i++) {
+        const b = baldosa(i, j);
+        if (b.complete && b.naturalWidth) cx.drawImage(b, (i * GRANDE.bw - x0) * e, (j * GRANDE.bh - y0) * e, b.naturalWidth * e, b.naturalHeight * e);
+      }
+  }
   if (senal) for (const linea of senal.lineas) trazo(linea, senal.t, W, H);
 }
 /* Señalar: una línea clara con borde oscuro, sin tocar los colores de alrededor. */
@@ -71,12 +86,9 @@ const ensena = (si, despacio) => { lienzo.classList.toggle('despacio', !!despaci
   l.transform(1, .28, 0, 1, -1000, 0);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) l.fillRect(12 + i * 33, 6 + j * 36, 27, 30);
 }
-function ponLuz(p) {                         // 0, junto a la ventana; 1, al otro lado
-  const w = luz.clientWidth;
-  luz.style.transform = `translateX(${(-.55 * w + p * (innerWidth + .1 * w)).toFixed(1)}px)`;
-}
-let sol = .12;
-addEventListener('resize', () => ponLuz(sol));
+/* Mientras se mira, la pared entera aclara un poco, como si avanzara la mañana. Nada se mueve. */
+const pared = $('#pared');
+const aclara = p => { pared.style.background = `rgb(${[[53, 68], [53, 67], [43, 56]].map(([a, b]) => Math.round(a + (b - a) * p))})` };
 
 /* ---- el tiempo ---- */
 let reloj = null, pedido = 0, antes = 0;
@@ -89,6 +101,12 @@ function paso(ahora) {
     const k = 1 - Math.exp(-dt * 4.5);
     for (const e of 'xyz') cam[e] += (destino[e] - cam[e]) * k;
     if (Math.abs(destino.z - cam.z) + Math.abs(destino.x - cam.x) + Math.abs(destino.y - cam.y) < .002) { cam = destino; destino = null } else sigue = true;
+    pinta();
+  }
+  if (viaje?.va) {
+    viaje.t = limita(viaje.t + viaje.va * dt / (viaje.va > 0 ? ENTRAR : SALIR), 0, 1);
+    enViaje();
+    if (viaje.t === (viaje.va > 0 ? 1 : 0)) { const f = viaje.va > 0 ? dentro : fuera; viaje.va = 0; f() } else sigue = true;
     pinta();
   }
   if (senal && senal.t < 1) { senal.t = quieto.matches ? 1 : Math.min(1, senal.t + dt / 1.4); pinta(); sigue ||= senal.t < 1 }
@@ -112,7 +130,7 @@ async function despierta(si) {
 let escena = '', vacia = 0;
 function di(nombre, html, botones = {}, foco = true) {
   escena = nombre;
-  clearTimeout(vacia); document.body.classList.remove('sola');
+  clearTimeout(vacia); document.body.classList.toggle('entrada', nombre === 'entrada');
   voz.classList.remove('calla'); voz.inert = false;
   voz.innerHTML = html;
   for (const [id, f] of Object.entries(botones)) voz.querySelector('#' + id).onclick = f;
@@ -121,7 +139,7 @@ function di(nombre, html, botones = {}, foco = true) {
   if (t && foco) { t.tabIndex = -1; t.focus({preventScroll: true}) }
 }
 function calla() {                           // se va el texto y se queda la luz
-  document.body.classList.add('sola'); voz.classList.add('calla'); voz.inert = true;
+  document.body.classList.remove('entrada'); voz.classList.add('calla'); voz.inert = true;
   clearTimeout(vacia); vacia = setTimeout(() => voz.replaceChildren(), 900);
 }
 const nombra = t => lienzo.setAttribute('aria-label', t);
@@ -132,7 +150,7 @@ const CUADRO = 'Una mujer con toca blanca, entre una ventana y una mesa con una 
 function entrada() {
   reloj = null; senal = null; capa.replaceChildren(); mira.hidden = true; sala.className = '';
   despierta(false); ensena(false); tocable(false); nombra('El sitio del cuadro, vacío.');
-  cam = {x: .5, y: .5, z: 1}; destino = null; lienzo.classList.remove('dentro'); ponLuz(sol = .12);
+  cam = {x: .5, y: .5, z: 1}; destino = viaje = null; lienzo.classList.remove('dentro'); aclara(0);
   di('entrada', `<h1>Quedarse</h1><p>Diez minutos ante un solo cuadro. Lo verás cinco segundos y se irá.</p>
     <div class="fila"><button class="si" id="b-ver">Ver el cuadro</button><button class="hilo" id="b-cred">Créditos</button></div>`,
     {'b-ver': vistazo, 'b-cred': () => $('#creditos').showModal()}, false);
@@ -201,7 +219,7 @@ function cuelga() {
 /* 2. Quedarse */
 function aviso() {
   capa.replaceChildren(); mira.hidden = true; tocable(false); nombra('El sitio del cuadro, vacío.');
-  di('aviso', `<h2>Ahora vuelve, y se queda un minuto.</h2><p>No hay que hacer nada. La luz irá cruzando la pared. Si quieres algo, toca.</p>
+  di('aviso', `<h2>Ahora vuelve, y se queda un minuto.</h2><p>No hay que hacer nada, ni se moverá nada. Al acabar te aviso. Si quieres algo antes, toca.</p>
     <div class="fila"><button class="si" id="a-si">Quedarme</button><button class="hilo" id="a-no">Ir a las preguntas</button></div>`,
     {'a-si': quedarse, 'a-no': () => pregunta(0)});
 }
@@ -209,10 +227,7 @@ let ocultar = 0;
 function quedarse() {
   escena = 'quedarse'; sala.className = 'quieta'; calla(); nombra(CUADRO + ' Intro para pausar o seguir.');
   tocable(true); lienzo.focus({preventScroll: true}); pinta(); ensena(true, true); despierta(true);
-  cuenta(RATO, finRato, t => {
-    const p = quieto.matches ? Math.floor(t / 10) * 10 / RATO : t / RATO;   // sin movimiento: seis pasos
-    ponLuz(sol = .12 + p * .78);
-  });
+  cuenta(RATO, finRato, t => aclara(t / RATO));
 }
 function asoma() {                           // alguien ha tocado: aquí seguimos
   clearTimeout(ocultar);
@@ -241,20 +256,31 @@ const PREGUNTAS = [
   {q: '¿Dónde está su otra mano?', r: 'Aquí, detrás del cristal.',
    cam: {x: .17, y: .42, z: 2.9},
    lineas: [aro(.083, .408, .032, .05)]},
+  {q: '¿Qué se refleja en el metal?', r: 'Abajo, la alfombra. En la jarra, un azul que parece el de la tela.',
+   cam: {x: .66, y: .72, z: 2.3},
+   lineas: [aro(.633, .768, .125, .021), aro(.692, .667, .017, .044)]},
+  {q: '¿De qué color es la toca blanca?', r: 'De todos estos. Ninguno es blanco del todo.',
+   cam: {x: .48, y: .33, z: 1.9}, muestras: ['#a49a8e', '#979798', '#6f7c87', '#2c3535'],   // medidos en la foto, en esos cuatro sitios
+   lineas: [aro(.47, .221, .013, .012), aro(.37, .425, .013, .012), aro(.52, .389, .013, .012), aro(.555, .265, .013, .012)]},
+  {q: '¿Qué está a punto de hacer?', b: '¿Se sabe?', r: 'No se sabe. Una mano en la ventana, otra en la jarra. Lo demás lo pones tú.',
+   cam: {x: .5, y: .5, z: 1},
+   lineas: [aro(.083, .408, .035, .05), aro(.722, .63, .05, .048)]},
 ];
 let cual = 0;
 function pregunta(i) {
   clearTimeout(ocultar); reloj = null; despierta(false); sala.className = ''; cual = i; senal = null;
-  ponLuz(sol = .9); ensena(true); ve({x: .5, y: .5, z: 1}); pinta();
+  viaje = null; aclara(1); ensena(true); ve({x: .5, y: .5, z: 1}); pinta();
   tocable(true); nombra(CUADRO + ' Intro para acercarte, flechas para moverte, Escape para alejarte.');
   di('pregunta', `<h2>${PREGUNTAS[i].q}</h2><p id="p-guia"></p>
-    <div class="fila"><button id="p-s">Señálalo</button><button class="hilo" id="p-n">Siguiente</button></div>`,
+    <div class="fila"><span class="muestras" id="p-m" hidden></span><button id="p-s">${PREGUNTAS[i].b || 'Señálalo'}</button><button class="hilo" id="p-n">Siguiente</button></div>`,
     {'p-s': () => {
       const p = PREGUNTAS[i];
       senal = {lineas: p.lineas, t: 0}; ve(p.cam);
-      $('#p-guia').textContent = p.r; $('#p-s').hidden = true; $('#p-n').className = 'si'; $('#p-n').focus({preventScroll: true});
+      $('#p-guia').textContent = p.r;
+      if (p.muestras) { $('#p-m').hidden = false; $('#p-m').innerHTML = p.muestras.map(c => `<i style="background:${c}"></i>`).join('') }
+      $('#p-s').hidden = true; $('#p-n').className = 'si'; $('#p-n').focus({preventScroll: true});
     },
-    'p-n': () => i + 1 < PREGUNTAS.length ? pregunta(i + 1) : hasta()});
+    'p-n': () => i + 1 < PREGUNTAS.length ? pregunta(i + 1) : acercarse()});
   guia();
 }
 function guia() {
@@ -265,10 +291,63 @@ function acerca(x, y) {
   guia();
 }
 
-/* Provisional: aquí seguirán las otras preguntas y el resto del recorrido. */
+/* 4. Acercarse. Se elige un sitio y la página entra despacio, hasta que solo hay pintura. */
+const HONDO = 11, ENTRAR = 16, SALIR = 9;    // aumentos; segundos
+const JARRA = {x: .639, y: .729};
+function enViaje() {
+  const s = viaje.t * viaje.t * (3 - 2 * viaje.t), z = HONDO ** s, k = (1 / z - 1 / HONDO) / (1 - 1 / HONDO);
+  cam = encaja({z, x: viaje.p.x + (.5 - viaje.p.x) * k, y: viaje.p.y + (.5 - viaje.p.y) * k});
+  lienzo.classList.toggle('dentro', z > 1.01);
+}
+function acercarse() {
+  viaje = null; senal = null; ve({x: .5, y: .5, z: 1}); pinta(); tocable(true);
+  nombra(CUADRO + ' Intro para entrar por la jarra.');
+  di('acercarse', `<h2>Acércate todo lo que puedas.</h2><p>Toca un sitio del cuadro. Entrarás despacio.</p>
+    <div class="fila"><button id="e-j">Entrar por la jarra</button><button class="hilo" id="e-n">Siguiente</button></div>`,
+    {'e-j': () => entra(JARRA), 'e-n': hasta});
+}
+function entra(p) {
+  destino = null; cam = {x: .5, y: .5, z: 1}; viaje = {p, t: 0, va: 1}; anda();
+}
+/* En marcha: pocas palabras y siempre una salida. Sin movimiento, se llega de golpe. */
+function anda() {
+  if (quieto.matches) viaje.t = viaje.va > 0 ? 1 : 0;
+  const entrando = viaje.va > 0;
+  nombra(CUADRO + ' Intro para parar.');
+  di('viaje', `<div class="fila"><button id="v-p">Parar aquí</button>${entrando ? '<button class="hilo" id="v-s">Volver a salir</button>' : ''}</div>`,
+    {'v-p': para, ...(entrando && {'v-s': sal})});
+  if (voz.contains(document.activeElement) || document.activeElement === document.body) $('#v-p').focus({preventScroll: true});
+  pide();
+}
+const sal = () => {                          // se sale desde donde se esté mirando
+  ajusta(); viaje.va = -1; anda();
+};
+const PASEO = ' Flechas para moverte, Intro para salir.';
+function para() {
+  viaje.va = 0;
+  nombra(CUADRO + PASEO);
+  di('dentro', `<p>Arrastra para pasear.</p><div class="fila"><button id="v-e">Seguir entrando</button><button id="v-s">Volver a salir</button></div>`,
+    {'v-e': () => { ajusta(); viaje.va = 1; anda() }, 'v-s': sal});
+  $('#v-s').focus({preventScroll: true});
+}
+function ajusta() {                          // sigue desde donde se esté mirando, sin saltos
+  const s = viaje.t * viaje.t * (3 - 2 * viaje.t), k = (1 / HONDO ** s - 1 / HONDO) / (1 - 1 / HONDO);
+  if (k < .98) viaje.p = {x: (cam.x - .5 * k) / (1 - k), y: (cam.y - .5 * k) / (1 - k)};
+}
+function dentro() {
+  nombra('Pintura vista muy de cerca.' + PASEO);
+  di('dentro', `<h2>Aquí solo hay pintura.</h2><p>Arrastra para pasear.</p><div class="fila"><button class="si" id="v-s">Volver a salir</button></div>`, {'v-s': sal});
+}
+function fuera() {
+  viaje = null; tocable(true); nombra(CUADRO + ' Intro para entrar por la jarra.');
+  di('acercarse', `<h2>Y desde aquí, otra vez una mujer.</h2><p>Puedes tocar otro sitio y volver a entrar.</p>
+    <div class="fila"><button class="si" id="e-n">Siguiente</button></div>`, {'e-n': hasta});
+}
+
+/* Provisional: aquí seguirá el resto del recorrido. */
 function hasta() {
   senal = null; ve({x: .5, y: .5, z: 1}); pinta(); tocable(false);
-  di('hasta', `<h2>Hasta aquí, de momento.</h2><p>Faltan tres preguntas y lo que viene después.</p>
+  di('hasta', `<h2>Hasta aquí, de momento.</h2><p>Falta lo que no viste, dibujarlo de memoria y volver al primer vistazo.</p>
     <div class="fila"><button id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
     {'h-o': entrada, 'h-c': () => $('#creditos').showModal()});
 }
@@ -276,16 +355,17 @@ function hasta() {
 /* ---- dedo, ratón, lápiz y teclado ---- */
 let mano = null;
 const lugar = e => { const r = lienzo.getBoundingClientRect(); return {x: limita((e.clientX - r.left) / r.width, 0, 1), y: limita((e.clientY - r.top) / r.height, 0, 1)} };
+const pasea = () => lienzo.classList.contains('dentro') && (escena === 'pregunta' || escena === 'dentro');
 lienzo.addEventListener('pointerdown', e => {
   if (!e.isPrimary || e.button) return;
   mano = {...lugar(e), cam: {...cam}, lejos: false};
-  if (escena === 'pregunta' && lienzo.classList.contains('dentro')) { try { lienzo.setPointerCapture(e.pointerId) } catch {} }
+  if (pasea()) { try { lienzo.setPointerCapture(e.pointerId) } catch {} }
 });
 lienzo.addEventListener('pointermove', e => {
   if (!mano || !e.isPrimary) return;
   const p = lugar(e), r = lienzo.getBoundingClientRect();
   if (Math.hypot((p.x - mano.x) * r.width, (p.y - mano.y) * r.height) > 8) mano.lejos = true;
-  if (mano.lejos && escena === 'pregunta' && lienzo.classList.contains('dentro')) {
+  if (mano.lejos && pasea()) {
     destino = null; cam = encaja({z: mano.cam.z, x: mano.cam.x - (p.x - mano.x) / mano.cam.z, y: mano.cam.y - (p.y - mano.y) / mano.cam.z}); pinta();
   }
 });
@@ -296,6 +376,7 @@ lienzo.addEventListener('click', e => {
   const p = lugar(e);
   if (escena === 'recuerdo') { mira.hidden = true; senala(p.x, p.y) }
   else if (escena === 'pregunta') acerca(p.x, p.y);
+  else if (escena === 'acercarse') entra(p);
 });
 sala.addEventListener('click', e => { if (escena === 'quedarse' && !e.target.closest('button,a')) asoma() });
 lienzo.addEventListener('keydown', e => {
@@ -305,6 +386,12 @@ lienzo.addEventListener('keydown', e => {
     if (f) { punta.x = limita(punta.x + f[0] * .04, 0, 1); punta.y = limita(punta.y + f[1] * .04, 0, 1) } else senala(punta.x, punta.y);
     mira.hidden = false; mira.style.left = punta.x * 100 + '%'; mira.style.top = punta.y * 100 + '%';
   } else if (escena === 'quedarse' && intro) { e.preventDefault(); asoma(); $('#q-p').focus() }
+  else if (intro && escena === 'acercarse') { e.preventDefault(); entra(JARRA) }
+  else if (intro && escena === 'viaje') { e.preventDefault(); para() }
+  else if (escena === 'dentro' && (f || intro || e.key === 'Escape')) {
+    e.preventDefault();
+    if (f) { cam = encaja({z: cam.z, x: cam.x + f[0] * .15 / cam.z, y: cam.y + f[1] * .15 / cam.z}); pinta() } else sal();
+  }
   else if (escena === 'pregunta') {
     const dentro = lienzo.classList.contains('dentro');
     if (intro || (e.key === 'Escape' && dentro)) { e.preventDefault(); acerca(.5, .5) }

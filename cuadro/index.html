@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Quedarse</title>
-<meta name="claude:search" content="Experiencia web en español para mirar despacio un solo cuadro, una mujer con una jarra junto a una ventana. El cuadro aparece cinco segundos, se señala de memoria lo que se recuerda, se mira un minuto en silencio y se contestan preguntas mirando. Pared en penumbra, una luz que se mueve y muy pocas palabras. Mirada lenta, slow looking.">
+<meta name="claude:search" content="Experiencia web en español para mirar despacio un solo cuadro, una mujer con una jarra junto a una ventana. El cuadro aparece cinco segundos, se señala de memoria lo que se recuerda, se mira un minuto en silencio y se contestan cinco preguntas mirando y se entra despacio hasta ver solo pintura. Pared en penumbra y muy pocas palabras. Mirada lenta, slow looking.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Diez minutos ante un solo cuadro. Casi no hay que hacer nada: mirar.">
 <meta property="og:title" content="Quedarse">
@@ -33,10 +33,10 @@ input{width:100%;max-width:23em;background:#29291f;border:1.4px solid #8f8c7c;bo
 input::placeholder{color:#b9b5a4;opacity:1}
 :focus-visible{outline:3px solid #ddd8c8;outline-offset:3px}
 
-/* La luz: un lienzo pequeño estirado, que pesa poco. Se atenúa cuando hay texto encima. */
-#pared{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-#luz{position:absolute;left:0;top:0;width:min(62vw,560px);height:100%;opacity:.13;transition:opacity 1.2s}
-body.sola #luz{opacity:.36}
+/* La luz de la ventana solo está en la entrada, quieta. Es un lienzo pequeño estirado. */
+#pared{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:var(--pared)}
+#luz{position:absolute;left:0;top:0;width:min(62vw,560px);height:100%;opacity:0;transition:opacity 1s}
+.entrada #luz{opacity:.16}
 
 #sala{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 header{flex:none;height:56px;display:flex;align-items:center;padding:0 var(--lado);transition:opacity 1.5s}
@@ -57,6 +57,7 @@ header .volver{font:500 1.0625rem/1.2 "EB Garamond",Georgia,serif;text-decoratio
 #voz{flex:1;position:relative;padding:20px var(--lado) max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:flex-start;transition:opacity .8s}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
 #voz.calla{opacity:0}
+.muestras{display:flex;gap:7px;margin-right:6px}.muestras i{width:38px;height:38px;border-radius:50% 46% 52% 44%/46% 52% 44% 50%}
 #notas{font-style:italic;overflow-wrap:anywhere}
 
 @media(min-aspect-ratio:1/1){
