@@ -7,8 +7,10 @@ const{Superficie,Pincel,PIG,mezcla,css,lab,azar,lim,mez}=Pintura,C=9;
 const caja=$('#telas'),cv=caja.querySelector('canvas');let t=0,para=()=>{},elegido=null,vista=false;
 const AZUL=tejido(mezcla({ultramar:3,negro:1.2}),3),AMAR=tejido(mezcla({amarillo:1,blanco:2.2}),8);
 function pinta(){const[c,W,H]=ajusta(cv);c.fillStyle=NEUTROCSS;c.fillRect(0,0,W,H);
-  const g=lim(W*.05,26,46),d=lim(W*.25,70,260),a=W/2-d,b=W/2+d,corte=H*.72,fondo=H*.97-g;
-  const U=[[a,-60],[a,corte*.5],[a,corte],...curva([a,corte],[a,fondo+(fondo-corte)*.3],[b,fondo+(fondo-corte)*.3],[b,corte]),[b,corte*.5],[b,-60]];
+  const g=lim(Math.min(W*.05,H*.13),20,46),d=lim(W*.25,70,260),a=W/2-d,b=W/2+d,fondo=H*.97-g*.6;
+  /* las esquinas nunca giran más cerradas que el grosor de la hebra, y la curva empieza siempre bajo el corte de la tela */
+  const r=Math.min(d,Math.max(g*1.3,fondo-H*.72)),corte=Math.min(H*.72,fondo-r),esq=(x,s)=>Array.from({length:25},(_,i)=>{const u=i/24*Math.PI/2;return[x+s*r*(1-Math.cos(u)),fondo-r+r*Math.sin(u)]});
+  const U=[[a,-60],[a,corte*.5],...esq(a,1),...esq(b,-1).reverse(),[b,corte*.5],[b,-60]];
   hebra(c,U,g,t*260);
   if(t<1){const s=t*(W/2+30);for(const[p,x0,x1,hx]of[[AZUL,-s,W/2-s,a],[AMAR,W/2+s,W+s,b]]){c.save();
       /* la tela tiene un ojal: por encima se ve la hebra, por debajo la tapa */
