@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Aprender a mirar</title>
-<meta name="claude:search" content="Portada de una serie de seis experiencias interactivas sobre dibujo y pintura: Trazo, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Al llegar se dibuja un limón de memoria; al terminar la serie, otro, y los dos se ven juntos. Debajo, qué se hace en cada una.">
+<meta name="claude:search" content="Portada de una serie de siete experiencias interactivas sobre dibujo y pintura: Trazo, Sin línea, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Al llegar se dibuja un limón de memoria; al terminar la serie, otro, y los dos se ven juntos. Debajo, qué se hace en cada una.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Seis experiencias sobre dibujo y pintura para probar con el dedo: la línea, el tanteo, el color, la luz, el sitio y, al final, mirar.">
+<meta name="description" content="Siete experiencias sobre dibujo y pintura para probar con el dedo: la línea, la mancha, el tanteo, el color, la luz, el sitio y, al final, mirar.">
 <meta property="og:title" content="Aprender a mirar">
-<meta property="og:description" content="Un limón y una jarra, mirados de seis maneras.">
+<meta property="og:description" content="Un limón y una jarra, mirados de siete maneras.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/portada.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23453d6b'/%3E%3Cpath d='M4 17c3-9 19-10 23-1 1 1 2 1 1 2-4 8-20 9-24-1z' fill='%23f5d63a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@ header p{max-width:19em;font-size:clamp(18px,1.6vw,22px)}
 #cuadro{position:relative;flex:1;min-height:max(300px,46svh);background:#efe0c4;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
 #cuadro img,.franja,.franja i{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#cuadro img{object-fit:cover;object-position:62% 82%}
 .franja img{opacity:0;transition:opacity .22s}.franja img.ve{opacity:1}.franja i{background:#23251c;opacity:.8;transition:opacity 1s}.franja i.claro{opacity:0;transition:opacity 9s linear}
-.modos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.modos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
 .modos button{font:400 clamp(18px,2vw,27px)/1.1 var(--t);color:inherit;background:none;border:0;border-top:5px solid transparent;text-align:left;padding:13px 10px 13px var(--g);min-height:60px;cursor:pointer}
 .modos button+button{padding-left:14px}
 .modos button:hover{background:#fff1}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
@@ -44,6 +44,7 @@ header p{max-width:19em;font-size:clamp(18px,1.6vw,22px)}
 .pieza .img{position:relative;min-height:320px;overflow:hidden}
 .pieza img,.pieza canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #trazo{background:#f1e0c3;color:#2f1d12;--b:#97381f;--c:#fff6e8}#trazo img{object-position:60% 30%;mix-blend-mode:multiply}
+#sinlinea{background:#d8c8a8;color:#2f1f17;--b:#33241d;--c:#fff6e4}#sinlinea .img{touch-action:pan-y}
 #pensar{background:#4a2f20;color:#f7e9d2;--b:#f3e6cc;--c:#2c1b11}
 #pensar .img{padding:clamp(20px,4vw,60px);display:grid;place-items:center}#pensar img{position:static;height:auto;box-shadow:0 26px 50px -18px #000c;rotate:-1.6deg}
 #color{background:#d6d6d4;color:#1d1d1c;--b:#1d1d1c;--c:#fff}
@@ -55,7 +56,7 @@ header p{max-width:19em;font-size:clamp(18px,1.6vw,22px)}
 footer{padding:28px var(--g) 40px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:18px}
 footer a{display:inline-block;padding-block:8px}
 @media(max-width:760px){
-.modos{padding-inline:6px}.modos button,.modos button+button{font-size:clamp(14px,4.1vw,17px);padding:10px 0;text-align:center}
+.modos{padding-inline:4px}.modos button,.modos button+button{font-size:clamp(13px,3.7vw,17px);padding:10px 0;text-align:center}
 #cuadro img{object-position:50% 88%}
 .pieza,.pieza:nth-of-type(odd){grid-template-columns:minmax(0,1fr);min-height:0}.pieza:nth-of-type(odd)>div:last-child{order:0}.pieza .img{min-height:78vw}#pensar .img{min-height:0;padding:34px 18px 10px}
 #dice{min-height:150px;align-content:start}}
@@ -85,12 +86,12 @@ button.ir{font-family:inherit;border:0;cursor:pointer}button.hilo{font:inherit;c
 <main>
 <div id="inicio">
   <script>try{const l=JSON.parse(localStorage.getItem('mi-limon'))||{};if(!l.primero&&!l.salta)document.getElementById('inicio').classList.add('dibuja')}catch{document.getElementById('inicio').classList.add('dibuja')}</script>
-  <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de seis maneras. Seis experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
+  <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de siete maneras. Siete experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
   <div id="tuyo"><p>Antes de entrar, dibuja un limón. De memoria, como te salga.</p>
     <div class="hoja"><canvas tabindex="0" role="img" aria-label="Hoja en blanco. Con teclado: flechas para mover el lápiz, espacio para apoyarlo o levantarlo."></canvas></div>
     <div class="fila"><button class="ir" id="t-ya" hidden>Este es mi limón</button><button class="hilo" id="t-des" hidden>Deshacer</button><button class="hilo" id="t-no">Ahora no</button></div></div>
   <div id="marco">
-  <div id="cuadro" role="img" aria-label="El mismo bodegón en seis franjas: a sanguina, a carbón con muchas líneas de tanteo, tejido con hilos de color, al óleo con luz de mediodía, con el limón en otro sitio y en penumbra"></div>
+  <div id="cuadro" role="img" aria-label="El mismo bodegón en siete franjas: a sanguina, a la aguada en pocas manchas, a carbón con muchas líneas de tanteo, tejido con hilos de color, al óleo con luz de mediodía, con el limón en otro sitio y en penumbra"></div>
   <button id="mio" class="hoja" aria-label="Tu limón. Tócalo para verlo dibujarse." hidden><canvas></canvas></button></div>
   <div class="modos" role="group" aria-label="Maneras de mirar"></div>
   <div id="dice"><p aria-live="polite"></p><a class="ir"></a></div>
@@ -100,6 +101,10 @@ button.ir{font-family:inherit;border:0;cursor:pointer}button.hilo{font:inherit;c
 <section class="pieza" id="trazo">
   <div class="img"><img src="img/trazo.jpg" alt="Cabeza y mano a sanguina de Andrea del Sarto; de la mano sale una línea que sigue sola"></div>
   <div><h2>Trazo</h2><p class="q">¿Con qué se dibuja?</p><p>De Leonardo a Van Gogh, cuatro siglos de tizas, plumas y aguadas. Pruebas sus materiales, calcas sus hojas y descubres cómo es tu línea.</p><a class="ir" href="trazo/">Entrar en Trazo</a></div>
+</section>
+<section class="pieza" id="sinlinea">
+  <div class="img"><img src="img/gira/3.webp" alt="Una jarra hecha solo con una mancha de sombra. Gira al pasar el dedo" loading="lazy"></div>
+  <div><h2>Sin línea</h2><p class="q">¿Cómo se hace redondo algo plano?</p><p>Manchas la sombra de una silueta, la giras y tiene bulto. Con La Tour, un Goya de tres tonos y Seurat, que dibujaba sin contornos. Pasa el dedo por la jarra.</p><a class="ir" href="sin-linea/">Entrar en Sin línea</a></div>
 </section>
 <section class="pieza" id="pensar">
   <div class="img"><img src="img/pensar.jpg" alt="Una hoja con seis ejercicios: garabatos, pájaros repetidos, una mano, un pez y una cara"></div>
@@ -138,6 +143,7 @@ button.ir{font-family:inherit;border:0;cursor:pointer}button.hilo{font:inherit;c
 const $=s=>document.querySelector(s),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const M=[
  ['Línea','linea','Primero, una línea. Con sanguina, como en 1510.','Trazo','trazo/'],
+ ['Mancha','mancha','Quita la línea. Con tres tonos ya hay bulto.','Sin línea','sin-linea/'],
  ['Tanteo','tanteo','Luego, dudar. Muchas líneas hasta encontrar la buena.','Pensar a mano','pensar-a-mano/'],
  ['Color','hilos','Después, los vecinos. Cada hilo cambia al de al lado.','El color inocente','color/'],
  ['Luz','luz','Entra la luz. Casi todo el paño blanco es violeta.','lo blanco','blanco/'],
@@ -147,35 +153,35 @@ const Q=$('#cuadro'),alta=matchMedia('(max-aspect-ratio:4/5)');
 /* los sitios del limón: su centro en la foto, de 0 a 1, y su archivo. El del medio es el de siempre */
 const SI={alta:[[.13,'sitio0'],[.38,'luz'],[.57,'sitio1']],ancha:[[.29,'sitio0'],[.43,'sitio1'],[.61,'luz'],[.9,'sitio3'],[.985,'sitio2']]};
 const PROP={alta:960/1700,ancha:1.6},modo=()=>alta.matches?'alta':'ancha';
-const I=M.map((m,k)=>{const e=document.createElement(k<4?'img':'div');if(k<4)e.alt='';else e.className='franja';Q.append(e);return e});
+const I=M.map((m,k)=>{const e=document.createElement(k<5?'img':'div');if(k<5)e.alt='';else e.className='franja';Q.append(e);return e});
 const pen=document.createElement('i');let donde=0,quietos=0;
-const pone=n=>{donde=n;[...I[4].children].forEach((e,j)=>e.classList.toggle('ve',j===n))};
-const fuentes=()=>{const o=modo(),im=n=>{const e=new Image;e.alt='';e.src=`img/${o}-${n}.webp`;return e};I.forEach((e,k)=>{if(k<4)e.src=`img/${o}-${M[k][1]}.webp`});
- I[4].replaceChildren(...SI[o].map(x=>im(x[1])));pone(o==='alta'?2:3);const q=im('luz');q.className='ve';I[5].replaceChildren(q,pen)};
+const pone=n=>{donde=n;[...I[5].children].forEach((e,j)=>e.classList.toggle('ve',j===n))};
+const fuentes=()=>{const o=modo(),im=n=>{const e=new Image;e.alt='';e.src=`img/${o}-${n}.webp`;return e};I.forEach((e,k)=>{if(k<5)e.src=`img/${o}-${M[k][1]}.webp`});
+ I[5].replaceChildren(...SI[o].map(x=>im(x[1])));pone(o==='alta'?2:3);const q=im('luz');q.className='ve';I[6].replaceChildren(q,pen)};
 fuentes();alta.addEventListener('change',()=>{fuentes();abre(foco)});
 $('.modos').innerHTML=M.map((m,k)=>`<button id="m${k}" aria-pressed="false">${m[0]}</button>`).join('');
 const bs=[...document.querySelectorAll('.modos button')];
-const reparto=()=>alta.matches?[.16,.37,.53,.70,.88]:[.15,.33,.61,.77,.92];/* parten el limón y la jarra */
-let c=[1,1,1,1,1],meta=reparto(),foco=-1,raf=0;/* c: dónde acaba cada franja */
+const reparto=()=>alta.matches?[.13,.28,.42,.555,.71,.88]:[.12,.27,.42,.61,.77,.92];/* parten el limón y la jarra */
+let c=[1,1,1,1,1,1],meta=reparto(),foco=-1,raf=0;/* c: dónde acaba cada franja */
 const pinta=()=>I.forEach((i,k)=>{const a=k?c[k-1]:0,b=k<N-1?c[k]:1;i.style.clipPath=`inset(0 ${(1-b)*100}% 0 ${a*100}%)`});
 const paso=()=>{let m=0;c=c.map((v,k)=>{const d=meta[k]-v;m=Math.max(m,Math.abs(d));return quieto||Math.abs(d)<.0008?meta[k]:v+d*.1});pinta();raf=m>.0008&&!quieto?requestAnimationFrame(paso):0};
 const mueve=()=>{if(!raf)raf=requestAnimationFrame(paso)};
 const di=t=>{const p=$('#dice p');if(p.textContent!==t)p.textContent=t};
 const dice=k=>{const m=M[k<0?0:k];di(k<0?'Toca una franja para abrirla.':m[2]);const a=$('#dice a');a.textContent=k<0?'Empezar por Trazo':'Entrar en '+m[3];a.href=m[4]};
 /* la penumbra se aclara sola si no se toca nada */
-const calma=()=>{clearTimeout(quietos);pen.classList.remove('claro');if(foco!==5)return;di(M[5][2]);quietos=setTimeout(()=>{pen.classList.add('claro');quietos=setTimeout(()=>di('Eso es. A veces basta con quedarse.'),8000)},1300)};
-for(const n of['pointermove','pointerdown','keydown','scroll'])addEventListener(n,()=>{if(foco===5)calma()},{passive:true});
-const abre=k=>{foco=k;const f=.065;meta=k<0?reparto():Array.from({length:N-1},(_,j)=>j<k?f*(j+1):1-f*(N-1-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));dice(k);calma();mueve()};
+const calma=()=>{clearTimeout(quietos);pen.classList.remove('claro');if(foco!==6)return;di(M[6][2]);quietos=setTimeout(()=>{pen.classList.add('claro');quietos=setTimeout(()=>di('Eso es. A veces basta con quedarse.'),8000)},1300)};
+for(const n of['pointermove','pointerdown','keydown','scroll'])addEventListener(n,()=>{if(foco===6)calma()},{passive:true});
+const abre=k=>{foco=k;const f=.055;meta=k<0?reparto():Array.from({length:N-1},(_,j)=>j<k?f*(j+1):1-f*(N-1-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));dice(k);calma();mueve()};
 bs.forEach((b,k)=>b.addEventListener('click',()=>abre(foco===k?-1:k)));
 const cual=e=>{const r=Q.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;return c.filter(v=>x>=v).length};
-Q.addEventListener('click',e=>{const k=cual(e);if(k===4&&foco===4)return lleva(e);abre(foco===k?-1:k)});
+Q.addEventListener('click',e=>{const k=cual(e);if(k===5&&foco===5)return lleva(e);abre(foco===k?-1:k)});
 /* de la pantalla a la foto, que va recortada (object-fit) */
 const lleva=e=>{const r=Q.getBoundingClientRect(),o=modo(),w=Math.max(r.width,r.height*PROP[o]),px=innerWidth<=760?.5:.62,x=(e.clientX-r.left-(r.width-w)*px)/w,L=SI[o];pone(L.reduce((b,v,j)=>Math.abs(v[0]-x)<Math.abs(L[b][0]-x)?j:b,0))};
-Q.addEventListener('pointermove',e=>{if(foco===4&&cual(e)===4)lleva(e)});
+Q.addEventListener('pointermove',e=>{if(foco===5&&cual(e)===5)lleva(e)});
 dice(-1);
 /* al llegar, la línea ocupa todo y las otras van entrando */
 pinta();
-const entra=()=>{if(quieto)mueve();else{const fin=[...meta];meta=[1,1,1,1,1];Promise.race([Promise.all([...Q.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{[4,3,2,1,0].forEach((j,n)=>setTimeout(()=>{if(foco<0){meta[j]=fin[j];mueve()}},500+n*380))})}};
+const entra=()=>{if(quieto)mueve();else{const fin=[...meta];meta=[1,1,1,1,1,1];Promise.race([Promise.all([...Q.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{[5,4,3,2,1,0].forEach((j,n)=>setTimeout(()=>{if(foco<0){meta[j]=fin[j];mueve()}},500+n*330))})}};
 
 /* telas y hebra */
 const cv=$('#color canvas'),g=cv.getContext('2d');
@@ -192,6 +198,11 @@ const ME=$('#limon .img'),mi=ME.querySelector('img');let fotos=null;
 const trae=()=>{fotos??=Array.from({length:9},(_,k)=>{const i=new Image;i.src=`img/mesa/${k}.webp`;return i})};
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){trae();o.disconnect()}},{rootMargin:'300px'}).observe(ME);
 ME.addEventListener('pointermove',e=>{trae();const r=ME.getBoundingClientRect(),z=Math.max(r.width/900,r.height/700),k=Math.max(0,Math.min(8,Math.round(((e.clientX-r.left-r.width/2)/z+370)/92)));if(fotos[k].complete&&!mi.src.endsWith(`/${k}.webp`))mi.src=fotos[k].src});
+
+/* la jarra gira: once fotos */
+const JA=$('#sinlinea .img'),ji=JA.querySelector('img');let giros=null;const gira=()=>{giros??=Array.from({length:11},(_,k)=>{const i=new Image;i.src=`img/gira/${k}.webp`;return i})};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){gira();o.disconnect()}},{rootMargin:'300px'}).observe(JA);
+JA.addEventListener('pointermove',e=>{gira();const r=JA.getBoundingClientRect(),k=Math.max(0,Math.min(10,Math.floor((e.clientX-r.left)/r.width*11)));if(giros[k].complete&&!ji.src.endsWith(`gira/${k}.webp`))ji.src=giros[k].src});
 
 /* de la noche al día */
 const B=$('#blanco .img');B.addEventListener('pointermove',e=>{const r=B.getBoundingClientRect();B.style.setProperty('--x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%')});

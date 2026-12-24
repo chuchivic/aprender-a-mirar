@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sin línea</title>
+<meta name="claude:search" content="Experiencia web en español para aprender a ver el volumen sin dibujar contornos. Se entornan los ojos ante un cuadro de La Tour, se mancha la sombra de una silueta y se gira en relieve, se cuentan los grises de una estampa de Goya, se borra el borde de una jarra y se miran dibujos de Seurat.">
+<meta name="description" content="¿Cómo se hace redondo algo plano? Mancha solo la sombra de una silueta, gírala y mira el volumen que le has puesto.">
+<meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/sin-linea.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cbb999'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fbf4e3'/%3E%3Cpath d='M20 6.9A10 10 0 0 1 10 24a13 13 0 0 0 10-17.1Z' fill='%2333241d'/%3E%3C/svg%3E">
+<meta property="og:title" content="Sin línea"><meta property="og:description" content="Mancha solo la sombra de una silueta y gírala: el volumen lo has puesto tú.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
+<link rel="stylesheet" href="../volver.css">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+:root{--t:"IM Fell Double Pica",Georgia,serif;--x:"EB Garamond",Georgia,serif;--i:#33241d;--p:#cbb999;--n:#1a120f;--c:#f1e4c9;--g:clamp(20px,5vw,72px)}
+html{scroll-behavior:smooth}body{background:var(--p);color:var(--i);font:400 20px/1.45 var(--x);overflow-x:hidden}
+h1,h2{font-family:var(--t);font-weight:400;text-wrap:balance}h1{font-size:clamp(50px,8vw,112px);line-height:.95}h2{font-size:clamp(32px,4.8vw,60px);line-height:1.05}
+p{text-wrap:pretty;max-width:32em}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}
+section{padding:clamp(56px,10vh,120px) var(--g)}.osc{background:var(--n);color:var(--c)}
+button{font:500 18px/1.2 var(--x);color:inherit;min-height:48px;padding:10px 18px;border:1.4px solid;border-radius:14px 11px 15px 10px;background:none;cursor:pointer}
+button[aria-pressed=true],button.si{background:var(--i);color:#fff6e4;border-color:var(--i)}.osc button.si{background:var(--c);color:var(--n);border-color:var(--c)}
+button.h{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:8px}
+button:focus-visible,a:focus-visible{outline:3px solid #c4623a;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+.f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:48px}
+figcaption,.cred{font-size:17px;opacity:.86}
+/* entornar los ojos: párpados, desenfoque y dos tonos */
+.ojo{position:relative;overflow:hidden;background:#000}.ojo img{width:100%;height:100%;object-fit:cover;transition:filter 1s,opacity .9s .35s}.ojo .b{position:absolute;inset:0;opacity:0;filter:blur(18px)}
+.ojo::before,.ojo::after{content:"";position:absolute;z-index:2;left:-30%;width:160%;height:60%;background:#0d0806;border-radius:50%;transition:transform 1s cubic-bezier(.5,0,.2,1);filter:blur(7px)}.ojo::before{bottom:100%}.ojo::after{top:100%}
+.ojo.ent .a{filter:blur(12px)}.ojo.ent .b{opacity:1;filter:none}.ojo.ent::before{transform:translateY(17%)}.ojo.ent::after{transform:translateY(-14%)}
+/* entrada */
+#hero{min-height:100svh;padding-block:clamp(64px,9vh,90px) 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,90px);align-items:center;position:relative}
+#hero .ojo{width:min(46vw,57svh,560px);aspect-ratio:1220/1790}#hero .q{font:400 clamp(24px,2.6vw,36px)/1.15 var(--t);margin:18px 0 28px}#hero .que{min-height:4.4em;margin-bottom:12px}#hero .cred{margin-top:26px}
+/* taller */
+#taller{height:100svh;min-height:540px;max-height:980px;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(90vmax 90vmax at -12% 22%,#fff3d3,#fff3d300 70%) var(--p)}
+.cab{padding:clamp(18px,4vh,40px) 20px 4px;text-align:center}.cab p{margin:8px auto 0;min-height:2.9em;text-wrap:balance}#h{font-size:clamp(30px,4.4vw,52px)}
+#e{position:relative;min-height:0}#e canvas{position:absolute;inset:0;width:100%;height:100%;outline:0;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#e.gira canvas{cursor:grab;touch-action:pan-y}#e.tec canvas:focus{outline:2px solid var(--i);outline-offset:-4px}
+#k{position:absolute;width:26px;height:26px;margin:-13px;border:2px solid #97381f;border-radius:50%;pointer-events:none}
+#sala{padding:8px 12px 22px;display:grid;gap:8px;justify-items:center}#sala .f{justify-content:center}
+/* grises */
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center}.dos>div{display:grid;gap:18px;justify-items:start}
+#goya{background:#e6d9bd}.pila{position:relative;aspect-ratio:900/1310;width:min(100%,55svh,540px);justify-self:center;margin:0}.pila img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.pila img.v{opacity:1}
+#goya .que,#borde .que{min-height:4.4em}
+/* el borde */
+#tiza{position:relative;aspect-ratio:9/10;width:min(100%,70svh,684px);justify-self:center}#tiza>*{position:absolute;inset:0;width:100%;height:100%}#tiza canvas{touch-action:none;cursor:crosshair;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}#una{opacity:0;transition:opacity .7s;pointer-events:none}#una.v{opacity:1}
+/* Seurat */
+#seurat{background:#b9ab90}.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:36px}.par figure{margin:0;display:grid;gap:14px;align-content:start;justify-items:start}.par .ojo{width:100%;aspect-ratio:3/4}
+#papel{background:#f3ead6}#papel ol{margin:28px 0;padding:0 0 0 1.4em;display:grid;gap:14px;max-width:34em}#papel li::marker{font-family:var(--t)}#papel .no{font:italic 400 clamp(24px,3vw,34px)/1.2 var(--t);margin-bottom:34px}
+#papel .sig{font:400 clamp(24px,3vw,34px)/1.2 var(--t);margin-bottom:40px}#papel .cred{max-width:44em;margin-top:12px}
+@media(max-width:760px){#hero{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:58px 22px;align-content:start}#hero .ojo{order:-1;height:46svh;width:100%;aspect-ratio:auto}#hero .ojo img{object-position:50% 2%}#hero .q{margin:8px 0 12px}#hero .que{min-height:4.4em;margin-bottom:6px}#hero .cred{margin-top:10px}
+.dos,.par{grid-template-columns:minmax(0,1fr)}.pila{width:min(100%,33svh)}#goya{padding-block:28px}#goya>div{gap:10px}#goya .que{min-height:5.8em}#tiza{width:min(100%,58svh)}#goya .pila{order:-1}#sala button{padding-inline:12px;font-size:17px}#sala button.h{padding-inline:5px}#sala .f{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="volver suelto" style="position:absolute;color:var(--c);font:500 17px/1.2 var(--x);z-index:3" href="../">Aprender a mirar</a>
+<main>
+<section id="hero" class="osc">
+  <div><h1>Sin línea</h1><p class="q">¿Cómo se hace redondo algo plano?</p>
+  <p class="que" aria-live="polite">Mira este cuadro un momento. Luego entorna los ojos, hasta que casi no veas.</p>
+  <div class="f"><button class="si" data-ojo="#mag" data-si="Quedan dos manchas, una clara y otra oscura. Y ella sigue ahí, sentada, sin que nadie haya dibujado su borde." data-no="Los pintores entornan los ojos para quitarse los detalles de encima y ver solo luz y sombra.">Entorna los ojos</button></div>
+  <p class="cred">Georges de La Tour, <cite>La Magdalena penitente</cite></p></div>
+  <div class="ojo" id="mag"><img class="a" src="img/magdalena.webp" width="1242" height="1790" alt="Una mujer sentada de perfil junto a un espejo y una vela. La luz solo le toca la blusa, la cara y las manos."><img class="b" src="img/magdalena-2.webp" alt=""></div>
+</section>
+<section id="taller">
+  <div class="cab"><h2 id="h">Mancha solo la sombra</h2><p id="p" aria-live="polite"></p></div>
+  <div id="e"><canvas id="c" tabindex="0" role="img" aria-label="Silueta plana para manchar. Con teclado: flechas para mover el pincel, espacio para apoyarlo o levantarlo. Al girarla, las flechas la mueven."></canvas><i id="k" hidden></i></div>
+  <div id="sala"><div class="f" id="pinta"><button data-n=".88" aria-pressed="true">Sombra</button><button data-n=".45" aria-pressed="false">Media tinta</button><button data-n="0" aria-pressed="false">Quitar</button><button class="h" id="ej">Ejemplo</button></div>
+  <div class="f" id="ver" hidden><button id="ba" aria-pressed="false">Verla en barro</button></div>
+  <div class="f"><button class="si" id="gi" disabled>Gírala</button><button class="h" id="ot">Otra forma</button><button class="h" id="li">Limpiar</button></div></div>
+</section>
+<section id="goya" class="dos">
+  <div><h2>¿Cuántos grises hacen falta?</h2><p class="que" aria-live="polite">Con dos tonos ya está ella.</p>
+  <div class="f" role="group" aria-label="Número de tonos"><button data-g="0" aria-pressed="true">Dos</button><button data-g="1" aria-pressed="false">Tres</button><button data-g="2" aria-pressed="false">Cuatro</button><button data-g="3" aria-pressed="false">La estampa</button></div>
+  <p class="cred">Francisco de Goya, <cite>Por que fue sensible</cite>, de «Los Caprichos», 1799</p></div>
+  <figure class="pila"><img class="v" src="img/goya-2.webp" alt="Una mujer sentada en el suelo de una celda, con la luz de un ventanuco. Reducida a pocos tonos."><img src="img/goya-3.webp" alt=""><img src="img/goya-4.webp" alt=""><img src="img/goya.webp" alt="" loading="lazy"></figure>
+</section>
+<section id="borde" class="osc dos">
+  <div><h2>Pierde el borde</h2><p class="que" aria-live="polite">Alguien ha repasado esta jarra con tiza. Borra la línea con el dedo, sobre todo por la derecha.</p>
+  <div class="f"><button class="si" id="b-una" aria-pressed="false" hidden>Ver qué hay ahí</button><button id="b-todo">Borrarla entera</button><button class="h" id="b-otra" hidden>Volver a la tiza</button></div></div>
+  <div id="tiza"><img src="img/jarra.webp" width="900" height="1000" alt="Una jarra y un limón iluminados desde la izquierda. El lado derecho de la jarra se funde con el fondo oscuro." draggable="false"><img id="una" src="img/una.webp" alt="" draggable="false"><canvas width="900" height="1000"></canvas></div>
+</section>
+<section id="seurat"><h2>Seurat dibujaba así</h2><p style="margin-top:14px">Barra negra y un papel con relieve. La barra solo toca lo alto del grano, y lo que queda blanco es la luz.</p>
+  <div class="par"><figure><div class="ojo" id="ma"><img class="a" src="img/madre.webp" alt="Una mujer cose con la cabeza inclinada. Su cuerpo se funde con la oscuridad." loading="lazy"><img class="b" src="img/madre-2.webp" alt="" loading="lazy"></div><figcaption>Su madre, cosiendo. Busca dónde acaba el hombro de la izquierda.</figcaption><button data-ojo="#ma">Entorna los ojos</button></figure>
+  <figure><div class="ojo" id="aj"><img class="a" src="img/aman-jean.webp" alt="Un hombre joven con barba, de perfil, dibujando. La chaqueta es una sola mancha negra." loading="lazy"><img class="b" src="img/aman-jean-2.webp" alt="" loading="lazy"></div><figcaption>Su amigo Aman-Jean. El fondo se aclara junto a la cabeza, y así se recorta sola.</figcaption><button data-ojo="#aj">Entorna los ojos</button></figure></div>
+</section>
+<section id="papel"><h2>Coge un lápiz. Ahora.</h2><p style="margin-top:16px">Lo que has hecho aquí con el dedo se aprende de verdad en un papel. Diez minutos, un limón y cualquier hoja que tengas a mano.</p>
+  <ol><li>Pon un limón en la mesa, con una sola lámpara a un lado.</li><li>Tumba el lápiz y mancha con el costado de la mina, no con la punta. También vale un pincel, o el dedo, mojado en café.</li><li>Entorna los ojos y mancha la sombra: la del limón y la que cae en la mesa, de una vez.</li><li>Vuelve a manchar solo donde esté más oscuro. Lo demás, déjalo en blanco.</li></ol>
+  <p class="no">Prohibido dibujar el contorno.</p>
+  <p style="margin-bottom:34px">El primero saldrá raro. Haz otro al lado: ahí empieza.</p>
+  <p class="sig">Ya tienes la línea y la mancha. <a href="../pensar-a-mano/">Pensar a mano</a> va de para qué usarlas.</p>
+  <p class="cred">Las obras son del Metropolitan Museum of Art, en acceso abierto: <a href="https://www.metmuseum.org/art/collection/search/436839">La Tour</a>, <a href="https://www.metmuseum.org/art/collection/search/360417">Goya</a> y Seurat (<a href="https://www.metmuseum.org/art/collection/search/334652">la madre</a>, <a href="https://www.metmuseum.org/art/collection/search/339751">Aman-Jean</a>). Están recortadas, y las versiones de pocos tonos son propias. El museo cataloga la estampa de Goya solo como aguatinta.</p>
+  <p class="cred">El relieve es una interpretación. Una misma mancha puede venir de muchas formas, y aquí sale la más sencilla: la sombra dice dónde la superficie deja de mirar a la luz.</p>
+</section>
+</main>
+<script src="bulto.js"></script>
+<script>
+{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('[data-ojo]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.ojo).classList.toggle('ent');b.textContent=e?'Ábrelos':'Entorna los ojos';if(b.dataset.si)$('#hero .que').textContent=e?b.dataset.si:b.dataset.no});
+/* grises */
+const G=['Con dos tonos ya está ella.','Con tres está casi todo: el papel y dos grises. Aparecen el suelo, la pared y el peso del cuerpo.','El cuarto apenas añade nada.','Goya la hizo solo con aguatinta: manchas que el ácido muerde más o menos tiempo.'],gb=$$('[data-g]'),gi=$$('.pila img');
+gb.forEach((b,i)=>b.onclick=()=>{gb.forEach(o=>o.setAttribute('aria-pressed',o===b));gi.forEach((o,k)=>o.classList.toggle('v',k<=i));$('#goya .que').textContent=G[i]});
+/* la tiza */
+const c=$('#tiza canvas'),g=c.getContext('2d',{willReadFrequently:true}),tz=new Image,una=$('#una'),q=$('#borde .que'),T0=q.textContent;let total=0,dicho=false,id=null,ant=null;
+const pon=()=>{g.globalCompositeOperation='source-over';g.clearRect(0,0,900,1000);g.drawImage(tz,0,0);total=cuenta();dicho=false;q.textContent=T0;una.classList.remove('v');$('#b-una').setAttribute('aria-pressed',false);$('#b-una').textContent='Ver qué hay ahí';$('#b-una').hidden=$('#b-otra').hidden=true;$('#b-todo').hidden=false};
+/* solo cuenta el lado de la sombra */
+const cuenta=()=>{const d=g.getImageData(560,80,340,800).data;let n=0;for(let i=3;i<d.length;i+=36)n+=d[i]>40;return n};
+const borra=(a,b)=>{g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=64;g.beginPath();g.moveTo(...a);g.lineTo(b[0]+.01,b[1]);g.stroke();$('#b-otra').hidden=false};
+const mira=()=>{if(!dicho&&cuenta()<total*.35){dicho=true;q.textContent='La línea ya no está y la jarra sigue entera. Por la derecha, el borde lo pones tú.';$('#b-una').hidden=false;$('#b-todo').hidden=true}};
+const xy=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*1000]};
+c.addEventListener('pointerdown',e=>{if(id!=null||e.button)return;e.preventDefault();id=e.pointerId;try{c.setPointerCapture(id)}catch{}ant=xy(e);borra(ant,ant)});
+c.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const p=xy(e);borra(ant,p);ant=p});
+for(const n of['pointerup','pointercancel'])c.addEventListener(n,e=>{if(e.pointerId===id){id=null;mira()}});
+$('#b-todo').onclick=()=>{if(quieto){g.clearRect(0,0,900,1000);$('#b-otra').hidden=false;return mira()}let y=0;const paso=()=>{borra([0,y],[900,y]);y+=22;y<1040?requestAnimationFrame(paso):mira()};paso()};
+$('#b-una').onclick=e=>{const v=una.classList.toggle('v');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Volver a la jarra':'Ver qué hay ahí';q.textContent=v?'Una sola mancha. El fondo y la sombra de la jarra tienen el mismo tono, sin nada que los separe.':'La línea ya no está y la jarra sigue entera. Por la derecha, el borde lo pones tú.'};
+$('#b-otra').onclick=pon;tz.onload=pon;tz.src='img/tiza.webp';
+}
+</script>
+</body>
+</html>
