@@ -5,7 +5,8 @@ Siete experiencias interactivas sobre dibujo y pintura, más una portada. HTML, 
 ## Antes de tocar nada
 
 - Cada experiencia vive en su carpeta. Para cambiar una, lee solo su carpeta y su `README.md` si lo tiene.
-- Lo que cuentan los README no se repite aquí. Si un cambio deja uno anticuado, actualízalo en el mismo commit.
+- Cada carpeta tiene además su `CLAUDE.md`: dónde está cada sección, qué hace cada pieza y las trampas. Léelo antes que el código y abre solo el archivo que te diga.
+- Lo que cuentan los README no se repite en los `CLAUDE.md`. Si un cambio deja uno u otro anticuado, actualízalo en el mismo commit.
 
 | Carpeta | Título | De qué va | Dónde está el código |
 |---|---|---|---|
@@ -51,6 +52,16 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 - Todo funciona con dedo, ratón, lápiz y teclado (flechas para mover o trazar; Espacio o Intro para actuar).
 - Al dibujar con el dedo no se mueve la página. El lienzo y sus mandos se ven a la vez, también con el móvil tumbado, y los botones salen enteros.
 - Respeta `prefers-reduced-motion`. El sonido empieza apagado.
+- Botones de 44 px como poco para el dedo.
+
+Los cortes de pantalla que se repiten, para no inventar otros:
+
+- móvil de pie: `max-width` de 700 a 800 px, según la página
+- móvil tumbado: `(max-height:480px) and (min-aspect-ratio:1/1)`. El lienzo se queda fijo a la izquierda; el texto y los botones, a la derecha
+- tablet de pie: `(pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1)`. Una columna y el lienzo a lo ancho
+- `pointer:coarse` está para que los arreglos de tablet no toquen el escritorio
+
+Donde se dibuja, el lienzo lleva `touch-action:none`; donde solo se mira o se mueve algo de lado, `pan-y`. Un lienzo que ocupa todo el ancho necesita márgenes por los que bajar la página.
 
 ## Comprobar un cambio
 
@@ -61,6 +72,13 @@ No hay tests. Levanta un servidor en la raíz con `python3 -m http.server 8000` 
 - escritorio, 1440×900
 
 En todas: sin errores en consola, sin desplazamiento horizontal y con el gesto principal probado de verdad. Si tocas algo común, pasa por la portada y por todas las experiencias que lo usan.
+
+Con Playwright:
+
+- Para WebGL, abre Chromium con `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
+- Los lienzos se preparan al acercarse. Espera un momento después de bajar, o saldrán en negro.
+- Un toque justo después de arrastrar a veces se pierde. Es cosa de la simulación: espera medio segundo.
+- Prueba con dedo simulado (`hasTouch`), no solo con ratón: los fallos de desplazamiento no salen de otra forma.
 
 ## Commits
 

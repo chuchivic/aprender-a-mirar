@@ -1,0 +1,42 @@
+# blanco/ · ¿De qué color es lo blanco?
+
+Qué hace cada sección y cada archivo está en el [README](README.md). Aquí, por dónde entrar al código.
+
+## Dónde está cada sección
+
+Los textos, el orden y todos los estilos están en `index.html`. El comportamiento, en estos archivos, que cargan en este orden: `sonido`, `pintura`, `limon`, `cuarto`, `percance`, `mano`, `noche`, `tarde`, `final`, `ventana`.
+
+| Archivo | Secciones | Lienzos |
+|---|---|---|
+| `noche.js` | `#s-llama`, `#s-savoldo`, `#latour`, `#s-foco`, `#s-foco2`, `#s-bisagra`, `#s-relamido` | `#llama`, `#grisalla`, `#foco`, `#manchas`, `#relamido` |
+| `ventana.js` | `#escena` | `#cuadro` |
+| `tarde.js` | `#s-horas`, `#s-zorn`, `#s-doce`, `#s-mediodia` | `#horas`, `#z-paleta`, `#doce`, `#mediodia` |
+| `final.js` | `#s-pregunta`, `#s-vuelta`, `#s-final`, `#creditos` | |
+
+`#negro` y `#nieve` son texto y fotos. Los `id` de dentro llevan la inicial de su sección: `g-`, `f-`, `v-`, `m-`, `r-`, `h-`, `z-`, `d-`, `s-`, `q-`.
+
+## Piezas
+
+- `Pintura.Superficie(lienzo, W, H, {fondo, trama, brillo})`: la física va en la CPU y el relieve en WebGL2. `k` es el color (8 bandas y una de cubriente), `h` el grosor, `sec` lo seco. `zona` limita dónde se puede pintar. Tras tocar `k` o `h` hay que llamar a `sucio(x0,y0,x1,y1)`.
+- `Pintura.mezcla({ocre:3, blanco:1})` da un color de pintura. Los pigmentos son los de `ESPECTRO`.
+- `new Mano(lienzo, opciones)`: se crea al acercarse (`nace`) y solo trabaja a la vista. Opciones: `W`, `H`, `fondo`, `ancho()` en píxeles de pantalla, `prepara`, `empieza`, `acaba`, `gesto`, `espera`, `percance`, `E` (escala). `cola` son las pinceladas que da la página; `m.S` es la superficie.
+- `Memoria.get/pon/borra`: la clave `blanco` de `localStorage`, con `antes`, `ahora` y `percances`.
+- `Sonido.roce()`, `Sonido.raspa()`: llámalos con `window.Sonido?.`
+
+## Accidentes
+
+Todo en `percance.js`. `TIPOS` tiene los tres (`espatula`, `seco`, `borde`); cada uno devuelve su recuadro y un `paso()` que pinta un poco cada vez. `DICE` es lo que dice el aviso.
+
+- Una sección los admite si su `Mano` lleva `percance:{s:'nombre'}`. Hoy: `llama`, `horas` y `mediodia`. Con `libre:true` pueden salirse de `zona`.
+- `mira` decide: a partir del cuarto trazo, tres de cada diez veces, uno por sección y visita.
+- Para probar uno sin esperar al azar: `Percance.pasa(pruebaH.m, 'horas', 'espatula', x, y, pruebaH.m.pincel.color())`.
+- Un tipo nuevo necesita su texto en `DICE` y en `QUE` (`final.js`); una sección nueva, en `DONDE` (`final.js`).
+- «Taparlo» devuelve solo lo que no se haya repintado después. Lo guardado sale en `#q-percances`.
+- El aviso va dentro del cuadro en escritorio y debajo en móvil y tablet de pie. Ese corte está en `percance.js` y en `index.html`: cámbialos a la vez.
+
+## Ojo
+
+- La portada usa `cuarto.js`, y Color tiene una copia de `pintura.js`.
+- La llama entra donde estaba en la portada (`llama`, en `sessionStorage`).
+- `ventana.js` no usa `Mano`: son dos cuadros ya pintados, noche y día, y un mapa que dice cuánta luz llega a cada pincelada.
+- Para mirar por dentro desde la consola: `pruebaG` (limón de la llama), `pruebaM` (manchas), `pruebaR` (relamido), `prueba` (ventana), `pruebaH` (horas), `pruebaZ` (Zorn), `pruebaD` (doce), `pruebaS` (sábana), `pruebaF` (final).
