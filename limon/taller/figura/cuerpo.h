@@ -1,5 +1,5 @@
 static V kI,kD,tI,tD,cI,cD,mI,mD;
-static void prepara(){CAB=marco({.035f,1.245f,-.145f},16,24,-13);
+static void prepara(){CAB=marco({.035f,1.245f,-.140f},18,15,-14);
   MI=marco({-.418f,.768f,.190f},4,13,6);MD=marco({.150f,.722f,.110f},-58,9,10);}
 static F dedo(V p,V a,V d1,V d2,V d3,F l,F r){V b=a+d1*l,c=b+d2*(l*.72f),e=c+d3*(l*.55f);F d=cono(p,a,b,r*1.05f,r);d=smin(d,cono(p,b,c,r*1.02f,r*.92f),.004f);return smin(d,cono(p,c,e,r*.93f,r*.78f),.004f);}
 // mano: z hacia los dedos, y hacia el dorso; s=1 pulgar a +x
@@ -10,25 +10,25 @@ static F mano(V p,F s,F cu){p.x*=s;F d=caja(p-V{0,0,.045f},{.040f,.014f,.045f},.
   d=smin(d,cono(p,{.030f,-.006f,.022f},{.062f,-.014f,.060f},.015f,.011f),.018f);d=smin(d,cono(p,{.062f,-.014f,.060f},{.070f,-.024f,.096f},.0105f,.008f),.006f);return d;}
 static F cabeza(V p,F&pelo){// mira a +z; alto total .23
   V q=p;q.x=sqrtf(q.x*q.x+1e-6f);
-  F d=elip(p-V{0,.030f,-.018f},{.074f,.088f,.094f});// cráneo
+  F d=elip(p-V{0,.030f,-.018f},{.076f,.081f,.093f});// cráneo
   d=smin(d,elip(p-V{0,-.030f,.030f},{.058f,.078f,.058f}),.045f);// cara
   d=smin(d,elip(p-V{0,-.082f,.052f},{.032f,.024f,.030f}),.035f);// mentón
   d=smin(d,cono(q,{.052f,-.040f,-.006f},{.026f,-.086f,.044f},.017f,.015f),.030f);// mandíbula
   d=smin(d,elip(q-V{.043f,-.018f,.052f},{.021f,.016f,.020f}),.026f);// pómulo
-  d=smax(d,-elip(q-V{.031f,.010f,.093f},{.021f,.013f,.021f}),.018f);// cuenca
+  d=smax(d,-elip(q-V{.031f,.010f,.093f},{.022f,.014f,.024f}),.018f);// cuenca
   d=smin(d,cono(q,{.010f,.026f,.083f},{.046f,.024f,.062f},.0085f,.007f),.014f);// ceja
   d=smin(d,elip(q-V{.031f,.007f,.0685f},{.0165f,.0135f,.0145f}),.004f);// párpado caído
   d=smax(d,-cono(q,{.019f,.0005f,.084f},{.043f,.0005f,.076f},.0016f,.0012f),.003f);// raya del ojo
-  d=smin(d,cono(p,{0,.018f,.082f},{0,-.024f,.104f},.0075f,.0105f),.014f);// nariz
+  d=smin(d,cono(p,{0,.018f,.082f},{.001f,-.026f,.109f},.0080f,.0118f),.014f);// nariz
   d=smin(d,elip(q-V{.0105f,-.027f,.094f},{.0085f,.0075f,.010f}),.006f);// aletas
   d=smax(d,-elip(q-V{.0060f,-.034f,.096f},{.0038f,.003f,.005f}),.004f);
   d=smin(d,elip(p-V{0,-.050f,.080f},{.024f,.017f,.014f}),.014f);
   d=smin(d,elip(p-V{0,-.0475f,.0925f},{.0205f,.0052f,.0080f}),.005f);d=smin(d,elip(p-V{0,-.0580f,.0905f},{.0175f,.0062f,.0085f}),.005f);// labios
   d=smax(d,-cono(q,{0,-.0525f,.1015f},{.0215f,-.0540f,.088f},.0014f,.0010f),.003f);
   d=smax(d,-cono(q,{.021f,-.033f,.088f},{.032f,-.052f,.072f},.0025f,.0015f),.012f);// surco
-  V e=q-V{.074f,-.004f,-.012f};F or_=smax(elip(e,{.010f,.031f,.019f}),-elip(e-V{.008f,.004f,.004f},{.007f,.019f,.010f}),.006f);d=smin(d,or_,.006f);// oreja
+  V e=q-V{.074f,-.004f,-.012f};F or_=smax(elip(e,{.012f,.034f,.021f}),-elip(e-V{.008f,.004f,.004f},{.007f,.019f,.010f}),.006f);d=smin(d,or_,.006f);// oreja
   // pelo corto, con entradas
-  F n=ruido(V{p.x*95+p.z*30,p.y*28,p.z*34})*.007f+ruido(p*26.f)*.010f-.004f;pelo=elip(p-V{0,.036f,-.024f},{.0800f,.0945f,.0990f})-n;
+  F n=ruido(V{p.x*95+p.z*30,p.y*28,p.z*34})*.010f+ruido(p*30.f)*.013f-.006f;pelo=elip(p-V{0,.036f,-.024f},{.0830f,.0870f,.0985f})-n;
   F lin=p.z*.80f-p.y*.52f-.024f+.30f*fabsf(p.x)-.022f*ss(.030f,.052f,fabsf(p.x))*ss(.075f,.055f,fabsf(p.x))+.016f*(ruido(V{p.x*60,p.y*20,p.z*20})-.5f);F lado=smax(p.z-.018f+.0f*p.y,-(p.y+.06f),.01f);pelo=smax(pelo,min(lin,.2f),.022f);pelo=smax(pelo,-(p.y+.052f+.3f*(p.z+.05f)),.012f);
   pelo=smax(pelo,-elip(e,{.016f,.034f,.022f}),.004f);return d;}
 static F plg(F x){x-=floorf(x);x=fabsf(x*2-1);return x*x*(3-2*x);}// pliegue
@@ -81,7 +81,7 @@ static V color(int m,V w,V n,F u){V p=G.in(w);F a=ruido(p*6.f),b=ruido(p*19.f+V{
   if(m==CAMISA)return mix(V{.42f,.47f,.52f},V{.60f,.62f,.60f},a*.6f+.4f*b)*(u>.5f?1.08f:1.f);
   if(m==PANTALON)return mix(V{.17f,.155f,.13f},V{.27f,.24f,.185f},a*.6f+.4f*b);
   if(m==ZAPATO)return u<-.045f?V{.34f,.24f,.15f}:mix(V{.13f,.065f,.04f},V{.24f,.12f,.07f},b);
-  if(m==PELO)return mix(V{.13f,.10f,.075f},V{.36f,.32f,.27f},cl(b*1.5f-.35f,0,1));
+  if(m==PELO)return mix(V{.075f,.055f,.040f},V{.25f,.205f,.155f},cl(b*1.5f-.35f,0,1));
   V c=mix(V{.56f,.335f,.225f},V{.66f,.45f,.315f},a*.5f+.5f*b);
   if(u<1.5f){V h=CAB.in(p);V q={fabsf(h.x),h.y,h.z};auto man=[&](V o,F r){return expf(-dot(q-o,q-o)/(r*r));};V ro={.60f,.215f,.145f};F k=.75f*man({0,-.026f,.106f},.017f)+.45f*man({.045f,-.025f,.066f},.024f)+.75f*man({.080f,-.004f,-.012f},.026f)+.5f*man({0,-.085f,.075f},.020f);if(h.y>-.13f)c=mix(c,ro,cl(k,0,1));
     F la=ss(.0245f,.0175f,q.x)*ss(.0105f,.006f,fabsf(h.y+.0525f))*ss(.082f,.088f,h.z);c=mix(c,{.46f,.17f,.135f},la);F oj=man({.031f,-.006f,.078f},.015f);c=mix(c,{.38f,.225f,.19f},.7f*oj);

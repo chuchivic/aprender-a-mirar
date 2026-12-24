@@ -1,6 +1,6 @@
 # ¿Dónde pongo el limón?
 
-En construcción. De momento, cinco partes: la mesa con el limón, la jarra que entra después, el marco, el vacío y los maestros.
+En construcción. De momento, seis partes: la mesa con el limón, la jarra que entra después, el marco, el vacío, los maestros y alguien en una habitación.
 
 El limón se arrastra con ratón, dedo, lápiz o flechas; rueda, da sombra y mancha de amarillo la mesa. Al tocar la pared se mueve la llama. Una frase nombra lo que cambia en el cuadro.
 
@@ -18,12 +18,15 @@ Los maestros son tres obras del Metropolitan Museum of Art, todas de dominio pú
 
 En reposo se ve solo la foto del museo, sin el borde negro. Los trozos repintados aparecen al mover la pieza, y la página lo dice.
 
-Con `#jarra`, `#marco`, `#vacio` o `#maestros` en la dirección se entra directamente en esa parte.
+En la habitación hay una persona inventada, dormida en un sillón, y un limón en el suelo. Se arrastran el sillón, el limón y la llama; la luz y las sombras se calculan en directo.
+
+Con `#jarra`, `#marco`, `#vacio`, `#maestros` o `#habitacion` en la dirección se entra directamente en esa parte.
 
 - `mesa.js`: la luz. El limón y la jarra son volúmenes que se calculan en directo; cada pincelada toma una sola luz, como en la llama de «¿De qué color es lo blanco?».
 - `juego.js`: las manos, el rodar y las frases.
 - `marco.js`: el encuadre y la pared.
 - `vacio.js`: la mesa llena, quitar y devolver.
 - `maestros.js` y `maestros/`: las tres obras y sus piezas; las prepara `taller/maestros.py`.
+- `habitacion.js` y `cuarto/`: el cuarto y la persona, pintados sin luz, y un volumen pequeño para las sombras. Los rehace `taller/figura/hazlo.sh` (necesita g++ e ImageMagick).
 - `escena/`: color, relieve y centro de cada pincelada, sin luces.
 - `taller/mesa.mjs`: el programa que pinta `escena/` con `blanco/pintura.js`. No hace falta para ver la página. `node taller/mesa.mjs alta`, `ancha`, `piel` y `jarra` (necesita ImageMagick).

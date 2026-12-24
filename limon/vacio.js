@@ -54,7 +54,7 @@ paro.addEventListener('click',()=>{const m=J.m,q=quedan(),R=m.m==='alta'?[0,.20,
   on=false;capa.hidden=true;J.toca=J.sobre=null;J.descuelga();J.cuelga(llena,'Por si acaso');J.cuelga(tuya,q?'Con esto basta':'Ya lo pintaré mañana');
   J.pared(`Nueve cosas. ${NUM[q]}. ¿Dónde se te quedan los ojos?`,[['A los maestros',()=>{sale();J.descuelga();J.maestros()}],['Seguir quitando',()=>{J.descuelga();entra('Aquí lo dejaste.');J.pide()}]])});
 new ResizeObserver(()=>{if(on&&J.m.c){C.forEach(coloca);limon.pos=[C[8].x,C[8].z];jarra.pos=[C[7].x,C[7].z];J.pide()}}).observe($('main'));
-/* para ir directo a una parte: #jarra, #marco, #vacio, #maestros */
-J.salta=()=>{const h=location.hash.slice(1);if(!['jarra','marco','vacio','maestros'].includes(h))return;setTimeout(()=>{$('#entra').click();if(h!=='jarra')setTimeout(()=>J[h](),calma?50:1500)},50)};
+/* para ir directo a una parte: #jarra, #marco, #vacio, #maestros, #habitacion */
+J.salta=()=>{const h=location.hash.slice(1);if(!['jarra','marco','vacio','maestros','habitacion'].includes(h))return;setTimeout(()=>{$('#entra').click();if(h!=='jarra')setTimeout(()=>J[h](),calma?50:1500)},50)};
 window.pruebaVacio=()=>({C:C.map(o=>({n:o.n,x:o.x,z:o.z,r:o.r[0],...en(o)})),q:quedan()});
 }

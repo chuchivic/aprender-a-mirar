@@ -33,20 +33,18 @@ static M G,CAB,MI,MD;// grupo, cabeza, manos
 #include "cuerpo.h"
 static const V CAMINO={0,0,0};
 struct Cam{V o,a,d,u;F al,as;};
-int main(int c,char**v){int W=atoi(v[1]),H=atoi(v[2]);string sal=v[3];V co={0,2.35f,4.6f},mi={.07f,.500f,.05f};F alto=.425f,yaw=-24;
-  if(c>4){co={(F)atof(v[4]),(F)atof(v[5]),(F)atof(v[6])};mi={(F)atof(v[7]),(F)atof(v[8]),(F)atof(v[9])};alto=atof(v[10]);}if(c>11)yaw=atof(v[11]);
-  G=marco({0,0,0},yaw,0,0);prepara();V a=nor(mi-co),d=nor(cross(a,{0,1,0})),u=cross(d,a);F as=(F)W/H;
-  V L={-1.02f,1.42f,1.42f};if(c>14)L={(F)atof(v[12]),(F)atof(v[13]),(F)atof(v[14])};
-  vector<float>out((size_t)W*H*11);atomic<int>fila(0);
-  auto trab=[&]{for(int j;(j=fila++)<H;)for(int i=0;i<W;i++){V r=nor(a+d*(((i+.5f)/W-.5f)*alto*as)+u*((.5f-(j+.5f)/H)*alto));F t=2.;S s{1,0,0};
-      F tp=r.z<0?(-1.05f-co.z)/r.z:1e5f,ts=r.y<0?-co.y/r.y:1e5f,tf=min(tp,ts);int m=tp<ts?PARED:SUELO;bool hit=false;
-      for(int k=0;k<220&&t<min(tf,9.f);k++){s=escena(co+r*t);if(s.m>=0&&s.d<.0006f){hit=true;break;}t+=max(s.d*.7f,.0005f);}
-      if(!hit)t=tf;V p=co+r*t,n;if(hit){m=s.m;F e=.0012f;auto f=[&](V q){return escena(q).d;};n=nor({f(p+V{e,0,0})-f(p-V{e,0,0}),f(p+V{0,e,0})-f(p-V{0,e,0}),f(p+V{0,0,e})-f(p-V{0,0,e})});}else n=m==PARED?V{0,0,1}:V{0,1,0};
-      V al=color(m,p,n,s.u);F ao=0,q=1;for(int k=1;k<=5;k++){F h=.02f*k*k*.5f+.01f;S se=escena(p+n*h);if(se.m>=0)ao+=max(h-se.d,0.f)*q;q*=.62f;}ao=cl(1-ao*4.2f,0,1);
-      V l=L-p;F D=len(l);l=l*(1/D);F so=1,tt=.02f;V o=p+n*.006f;for(int k=0;k<90&&tt<D;k++){S se=escena(o+l*tt);F h=se.d;int q2=se.m;if(q2>=0&&h<.0004f){so=0;break;}if(q2>=0)so=min(so,14*h/tt);tt+=cl(h,.006f,.2f);}so=so*so*(3-2*so);
-      float*O=&out[((size_t)j*W+i)*11];F z[11]={(F)m,al.x,al.y,al.z,n.x,n.y,n.z,p.x,p.y,p.z,ao+floorf(so*100)*2};for(int k=0;k<11;k++)O[k]=z[k];}};
+int main(int c,char**v){// figura persona W H salida  |  figura volumen salida
+  string modo=v[1];G=marco({0,0,0},-24,0,0);prepara();
+  if(modo=="volumen"){// distancia a la figura en una rejilla de 2,5 cm: la página la usa para las sombras
+    const int X=64,Y=60,Z=76,C=8;vector<unsigned char>o(X*C*Y*((Z+C-1)/C),0);
+    for(int k=0;k<Z;k++)for(int j=0;j<Y;j++)for(int i=0;i<X;i++){F d=escena({-.80f+.025f*(i+.5f),.025f*(j+.5f),-.75f+.025f*(k+.5f)}).d;o[((k/C)*Y+j)*X*C+(k%C)*X+i]=(unsigned char)(cl((d+.10f)/.45f,0,1)*255+.5f);}
+    FILE*f=fopen(v[2],"wb");fprintf(f,"P5\n%d %d\n255\n",X*C,Y*((Z+C-1)/C));fwrite(o.data(),1,o.size(),f);fclose(f);return 0;}
+  int W=atoi(v[2]),H=atoi(v[3]);V co={0,2.5f,5.8f},mi={0,.62f,-.2f};F x0=-.135f,x1=.155f,y0=-.19f,y1=.15f;if(c>8){x0=atof(v[5]);x1=atof(v[6]);y0=atof(v[7]);y1=atof(v[8]);}
+  V a=nor(mi-co),d=nor(cross(a,{0,1,0})),u=cross(d,a);vector<float>out((size_t)W*H*11);atomic<int>fila(0);
+  auto trab=[&]{for(int j;(j=fila++)<H;)for(int i=0;i<W;i++){V r=a+d*mix(x0,x1,(i+.5f)/W)+u*mix(y1,y0,(j+.5f)/H);F t=3.;S s{1,0,0};int m=PARED;
+      F tf=min(-co.y/r.y,8.f);bool hit=false;for(int k=0;k<260&&t<tf;k++){s=escena(co+r*t);if(s.m>=0&&s.d<.0006f){hit=true;break;}t+=max(s.d*.7f,.0005f);}
+      V p=co+r*t,n={0,1,0},al={0,0,0};F ao=1;if(hit){m=s.m;F e=.0012f;auto f=[&](V q){return escena(q).d;};n=nor({f(p+V{e,0,0})-f(p-V{e,0,0}),f(p+V{0,e,0})-f(p-V{0,e,0}),f(p+V{0,0,e})-f(p-V{0,0,e})});al=color(m,p,n,s.u);
+        F q=1;ao=0;for(int k=1;k<=5;k++){F h=.02f*k*k*.5f+.01f;S z=escena(p+n*h);if(z.m>=0)ao+=max(h-z.d,0.f)*q;q*=.62f;}ao=cl(1-ao*4.2f,0,1);}
+      float*O=&out[((size_t)j*W+i)*11];F z[11]={(F)m,al.x,al.y,al.z,n.x,n.y,n.z,p.x,p.y,p.z,ao};for(int k=0;k<11;k++)O[k]=z[k];}};
   vector<thread>T;for(int i=0;i<4;i++)T.emplace_back(trab);for(auto&x:T)x.join();
-  FILE*f=fopen((sal+".g").c_str(),"wb");fwrite(out.data(),4,out.size(),f);fclose(f);
-  // vista rápida
-  f=fopen((sal+".ppm").c_str(),"wb");fprintf(f,"P6\n%d %d\n255\n",W,H);for(int i=0;i<W*H;i++){float*O=&out[(size_t)i*11];F so=floorf(O[10]/2)/100,ao=O[10]-floorf(O[10]/2)*2;V n={O[4],O[5],O[6]},p={O[7],O[8],O[9]},l=L-p;F D=len(l);l=l*(1/D);F k=max(dot(n,l),0.f)*so*5.2f/(D*D);
-    V lu=V{1.25f,.95f,.62f}*k+V{.10f,.115f,.125f}*(ao*(.7f+.3f*n.y))+V{.10f,.05f,.02f}*(ao*max(-n.y*.5f+.5f,0.f));V al={O[1],O[2],O[3]};al=al*lu;F q[3]={al.x,al.y,al.z};for(F x:q){x=1-expf(-x*1.5f);fputc((int)(255*powf(cl(x,0,1),1/2.2f)),f);}}fclose(f);}
+  FILE*f=fopen(v[4],"wb");fwrite(out.data(),4,out.size(),f);fclose(f);}

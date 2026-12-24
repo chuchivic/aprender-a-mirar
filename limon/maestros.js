@@ -55,7 +55,7 @@ function cuelga(){o=O[k];p=[0,0];q=[0,0];tocado=false;volviendo=false;luego=null
   if(o.bordes){for(const[n,i,t]of[['a',0,'El lado izquierdo'],['b',1,'El lado derecho']]){const e=el[n]=mano(document.createElement('div'),i);e.className='borde';e.setAttribute('aria-label',t+' del cuadro. Muévelo con las flechas, a izquierda y derecha.');tela.append(e)}}
   else{el.hueco=caja(foto(o.hueco[0]),o.hueco);const d=el.pieza=mano(caja(document.createElement('div'),o.pieza));d.className='pieza';d.setAttribute('aria-label',o.que);el.imagen=foto(o.pieza[0]);el.imagen.style.cssText='width:100%;height:100%';d.append(el.imagen);L.append(el.hueco,d);if(o.delante)L.append(el.delante=caja(foto(o.delante[0]),o.delante))}
   pie.innerHTML=`${o.ficha}. <a href="https://www.metmuseum.org/art/collection/search/${o.id}" target="_blank" rel="noopener">Met, Nueva&nbsp;York</a>, dominio público.<span>${o.nota}</span>`;
-  sigue.textContent=O[k+1]?.n||'Volver a la mesa';J.parte('maestros',()=>tocado&&lejos()&&!volviendo?o.lee(...p):null,o.voz);reparte();pinta()}
+  sigue.textContent=O[k+1]?.n||'Una habitación';J.parte('maestros',()=>tocado&&lejos()&&!volviendo?o.lee(...p):null,o.voz);reparte();pinta()}
 /* tan grande como quepa, con su ficha y sus botones */
 function reparte(){if(!on)return;const g=parseFloat(getComputedStyle($('#obra')).paddingLeft);let ancha=sala.clientWidth>sala.clientHeight*1.3&&sala.clientHeight<=480;sala.classList.toggle('tumbada',ancha);pie.style.top=ancha?cab.offsetHeight+2+'px':'';
   if(ancha&&cab.offsetHeight+pie.offsetHeight+sigue.offsetHeight+28>sala.clientHeight){ancha=false;sala.classList.remove('tumbada')}
@@ -66,7 +66,7 @@ function reparte(){if(!on)return;const g=parseFloat(getComputedStyle($('#obra'))
 const casa=f=>{q=[0,0];volviendo=true;luego=f;J.pide()};
 vuelve.addEventListener('click',()=>casa(()=>J.di(['Ahí. Como si no hubiera pasado nada.','La montaña, en su sitio. La ola, enorme.','Otra vez los dos. Ella, en la orilla.'][k])));
 /* antes de pasar al siguiente, cada cosa vuelve a su sitio */
-sigue.addEventListener('click',()=>{const s=()=>{if(k<2){k++;cuelga();sala.scrollTop=0;(el.pieza||el.b).focus({preventScroll:true})}else{on=false;sala.hidden=true;J.vivo=false;J.mesa()}};if(lejos()){tocado=true;casa(s)}else s()});
+sigue.addEventListener('click',()=>{const s=()=>{if(k<2){k++;cuelga();sala.scrollTop=0;(el.pieza||el.b).focus({preventScroll:true})}else{on=false;sala.hidden=true;J.vivo=false;J.habitacion()}};if(lejos()){tocado=true;casa(s)}else s()});
 J.maestros=()=>{k=0;on=true;sala.hidden=false;document.body.classList.add('fijo');cuelga();el.pieza.focus({preventScroll:true})};
 new ResizeObserver(reparte).observe(sala);document.fonts?.ready.then(reparte);
 window.pruebaMaestros=()=>({k,p,E,lejos:lejos()});

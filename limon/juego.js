@@ -135,7 +135,7 @@ function avisa(){let t='';if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)en
 /* lo que usan las partes siguientes (marco.js) */
 window.Juego={antes:[],toca:null,xEn,avisar:avisa,limon,jarra,en,di,pide,calma,frases:{},vivo:false,get m(){return m},get W(){return W},get H(){return H},
   /* f: la función que nombra lo que se ve; sin ella, las cosas vuelven a moverse */
-  parte(n,f,t){etapa=n;Juego.tapada=n==='pared'||n==='maestros';lector=f||null;tocado=true;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
+  parte(n,f,t){etapa=n;Juego.tapada=n==='pared'||n==='maestros'||n==='cuarto';lector=f||null;tocado=true;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
   habla};
 /* ---- empezar ---- */
 m=new Mesa(cv,()=>{W=cv.clientWidth;H=cv.clientHeight;if(!empezado){empezado=true;limon.pos=[xEn(.70,1.35),1.35];if(calma)luz=[...quiere];setTimeout(()=>{if(!luzTocada){llamaMeta=0;pide()}},calma?0:3200);document.body.classList.add('lista');Juego.salta?.()}
