@@ -17,6 +17,8 @@ Las cuatro primeras nacieron en [Cacharros](https://github.com/chuchivic/cacharr
 
 `index.html` enseña un mismo bodegón en seis franjas: línea, tanteo, color, luz, sitio (el limón se mueve) y quietud (se aclara si no se toca nada). Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. La versión al óleo viene de «¿De qué color es lo blanco?»; las `sitio` se pintan con su programa, `blanco/taller/ventana.mjs`, cambiando la posición del limón; las otras tres se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena.
 
+Al llegar, la portada pide dibujar un limón de memoria (se puede saltar). «Quedarse» termina en `index.html#final`, donde se dibuja otro y los dos se ven juntos. `limones.js` lleva la hoja, el trazo y la memoria: los dibujos se quedan en `localStorage` (clave `mi-limon`).
+
 Las nueve mesas de `img/mesa/` son capturas de «¿Dónde pongo el limón?».
 
 La pared de «Quedarse» (`img/pared.webp` y `portada/quedarse.jpg`) se dibuja con `taller/pared.html`.

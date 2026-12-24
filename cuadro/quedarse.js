@@ -468,12 +468,14 @@ function entonces() {
 }
 
 /* El final: fuera de aquí. */
+/* La portada guarda el limón que se dibuja al llegar (../limones.js). */
+const otroLimon = () => { try { return !!JSON.parse(localStorage.getItem('mi-limon'))?.primero } catch { return false } };
 function final() {
   capa.replaceChildren(); cam = {x: .5, y: .5, z: 1}; destino = null; lienzo.classList.remove('dentro');
   pinta(); ensena(true, true); nombra(CUADRO);
   di('final', `<h2>Ahora, delante de uno de verdad.</h2>
     <p>Ve a un museo, elige un solo cuadro y quédate diez minutos. Con el móvil guardado.</p>
-    <div class="fila"><a class="boton si" href="../">Aprender a mirar</a><button class="hilo" id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
+    <div class="fila"><a class="boton si" href="../#final">${otroLimon() ? 'Dibujar otra vez un limón' : 'Antes de irte, dibuja un limón'}</a><a class="boton hilo" href="../">Aprender a mirar</a><button class="hilo" id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
     {'h-o': entrada, 'h-c': () => $('#creditos').showModal()});
 }
 
