@@ -132,7 +132,7 @@ async function despierta(si) {
 let escena = '', vacia = 0;
 function di(nombre, html, botones = {}, foco = true) {
   escena = nombre;
-  clearTimeout(vacia); document.body.classList.toggle('entrada', nombre === 'entrada');
+  clearTimeout(vacia); document.body.classList.toggle('entrada', nombre === 'entrada'); document.body.classList.toggle('final', nombre === 'final');
   voz.classList.remove('calla'); voz.inert = false;
   voz.innerHTML = html;
   for (const [id, f] of Object.entries(botones)) voz.querySelector('#' + id).onclick = f;
@@ -391,7 +391,7 @@ function dibujo() {
   hoja.hidden = false; hoja.style.opacity = 1; hoja.classList.add('abierta'); hoja.tabIndex = 0; pintaHoja();
   di('dibujo', `<h2>Ahora, de memoria.</h2><p id="t-guia"></p>
     <div class="fila"><button id="t-c">Saltar esto</button><button class="hilo" id="t-q" hidden>Quitar el último</button></div>`,
-    {'t-c': () => mio.trazos.length ? compara() : hasta(), 't-q': () => { suelta(); mio.trazos.pop(); pintaHoja(); cuentaTrazos() }});
+    {'t-c': () => mio.trazos.length ? compara() : otraVez(), 't-q': () => { suelta(); mio.trazos.pop(); pintaHoja(); cuentaTrazos() }});
   cuentaTrazos();
 }
 function cuentaTrazos() {
@@ -413,7 +413,7 @@ function compara() {
   pinta(); ensena(true, true); nombra(CUADRO + ' Encima, tus trazos.');
   di('compara', `<h2>Esto es lo que se quedó contigo.</h2>
     <div class="fila"><button class="si" id="k-s">Siguiente</button><button id="k-v">Quitar mis trazos</button></div>`,
-    {'k-s': hasta, 'k-v': e => {
+    {'k-s': otraVez, 'k-v': e => {
       const fuera = hoja.style.opacity !== '0';
       hoja.style.opacity = fuera ? 0 : 1; e.target.textContent = fuera ? 'Poner mis trazos' : 'Quitar mis trazos';
     }});
@@ -441,12 +441,39 @@ hoja.addEventListener('keydown', e => {
   mira.hidden = false; mira.style.left = punta.x * 100 + '%'; mira.style.top = punta.y * 100 + '%';
 });
 
-/* Provisional: falta volver al primer vistazo. */
-function hasta() {
-  senal = null; hoja.hidden = true; mira.hidden = true; hoja.classList.remove('abierta');
-  ve({x: .5, y: .5, z: 1}); pinta(); ensena(true); tocable(false); nombra(CUADRO);
-  di('hasta', `<h2>Hasta aquí, de momento.</h2><p>Falta volver al primer vistazo.</p>
-    <div class="fila"><button id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
+/* 7. Otra vez el vistazo, los mismos segundos, y al lado lo que se dijo entonces. */
+function otraVez() {
+  senal = viaje = null; hoja.hidden = true; mira.hidden = true; hoja.classList.remove('abierta');
+  ensena(false); tocable(false); nombra('El sitio del cuadro, vacío.');
+  di('otravez', `<h2>Otra vez cinco segundos.</h2><p>Los mismos del principio.</p>
+    <div class="fila"><button class="si" id="o-v">Ver el cuadro</button><button class="hilo" id="o-f">Ir al final</button></div>`,
+    {'o-v': () => {
+      escena = 'vistazo'; cam = {x: .5, y: .5, z: 1}; destino = null; lienzo.classList.remove('dentro');
+      calla(); sala.className = 'quieta'; nombra(CUADRO); pinta(); ensena(true);
+      cuenta(VISTAZO + .6, () => { ensena(false); cuenta(.7, entonces) });
+    }, 'o-f': final});
+}
+function entonces() {
+  sala.className = ''; elegida = null; nombra('Hueco del cuadro, con lo que señalaste al principio.');
+  di('entonces', `<h2>¿Has visto lo mismo?</h2><p id="n-g"></p><p id="notas" hidden></p>
+    <div class="fila"><button class="si" id="n-s">Siguiente</button><button id="n-v">Ver el cuadro debajo</button></div>`,
+    {'n-s': final, 'n-v': e => {
+      const si = !lienzo.classList.contains('esta');
+      ensena(si); e.target.textContent = si ? 'Quitar el cuadro' : 'Ver el cuadro debajo';
+    }});
+  cuelga();
+  $('#n-g').textContent = hay() ? 'Esto es lo que recordaste la primera vez.' : 'La primera vez no apuntaste nada.';
+  $('#n-v').hidden = !mio.marcas.length;
+  $('#notas').hidden = !mio.notas.length; $('#notas').textContent = mio.notas.join(' · ');
+}
+
+/* El final: fuera de aquí. */
+function final() {
+  capa.replaceChildren(); cam = {x: .5, y: .5, z: 1}; destino = null; lienzo.classList.remove('dentro');
+  pinta(); ensena(true, true); nombra(CUADRO);
+  di('final', `<h2>Ahora, delante de uno de verdad.</h2>
+    <p>Ve a un museo, elige un solo cuadro y quédate diez minutos. Con el móvil guardado.</p>
+    <div class="fila"><a class="boton si" href="../">Aprender a mirar</a><button class="hilo" id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
     {'h-o': entrada, 'h-c': () => $('#creditos').showModal()});
 }
 

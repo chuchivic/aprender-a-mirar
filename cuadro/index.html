@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Quedarse</title>
-<meta name="claude:search" content="Experiencia web en español para mirar despacio un solo cuadro, una mujer con una jarra junto a una ventana. El cuadro aparece cinco segundos, se señala de memoria lo que se recuerda, se mira un minuto en silencio y se contestan cinco preguntas mirando y se entra despacio hasta ver solo pintura. Al final se dibuja de memoria con cuatro trazos. Pared en penumbra y muy pocas palabras. Mirada lenta, slow looking.">
+<meta name="claude:search" content="Experiencia web en español para mirar despacio un solo cuadro, una mujer con una jarra junto a una ventana. El cuadro aparece cinco segundos, se señala de memoria lo que se recuerda, se mira un minuto en silencio y se contestan cinco preguntas mirando y se entra despacio hasta ver solo pintura. Al final se dibuja de memoria con cuatro trazos y se repite el primer vistazo. Pared en penumbra y muy pocas palabras. Mirada lenta, slow looking.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Diez minutos ante un solo cuadro. Casi no hay que hacer nada: mirar.">
 <meta property="og:title" content="Quedarse">
@@ -27,7 +27,8 @@ p{max-width:27em}
 a{color:inherit;text-underline-offset:4px}
 button,input{font:500 1.125rem/1.2 "EB Garamond",Georgia,serif;color:inherit;min-height:48px}
 button{background:none;border:1.4px solid #b9b5a4;border-radius:14px 11px 15px 10px/11px 15px 10px 14px;padding:9px 18px 11px;cursor:pointer}
-button.si{background:#ddd8c8;border-color:#ddd8c8;color:#25251d}
+a.boton{display:inline-flex;align-items:center;min-height:48px;font-weight:500;font-size:1.125rem;line-height:1.2;text-decoration:none;border:1.4px solid;border-radius:14px 11px 15px 10px/11px 15px 10px 14px;padding:9px 18px 11px}
+.si{background:#ddd8c8;border-color:#ddd8c8;color:#25251d}
 button.hilo{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}
 input{width:100%;max-width:23em;background:#29291f;border:1.4px solid #8f8c7c;border-radius:10px;padding:8px 14px;-webkit-appearance:none}
 input::placeholder{color:#b9b5a4;opacity:1}
@@ -43,6 +44,8 @@ header{flex:none;height:56px;display:flex;align-items:center;padding:0 var(--lad
 header .volver{font:500 1.0625rem/1.2 "EB Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
 .quieta header{opacity:.55}
 #sitio{flex:none;position:relative;align-self:center;width:min(100vw,56svh*.8852);aspect-ratio:3240/3660}
+@media(max-aspect-ratio:1/1){.final #sitio{width:min(100vw,40svh*.8852)}}
+a.boton.si{border-color:#ddd8c8}
 #hueco{position:absolute;inset:0;background:#f4f0e414;box-shadow:inset 0 0 0 1px #f4f0e440}
 #cuadro{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;touch-action:manipulation}
 #cuadro.esta{opacity:1}#cuadro.despacio{transition-duration:2.5s}
