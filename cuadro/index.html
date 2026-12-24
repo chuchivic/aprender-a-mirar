@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Quedarse</title>
+<meta name="claude:search" content="Experiencia web en español para mirar despacio un solo cuadro, una mujer con una jarra junto a una ventana. El cuadro aparece cinco segundos, se señala de memoria lo que se recuerda, se mira un minuto en silencio y se contestan preguntas mirando. Pared en penumbra, una luz que se mueve y muy pocas palabras. Mirada lenta, slow looking.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Diez minutos ante un solo cuadro. Casi no hay que hacer nada: mirar.">
+<meta property="og:title" content="Quedarse">
+<meta property="og:description" content="Diez minutos ante un solo cuadro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2335352b'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23d9d4c3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../volver.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
+<style>
+/* Los colores de la pared salen de la sombra bajo la ventana del cuadro. */
+:root{color-scheme:dark;--pared:#35352b;--luz:#ece7da;--marco:#45453a;--h:"IM Fell Double Pica","EB Garamond",Georgia,serif;
+  --lado:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;background:var(--pared)}
+body{margin:0;min-height:100%;background:var(--pared);color:var(--luz);font:1.1875rem/1.45 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+h1,h2,p{margin:0;text-wrap:balance}
+h1{font:400 clamp(2.6rem,6vw,4.5rem)/1 var(--h)}
+h2{font:400 clamp(1.75rem,3vw,2.6rem)/1.1 var(--h);outline:none}
+p{max-width:27em}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:500 1.125rem/1.2 "EB Garamond",Georgia,serif;color:inherit;min-height:48px}
+button{background:none;border:1.4px solid #b9b5a4;border-radius:14px 11px 15px 10px/11px 15px 10px 14px;padding:9px 18px 11px;cursor:pointer}
+button.si{background:#ddd8c8;border-color:#ddd8c8;color:#25251d}
+button.hilo{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}
+input{width:100%;max-width:23em;background:#29291f;border:1.4px solid #8f8c7c;border-radius:10px;padding:8px 14px;-webkit-appearance:none}
+input::placeholder{color:#b9b5a4;opacity:1}
+:focus-visible{outline:3px solid #ddd8c8;outline-offset:3px}
+
+/* La luz: un lienzo pequeño estirado, que pesa poco. Se atenúa cuando hay texto encima. */
+#pared{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#luz{position:absolute;left:0;top:0;width:min(62vw,560px);height:100%;opacity:.13;transition:opacity 1.2s}
+body.sola #luz{opacity:.36}
+
+#sala{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header{flex:none;height:56px;display:flex;align-items:center;padding:0 var(--lado);transition:opacity 1.5s}
+header .volver{font:500 1.0625rem/1.2 "EB Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.quieta header{opacity:.55}
+#sitio{flex:none;position:relative;align-self:center;width:min(100vw,56svh*.8852);aspect-ratio:3240/3660}
+#hueco{position:absolute;inset:0;background:var(--marco);box-shadow:inset 0 0 0 1px #5d5c4e;opacity:.55}
+#cuadro{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;touch-action:manipulation}
+#cuadro.esta{opacity:1}#cuadro.despacio{transition-duration:2.5s}
+#cuadro.dentro{touch-action:none;cursor:grab}
+#marcas{position:absolute;inset:0;pointer-events:none}
+.marca{position:absolute;width:0;height:0}
+.marca::before{content:"";position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#ddd8c8;border:2px solid #25251d}
+.marca.elegida::before{box-shadow:0 0 0 4px #ddd8c888}
+.marca span{position:absolute;bottom:13px;left:0;transform:translateX(-50%);width:max-content;max-width:9em;padding:1px 9px 3px;background:#25251d;border-radius:8px;font-size:1rem;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.marca.izq span{left:-10px;transform:none}.marca.der span{left:auto;right:-10px;transform:none}.marca.baja span{bottom:auto;top:13px}
+#mira{position:absolute;width:28px;height:28px;margin:-14px;border:2px solid #ddd8c8;border-radius:50%;pointer-events:none}
+#voz{flex:1;position:relative;padding:20px var(--lado) max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:flex-start;transition:opacity .8s}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+#voz.calla{opacity:0}
+#notas{font-style:italic;overflow-wrap:anywhere}
+
+@media(min-aspect-ratio:1/1){
+  #sala{display:grid;grid-template:56px minmax(0,1fr)/auto minmax(0,1fr);column-gap:clamp(24px,5vw,80px);padding-right:var(--lado)}
+  header{grid-column:1/-1}
+  #sitio{width:min(56vw,(100svh - 80px)*.8852);margin-left:max(var(--lado),3vw);align-self:start}
+  #voz{justify-content:center;padding:0 0 80px}
+}
+dialog{width:min(38rem,calc(100vw - 32px));max-height:86vh;overflow:auto;background:#29291f;color:var(--luz);border:1px solid #6b6a5a;border-radius:12px;padding:24px}
+dialog::backdrop{background:#15150fcc}dialog p{margin-bottom:14px;text-wrap:pretty}dialog h2{margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){*,#cuadro.despacio{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pared" aria-hidden="true"><canvas id="luz" width="120" height="225"></canvas></div>
+<main id="sala">
+  <header><a class="volver" href="../">Aprender a mirar</a></header>
+  <div id="sitio">
+    <div id="hueco"></div>
+    <canvas id="cuadro" role="img" aria-label="El sitio del cuadro, vacío."></canvas>
+    <div id="marcas"></div>
+    <div id="mira" hidden></div>
+  </div>
+  <section id="voz" aria-live="polite"></section>
+</main>
+
+<dialog id="creditos" aria-labelledby="c-t">
+  <h2 id="c-t">Créditos</h2>
+  <p><cite>Mujer joven con una jarra de agua</cite>. Johannes Vermeer, hacia 1662. Óleo sobre lienzo, 45,7 × 40,6 cm. <a href="https://www.metmuseum.org/art/collection/search/437881">The Metropolitan Museum of Art</a>, colección Marquand, donación de Henry G. Marquand, 1889.</p>
+  <p>La foto es del museo, que la ofrece en acceso abierto (CC0). Le hemos recortado los bordes gastados. Los colores son los de la foto.</p>
+  <p>Lo que señalas y escribes se queda en este aparato.</p>
+  <p>Letras: EB Garamond e IM Fell Double Pica.</p>
+  <div class="fila"><button class="si" id="c-cierra">Cerrar</button><button id="c-borra">Borrar lo mío</button></div>
+</dialog>
+
+<script src="quedarse.js"></script>
+</body>
+</html>
