@@ -74,6 +74,8 @@ a.boton.si{border-color:#ddd8c8}
 }
 dialog{width:min(38rem,calc(100vw - 32px));max-height:86vh;overflow:auto;background:#29291f;color:var(--luz);border:1px solid #6b6a5a;border-radius:12px;padding:24px}
 dialog::backdrop{background:#15150fcc}dialog p{margin-bottom:14px;text-wrap:pretty}dialog h2{margin-bottom:14px}
+/* tablet de pie: el cuadro crece */
+@media(pointer:coarse) and (min-width:700px) and (max-aspect-ratio:1/1){#sitio{width:min(100vw - 2*var(--lado),71svh*.8852)}.final #sitio{width:min(100vw - 2*var(--lado),55svh*.8852)}}
 /* en móvil, los botones de los créditos no se quedan a medias */
 dialog .fila{position:sticky;bottom:-24px;margin:0 -24px -24px;padding:12px 24px 20px;background:#29291f}
 @media(max-height:480px){dialog{max-height:94vh;font-size:1.0625rem;line-height:1.35}dialog p{margin-bottom:9px}}

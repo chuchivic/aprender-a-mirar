@@ -121,7 +121,11 @@ nav{display:none}
 .inv .obra{order:0}.ben:nth-of-type(odd){margin-left:0}.ben{gap:22px}.ben>img{max-width:320px}
 .manos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 18px;scroll-padding-left:var(--g)}.manos figure{flex:0 0 66vw;max-width:270px;scroll-snap-align:start}
 #hojaL{max-height:none}#hojaM{aspect-ratio:1/1}.r{min-height:215px}#aviso{min-height:0}}
-@media(max-width:800px),(max-height:480px){.prueba{height:220px}.volver{padding:9px 0}}
+/* tablet de pie: hojas y tiras a lo ancho */
+@media (pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1){nav:not(.anos){display:none}.era .caja,.era.ancha .caja,.era.ancha.inv .caja{grid-template-columns:minmax(0,1fr)}.inv .obra{order:0}.obra{max-width:calc(58svh*(var(--r)))}.prueba{height:240px}
+.dos,#mancha .dos{grid-template-columns:minmax(0,1fr)}#hojaL,#hojaM{width:100%;max-width:60svh;margin-inline:auto}}
+@media(max-width:800px),(max-height:480px){.prueba{height:220px}}
+@media(max-width:800px),(max-height:480px),(pointer:coarse){.volver{padding:9px 0}}
 @media(max-height:480px) and (max-width:740px){.lema p{max-width:9.5em}}
 @media(max-height:480px){nav:not(.anos){display:none}#inicio{min-height:340px}#sarto{width:min(56vw,96svh);top:8px;right:calc(3vw + 112px)}.lema{top:clamp(56px,17svh,76px)}h1{font-size:84px}.lema p{margin-top:14px;font-size:20px}header{padding-block:6px}#baja{height:44px}
 #hojaL,#hojaM{max-height:86svh}}
