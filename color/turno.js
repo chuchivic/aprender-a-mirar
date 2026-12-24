@@ -21,7 +21,7 @@ function dos(id,{parches,inicio,voz,fin}){const s=$('#'+id);alVer(s,()=>{const c
     parches[k].forEach((q,i)=>{c.fillStyle=lch(...q);c.fillRect(Math.round(mez(M*(i+.5)-l/2,M+(i-1)*l,u)),Math.round(y),Math.round(l),Math.round(l))});
     if(e>0&&e<1)hebra(c,[[-20,Y],[w+20,Y]],th,t*300)};
   const va=a=>{para();para=anima(t,a,2100,x=>{t=x;pinta()},()=>{b.textContent=a?'Devolver los fondos':'Tirar de la hebra';if(a)escribe(v,fin(F))})};
-  const elige=i=>{lado=i;marca(lad,lad.children[i]);[...g.children].forEach((x,n)=>x.setAttribute('aria-pressed',PAP[n]===F[lado]))};
+  const elige=i=>{lado=i;marca(lad,lad.children[i]);[...g.children].forEach((x,n)=>x.setAttribute('aria-pressed',PAP[n]===F[lado]));[...lad.children].forEach((x,n)=>{x.textContent=`Fondo ${n?'derecho':'izquierdo'}: ${F[n].n}`})};
   const abre=()=>{if(t){para();t=0;b.textContent='Tirar de la hebra'}};
   g.innerHTML=PAP.map((p,i)=>`<button data-n="${i}" aria-label="${p.n}" title="${p.n}" style="background:${p.css}"></button>`).join('');
   g.onclick=e=>{const x=e.target.closest('button');if(!x)return;abre();F[lado]=PAP[+x.dataset.n];elige(lado);pinta();escribe(v,voz(F));teje(id,[F[0].css,lch(...parches[k][0]),F[1].css])};
@@ -95,9 +95,9 @@ alVer($('#salvar'),()=>{const[o,h]=document.querySelectorAll('#salvar canvas'),v
   const juzga=()=>{const w=lab(VEN),M=[0,1,2,3,4].map(media),P=[1,.7,2.4,.8,.7],T=P.reduce((x,y)=>x+y),L=M.reduce((x,m,i)=>x+m.L*P[i],0)/T,b=M.reduce((x,m,i)=>x+m.b*P[i],0)/T,d=w.L-L;
     escribe(v,!obra.tocada?'Es de noche y esa ventana está encendida, pero nadie lo diría. Su color no se puede tocar. Lo demás, sí.':M[2].b>45?'La casa es más amarilla que la ventana y se la come. Busca su contrario.':d>24&&b<2?'La ventana se ha encendido, y no la has tocado.':d>24?'Ya hay noche. Ahora prueba con azules o violetas: son el contrario de esa luz.':d>10?'Empieza a despertar. Oscurece un poco más lo que la rodea, sobre todo la casa.':'Sigue apagada: lo que la rodea es casi tan claro como ella.')};
   const guardaObra=()=>{obra.ahora=foto(S);teje('salvar',[0,2,4].map(n=>{const m=media(n);return rgbLin(Taller.crudo(m.L,m.a,m.b))}).concat(css(VEN)))};
-  const tapa=()=>{const[c,w,al]=ajusta(h),e=w/W,th=lim(w*.028,14,28),y=mez(-th,al+th,t);if(antes&&obra.antes){c.drawImage(obra.antes,0,0,w,al);return}if(t<=0)return;c.fillStyle=NEUTROCSS;c.beginPath();c.rect(0,0,w,Math.max(0,y));c.rect(389*e,249*e,82*e,86*e);c.fill('evenodd');if(t<1)hebra(c,[[-20,y],[w+20,y]],th,t*300)};
+  const tapa=()=>{const[c,w,al]=ajusta(h),e=w/W,th=lim(w*.028,14,28),y=mez(-th,al+th,t);if(antes&&obra.antes){c.drawImage(obra.antes,0,0,w,al);return}if(t<=0)return;c.save();c.beginPath();c.rect(0,0,w,al);c.rect(389*e,249*e,82*e,86*e);c.clip('evenodd');c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,Math.max(0,y));c.restore();if(t<1)hebra(c,[[-20,y],[w+20,y]],th,t*300)};
   const abre=()=>{antes=false;$('#sv-antes').setAttribute('aria-pressed',false);para();t=0;b.textContent='Tirar de la hebra';tapa()};
-  $('#sv-tubos').innerHTML=TU.map(([n,q],i)=>`<button data-n="${i}" aria-pressed="${!i}"><i style="background:${css(q)}"></i>${n}</button>`).join('');$('#sv-tubos').onclick=e=>{const x=e.target.closest('button');if(x){tubo=+x.dataset.n;marca($('#sv-tubos'),x)}};
+  const pg=Estudio.pegotes(TU.map(x=>x[1]));$('#sv-tubos').innerHTML=TU.map(([n],i)=>Taller.conMuestra(i,pg[i],n,!i)).join('');$('#sv-tubos').onclick=e=>{const x=e.target.closest('button');if(x){tubo=+x.dataset.n;marca($('#sv-tubos'),x)}};
   $('#sv-zonas').innerHTML=NZ.map((n,i)=>`<button data-n="${i}">${n}</button>`).join('');$('#sv-zonas').onclick=e=>{const x=e.target.closest('button');if(!x)return;abre();const q=TU[tubo][1];llena(+x.dataset.n,()=>q);S.sucio(0,0,W,H);obra.tocada=true;juzga();guardaObra()};
   $('#sv-antes').onclick=e=>{const a=!antes;abre();antes=a;e.currentTarget.setAttribute('aria-pressed',a);tapa()};
   $('#sv-otra').onclick=()=>{abre();inicio();obra.tocada=false;obra.ahora=null;juzga();alTejer.forEach(f=>f())};
@@ -110,13 +110,13 @@ const c=n=>css(PIG[n]),COL={caso:['#1c1c22','#2b3a6b'],encajes:['#5b2140','#e9e4
 const IDS=[...Object.keys(COL),'mentir','igualar','transparencia','frontera','escalera','salvar'];
 for(const id of Object.keys(COL)){const s=document.getElementById(id),f=()=>{if(!hilos[id])teje(id)};s.addEventListener('click',e=>{if(e.target.closest('button,canvas,input,textarea'))f()});s.addEventListener('input',f)}
 alVer($('#tapiz'),()=>{const cv=$('#tz-tela'),q=$('#tz-obra'),v=$('#tapiz .voz'),b=$('#tapiz .tirar');let t=0,para=()=>{},tela=null,sucia=true;
-  const urde=(w,h)=>{const d=Math.min(devicePixelRatio||1,2),k=document.createElement('canvas');k.width=w*d;k.height=h*d;const x=k.getContext('2d'),R=azar(12),n=IDS.length,p=Math.max(5,w/90),f=Math.max(3.4,h/n/4),filas=Math.ceil(h/f);x.scale(d,d);x.fillStyle='#c4c3bf';x.fillRect(0,0,w,h);
+  const urde=(w,h)=>{const d=Math.min(devicePixelRatio||1,2),k=document.createElement('canvas');k.width=w*d;k.height=h*d;const x=k.getContext('2d'),R=azar(12),n=IDS.length,p=lim(w/90,5,9),f=Math.max(3,h/n/6),filas=Math.ceil(h/f);x.scale(d,d);x.fillStyle='#c4c3bf';x.fillRect(0,0,w,h);
     for(let i=0;i<w/p;i++){x.fillStyle='#a9a7a1';x.fillRect(i*p+p*.3,0,p*.34,h);x.fillStyle='#ffffff40';x.fillRect(i*p+p*.34,0,p*.1,h)}
     for(let j=0;j<filas;j++){const u=j/filas*n,i=Math.min(n-1,u|0),g=hilos[IDS[i]];if(!g)continue;const cs=Array.isArray(g)?g:COL[IDS[i]],m=(u-i)*cs.length;
       for(let e=-1;e<w/p;e++){if((e+j)&1)continue;const a=Math.min(cs.length-1,Math.max(0,Math.floor(m+(R()-.5)*.5)));x.fillStyle=cs[a];x.beginPath();x.roundRect(e*p+.2,j*f,p*2-.4,f*1.12,f*.5);x.fill();x.fillStyle=`rgba(0,0,0,${.05+R()*.16})`;x.fillRect(e*p+.4,j*f+f*.72,p*2-.8,f*.38);x.fillStyle='rgba(255,255,255,.13)';x.fillRect(e*p+p*.4,j*f+f*.16,p*1.1,f*.2)}}
     return k};
   const pinta=()=>{const[x,w,h]=ajusta(cv);if(!w)return;if(sucia||!tela||tela.w!==w){tela={w,k:urde(w,h)};sucia=false}
-    x.globalAlpha=1-lim(t*1.6-.2,0,1);x.drawImage(tela.k,0,0,w,h);x.globalAlpha=1;const A=w*.36*(1-t),g=lim(w*.045,13,24),P=[[w/2,-20]];for(let i=0;i<=160;i++)P.push([w/2+A*Math.sin(i/160*Math.PI*7),i/160*h]);P.push([w/2,h+20]);hebra(x,P,g,t*260)};
+    x.globalAlpha=1-lim(t*1.6-.2,0,1);x.drawImage(tela.k,0,0,w,h);x.globalAlpha=1;const xs=Taller.ENTRA.tapiz(w),A=(xs-w/2)*(1-t),g=Taller.ENTRA.grosorTapiz(w),P=[[xs,-20]];for(let i=0;i<=200;i++)P.push([xs-A*(1-Math.cos(i/200*Math.PI*(w>h?6:8))),i/200*h]);P.push([xs,h+20]);hebra(x,P,g,t*260)};
   const cuadro=()=>{const[x,w,h]=ajusta(q),f=obra.ahora||obra.antes;if(f)x.drawImage(f,0,0,w,h);else{x.fillStyle='#bdbdbb';x.fillRect(0,0,w,h)}$('#tz-pie').textContent=obra.ahora?'Tu cuadro. La ventana sigue siendo la del principio.':'El cuadro sigue apagado. Puedes volver a salvarlo.'};
   const habla=()=>{const n=IDS.filter(i=>hilos[i]).length;escribe(v,n===IDS.length?'Está entero. Has pasado la hebra por todas las paradas.':n?`Has tejido ${n} de ${IDS.length} bandas. Donde se ve la urdimbre, aún no has tocado nada.`:'El telar está vacío. Vuelve arriba y toca algo: aparecerá aquí.')};
   const todo=()=>{sucia=true;pinta();cuadro();if(t<.5)habla()};let pen=0;alTejer.push(()=>{clearTimeout(pen);pen=setTimeout(todo,120)});

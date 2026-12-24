@@ -1,13 +1,13 @@
 /* El caso: la queja de los negros y las pruebas que llevan a la ley del contraste. */
 {
-const{GRISCSS,NEUTROCSS,hebra,ajusta,anima,tejido,alVer,$}=Taller,{mezcla,css,azar,lim,mez}=Pintura;
+const{GRISCSS,NEUTROCSS,hebra,ajusta,anima,tejido,alVer,muestra,conMuestra,$}=Taller,{mezcla,css,azar,lim,mez}=Pintura;
 const T={ // telas y lanas, de los mismos pigmentos que el óleo
   azul:mezcla({ultramar:3,blanco:.5}),violeta:mezcla({ultramar:1,laca:1.3,blanco:.45}),amarillo:mezcla({amarillo:1,blanco:.5}),naranja:mezcla({naranja:1,amarillo:.5}),
   rojo:mezcla({bermellon:1,laca:.4}),verde:mezcla({viridiana:1,amarillo:.25,blanco:.3})};
 const NOM={azul:'Azul',violeta:'Violeta',amarillo:'Amarillo',naranja:'Naranja',rojo:'Rojo',verde:'Verde'};
 const TELA=Object.fromEntries(Object.entries(T).map(([n,q],i)=>[n,tejido(q,i+20)]));
 const NEGRO='#2b2b2b',BLANCO='#f4f4f1';
-const boton=(n,p)=>`<button data-n="${n}"${p==null?'':` aria-pressed="${p}"`}><i style="background:${css(T[n])}"></i>${NOM[n]}</button>`;
+const boton=(n,p,tipo='tela')=>conMuestra(n,muestra(tipo,T[n],Object.keys(T).indexOf(n)+20),NOM[n],p);
 const marca=(g,b)=>{for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)};
 const llena=(c,n,x,y,w,h)=>{c.fillStyle=c.createPattern(TELA[n],'repeat');c.fillRect(x,y,w,h)};
 /* tirar: una hebra baja y deja a su paso un papel que tapa los colores */
@@ -30,7 +30,7 @@ alVer($('#caso'),()=>{const cv=$('#caso canvas'),g=$('#c-vecino');let vecino='az
     /* canutillo del tapiz, igual en todo */
     c.fillStyle='rgba(0,0,0,.10)';for(let q=0;q<h;q+=6)c.fillRect(0,q,w,1.5);tira.cinta(c,w,h)};
   const voz=t=>{$('#c-voz').textContent=t};
-  g.innerHTML=['azul','amarillo','naranja','verde'].map((n,i)=>boton(n,!i)).join('');g.firstChild.lastChild.textContent='Azul y violeta';
+  g.innerHTML=['azul','amarillo','naranja','verde'].map((n,i)=>boton(n,!i,'lana')).join('');g.firstChild.lastChild.textContent='Azul y violeta';
   const tira=tirador($('#c-tira'),cv,pinta,{fin:()=>voz('Los seis negros son el mismo. La lana nunca tuvo la culpa.')});
   $('#c-lana').onclick=e=>{const b=e.target.closest('button');if(!b)return;lana=+b.dataset.n;vistas.add(lana);marca($('#c-lana'),b);if(tira.t)tira.va(0);pinta();voz(lana?'Lana nueva, y el negro sigue igual. Chevreul también hizo traer lanas de otros talleres: no eran mejores.':'La lana de siempre. ¿Has probado a cambiar los vecinos?')};
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;vecino=b.dataset.n;vec.add(vecino);marca(g,b);if(tira.t)tira.va(0);pinta();voz(vecino==='azul'?'Otra vez la queja: los dos paños son iguales.':'Compara los negros de los dos paños. Solo han cambiado los vecinos.')};pinta()});
@@ -89,7 +89,7 @@ alVer($('#fantasma'),()=>{const cv=$('#fantasma canvas'),P={rojo:['un azul verdo
     setTimeout(()=>{if(yo!==id)return;const s=P[papel];voz(bajo==='gris'?`¿Ha aparecido un círculo de otro color? Suele verse ${s[0]}. No está en la pantalla: lo pone tu ojo.`:`¿Ha cambiado el amarillo en el centro? Suele verse ${s[1]}: el fantasma se suma a lo que hay debajo.`);$('#f-sala').hidden=false},6000)}
   va.onclick=()=>{if(fase!=='quieto'){para();voz('Son veinte segundos.');return}const yo=++id;fase='mira';t0=null;sale=0;va.textContent='Parar';voz('Mira el punto. No muevas los ojos.');cv.scrollIntoView({block:'center'});
     requestAnimationFrame(function p(n){if(yo!==id)return;t0??=n;t=lim((n-t0)/DURA,0,1);pinta();t<1?requestAnimationFrame(p):tira()})};
-  const g=$('#f-papel');g.innerHTML=['rojo','verde','azul','amarillo'].map((n,i)=>boton(n,!i)).join('');
+  const g=$('#f-papel');g.innerHTML=['rojo','verde','azul','amarillo'].map((n,i)=>boton(n,!i,'papel')).join('');
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;papel=b.dataset.n;marca(g,b);para();voz('Son veinte segundos.')};
   $('#f-bajo').onclick=e=>{const b=e.target.closest('button');if(!b)return;bajo=b.dataset.n;marca($('#f-bajo'),b);para();voz(bajo==='gris'?'Son veinte segundos.':'Ahora el fantasma caerá sobre una tela amarilla.')};
   new ResizeObserver(pinta).observe(cv)});

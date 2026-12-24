@@ -25,7 +25,7 @@ for(const id in O){const s=document.getElementById(id),o=O[id];alVer(s,async()=>
     const u=Q.value/100,u2=Q2?Q2.value/100:0;
     if(u){A??=sin(im,W,H,o.quita);c.globalAlpha=u;dib(A);c.globalAlpha=1}if(u2){if(u){AB??=sin(A,W,H,o.quita2);B??=sin(im,W,H,o.quita2);c.globalAlpha=u2;if(u>.99)dib(AB);else{dib(B);c.globalAlpha=u2*u;dib(AB)}}else{B??=sin(im,W,H,o.quita2);c.globalAlpha=u2;dib(B)}c.globalAlpha=1}
     if(Z&&Z.value>2)return;const x=punto[0]*w,y=punto[1]*h,r=Math.max(9,R*w);
-    if(t>0){const g=lim(w*.028,14,28),yy=mez(-g,h+g,t);c.fillStyle=NEUTROCSS;c.beginPath();c.rect(0,0,w,Math.max(0,yy));c.moveTo(x+r,y);c.arc(x,y,r,0,Math.PI*2,true);c.fill('evenodd');if(t<1)hebra(c,[[-20,yy],[w+20,yy]],g,t*300)}
+    if(t>0){const g=lim(w*.028,14,28),yy=mez(-g,h+g,t);c.save();c.beginPath();c.rect(0,0,w,h);c.moveTo(x+r,y);c.arc(x,y,r,0,Math.PI*2,true);c.clip('evenodd');c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,Math.max(0,yy));c.restore();if(t<1)hebra(c,[[-20,yy],[w+20,yy]],g,t*300)}
     if(t<1){c.lineWidth=4;c.strokeStyle='#fff';c.beginPath();c.arc(x,y,r+2,0,7);c.stroke();c.lineWidth=1.5;c.strokeStyle='#1d1d1c';c.stroke()}};
   const lee=()=>{const a=media(...punto,0,R*W),v=media(...punto,R*W*1.6,R*W*5),na=matiz(labDe(a)),nv=matiz(labDe(v));mu[0].style.background=rgbLin(a);mu[1].style.background=rgbLin(v);voz.textContent=`Este punto, solo, es ${na}. De media, lo que lo rodea es ${nv}.`};
   const va=a=>{para();para=anima(t,a,1300,v=>{t=v;pinta()},()=>{bt.textContent=a?'Devolver el cuadro':'Tirar de la hebra'})};

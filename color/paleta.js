@@ -14,7 +14,7 @@ alVer($('#paleta'),()=>{const g=$('#y-carta'),v=$('#y-voz');let m=2,K,gris=false
   const nueva=()=>{K=carta(m);hechas.clear();cargada=null;gris=false;$('#y-gris').setAttribute('aria-pressed',false);
     g.innerHTML=T.map(t=>`<span class="cab" style="background:${css(t[1])}"></span>`).join('')+Array.from({length:F},(_,i)=>T.map((_,j)=>`<button data-k="${j}-${i}"></button>`).join('')).join('');ve()};
   const coge=k=>{cargada=k;hechas.add(k);const[j,i]=k.split('-').map(Number);ve();const l=lab(K[j][i]);v.textContent=`${que(j,i)}${i?`, y blanco (paso ${i+1})`:''}: ${nombre(l)}, tono ${medio(aTono(l.L))}. El pincel está cargado.`};
-  $('#y-manda').innerHTML=T.map((t,i)=>`<button data-n="${i}" aria-pressed="${i===m}"><i style="background:${css(t[1])}"></i>${t[0]}</button>`).join('');
+  const pg=Estudio.pegotes(T.map(t=>t[1]));$('#y-manda').innerHTML=T.map((t,i)=>Taller.conMuestra(i,pg[i],t[0],i===m)).join('');
   $('#y-manda').onclick=e=>{const b=e.target.closest('button');if(!b)return;m=+b.dataset.n;for(const x of $('#y-manda').children)x.setAttribute('aria-pressed',x===b);nueva();v.textContent=`Ahora manda el ${T[m][0].toLowerCase()}. Toca casillas o llena la carta.`};
   g.onclick=e=>{const b=e.target.closest('button');if(b)coge(b.dataset.k)};
   $('#y-todo').onclick=()=>{T.forEach((_,j)=>{for(let i=0;i<F;i++)hechas.add(j+'-'+i)});ve();v.textContent='Fíjate en la última fila: casi blanca, y al mismo tono en todas las columnas.'};

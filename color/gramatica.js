@@ -1,6 +1,6 @@
 /* La gramática, en el orden de Emilio Sala: tono, color, sumas, modalidad y armonía. */
 {
-const{NEUTROCSS,hebra,ajusta,anima,tejido,alVer,$}=Taller,{PIG,mezcla,css,lab,azar,lim,mez}=Pintura;
+const{NEUTROCSS,hebra,ajusta,anima,tejido,alVer,muestra,conMuestra,$}=Taller,{PIG,mezcla,css,lab,azar,lim,mez}=Pintura;
 const marca=(g,b)=>{for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)};
 const escribe=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 const mando=(s,f)=>{const e=$(s);let q=false;e.addEventListener('input',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;f()})}});return e};
@@ -25,7 +25,7 @@ alVer($('#tono'),()=>{const cv=$('#tono canvas'),L=[['amarillo','Cadmio claro','
     c.fillStyle=lch(l.L,l.C*(1-gris),l.h);c.fillRect(0,h*.36,w,h*.28);
     const x=(v-.5)*p;c.strokeStyle='#1d1d1c';c.lineWidth=5;c.strokeRect(x-p/2+3,h*.06,p-6,h*.8);c.strokeStyle='#fff';c.lineWidth=2;c.strokeRect(x-p/2+3,h*.06,p-6,h*.8)};
   const quita=a=>{if(a===gris)return;para();para=anima(gris,a,700,v=>{gris=v;pinta()},()=>{b.textContent=a?'Devolver el color':'Quitar el color'})};
-  const g=$('#t-lana');g.innerHTML=L.map(([k,t],i)=>`<button data-n="${i}" aria-pressed="${i===1}"><i style="background:${css(PIG[k])}"></i>${t}</button>`).join('');
+  const g=$('#t-lana');g.innerHTML=L.map(([k,t],i)=>conMuestra(i,muestra('lana',PIG[k],i+2),t,i===1)).join('');
   g.onclick=e=>{const x=e.target.closest('button');if(!x)return;n=+x.dataset.n;marca(g,x);gris=0;para();b.textContent='Quitar el color';pinta();escribe($('#t-voz'),'¿Dónde pesa lo mismo que el gris?')};
   cv.onclick=e=>{r.value=Math.floor(e.offsetX/cv.clientWidth*10)+1;sale(r,medio(+r.value));quita(0);pinta()};
   b.onclick=()=>{if(gris>.5){quita(0);return}const t=aTono(q().L),d=r.value-t,[,nom,s]=L[n];quita(1);
@@ -93,7 +93,7 @@ alVer($('#tabla'),()=>{const cv=$('#tabla canvas'),hx=r=>{const q=Array.from(r,R
     for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const x=(j+1)*p,y=(i+1)*p,m=M[i+'-'+j];if(ve(i,j)){const ap=solo&&m.q.C>=13;c.globalAlpha=ap?.1:1;c.fillStyle=m.c;c.fillRect(x+g,y+g,p-2*g,p-2*g);c.globalAlpha=1}else{c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=1;c.strokeRect(x+g,y+g,p-2*g,p-2*g)}
       if(sel===i+'-'+j){c.strokeStyle='#1d1d1c';c.lineWidth=4;c.strokeRect(x+g,y+g,p-2*g,p-2*g);c.strokeStyle='#fff';c.lineWidth=1.5;c.strokeRect(x+g,y+g,p-2*g,p-2*g)}}};
   const di=(i,j)=>{sel=i+'-'+j;const q=M[sel].q,s=(T[i][2]+T[j][2])/2;escribe($('#n-voz'),`${T[i][0]} con ${T[j][0].toLowerCase()}: ${nombre(q)}, tono ${medio(aTono(q.L))}. La regla de Sala, el punto medio de sus dos tonos, da ${medio(s)}.`)};
-  const g=$('#n-tubos');g.innerHTML=T.map((t,i)=>`<button data-n="${i}" aria-pressed="false"><i style="background:${css(t[1])}"></i>${t[0]}</button>`).join('');
+  const g=$('#n-tubos');const pg=Estudio.pegotes(T.map(t=>t[1]));g.innerHTML=T.map((t,i)=>conMuestra(i,pg[i],t[0],false)).join('');
   const boton=()=>{for(const b of g.children)b.setAttribute('aria-pressed',on.has(+b.dataset.n));$('#n-todo').textContent=on.size===9?'Vaciar la tabla':'Llenar la tabla'};
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.n;if(on.has(i))on.delete(i);else{const o=[...on].at(-1);on.add(i);if(o!=null)di(Math.min(i,o),Math.max(i,o));else escribe($('#n-voz'),'Una banda sola no se mezcla. Tiende otra.')}boton();pinta()};
   cv.onclick=e=>{const p=cv.clientWidth/10,j=Math.floor(e.offsetX/p)-1,i=Math.floor(e.offsetY/p)-1;if(i>=0&&j>i&&j<9){sueltas.add(i+'-'+j);di(i,j);pinta()}else if(i<0&&j>=0)g.children[j].click()};
