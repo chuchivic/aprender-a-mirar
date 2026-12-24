@@ -25,7 +25,7 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
 button{font:500 18px/1.2 "EB Garamond",Georgia,serif;color:inherit;background:none;border:1.4px solid currentColor;border-radius:14px 11px 15px 10px/11px 15px 10px 14px;min-height:46px;padding:9px 19px 11px;cursor:pointer}
-button:hover{background:#fff4}
+button:hover{background:#fff4}button:disabled{visibility:hidden}
 button[aria-pressed=true],button.lleno{background:var(--tinta);border-color:var(--tinta);color:#f7ead2}
 [hidden]{display:none!important}
 section,#inicio{background:var(--p) url(img/papel.jpg);background-blend-mode:multiply;position:relative}
@@ -47,6 +47,8 @@ nav{display:flex;gap:26px}nav a{text-decoration:none;padding:11px 0}nav a:hover{
 .lema{position:absolute;z-index:3;left:var(--g);top:clamp(150px,27vh,260px);pointer-events:none;user-select:none;-webkit-user-select:none}
 h1{font-size:clamp(92px,13.5vw,200px);line-height:.8;letter-spacing:-.035em;margin-left:-.03em}
 .lema p{margin-top:clamp(22px,4vh,38px);font-size:clamp(21px,1.9vw,27px);line-height:1.32;max-width:13.5em}
+#baja{display:none;position:absolute;z-index:4;left:0;right:0;bottom:0;height:56px;align-items:center;justify-content:center;font:26px/1 system-ui,sans-serif;text-decoration:none;color:var(--gris)}
+@media(pointer:coarse){#baja{display:flex}}
 #cred{position:absolute;z-index:3;right:var(--g);bottom:14px;font-size:16px;color:var(--gris);max-width:none}
 
 /* maestros */
@@ -119,6 +121,9 @@ nav{display:none}
 .inv .obra{order:0}.ben:nth-of-type(odd){margin-left:0}.ben{gap:22px}.ben>img{max-width:320px}
 .manos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 18px;scroll-padding-left:var(--g)}.manos figure{flex:0 0 66vw;max-width:270px;scroll-snap-align:start}
 #hojaL{max-height:none}#hojaM{aspect-ratio:1/1}.r{min-height:215px}#aviso{min-height:0}}
+@media(max-width:800px),(max-height:480px){.prueba{height:220px}.volver{padding:9px 0}}
+@media(max-height:480px){nav:not(.anos){display:none}#inicio{min-height:340px}#sarto{width:min(56vw,96svh);top:8px;right:calc(3vw + 112px)}.lema{top:clamp(56px,17svh,76px)}h1{font-size:84px}.lema p{margin-top:14px;font-size:20px}header{padding-block:6px}#baja{height:44px}
+#hojaL,#hojaM{max-height:86svh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="../volver.css">
@@ -133,6 +138,7 @@ nav{display:none}
   <div class="lema"><h1>Trazo</h1><p>Esta mano la dibujó Andrea del Sarto en 1510. La línea sigue. Continúala tú.</p></div>
   <canvas id="lienzo" tabindex="0" role="img" aria-label="Hoja para dibujar con sanguina. Con el teclado: flechas para trazar, espacio para levantar o apoyar."></canvas>
   <canvas id="eco" aria-hidden="true"></canvas>
+  <a id="baja" href="#maestros" aria-label="Bajar a los maestros">↓</a>
 </div>
 
 <section id="maestros"><div class="caja">
@@ -144,66 +150,66 @@ nav{display:none}
 <section class="era" id="plata" style="--p:#dab9a7"><div class="caja">
 <figure class="obra" style="--r:1329/1500"><div class="lam"><img src="img/lippi.webp" width="1329" height="1500" loading="lazy" alt="Joven de pie y joven sentado leyendo. Filippino Lippi, hacia 1482. Punta de metal y toques de blanco sobre papel preparado en rosa."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/339343"><cite>Joven de pie y joven sentado leyendo</cite></a>. Filippino Lippi, hacia 1482. Punta de metal y toques de blanco sobre papel preparado en rosa.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Hacia 1482</p><h3>Punta de plata</h3><p>Un alambre de plata sobre un papel cubierto con polvo de hueso, cola y pigmento. La punta va dejando un hilo de metal que se oscurece con los años.</p><p>No engorda por mucho que aprietes y no se borra. Obliga a mirar mucho y a tocar poco. Las luces llegan al final, con blanco.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Punta de plata. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button data-u="plata" aria-pressed="true">Punta de plata</button><button data-u="gouache" aria-pressed="false">Blanco</button><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button data-u="plata" aria-pressed="true">Punta de plata</button><button data-u="gouache" aria-pressed="false">Blanco</button><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 <section class="era inv" id="pluma" style="--p:#d8c3ac"><div class="caja">
 <figure class="obra" style="--r:1255/1500"><div class="lam"><img src="img/natividad.webp" width="1255" height="1500" loading="lazy" alt="Bocetos de la Virgen adorando al Niño. Leonardo da Vinci, 1480-1485. Pluma y tinta parda sobre papel preparado en rosa."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/337494"><cite>Bocetos de la Virgen adorando al Niño</cite></a>. Leonardo da Vinci, 1480-1485. Pluma y tinta parda sobre papel preparado en rosa.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Hacia 1485</p><h3>Pluma y tinta</h3><p>Una pluma de ave y tinta hecha con agallas de roble. Rápida, sucia, viva.</p><p>Leonardo la usa para pensar: arrodilla a la misma Virgen una y otra vez hasta encontrar el gesto. El dibujo deja de ser un paso previo y se convierte en la manera de tener ideas.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Pluma y tinta. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" hidden>Otro papel</button></div><figure class="otra"><a href="https://www.metmuseum.org/art/collection/search/459214"><img src="img/durero.webp" width="802" height="1100" loading="lazy" alt="En 1493, al otro lado de los Alpes, Alberto Durero prueba la misma pluma con lo que tiene a mano: su cara, sus dedos y la almohada."></a><figcaption>En 1493, al otro lado de los Alpes, Alberto Durero prueba la misma pluma con lo que tiene a mano: su cara, sus dedos y la almohada.</figcaption></figure></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" disabled>Otro papel</button></div><figure class="otra"><a href="https://www.metmuseum.org/art/collection/search/459214"><img src="img/durero.webp" width="802" height="1100" loading="lazy" alt="En 1493, al otro lado de los Alpes, Alberto Durero prueba la misma pluma con lo que tiene a mano: su cara, sus dedos y la almohada."></a><figcaption>En 1493, al otro lado de los Alpes, Alberto Durero prueba la misma pluma con lo que tiene a mano: su cara, sus dedos y la almohada.</figcaption></figure></div></div></section>
 <section class="era" id="sanguina" style="--p:#dcbd92"><div class="caja">
 <figure class="obra" style="--r:1241/1700"><div class="lam"><img src="img/sibila.webp" width="1241" height="1700" loading="lazy" alt="Estudios para la Sibila libia. Miguel Ángel, hacia 1510-1511. Sanguina."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/337497"><cite>Estudios para la Sibila libia</cite></a>. Miguel Ángel, hacia 1510-1511. Sanguina.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">1510</p><h3>Sanguina</h3><p>Una piedra de tierra roja, afilada. Trae ya el color de la piel, sin pintar nada.</p><p>Miguel Ángel prepara así una figura del techo de la Capilla Sixtina. Mira cómo repite aparte la cara, la mano y el dedo gordo del pie hasta que le salen.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Sanguina. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" hidden>Otro papel</button></div><figure class="otra"><a href="https://www.metmuseum.org/art/collection/search/340577"><img src="img/rafael.webp" width="786" height="1100" loading="lazy" alt="Rafael, hacia 1506-1507, la lleva con más suavidad. Busca una Virgen para un amigo y deja a la vista todos los tanteos."></a><figcaption>Rafael, hacia 1506-1507, la lleva con más suavidad. Busca una Virgen para un amigo y deja a la vista todos los tanteos.</figcaption></figure></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" disabled>Otro papel</button></div><figure class="otra"><a href="https://www.metmuseum.org/art/collection/search/340577"><img src="img/rafael.webp" width="786" height="1100" loading="lazy" alt="Rafael, hacia 1506-1507, la lleva con más suavidad. Busca una Virgen para un amigo y deja a la vista todos los tanteos."></a><figcaption>Rafael, hacia 1506-1507, la lleva con más suavidad. Busca una Virgen para un amigo y deja a la vista todos los tanteos.</figcaption></figure></div></div></section>
 <section class="era inv" id="humo" style="--p:#cdbfb2"><div class="caja">
 <figure class="obra" style="--r:1124/1500"><div class="lam"><img src="img/virgen.webp" width="1124" height="1500" loading="lazy" alt="Cabeza de la Virgen. Leonardo da Vinci, 1510-1513. Piedra negra, carboncillo y sanguina."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/337496"><cite>Cabeza de la Virgen</cite></a>. Leonardo da Vinci, 1510-1513. Piedra negra, carboncillo y sanguina.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Hacia 1512</p><h3>Carboncillo y difumino</h3><p>Se frota con el dedo hasta que la línea desaparece. La sombra entra en la luz sin que nadie sepa dónde empieza.</p><p>Leonardo pedía sombras sin trazos ni bordes, como el humo. De ahí viene la palabra «sfumato».</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Carboncillo y difumino. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button data-u="humo" aria-pressed="true">Carboncillo</button><button data-u="sanguina" aria-pressed="false">Un toque rojo</button><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button data-u="humo" aria-pressed="true">Carboncillo</button><button data-u="sanguina" aria-pressed="false">Un toque rojo</button><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 <section class="era ancha" id="aguada" style="--p:#ead3b3"><div class="caja">
 <figure class="obra" style="--r:1600/1244"><div class="lam"><img src="img/lectora.webp" width="1600" height="1244" loading="lazy" alt="Mujer leyendo. Rembrandt. Pluma y pincel, tinta y aguada parda."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/347891"><cite>Mujer leyendo</cite></a>. Rembrandt. Pluma y pincel, tinta y aguada parda.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Siglo XVII</p><h3>Pincel y aguada</h3><p>La tinta se mezcla con agua y el pincel pone la sombra de un golpe.</p><p>Rembrandt no dibuja solo a la lectora. Dibuja la luz que sube de la página y le da en la cara. El papel sin tocar hace el resto.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Pincel y aguada. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button data-u="aguada" aria-pressed="true">Pincel</button><button data-u="pluma" aria-pressed="false">Pluma</button><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button data-u="aguada" aria-pressed="true">Pincel</button><button data-u="pluma" aria-pressed="false">Pluma</button><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 <section class="era inv ancha" id="tizas" style="--p:#dcc4ab"><div class="caja">
 <figure class="obra" style="--r:1600/1434"><div class="lam"><img src="img/watteau.webp" width="1600" height="1434" loading="lazy" alt="Estudios de una mujer con cofia. Antoine Watteau, hacia 1717-1718. Piedra negra y sanguina, realzadas con blanco."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/339852"><cite>Estudios de una mujer con cofia</cite></a>. Antoine Watteau, hacia 1717-1718. Piedra negra y sanguina, realzadas con blanco.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Hacia 1717</p><h3>Tres tizas</h3><p>Negra para el pelo y la ropa, roja para la piel, blanca para la luz. Tres piedras en la misma mano y un papel que ya es de color carne.</p><p>Watteau llenaba cuadernos con gente de espaldas, nucas y manos. Luego los sacaba de ahí para sus cuadros.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Tres tizas. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button data-u="negra" aria-pressed="true">Negra</button><button data-u="sanguina" aria-pressed="false">Roja</button><button data-u="blanca" aria-pressed="false">Blanca</button><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button data-u="negra" aria-pressed="true">Negra</button><button data-u="sanguina" aria-pressed="false">Roja</button><button data-u="blanca" aria-pressed="false">Blanca</button><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 <section class="era" id="grafito" style="--p:#ece3d2"><div class="caja">
 <figure class="obra" style="--r:1118/1500"><div class="lam"><img src="img/ingres.webp" width="1118" height="1500" loading="lazy" alt="Madame Alexandre Lethière y su hija Letizia. Jean-Auguste-Dominique Ingres, hacia 1815. Grafito."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/337431"><cite>Madame Alexandre Lethière y su hija Letizia</cite></a>. Jean-Auguste-Dominique Ingres, hacia 1815. Grafito.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Hacia 1815</p><h3>Lápiz de grafito</h3><p>En 1795, Nicolas-Jacques Conté mezcla grafito con arcilla y nace el lápiz que tienes en un cajón.</p><p>Ingres le saca una línea finísima. La cara está terminada; el vestido, apenas dicho. Decide dónde quiere que mires.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Lápiz de grafito. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 <section class="era osc inv" id="conte" style="--p:#1f1a17"><div class="caja">
 <figure class="obra" style="--r:1155/1500"><div class="lam"><img src="img/seurat.webp" width="1155" height="1500" loading="lazy" alt="Bordando. La madre del artista. Georges Seurat, 1882-1883. Lápiz conté."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/334652"><cite>Bordando. La madre del artista</cite></a>. Georges Seurat, 1882-1883. Lápiz conté.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">1882</p><h3>Barra conté</h3><p>Negra, grasa, frotada sobre un papel de grano grueso. Aquí no hay ni una línea.</p><p>Seurat oscurece alrededor y deja que el papel sin tocar sea la luz. Es su madre, bordando en silencio.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Barra conté. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 <section class="era ancha" id="cana" style="--p:#e8d5a8"><div class="caja">
 <figure class="obra" style="--r:1700/1301"><div class="lam"><img src="img/vangogh.webp" width="1700" height="1301" loading="lazy" alt="Calle en Saintes-Maries-de-la-Mer. Vincent van Gogh, hacia el 15 de julio de 1888. Pluma de caña, pluma y tinta parda sobre grafito."><i class="velo"></i><canvas tabindex="-1" role="img" aria-label="Papel de calco sobre el dibujo. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
 <figcaption><a href="https://www.metmuseum.org/art/collection/search/336318"><cite>Calle en Saintes-Maries-de-la-Mer</cite></a>. Vincent van Gogh, hacia el 15 de julio de 1888. Pluma de caña, pluma y tinta parda sobre grafito.</figcaption>
-<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" hidden>Otro calco</button></div></figure>
+<div class="fila"><button class="calca" aria-pressed="false">Calcar</button><button class="solo" aria-pressed="false" hidden>Ver solo mi calco</button><button class="nueva" disabled hidden>Otro calco</button></div></figure>
 <div class="tx"><p class="an">Julio de 1888</p><h3>Caña y tinta</h3><p>Una caña cortada a cuchillo. Carga poca tinta, así que pide trazos cortos: puntos, comas, remolinos.</p><p>Van Gogh inventa un signo para cada cosa. La tierra son puntos, la hierba rayas, las matas llamas. Se le oye trabajar.</p>
 <div class="prueba"><canvas tabindex="0" role="img" aria-label="Trozo de papel para probar: Caña y tinta. Flechas para trazar, espacio para levantar o apoyar."></canvas><span>Pruébalo aquí</span></div>
-<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" hidden>Otro papel</button></div></div></div></section>
+<div class="fila tintas" role="group" aria-label="Material"><button class="limpia" disabled>Otro papel</button></div></div></div></section>
 
 <section id="linea" style="--p:#f1e0c3"><div class="caja">
   <h2>La mano se reconoce</h2>
@@ -369,12 +375,14 @@ function escribe(s,txt){const d=Math.min(devicePixelRatio||1,2),w=eco.clientWidt
   const largo=ac.at(-1),tw=ce.measureText(txt).width,atras=S.some((p,i)=>i>3&&p[0]<S[i-3][0]-2);
   if(largo>tw+16&&giro<4.5&&!atras){let l=(largo-tw)/2*(s.demo?.3:1),i=1;for(const ch of txt){const cw=ce.measureText(ch).width,o=l+cw/2;while(i<S.length-1&&ac[i]<o)i++;const a=S[Math.max(0,i-3)],b=S[Math.min(S.length-1,i+3)],t=(o-ac[i-1])/((ac[i]-ac[i-1])||1);
       ce.save();ce.translate(mez(S[i-1][0],S[i][0],t),mez(S[i-1][1],S[i][1],t));ce.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));ce.fillText(ch,-cw/2,-14);ce.restore();l+=cw}}
-  else if(!s.demo){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);ce.fillText(P.length<4?(txt='Un punto también vale.'):txt,lim(Math.min(...xs),16,Math.max(16,w-tw-16)),lim(Math.max(...ys)+tam+12,tam,h-12))}}
+  else if(!s.demo){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);ce.fillText(P.length<4?(txt='Un punto también vale.'):txt,lim(Math.min(...xs),16,Math.max(16,w-tw-16)),lim(Math.max(...ys)+tam+12,tam,h-12-$('#baja').offsetHeight))}}
 const dice=()=>{if(frase)escribe(...frase)};
 const H=new Hoja($('#lienzo'),{u:'sanguina',guarda:1,demo:lineaDemo,
   mide(z){const s=z.st[0];if(z.demo&&s){if(!vuelo&&!calma){vuelo=1;z.st=[];trazaDemo(z,s)}frase=[s,FR0(z.w)]}if(!animando)dice()},
   abre(z){if(animando){cancelAnimationFrame(animando);animando=0;z.st.unshift(demoS);z.todo();z.b=pincelada(z.c,z.a)}},
   cierra(s){frase=[s,FRASES[nf++%FRASES.length]];dice()}});
+/* con el dedo, la hoja manda sobre la página; por el dibujo de Sarto y por la flecha de abajo se sigue bajando */
+$('#lienzo').addEventListener('touchstart',e=>{if(e.touches.length===1&&e.touches[0].clientY>$('.lema p').getBoundingClientRect().top)e.preventDefault()},{passive:false});
 function trazaDemo(z,s){demoS=s;const b=pincelada(z.c,s),t0=performance.now()+700;let i=0;
   const f=t=>{const k=lim((t-t0)/3200,0,1),e=k<.5?2*k*k:1-2*(1-k)**2,n=Math.floor(e*(s.p.length-1));for(;i<=n;i++)b.pon(...s.p[i]);
     if(k<1)animando=requestAnimationFrame(f);else{animando=0;if(!z.st.includes(s)){z.st.unshift(s);z.todo()}dice()}};animando=requestAnimationFrame(f)}
@@ -397,12 +405,12 @@ const MUESTRA={
 const perezosas=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){perezosas.unobserve(e.target);e.target._abre()}},{rootMargin:'700px'});
 const eras=$$('.era').map(el=>{const id=el.id,o=el.querySelector('.obra'),q=s=>el.querySelector(s),z={el,u:q('[data-u]')?.dataset.u||id,p:null,k:null};
   el._abre=()=>{if(z.p)return;
-    z.p=new Hoja(q('.prueba canvas'),{u:z.u,guarda:1,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},abre(){q('.limpia').hidden=false}});z.k=new Hoja(q('.lam canvas'),{u:z.u,abre(){q('.nueva').hidden=false}});z.k.demo=false};
+    z.p=new Hoja(q('.prueba canvas'),{u:z.u,guarda:1,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},abre(){q('.limpia').disabled=false}});z.k=new Hoja(q('.lam canvas'),{u:z.u,abre(){q('.nueva').disabled=false}});z.k.demo=false};
   perezosas.observe(el);
   el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{el._abre();z.u=z.p.u=z.k.u=b.dataset.u;el.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  q('.limpia').onclick=e=>{z.p.limpia();e.currentTarget.hidden=true};
-  q('.nueva').onclick=e=>{z.k.limpia();e.currentTarget.hidden=true};
-  q('.calca').onclick=e=>{el._abre();const s=o.classList.toggle('calcando');e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Quitar el calco':'Calcar';q('.solo').hidden=!s;q('.lam canvas').tabIndex=s?0:-1;q('.lam canvas').style.opacity=s?1:0;q('.nueva').hidden=!s||!z.k.st.length};
+  q('.limpia').onclick=e=>{z.p.limpia();e.currentTarget.disabled=true};
+  q('.nueva').onclick=e=>{z.k.limpia();e.currentTarget.disabled=true};
+  q('.calca').onclick=e=>{el._abre();const s=o.classList.toggle('calcando');e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Quitar el calco':'Calcar';q('.solo').hidden=!s;q('.lam canvas').tabIndex=s?0:-1;q('.lam canvas').style.opacity=s?1:0;q('.nueva').hidden=!s};
   q('.solo').onclick=e=>{const s=o.classList.toggle('sola');e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Ver el original debajo':'Ver solo mi calco'};
   return z});
 
