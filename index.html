@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aprender a mirar</title>
-<meta name="claude:search" content="Portada de una serie de seis experiencias interactivas sobre dibujo y pintura: Trazo, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de cuatro maneras a la vez, en línea, en tanteo, en hilos de color y en luz, y cada franja se ensancha al tocarla. Debajo, qué se hace en cada una.">
+<meta name="claude:search" content="Portada de una serie de seis experiencias interactivas sobre dibujo y pintura: Trazo, Pensar a mano, El color inocente, ¿De qué color es lo blanco?, ¿Dónde pongo el limón? y Quedarse. Un bodegón con un limón y una jarra se ve de seis maneras a la vez, en línea, en tanteo, en hilos de color, en luz, con el limón cambiado de sitio y en penumbra, y cada franja se ensancha al tocarla. Debajo, qué se hace en cada una.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Seis experiencias sobre dibujo y pintura para probar con el dedo: la línea, el tanteo, el color, la luz, el sitio y, al final, mirar.">
 <meta property="og:title" content="Aprender a mirar">
@@ -26,8 +26,9 @@ a{color:inherit;text-underline-offset:4px}
 header{padding:clamp(18px,3vw,36px) var(--g) clamp(16px,2.4vw,28px);display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between}
 header p{max-width:19em;font-size:clamp(18px,1.6vw,22px)}
 #cuadro{position:relative;flex:1;min-height:max(300px,46svh);background:#efe0c4;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
-#cuadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 82%;pointer-events:none}
-.modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#cuadro img,.franja,.franja i{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#cuadro img{object-fit:cover;object-position:62% 82%}
+.franja img{opacity:0;transition:opacity .22s}.franja img.ve{opacity:1}.franja i{background:#23251c;opacity:.8;transition:opacity 1s}.franja i.claro{opacity:0;transition:opacity 9s linear}
+.modos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
 .modos button{font:400 clamp(18px,2vw,27px)/1.1 var(--t);color:inherit;background:none;border:0;border-top:5px solid transparent;text-align:left;padding:13px 10px 13px var(--g);min-height:60px;cursor:pointer}
 .modos button+button{padding-left:14px}
 .modos button:hover{background:#fff1}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
@@ -54,7 +55,7 @@ header p{max-width:19em;font-size:clamp(18px,1.6vw,22px)}
 footer{padding:28px var(--g) 40px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:18px}
 footer a{display:inline-block;padding-block:8px}
 @media(max-width:760px){
-.modos button{font-size:17px;padding:10px 6px 10px 10px;hyphens:none}.modos button+button{padding-left:8px}
+.modos{padding-inline:6px}.modos button,.modos button+button{font-size:clamp(14px,4.1vw,17px);padding:10px 0;text-align:center}
 #cuadro img{object-position:50% 88%}
 .pieza,.pieza:nth-of-type(odd){grid-template-columns:minmax(0,1fr);min-height:0}.pieza:nth-of-type(odd)>div:last-child{order:0}.pieza .img{min-height:78vw}#pensar .img{min-height:0;padding:34px 18px 10px}
 #dice{min-height:150px;align-content:start}}
@@ -63,8 +64,8 @@ footer a{display:inline-block;padding-block:8px}
 <body>
 <main>
 <div id="inicio">
-  <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de cuatro maneras. Seis experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
-  <div id="cuadro" role="img" aria-label="El mismo bodegón en cuatro franjas: a sanguina, a carbón con muchas líneas de tanteo, tejido con hilos de color y pintado al óleo con luz de mediodía"></div>
+  <header><h1>Aprender a mirar</h1><p>Un limón y una jarra, mirados de seis maneras. Seis experiencias sobre dibujo y pintura para probar con el dedo.</p></header>
+  <div id="cuadro" role="img" aria-label="El mismo bodegón en seis franjas: a sanguina, a carbón con muchas líneas de tanteo, tejido con hilos de color, al óleo con luz de mediodía, con el limón en otro sitio y en penumbra"></div>
   <div class="modos" role="group" aria-label="Maneras de mirar"></div>
   <div id="dice"><p aria-live="polite"></p><a class="ir"></a></div>
 </div>
@@ -103,26 +104,42 @@ const M=[
  ['Línea','linea','Primero, una línea. Con sanguina, como en 1510.','Trazo','trazo/'],
  ['Tanteo','tanteo','Luego, dudar. Muchas líneas hasta encontrar la buena.','Pensar a mano','pensar-a-mano/'],
  ['Color','hilos','Después, los vecinos. Cada hilo cambia al de al lado.','El color inocente','color/'],
- ['Luz','luz','Y al final, la luz. Casi todo el paño blanco es violeta.','lo blanco','blanco/']];
+ ['Luz','luz','Entra la luz. Casi todo el paño blanco es violeta.','lo blanco','blanco/'],
+ ['Sitio','sitio','¿Y si el limón va en otro lado? Pasa el dedo y muévelo.','el limón','limon/'],
+ ['Quietud','luz','Ahora no toques nada. Espera.','Quedarse','cuadro/']],N=M.length;
 const Q=$('#cuadro'),alta=matchMedia('(max-aspect-ratio:4/5)');
-const I=M.map(m=>{const i=new Image;i.alt='';Q.append(i);return i});
-const fuentes=()=>I.forEach((i,k)=>i.src=`img/${alta.matches?'alta':'ancha'}-${M[k][1]}.webp`);fuentes();alta.addEventListener('change',()=>{fuentes();abre(foco)});
+/* los sitios del limón: su centro en la foto, de 0 a 1, y su archivo. El del medio es el de siempre */
+const SI={alta:[[.13,'sitio0'],[.38,'luz'],[.57,'sitio1']],ancha:[[.29,'sitio0'],[.43,'sitio1'],[.61,'luz'],[.9,'sitio3'],[.985,'sitio2']]};
+const PROP={alta:960/1700,ancha:1.6},modo=()=>alta.matches?'alta':'ancha';
+const I=M.map((m,k)=>{const e=document.createElement(k<4?'img':'div');if(k<4)e.alt='';else e.className='franja';Q.append(e);return e});
+const pen=document.createElement('i');let donde=0,quietos=0;
+const pone=n=>{donde=n;[...I[4].children].forEach((e,j)=>e.classList.toggle('ve',j===n))};
+const fuentes=()=>{const o=modo(),im=n=>{const e=new Image;e.alt='';e.src=`img/${o}-${n}.webp`;return e};I.forEach((e,k)=>{if(k<4)e.src=`img/${o}-${M[k][1]}.webp`});
+ I[4].replaceChildren(...SI[o].map(x=>im(x[1])));pone(o==='alta'?2:3);const q=im('luz');q.className='ve';I[5].replaceChildren(q,pen)};
+fuentes();alta.addEventListener('change',()=>{fuentes();abre(foco)});
 $('.modos').innerHTML=M.map((m,k)=>`<button id="m${k}" aria-pressed="false">${m[0]}</button>`).join('');
 const bs=[...document.querySelectorAll('.modos button')];
-const reparto=()=>alta.matches?[.35,.53,.75]:[.27,.61,.79];/* parten el limón y la jarra */
-let c=[1,1,1],meta=reparto(),foco=-1,raf=0;/* c: dónde acaba cada franja */
-const pinta=()=>I.forEach((i,k)=>{const a=k?c[k-1]:0,b=k<3?c[k]:1;i.style.clipPath=`inset(0 ${(1-b)*100}% 0 ${a*100}%)`});
+const reparto=()=>alta.matches?[.16,.37,.53,.70,.88]:[.15,.33,.61,.77,.92];/* parten el limón y la jarra */
+let c=[1,1,1,1,1],meta=reparto(),foco=-1,raf=0;/* c: dónde acaba cada franja */
+const pinta=()=>I.forEach((i,k)=>{const a=k?c[k-1]:0,b=k<N-1?c[k]:1;i.style.clipPath=`inset(0 ${(1-b)*100}% 0 ${a*100}%)`});
 const paso=()=>{let m=0;c=c.map((v,k)=>{const d=meta[k]-v;m=Math.max(m,Math.abs(d));return quieto||Math.abs(d)<.0008?meta[k]:v+d*.1});pinta();raf=m>.0008&&!quieto?requestAnimationFrame(paso):0};
 const mueve=()=>{if(!raf)raf=requestAnimationFrame(paso)};
-const dice=k=>{const m=M[k<0?0:k];$('#dice p').textContent=k<0?'Toca una franja para abrirla.':m[2];const a=$('#dice a');a.textContent=k<0?'Empezar por Trazo':'Entrar en '+m[3];a.href=m[4]};
-const abre=k=>{foco=k;const f=.12;meta=k<0?reparto():[0,1,2].map(j=>j<k?f*(j+1):1-f*(3-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));dice(k);mueve()};
+const di=t=>{const p=$('#dice p');if(p.textContent!==t)p.textContent=t};
+const dice=k=>{const m=M[k<0?0:k];di(k<0?'Toca una franja para abrirla.':m[2]);const a=$('#dice a');a.textContent=k<0?'Empezar por Trazo':'Entrar en '+m[3];a.href=m[4]};
+/* la penumbra se aclara sola si no se toca nada */
+const calma=()=>{clearTimeout(quietos);pen.classList.remove('claro');if(foco!==5)return;di(M[5][2]);quietos=setTimeout(()=>{pen.classList.add('claro');quietos=setTimeout(()=>di('Eso es. A veces basta con quedarse.'),8000)},1300)};
+for(const n of['pointermove','pointerdown','keydown','scroll'])addEventListener(n,()=>{if(foco===5)calma()},{passive:true});
+const abre=k=>{foco=k;const f=.065;meta=k<0?reparto():Array.from({length:N-1},(_,j)=>j<k?f*(j+1):1-f*(N-1-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));dice(k);calma();mueve()};
 bs.forEach((b,k)=>b.addEventListener('click',()=>abre(foco===k?-1:k)));
 const cual=e=>{const r=Q.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;return c.filter(v=>x>=v).length};
-Q.addEventListener('click',e=>{const k=cual(e);abre(foco===k?-1:k)});
+Q.addEventListener('click',e=>{const k=cual(e);if(k===4&&foco===4)return lleva(e);abre(foco===k?-1:k)});
+/* de la pantalla a la foto, que va recortada (object-fit) */
+const lleva=e=>{const r=Q.getBoundingClientRect(),o=modo(),w=Math.max(r.width,r.height*PROP[o]),px=innerWidth<=760?.5:.62,x=(e.clientX-r.left-(r.width-w)*px)/w,L=SI[o];pone(L.reduce((b,v,j)=>Math.abs(v[0]-x)<Math.abs(L[b][0]-x)?j:b,0))};
+Q.addEventListener('pointermove',e=>{if(foco===4&&cual(e)===4)lleva(e)});
 dice(-1);
-/* al llegar, la línea ocupa todo y las otras tres van entrando */
+/* al llegar, la línea ocupa todo y las otras van entrando */
 pinta();
-if(quieto)mueve();else{const fin=[...meta];meta=[1,1,1];Promise.race([Promise.all(I.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{[2,1,0].forEach((j,n)=>setTimeout(()=>{if(foco<0){meta[j]=fin[j];mueve()}},500+n*450))})}
+if(quieto)mueve();else{const fin=[...meta];meta=[1,1,1,1,1];Promise.race([Promise.all([...Q.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]).then(()=>{[4,3,2,1,0].forEach((j,n)=>setTimeout(()=>{if(foco<0){meta[j]=fin[j];mueve()}},500+n*380))})}
 
 /* telas y hebra */
 const cv=$('#color canvas'),g=cv.getContext('2d');

@@ -15,7 +15,7 @@ Las cuatro primeras nacieron en [Cacharros](https://github.com/chuchivic/cacharr
 
 ## Portada
 
-`index.html` enseña un mismo bodegón en cuatro franjas: línea, tanteo, color y luz. Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. La versión al óleo viene de «¿De qué color es lo blanco?»; las otras tres se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena.
+`index.html` enseña un mismo bodegón en seis franjas: línea, tanteo, color, luz, sitio (el limón se mueve) y quietud (se aclara si no se toca nada). Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. La versión al óleo viene de «¿De qué color es lo blanco?»; las `sitio` se pintan con su programa, `blanco/taller/ventana.mjs`, cambiando la posición del limón; las otras tres se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena.
 
 Las nueve mesas de `img/mesa/` son capturas de «¿Dónde pongo el limón?».
 
