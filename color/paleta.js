@@ -8,7 +8,7 @@ const busca=(f,ok)=>{let a=0,b=1;for(let i=0;i<16;i++){const m=(a+b)/2;ok(f(m))?
 /* un poco: hasta alejarse del que manda un tercio del camino. Luego, blanco hasta el tono de cada fila */
 const carta=m=>{const A=T[m][1],la=lab(A);return T.map(([,B],j)=>{let q=A;if(j!==m){const D=d(la,lab(B));q=busca(t=>une(A,B,t),x=>d(lab(x),la)<D*.33)}const L0=lab(q).L;return Array.from({length:F},(_,i)=>i?busca(t=>une(q,PIG.blanco,t),x=>lab(x).L<mez(L0,93,i/(F-1))):q)})};
 alVer($('#paleta'),()=>{const g=$('#y-carta'),v=$('#y-voz');let m=2,K,gris=false,cargada=null;const hechas=new Set;
-  const S=lienzo($('#paleta canvas'),800,384,{fondo:mezcla({blanco:9,negro:.06,sombra:.06}),trama:.55,brillo:.4});
+  const o=$('#paleta canvas'),S=lienzo(o,800,Math.round(400*o.clientHeight/o.clientWidth)*2||384,{fondo:mezcla({blanco:9,negro:.06,sombra:.06}),trama:.55,brillo:.4});
   const que=(j,i)=>j===m?`${T[m][0]} solo`:`${T[m][0]} con un poco de ${T[j][0].toLowerCase()}`;
   const ve=()=>{[...g.querySelectorAll('button')].forEach(b=>{const k=b.dataset.k,[j,i]=k.split('-').map(Number),h=hechas.has(k),c=lab(K[j][i]).C;b.style.background=h?css(K[j][i]):'none';b.classList.toggle('no',gris&&h&&!(c<15&&c>2&&j!==8&&j!==m));b.classList.toggle('sel',k===cargada);b.setAttribute('aria-label',`${que(j,i)}, paso ${i+1}${h?': '+nombre(lab(K[j][i])):''}`)})};
   const nueva=()=>{K=carta(m);hechas.clear();cargada=null;gris=false;$('#y-gris').setAttribute('aria-pressed',false);

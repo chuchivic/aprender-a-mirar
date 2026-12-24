@@ -12,10 +12,11 @@ function lana(pts,g0,g1,g2,d,fin){const L=[0];for(let i=1;i<pts.length;i++)L.pus
 
 for(const m of document.querySelectorAll('.tramo')){const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('aria-hidden','true');v.setAttribute('fill','none');m.prepend(v);const S=[...m.querySelectorAll('section')],oleo=m.id==='tramo-oleo',sig=m.dataset.sigue;
   const dib=()=>{const w=m.clientWidth,h=m.clientHeight,b=m.getBoundingClientRect(),q=e=>{const r=e.getBoundingClientRect();return{x:r.left-b.left,y:r.top-b.top,X:r.right-b.left,Y:r.bottom-b.top,h:r.height}};
-    const movil=w<=700,g0=lim(w*.045,26,50),mar=q(S[0]).x+parseFloat(getComputedStyle(S[0]).paddingLeft),g=lim(mar*.36,7,24),x0=ENTRA.sale()*w,iz=mar*.46,de=w-iz,d=movil?70:320,tr=[];
+    const tumbado=matchMedia('(max-height:480px) and (min-aspect-ratio:1/1)').matches,movil=w<=700||tumbado,g0=lim(w*.045,26,50),mar=q(S[0]).x+parseFloat(getComputedStyle(S[0]).paddingLeft),g=lim(mar*.36,7,24),x0=ENTRA.sale()*w,iz=mar*.46,de=w-iz,d=movil?70:320,tr=[];
     let lado=null,P=[[x0,oleo?-innerHeight*.13:-2]],mat=oleo?'oleo':'lana';const x=()=>lado===null?x0:lado?de:iz,corta=n=>{tr.push([mat,P]);P=[];mat=n};
     if(movil){lado=1;P.push([x0,14],[de,30])}else if(q(S[0].querySelector('.cuadro')).X<x0+g0){lado=1;P.push([x0,34],[de,34],[de,120])}
-    S.forEach((s,i)=>{const e=s.querySelector('.cuadro');if(!e||s.id==='tapiz')return;const c=q(e),t=q(s);
+    /* con el móvil tumbado los cuadros van a la izquierda y se quedan fijos: la hebra baja por el margen */
+    if(!tumbado)S.forEach((s,i)=>{const e=s.querySelector('.cuadro');if(!e||s.id==='tapiz')return;const c=q(e),t=q(s);
       if(s.id==='mezclados'){const ye=c.y+c.h*.7,ys=c.y+c.h*(380/600);P.push([x(),ye],[c.x+6,ye]);corta('oleo');P.push([c.X-6,ys]);if(w-mar-c.X<8){P.push([de,ys],[de,ys+40]);lado=1}else{const xs=c.X+36,yy=t.Y+lim((q(S[i+1].querySelector('h2')).y-t.Y)*.45,18,60);P.push([xs,ys],[xs,yy],[iz,yy],[iz,yy+50]);lado=0}return}
       const cerca=lado===null||(lado?w-mar-c.X<8:c.x-mar<8),lejos=lado===null||(lado?c.x-mar<8:w-mar-c.X<8),y=c.y+c.h*.6;
       if(cerca&&lejos){const a=x();if(lado===null)P.push([a,c.y+c.h*.3]);const n=lado===null?0:1-lado,xn=n?de:iz;if(s.id==='sombra'){P.push([a,y],[w/2,y]);corta('lana');P.push([w/2,y],[xn,y])}else P.push([a,y],[xn,y]);lado=n;P.push([xn,Math.min(y+60,c.Y+20)])}
