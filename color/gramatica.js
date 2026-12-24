@@ -113,7 +113,7 @@ alVer($('#cafe'),()=>{const cv=$('#cafe canvas'),r=mando('#k-cla',()=>pinta(true
   new ResizeObserver(()=>pinta()).observe(cv)});
 
 /* rueda de los pintores: rojo, naranja, amarillo, verde, azul, violeta */
-const RUEDA=[[44,62,25],[64,82,58],[86,84,92],[50,50,150],[42,50,272],[36,46,312]];
+const RUEDA=[[44,62,25],[64,82,58],[86,84,92],[50,50,160],[42,50,272],[36,46,312]];
 const rueda=g=>{g=((g%360)+360)%360/60;const i=Math.floor(g),t=g-i,a=RUEDA[i],b=RUEDA[(i+1)%6];let d=((b[2]-a[2]+540)%360)-180;return[mez(a[0],b[0],t),mez(a[1],b[1],t),a[2]+d*t]};
 const nomRueda=g=>['rojo','naranja','amarillo','verde','azul','violeta'][Math.round((((g%360)+360)%360)/60)%6];
 

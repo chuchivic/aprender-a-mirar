@@ -10,7 +10,7 @@ const hilos=lee('color-hilos')||{},alTejer=[];
 const teje=(id,cols)=>{hilos[id]=cols||hilos[id]||1;guarda('color-hilos',hilos);alTejer.forEach(f=>f())};
 
 /* papeles para los fondos: ocho colores en claro y en oscuro, y tres neutros */
-const PAP=[...[[25,'rojo'],[58,'naranja'],[92,'amarillo'],[140,'verde'],[200,'verde azulado'],[268,'azul'],[310,'violeta'],[350,'rosa']].flatMap(([h,n])=>[[82,h===92?70:34,h,n+' claro'],[h===92?52:34,h===92?50:42,h,n+' oscuro']]),[97,0,0,'blanco'],[55,0,0,'gris'],[10,0,0,'negro']].map(([L,c,h,n])=>({L,c,h,n,css:lch(L,c,h)}));
+const PAP=[...[[25,'rojo'],[58,'naranja'],[92,'amarillo'],[140,'verde'],[200,'verde azulado'],[268,'azul'],[310,'violeta'],[350,'rosa']].flatMap(([h,n])=>[[82,h===92?70:34,h,n+' claro'],[h===92?52:34,h===92?50:42,h===140?162:h,n+' oscuro']]),[97,0,0,'blanco'],[55,0,0,'gris'],[10,0,0,'negro']].map(([L,c,h,n])=>({L,c,h,n,css:lch(L,c,h)}));
 const P=n=>PAP.find(p=>p.n===n);
 
 /* dos fondos y dos parches: al tirar, los fondos se tapan y los parches se juntan */
@@ -86,7 +86,7 @@ alVer($('#salvar'),()=>{const[o,h]=document.querySelectorAll('#salvar canvas'),v
   const parte=(x,y)=>ven(x,y)?5:x>300&&x<560&&y>205&&y<392?2:y<=205&&y>118&&x>278+(205-y)*.62&&x<582-(205-y)*.62?3:y>378+10*Math.sin(x*.012)?4:y>262+34*Math.sin(x*.0085+.6)+12*Math.sin(x*.031)?1:0;
   const Z=[0,1,2,3,4,5].map(n=>zona(S,(x,y)=>parte(x,y)===n)),libre=zona(S,(x,y)=>!ven(x,y)),caja=Z.map(z=>{let y0=H,y1=0,x0=W,x1=0;for(let i=0;i<W*H;i++)if(z[i]){const x=i%W,y=i/W|0;y0=Math.min(y0,y);y1=Math.max(y1,y);x0=Math.min(x0,x);x1=Math.max(x1,x)}return[x0,x1,y0,y1]});
   const VEN=mezcla({blanco:2.3,ocre:1,sombra:.16,ultramar:.05});
-  const TU=[['Azul noche',{ultramar:2,negro:.55,blanco:.35}],['Azul gris',{ultramar:1,sombra:.45,blanco:1.5}],['Violeta',{laca:1.5,ultramar:.55,blanco:.6}],['Verde oscuro',{viridiana:1,sombra:.8,negro:.25}],['Verde claro',{viridiana:.5,amarillo:.6,blanco:1.4}],['Tierra',{sombra:1,bermellon:.2,blanco:.2}],['Rojo',{bermellon:1,laca:.3}],['Amarillo',{amarillo:1,blanco:.5}],['Crema',{blanco:3,ocre:.5}],['Gris',{naranja:.37,ultramar:.63,blanco:1.3}]].map(([n,m])=>[n,mezcla(m)]);
+  const TU=[['Azul noche',{ultramar:2,negro:.55,blanco:.35}],['Azul gris',{ultramar:1,sombra:.45,blanco:1.5}],['Violeta',{laca:1.5,ultramar:.55,blanco:.6}],['Verde oscuro',{viridiana:1,ultramar:.1,negro:.03}],['Verde claro',{viridiana:.5,amarillo:.6,blanco:1.4}],['Tierra',{sombra:1,bermellon:.2,blanco:.2}],['Rojo',{bermellon:1,laca:.3}],['Amarillo',{amarillo:1,blanco:.5}],['Crema',{blanco:3,ocre:.5}],['Gris',{naranja:.37,ultramar:.63,blanco:1.3}]].map(([n,m])=>[n,mezcla(m)]);
   let tubo=0,t=0,para=()=>{},antes=false,s=1;
   const llena=(n,f)=>{const R=azar(40+n*7+s++),[x0,x1,y0,y1]=caja[n],g=n===5?9:n===3||n===2?16:22,l=n===5?16:n===2||n===3?34:60;S.zona=Z[n];for(let i=0;i<W*H;i++)if(Z[n][i])S.h[i]=0;for(let k=0;k<2;k++)for(let y=y0-6;y<y1+g;y+=g*1.2)for(let x=x0-g;x<x1+g;x+=l*1.5){const a=(R()-.5)*g*.8;trazo(S,f(R()),[[x,y+a],[x+l,y-a*.4],[x+l*2,y+a*.5]],g,1)}for(let i=0;i<W*H;i++)if(Z[n][i])S.h[i]*=.5;S.zona=libre};
   const INI=[{blanco:3,ocre:.62,sombra:.22},{blanco:1.7,ocre:.8,sombra:.42},{blanco:2.5,ocre:.8,sombra:.2},{blanco:1.7,ocre:.7,sombra:.42,bermellon:.06},{blanco:2,ocre:.85,sombra:.33}];

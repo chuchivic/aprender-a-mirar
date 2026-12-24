@@ -10,7 +10,7 @@ const copia=(cv)=>{const k=document.createElement('canvas');k.width=cv.width;k.h
 /* 1. El caso: un tapiz de paños, con las sombras negras de la queja */
 entrada('entra-caso',(c,w,h,ap,cv)=>{const sx=lim(w/190,3.6,6.4),sy=sx*.52,nx=Math.ceil(w/sx)+2,ny=Math.ceil(h/sy),m=Math.min(w,h),R=azar(31);
   /* de la sombra a la luz: cada paño, cinco lanas */
-  const P=[['#101018','#1d2350','#2b3f94','#4a6fc4','#9db6e2'],['#160d12','#5a1226','#a01f34','#d24a45','#f0a08a'],['#120e1a','#38205c','#653a96','#9465bd','#cfb0de'],['#17120a','#6b4312','#b67a1c','#e2ae35','#f6de8c'],['#0c1412','#123f38','#1f7358','#57a677','#b4d6a0']],O=[0,2,1,0,3,4,2,0,1,3];
+  const P=[['#101018','#1d2350','#2b3f94','#4a6fc4','#9db6e2'],['#160d12','#5a1226','#a01f34','#d24a45','#f0a08a'],['#120e1a','#38205c','#653a96','#9465bd','#cfb0de'],['#17120a','#6b4312','#b67a1c','#e2ae35','#f6de8c'],['#08140f','#064a38','#0a8560','#3fb98a','#a9dfc0']],O=[0,2,1,0,3,4,2,0,1,3];
   const k=document.createElement('canvas');k.width=nx;k.height=ny;const x=k.getContext('2d',{willReadFrequently:true});x.setTransform(1/sx,0,0,1/sy,0,0);letrero(x,'El caso',w,h);const T=x.getImageData(0,0,nx,ny).data,t=(i,j)=>i<0||j<0||i>=nx||j>=ny?0:T[(j*nx+i)*4+3];
   const color=(i,j)=>{const a=t(i,j);if(a>120)return'#efe6cf';if(t(i-1,j)>120||t(i+1,j)>120||t(i,j-2)>120||t(i,j+2)>120||t(i+1,j-2)>120)return'#14121a';
     const X=i*sx/m,Y=j*sy/m,q=X*1.05+Y*.42+.10*Math.sin(Y*3.4+X)+.025*Math.sin(Y*8+X*4)+.3,b=Math.floor(q/.44),f=q/.44-b,pa=P[O[((b%10)+10)%10]];
@@ -26,7 +26,7 @@ entrada('entra-caso',(c,w,h,ap,cv)=>{const sx=lim(w/190,3.6,6.4),sy=sx*.52,nx=Ma
 
 /* 2. La gramática: ovillos, del claro al oscuro */
 entrada('entra-gramatica',(c,w,h,ap)=>{c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,h);const n=ap?8:4.4,r=w/n/2*1.06,pasoY=r*1.62,filas=Math.max(4,Math.ceil(h*.9/pasoY)),R=azar(9),L=[];
-  const dy=(h*.93-r-(-r*.1))/(filas-1);for(let j=0;j<filas;j++)for(let i=-1;i<n+1;i++){const x=(i+(j&1?.5:0)+.25)*w/n+(R()-.5)*r*.16,y=-r*.1+j*dy+(R()-.5)*r*.14,u=lim(j/(filas-1),0,1),l=mez(87,25,u**.9),H=((x/w*330+20+j*24+(R()-.5)*16)%360+360)%360;L.push([x,y,r*(1+R()*.08),lch(l,120,H),j*50+i+3])}
+  const dy=(h*.93-r-(-r*.1))/(filas-1);for(let j=0;j<filas;j++)for(let i=-1;i<n+1;i++){const x=(i+(j&1?.5:0)+.25)*w/n+(R()-.5)*r*.16,y=-r*.1+j*dy+(R()-.5)*r*.14,u=lim(j/(filas-1),0,1),l=mez(87,25,u**.9),H0=((x/w*330+20+j*24+(R()-.5)*16)%360+360)%360,H=H0>95&&H0<165?mez(H0,162,lim((66-l)/26,0,1)):H0;L.push([x,y,r*(1+R()*.08),lch(l,120,H),j*50+i+3])}
   const pon=o=>{c.save();c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=r*.4;c.shadowOffsetY=r*.22;c.fillStyle='#222';c.beginPath();c.arc(o[0],o[1],o[2]*.96,0,7);c.fill();c.restore();ovillo(c,...o)};
   L.forEach(pon);const g=grosor(w),xa=ENTRA.arriba.gramatica()*w,x0=ENTRA.sale()*w,P=ap?[[xa,-20],[xa,h*.2],[w*.36,h*.24],[w*.3,h*.46],[w*.56,h*.47],[w*.72,h*.2],[x0,h*.36],[x0,h+20]]:[[xa,-20],[xa,h*.13],[w*.16,h*.2],[w*.2,h*.42],[w*.6,h*.38],[x0,h*.5],[x0,h+20]];
   const U=denso(redondea(P,1e4),12);lana(c,U,g);
