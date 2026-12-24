@@ -43,7 +43,7 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 - Primero se prueba y luego se explica. Los botones dicen lo que hacen: «Que entre la jarra», «Aquí paro».
 - No se puntúa ni se juzga lo que hace la gente.
 - Se dice qué es interpretación, qué está retocado y qué es regla nuestra. No inventes datos de obras, autores ni fechas: compruébalos en la ficha del museo.
-- Las obras son de acceso abierto. Toda imagen nueva lleva su crédito y su licencia en la página.
+- Los cuadros son de dominio público, y las fotos salen del Met en acceso abierto o de Wikimedia Commons. Antes de añadir una, comprueba la licencia de la foto, no solo la del cuadro. Toda imagen lleva su crédito en la página, dudas incluidas.
 - Al cambiar el contenido de una experiencia, revisa también su `description`, sus `og:`, su `claude:search` si lo tiene y su imagen en `portada/`.
 
 ## Pantallas y accesibilidad
