@@ -1,0 +1,67 @@
+# Aprender a mirar
+
+Siete experiencias interactivas sobre dibujo y pintura, más una portada. HTML, CSS y JavaScript a mano, en español. Se publica en https://chuchivic.github.io/aprender-a-mirar/.
+
+## Antes de tocar nada
+
+- Cada experiencia vive en su carpeta. Para cambiar una, lee solo su carpeta y su `README.md` si lo tiene.
+- Lo que cuentan los README no se repite aquí. Si un cambio deja uno anticuado, actualízalo en el mismo commit.
+
+| Carpeta | Título | De qué va | Dónde está el código |
+|---|---|---|---|
+| `/` | Portada | El cuarto a oscuras, las cinco franjas y «Aún queda zumo» | `index.html`, `limones.js`, `img/`; ver `README.md` |
+| `blanco/` | ¿De qué color es lo blanco? | La luz | un `.js` por grupo de secciones; ver su README |
+| `trazo/` | Trazo | La línea y los materiales | todo en `index.html` |
+| `sin-linea/` | Sin línea | La mancha y el volumen | `index.html`, `bulto.js` (el relieve) |
+| `pensar-a-mano/` | Pensar a mano | Para qué se dibuja | todo en `index.html` |
+| `color/` | El color inocente | El color y sus vecinos | un `.js` por parte; `comun.js` tiene lo que comparten |
+| `limon/` | ¿Dónde pongo el limón? | La composición | un `.js` por parte; ver su README |
+| `cuadro/` | Quedarse | Mirar un solo cuadro | `quedarse.js` |
+
+Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, color. Limón, Quedarse y «Tu limón» son propinas, fuera del recorrido.
+
+## Lo común
+
+- `volver.css`: el enlace a la portada. Color y Limón no lo usan: tienen el suyo.
+- `pintura.js`: el motor de óleo. Hay dos copias idénticas, `blanco/pintura.js` y `color/pintura.js`. Si cambias una, cambia la otra y prueba las dos experiencias.
+- `blanco/cuarto.js` también lo usa la portada, que además toma imágenes de `blanco/obras/`, `color/obras/` y `trazo/img/`.
+- `limon/taller/mesa.mjs` pinta con `blanco/pintura.js`.
+- Las tipografías (IM Fell Double Pica para títulos, EB Garamond para texto), los márgenes y los cortes de pantalla están repetidos en cada página. Un cambio «en todas» son ocho `index.html`: repásalos uno a uno.
+- Cada experiencia tiene su paleta y su carácter. No los unifiques.
+
+## Código
+
+- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Pintura`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
+- Código compacto, con nombres y comentarios en español. Sigue el estilo del archivo que toques y no lo reformatees.
+- Rutas relativas: el sitio cuelga de `/aprender-a-mirar/`, no de la raíz.
+- Lo que hace quien visita se queda en su aparato. Claves de `localStorage`: `blanco`, `mi-limon`, `pensar-a-mano`, `quedarse`. De `sessionStorage`: `llama` y las de Color. No las renombres ni cambies su formato sin seguir leyendo lo ya guardado. `mi-limon` la escribe `limones.js` y también la lee Sin línea.
+- Los programas de `taller/` generan imágenes. No hacen falta para ver la página; cada uno explica su uso al principio o en el README.
+
+## Textos
+
+- Español de España, de tú. Frases cortas y concretas, con algo de humor seco. Nada de tono de folleto ni de clase.
+- Primero se prueba y luego se explica. Los botones dicen lo que hacen: «Que entre la jarra», «Aquí paro».
+- No se puntúa ni se juzga lo que hace la gente.
+- Se dice qué es interpretación, qué está retocado y qué es regla nuestra. No inventes datos de obras, autores ni fechas: compruébalos en la ficha del museo.
+- Las obras son de acceso abierto. Toda imagen nueva lleva su crédito y su licencia en la página.
+- Al cambiar el contenido de una experiencia, revisa también su `description`, sus `og:`, su `claude:search` si lo tiene y su imagen en `portada/`.
+
+## Pantallas y accesibilidad
+
+- Todo funciona con dedo, ratón, lápiz y teclado (flechas para mover o trazar; Espacio o Intro para actuar).
+- Al dibujar con el dedo no se mueve la página. El lienzo y sus mandos se ven a la vez, también con el móvil tumbado, y los botones salen enteros.
+- Respeta `prefers-reduced-motion`. El sonido empieza apagado.
+
+## Comprobar un cambio
+
+No hay tests. Levanta un servidor en la raíz con `python3 -m http.server 8000` y mira en el navegador la sección cambiada, no solo la primera pantalla:
+
+- móvil de pie, 360×640 y 390×844; tumbado, 667×375 y 844×390
+- tablet, 820×1180 y 1180×820
+- escritorio, 1440×900
+
+En todas: sin errores en consola, sin desplazamiento horizontal y con el gesto principal probado de verdad. Si tocas algo común, pasa por la portada y por todas las experiencias que lo usan.
+
+## Commits
+
+En español, con la experiencia delante y lo que nota quien la usa: «Trazo: el calco ya no se borra al girar el móvil». Un commit por cambio, sin mezclar experiencias salvo que el cambio sea común.
