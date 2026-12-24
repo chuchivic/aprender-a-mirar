@@ -1,13 +1,13 @@
 /* El caso: la queja de los negros y las pruebas que llevan a la ley del contraste. */
 {
-const{GRISCSS,NEUTROCSS,hebra,ajusta,anima,tejido,alVer,$}=Taller,{mezcla,css,azar,lim,mez}=Pintura;
+const{GRISCSS,NEUTROCSS,hebra,ajusta,anima,tejido,alVer,muestra,conMuestra,$}=Taller,{mezcla,css,azar,lim,mez}=Pintura;
 const T={ // telas y lanas, de los mismos pigmentos que el óleo
   azul:mezcla({ultramar:3,blanco:.5}),violeta:mezcla({ultramar:1,laca:1.3,blanco:.45}),amarillo:mezcla({amarillo:1,blanco:.5}),naranja:mezcla({naranja:1,amarillo:.5}),
   rojo:mezcla({bermellon:1,laca:.4}),verde:mezcla({viridiana:1,amarillo:.25,blanco:.3})};
 const NOM={azul:'Azul',violeta:'Violeta',amarillo:'Amarillo',naranja:'Naranja',rojo:'Rojo',verde:'Verde'};
 const TELA=Object.fromEntries(Object.entries(T).map(([n,q],i)=>[n,tejido(q,i+20)]));
 const NEGRO='#2b2b2b',BLANCO='#f4f4f1';
-const boton=(n,p)=>`<button data-n="${n}"${p==null?'':` aria-pressed="${p}"`}><i style="background:${css(T[n])}"></i>${NOM[n]}</button>`;
+const boton=(n,p,tipo='tela')=>conMuestra(n,muestra(tipo,T[n],Object.keys(T).indexOf(n)+20),NOM[n],p);
 const marca=(g,b)=>{for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)};
 const llena=(c,n,x,y,w,h)=>{c.fillStyle=c.createPattern(TELA[n],'repeat');c.fillRect(x,y,w,h)};
 /* tirar: una hebra baja y deja a su paso un papel que tapa los colores */
@@ -17,7 +17,7 @@ function tirador(b,cv,pinta,{no='Tirar de la hebra',si='Devolver los colores',fi
   return{get t(){return t},va,cinta(c,w,h){if(t<=0||t>=1)return;const g=lim(w*.028,14,28);hebra(c,[[-20,mez(-g,h+g,t)],[w+20,mez(-g,h+g,t)]],g,t*300)},y:h=>{const g=28;return t<=0?0:mez(-g,h+g,t)}}}
 
 /* 1. la queja */
-alVer($('#caso'),()=>{const cv=$('#caso canvas'),g=$('#c-vecino');let vecino='azul',lana=0;const vistas=new Set([0]),vec=new Set;
+alVer($('#caso'),()=>{const cv=$('#caso canvas'),g=$('#c-vecino');let vecino='azul',lana=0,teje=1,deja=()=>{};const vistas=new Set([0]),vec=new Set;
   /* pliegues: franjas de paño con la sombra negra en medio. El negro es siempre el mismo. */
   const pano=(c,x,w,h,a,b)=>{const n=3,p=w/n,s=new Path2D;llena(c,a,x,0,w,h);
     for(let i=0;i<n;i++){const f=y=>x+p*(i+.5)+Math.sin(y/h*3.1+i*1.7)*p*.1;if(i%2){c.save();c.beginPath();c.rect(x+p*i,0,p,h);c.clip();llena(c,b,x+p*i,0,p,h);c.restore()}
@@ -26,14 +26,16 @@ alVer($('#caso'),()=>{const cv=$('#caso canvas'),g=$('#c-vecino');let vecino='az
   const PAR={azul:['azul','violeta'],amarillo:['amarillo','amarillo'],naranja:['naranja','naranja'],verde:['verde','verde']};
   const pinta=()=>{const[c,w,h]=ajusta(cv),m=w/2,gap=Math.max(4,w*.008);c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,h);
     const A=pano(c,0,m-gap,h,'azul','violeta'),B=pano(c,m+gap,m-gap,h,...PAR[vecino]);const y=tira.y(h);if(y>0){c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,y)}
-    c.fillStyle=NEGRO;c.fill(A);c.fill(B);
+    c.fillStyle=NEGRO;c.fill(A);
+    /* al cambiar de lana, la sombra de tu paño se desteje y se vuelve a tejer: el negro es el mismo */
+    if(teje<1){const v=teje*h;c.save();c.beginPath();c.rect(m,Math.max(0,y),w,h);c.clip();c.fillStyle='#cfcabd';c.fill(B);c.clip(B);c.fillStyle='#a79f8b';for(let q=m;q<w;q+=7)c.fillRect(q,0,2.4,h);c.fillStyle=NEGRO;c.fillRect(m,0,w,v);c.restore()}else c.fill(B);
     /* canutillo del tapiz, igual en todo */
     c.fillStyle='rgba(0,0,0,.10)';for(let q=0;q<h;q+=6)c.fillRect(0,q,w,1.5);tira.cinta(c,w,h)};
   const voz=t=>{$('#c-voz').textContent=t};
-  g.innerHTML=['azul','amarillo','naranja','verde'].map((n,i)=>boton(n,!i)).join('');g.firstChild.lastChild.textContent='Azul y violeta';
+  g.innerHTML=['azul','amarillo','naranja','verde'].map((n,i)=>boton(n,!i,'lana')).join('');g.firstChild.lastChild.textContent='Azul y violeta';
   const tira=tirador($('#c-tira'),cv,pinta,{fin:()=>voz('Los seis negros son el mismo. La lana nunca tuvo la culpa.')});
-  $('#c-lana').onclick=e=>{const b=e.target.closest('button');if(!b)return;lana=+b.dataset.n;vistas.add(lana);marca($('#c-lana'),b);if(tira.t)tira.va(0);pinta();voz(lana?'Lana nueva, y el negro sigue igual. Chevreul también hizo traer lanas de otros talleres: no eran mejores.':'La lana de siempre. ¿Has probado a cambiar los vecinos?')};
-  g.onclick=e=>{const b=e.target.closest('button');if(!b)return;vecino=b.dataset.n;vec.add(vecino);marca(g,b);if(tira.t)tira.va(0);pinta();voz(vecino==='azul'?'Otra vez la queja: los dos paños son iguales.':'Compara los negros de los dos paños. Solo han cambiado los vecinos.')};pinta()});
+  $('#c-lana').onclick=e=>{const b=e.target.closest('button');if(!b)return;lana=+b.dataset.n;vistas.add(lana);marca($('#c-lana'),b);if(tira.t)tira.va(0);deja();voz('Tejiendo tu paño con la otra lana…');deja=anima(0,1,1400,v=>{teje=v;pinta()},()=>voz(lana?'Lana nueva, mismo negro. A Chevreul le pasó igual: las de otros talleres no eran mejores. ¿Y si cambias los vecinos?':'La lana de siempre, y el mismo negro. ¿Has probado a cambiar los vecinos?'))};
+  g.onclick=e=>{const b=e.target.closest('button');if(!b)return;deja();teje=1;vecino=b.dataset.n;vec.add(vecino);marca(g,b);if(tira.t)tira.va(0);pinta();voz(vecino==='azul'?'Otra vez la queja: los dos paños son iguales.':'Compara los negros de los dos paños. Solo han cambiado los vecinos.')};pinta()});
 
 /* 2. los encajes */
 alVer($('#encajes'),()=>{const cv=$('#encajes canvas'),L=['rojo','amarillo','azul'],D={
@@ -89,7 +91,7 @@ alVer($('#fantasma'),()=>{const cv=$('#fantasma canvas'),P={rojo:['un azul verdo
     setTimeout(()=>{if(yo!==id)return;const s=P[papel];voz(bajo==='gris'?`¿Ha aparecido un círculo de otro color? Suele verse ${s[0]}. No está en la pantalla: lo pone tu ojo.`:`¿Ha cambiado el amarillo en el centro? Suele verse ${s[1]}: el fantasma se suma a lo que hay debajo.`);$('#f-sala').hidden=false},6000)}
   va.onclick=()=>{if(fase!=='quieto'){para();voz('Son veinte segundos.');return}const yo=++id;fase='mira';t0=null;sale=0;va.textContent='Parar';voz('Mira el punto. No muevas los ojos.');cv.scrollIntoView({block:'center'});
     requestAnimationFrame(function p(n){if(yo!==id)return;t0??=n;t=lim((n-t0)/DURA,0,1);pinta();t<1?requestAnimationFrame(p):tira()})};
-  const g=$('#f-papel');g.innerHTML=['rojo','verde','azul','amarillo'].map((n,i)=>boton(n,!i)).join('');
+  const g=$('#f-papel');g.innerHTML=['rojo','verde','azul','amarillo'].map((n,i)=>boton(n,!i,'papel')).join('');
   g.onclick=e=>{const b=e.target.closest('button');if(!b)return;papel=b.dataset.n;marca(g,b);para();voz('Son veinte segundos.')};
   $('#f-bajo').onclick=e=>{const b=e.target.closest('button');if(!b)return;bajo=b.dataset.n;marca($('#f-bajo'),b);para();voz(bajo==='gris'?'Son veinte segundos.':'Ahora el fantasma caerá sobre una tela amarilla.')};
   new ResizeObserver(pinta).observe(cv)});

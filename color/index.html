@@ -23,8 +23,8 @@ p{margin:0;max-width:34em;text-wrap:pretty}
 canvas{display:block;width:100%;height:100%}
 header{display:flex;justify-content:space-between;align-items:center;padding:6px max(5vw,16px)}
 header a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
-#inicio{min-height:calc(100svh - 48px);display:flex;flex-direction:column}
-#telas{flex:1;min-height:300px;position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#inicio{min-height:calc(100svh - 48px - clamp(56px,11svh,110px));display:flex;flex-direction:column}
+#telas{flex:1;min-height:230px;position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #telas canvas{position:absolute;inset:0}
 .pie{padding:20px max(5vw,16px) 26px;min-height:232px;display:grid;gap:12px;justify-items:center;align-content:start;text-align:center}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -33,8 +33,6 @@ button{font:500 18px/1.2 "EB Garamond",Georgia,serif;color:inherit;background:no
 button:hover{background:#0001}
 button.lleno,button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:var(--p)}
 :focus-visible{outline:3px solid var(--t);outline-offset:3px}
-#paso{position:relative;height:min(62vw,430px)}
-#paso canvas{position:absolute;inset:0}
 section.oleo{max-width:1180px;margin:auto;padding:clamp(44px,7vw,92px) max(4vw,16px) 0;display:grid;gap:18px}
 .cuadro{position:relative;box-shadow:0 22px 44px -26px #000b}
 .cuadro canvas.o{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -60,14 +58,14 @@ textarea{width:100%;max-width:34em;font:inherit;font-size:20px;color:inherit;bac
 #l-suya{display:grid;gap:16px;outline:0}
 blockquote{margin:0;max-width:24em;font:400 clamp(26px,3.2vw,38px)/1.2 "IM Fell Double Pica","EB Garamond",Georgia,serif;text-wrap:balance}
 .cierre{font-size:24px}
-#n-marco{width:min(100%,640px)}#ovillo canvas{cursor:grab}#tabla canvas,#tono canvas{cursor:pointer}#granada{padding-bottom:clamp(44px,7vw,92px)}
-#caso{padding-top:clamp(56px,8vw,110px)}#ley{padding-bottom:clamp(44px,7vw,92px)}
+#n-marco{width:min(100%,640px)}#ovillo canvas{cursor:grab}#tabla canvas,#tono canvas{cursor:pointer}
+#caso{padding-top:clamp(56px,8vw,110px)}
 html{scroll-padding-top:52px}
 #y-carta{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:760px}
 #y-carta button{border:1px solid #0005;border-radius:0;padding:0;min-height:clamp(40px,6vw,58px);background:none}
 #y-carta .cab{height:14px}#y-carta button.no{opacity:.12}#y-carta button.sel{outline:3px solid #1d1d1c;outline-offset:-1px;box-shadow:inset 0 0 0 2px #fff;z-index:1}
 figure{margin:0;display:grid;gap:10px}figcaption{color:var(--s);font-size:17px}
-.obra canvas{cursor:crosshair}#sorolla figure{width:min(100%,760px)}
+.obra canvas{cursor:crosshair}
 .muestras{display:grid;grid-template-columns:1fr 1fr;max-width:420px;height:72px;gap:0}
 #indice{position:sticky;top:0;z-index:20;display:flex;gap:clamp(14px,3vw,30px);align-items:center;background:var(--p);padding:0 max(5vw,16px);border-block:1px solid #0002}
 #indice a,summary{display:inline-flex;align-items:center;min-height:46px;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -80,16 +78,31 @@ summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-
 .papeles{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-width:620px}
 .papeles button{padding:0;border-radius:4px;border:1px solid #0006}.papeles button[aria-pressed=true]{outline:3px solid #1d1d1c;outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
-.telar{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:end}#tz-marco{aspect-ratio:1/1}
-.fuera{gap:28px;margin-top:22px}#tapiz blockquote{margin-top:22px}
-@media(max-width:700px){.telar,.fuera{grid-template-columns:minmax(0,1fr)}}
+#tapiz blockquote{font-size:clamp(38px,7vw,96px);line-height:1.05;margin:clamp(20px,4vw,50px) 0;max-width:min(100%,8em)}
 @media(max-width:900px){#paradas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#indice>a:not([aria-current]){display:none}#indice:not(:has(a[aria-current]))>a:first-of-type{display:inline-flex}#paradas{grid-template-columns:minmax(0,1fr)}#indice{gap:12px;font-size:16px}summary{font-size:0}summary::before{content:"Índice";font-size:16px}}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.entra{position:relative;height:max(calc(100svh - 48px),460px)}.entra canvas,.entra img{position:absolute;inset:0;width:100%;height:100%}.entra img{object-fit:cover;object-position:72% 100%}
+#entra-oleo .o{-webkit-mask-image:linear-gradient(#000 84%,#0000 99%);mask-image:linear-gradient(#000 84%,#0000 99%)}
+.tramo{position:relative;padding-bottom:clamp(70px,10vw,130px)}.tramo:last-of-type{padding:0}.tramo>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.tramo section{position:relative}#tramo-oleo:not(.ya)>svg{visibility:hidden}
+.ancho h2{font-size:clamp(34px,6.4vw,88px)}#juntos h2{font-size:clamp(34px,8.4vw,112px)}.ancho>h2,.ancho>p{max-width:min(100%,72vw)}
+.ancho>.cuadro{width:100vw;margin-inline:calc(50% - 50vw);height:min(76svh,900px);box-shadow:none;background:var(--p)}#tz-marco.cuadro{height:calc(100svh - 48px)}
+.abajo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px clamp(28px,6vw,80px);margin-top:14px;align-items:start}
+.pegotes{min-height:100px;display:flex;flex-wrap:wrap;gap:4px 2px}
+.pegotes button{border:0;border-radius:12px;background:none;padding:0 0 4px;width:76px;display:grid;justify-items:center;font-size:16px}
+.pegotes img{width:66px;height:66px;filter:drop-shadow(0 3px 3px #0006);transition:transform .15s}.pegotes button:hover img{transform:scale(1.08)}
+.pegotes button[aria-pressed=true]{background:none;color:inherit}.pegotes span{padding:2px 9px 4px;border-radius:9px}.pegotes button[aria-pressed=true] span{background:var(--t);color:var(--p)}
+.gotas{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:0 10px;align-items:center}.gotas label{grid-column:1/3}.gotas output{grid-column:3}.gota{width:50px;height:50px;filter:drop-shadow(0 2px 2px #0006)}
+.lado{display:grid;gap:14px}.cuadro{background:var(--p)}
+@media(min-width:900px){section.par{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(48px,6vw,80px);align-items:center}section.par.d{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.par.d .lado{order:-1}.par h2{font-size:42px}.par .regla{grid-template-columns:auto minmax(0,1fr) 4em}}
+@media(max-width:899px){.lado{display:contents}.lado>*{order:2}.lado>h2,.lado>h2+p{order:-1}}
+@media(max-width:700px){#c-voz{min-height:5.8em}.abajo{grid-template-columns:minmax(0,1fr)}.ancho>.cuadro{height:72vw}#juntos>.cuadro{height:94vw}.ancho>h2,.ancho>p{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.pegotes img{transition:none}}
 #telas{z-index:0}.pared{background:#bdbdbb}
 </style>
 </head>
 <body>
-<nav id="indice" aria-label="Índice"><a href="#caso">El caso</a><a href="#tono">La gramática</a><a href="#juntos">El óleo</a><a href="#sorolla">Cuadros</a><a href="#mentir">Tu turno</a><details><summary>Todas las paradas</summary><div id="paradas"></div></details></nav>
+<nav id="indice" aria-label="Índice"><a href="#entra-caso">El caso</a><a href="#entra-gramatica">La gramática</a><a href="#entra-oleo">El óleo</a><a href="#entra-cuadros">Cuadros</a><a href="#entra-turno">Tu turno</a><details><summary>Todas las paradas</summary><div id="paradas"></div></details></nav>
 <div id="inicio">
 <header><a href="../">← Aprender a mirar</a><h1>El color inocente</h1></header>
 <div id="telas"><canvas role="img" aria-label="Dos hebras de lana gris: una cuelga sobre una tela azul oscura y la otra sobre una tela amarilla clara"></canvas></div>
@@ -101,42 +114,47 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 </div>
 
+<div class="entra" id="entra-caso"><h2 class="oculto">El caso</h2><canvas class="o" role="img" aria-label="Tapiz de paños azules, rojos, dorados y violetas con sombras negras. Una hebra gris entra en la trama, sale y cuelga"></canvas></div>
+
+<div class="tramo" data-sigue="gramatica">
 <section class="oleo caso" id="caso">
-  <h2>El caso</h2>
+  <h2>La queja de los negros</h2>
   <p>París, años 1820. La fábrica de tapices de los Gobelinos tiene un problema: los clientes se quejan de sus negros. En las sombras de los paños azules y violetas se ven flojos.</p>
   <p>Chevreul dirige los tintes. Investiga tú por él.</p>
   <div class="cuadro tela" style="aspect-ratio:1000/520"><canvas role="img" aria-label="Dos paños tejidos con la misma sombra negra: el de la queja, azul y violeta, y el tuyo, que puedes cambiar"></canvas></div>
-  <div class="grupo"><p id="c-l1">Cambia la lana negra</p><div class="fila" id="c-lana" role="group" aria-labelledby="c-l1"><button data-n="0" aria-pressed="true">Gobelinos</button><button data-n="1" aria-pressed="false">Otro taller</button><button data-n="2" aria-pressed="false">El mejor tinte del extranjero</button></div></div>
-  <div class="grupo"><p id="c-l2">Cambia los vecinos</p><div class="fila tubos" id="c-vecino" role="group" aria-labelledby="c-l2"></div></div>
-  <button class="lleno solo" id="c-tira">Tirar de la hebra</button>
   <p class="voz" id="c-voz" aria-live="polite">El paño de la derecha es el tuyo. ¿Qué hace falta para que el negro reviva?</p>
+  <div class="grupo"><p id="c-l1">Cambia la lana negra</p><div class="fila" id="c-lana" role="group" aria-labelledby="c-l1"><button data-n="0" aria-pressed="true">Gobelinos</button><button data-n="1" aria-pressed="false">Otro taller</button><button data-n="2" aria-pressed="false">El mejor tinte del extranjero</button></div></div>
+  <div class="grupo"><p id="c-l2">Cambia los vecinos</p><div class="pegotes" id="c-vecino" role="group" aria-labelledby="c-l2"></div></div>
+  <button class="lleno solo" id="c-tira">Tirar de la hebra</button>
 </section>
 
-<section class="oleo caso" id="encajes">
+<section class="oleo caso ancho" id="encajes">
   <h2>El vendedor de encajes</h2>
   <p>Vendes encaje negro. ¿Sobre qué tela lo enseñas para que parezca el más negro?</p>
   <div class="cuadro tela" style="aspect-ratio:1000/520"><canvas role="img" aria-label="Una sola tira de encaje negro cruza tres telas: roja, amarilla y azul"></canvas></div>
-  <div class="fila tubos" id="e-tela"></div>
+  <div class="pegotes" id="e-tela"></div>
   <p class="voz" id="e-voz" aria-live="polite">Elige una tela.</p>
   <button class="lleno solo" id="e-tira" hidden>Tirar de la hebra</button>
   <p class="voces" id="e-pleito" hidden>Chevreul resolvió así un pleito. Unos pañeros encargaron dibujos negros sobre tela roja, violeta y azul, y acusaron al estampador de haberlos hecho verdes, amarillentos y cobrizos. Él rodeó los dibujos con papel blanco y se vieron negros.</p>
 </section>
 
-<section class="oleo caso" id="vecinos">
+<section class="oleo caso par" id="vecinos">
+  <div class="cuadro tela mesa" id="v-mesa" style="aspect-ratio:1000/620"><canvas aria-hidden="true"></canvas></div>
+  <div class="lado">
   <h2>El gris que se tiñe</h2>
   <p>Arrastra una tela debajo de cada madeja.</p>
-  <div class="cuadro tela mesa" id="v-mesa" style="aspect-ratio:1000/620"><canvas aria-hidden="true"></canvas></div>
   <p class="voces">Con teclado: elige una tela con el tabulador y pulsa Intro para cambiarla de sitio.</p>
   <div class="grupo" id="v-preg" hidden><p id="v-q"></p><div class="fila" id="v-resp"><button data-r="v">Verdoso</button><button data-r="r">Rojizo</button><button data-r="z">Azulado</button><button data-r="a">Amarillento</button><button data-r="n">No noto nada</button></div></div>
   <p class="voz" id="v-voz" aria-live="polite">Empieza por la que quieras.</p>
   <button class="lleno solo" id="v-tira" hidden>Tirar de la hebra</button>
+  </div>
 </section>
 
-<section class="oleo caso" id="fantasma">
+<section class="oleo caso ancho" id="fantasma">
   <h2>El color que no está</h2>
   <p>Mira el punto blanco sin mover los ojos. Cuando la hebra de abajo se acabe, el papel se irá. Sigue mirando el punto.</p>
   <div class="cuadro tela" style="aspect-ratio:1000/620"><canvas role="img" aria-label="Un papel de color atado a una hebra, con un punto blanco en el centro"></canvas></div>
-  <div class="grupo"><p id="f-l1">Papel</p><div class="fila tubos" id="f-papel" role="group" aria-labelledby="f-l1"></div></div>
+  <div class="grupo"><p id="f-l1">Papel</p><div class="pegotes" id="f-papel" role="group" aria-labelledby="f-l1"></div></div>
   <div class="grupo"><p id="f-l2">Lo que hay debajo</p><div class="fila" id="f-bajo" role="group" aria-labelledby="f-l2"><button data-n="gris" aria-pressed="true">Pared gris</button><button data-n="amarillo" aria-pressed="false">Tela amarilla</button></div></div>
   <button class="lleno solo" id="f-va">Empezar a mirar</button>
   <p class="voz" id="f-voz" aria-live="polite">Son veinte segundos.</p>
@@ -157,26 +175,32 @@ button:disabled{opacity:.4;cursor:default}
   </div>
 </section>
 
+</div>
+<div class="entra" id="entra-gramatica"><h2 class="oculto">La gramática</h2><canvas class="o" role="img" aria-label="Ovillos de todos los colores, ordenados del más claro arriba al más oscuro abajo. La hebra gris pasa entre ellos"></canvas></div>
+
+<div class="tramo" data-sigue="oleo">
 <section class="oleo caso" id="tono">
-  <h2>La gramática</h2>
+  <h2>El tono</h2>
   <p>Emilio Sala, pintor, publicó en 1906 una <i>Gramática del color</i>. No empieza por el color, sino por lo claro u oscuro que es. A eso lo llama <i>tono</i>, y lo mide con diez grises.</p>
   <p>La lana cruza los diez. ¿En cuál pesa lo mismo que el gris? Tócalo. Entornar los ojos ayuda.</p>
   <div class="cuadro tela" style="aspect-ratio:1000/420"><canvas role="img" aria-label="Escala de diez grises, del claro al negro, cruzada por una hebra de color"></canvas></div>
-  <div class="fila tubos" id="t-lana" role="group" aria-label="Color de la lana"></div>
+  <div class="pegotes" id="t-lana" role="group" aria-label="Color de la lana"></div>
   <div class="regla"><label for="t-gris">Gris</label><input type="range" id="t-gris" min="1" max="10" step="0.5" value="5"><output for="t-gris"></output></div>
   <button class="lleno solo" id="t-tira">Quitar el color</button>
   <p class="voz" id="t-voz" aria-live="polite">Cuando lo tengas, quita el color y compruébalo.</p>
 </section>
 
-<section class="oleo caso" id="ovillo">
+<section class="oleo caso par d" id="ovillo">
+  <div class="cuadro tela" style="aspect-ratio:1000/640"><canvas role="img" aria-label="Ovillo en tres dimensiones con todos los colores: claros arriba, oscuros abajo, grises en el centro"></canvas></div>
+  <div class="lado">
   <h2>Un ovillo con todos</h2>
   <p>Cualquier color cabe en tres medidas. Arrastra el ovillo para girarlo y mueve la cuenta por dentro.</p>
-  <div class="cuadro tela" style="aspect-ratio:1000/640"><canvas role="img" aria-label="Ovillo en tres dimensiones con todos los colores: claros arriba, oscuros abajo, grises en el centro"></canvas></div>
   <div class="regla"><label for="o-h">Matiz</label><input type="range" id="o-h" min="0" max="359" value="50"><output for="o-h"></output>
   <label for="o-l">Claridad</label><input type="range" id="o-l" min="8" max="96" value="62"><output for="o-l"></output>
   <label for="o-c">Saturación</label><input type="range" id="o-c" min="0" max="100" value="70"><output for="o-c"></output></div>
   <p class="voz" id="o-voz" aria-live="polite"></p>
   <p class="voces">Lo que Sala llama <i>tono</i> es la claridad. Hoy mucha gente llama tono al matiz: de ahí tantos líos.</p>
+  </div>
 </section>
 
 <section class="oleo caso" id="tres">
@@ -189,25 +213,29 @@ button:disabled{opacity:.4;cursor:default}
   <p class="voces" id="s-sala" hidden>Sala escribió que el giro lleva los complementarios al blanco. En un disco pintado, dos complementarios llegan como mucho al gris: cada color solo está un rato. Aquí los sectores se han repartido para que ninguno gane. Con luz sí se llega al blanco, porque una luz se añade a la otra.</p>
 </section>
 
-<section class="oleo caso" id="tabla">
+<section class="oleo caso par" id="tabla">
+  <div class="cuadro tela" id="n-marco" style="aspect-ratio:1/1"><canvas role="img" aria-label="Tabla triangular con las mezclas de nueve tubos de pintura"></canvas></div>
+  <div class="lado">
   <h2>Nueve cristales que se cruzan</h2>
   <p>Es la tabla de sumas de Sala. Cada tubo es una banda, y donde dos se cruzan, se mezclan. Toca una casilla.</p>
-  <div class="cuadro tela" id="n-marco" style="aspect-ratio:1/1"><canvas role="img" aria-label="Tabla triangular con las mezclas de nueve tubos de pintura"></canvas></div>
-  <div class="fila tubos" id="n-tubos" role="group" aria-label="Bandas de la tabla"></div>
+  <div class="pegotes" id="n-tubos" role="group" aria-label="Bandas de la tabla"></div>
   <div class="fila"><button id="n-todo">Llenar la tabla</button><button id="n-gris" aria-pressed="false">Buscar los grises</button></div>
   <p class="voz" id="n-voz" aria-live="polite">Con los botones puedes tender bandas enteras.</p>
+  </div>
 </section>
 
-<section class="oleo caso" id="cafe">
+<section class="oleo caso par d" id="cafe">
+  <div class="cuadro tela" style="aspect-ratio:1000/520"><canvas role="img" aria-label="Dos vasos de café, uno aclarado con agua y otro con leche"></canvas></div>
+  <div class="lado">
   <h2>Café con agua, café con leche</h2>
   <p>Aclara los dos a la vez. Los dos están siempre en el mismo tono.</p>
-  <div class="cuadro tela" style="aspect-ratio:1000/520"><canvas role="img" aria-label="Dos vasos de café, uno aclarado con agua y otro con leche"></canvas></div>
   <div class="regla"><label for="k-cla">Aclarar</label><input type="range" id="k-cla" min="0" max="100" value="0"><output for="k-cla"></output></div>
   <p class="voz" id="k-voz" aria-live="polite">Empiezan iguales, sin agua ni leche.</p>
   <p class="voces" id="k-sala" hidden>Sala llama <i>caliente</i> a lo transparente y <i>frío</i> a lo opaco. No es el uso corriente, que llama cálido al rojo y frío al azul. Por eso recomienda escamotear el blanco, sobre todo en las sombras.</p>
+  </div>
 </section>
 
-<section class="oleo caso" id="escaparate">
+<section class="oleo caso ancho" id="escaparate">
   <h2>El escaparate</h2>
   <p>Sala estudiaba la armonía delante de una tienda de telas de París, que cambiaba de colores cada semana. Hoy lo vistes tú.</p>
   <div class="cuadro tela" style="aspect-ratio:1000/560"><canvas role="img" aria-label="Escaparate con telas colgadas cuyos colores cambian según la armonía elegida"></canvas></div>
@@ -217,53 +245,65 @@ button:disabled{opacity:.4;cursor:default}
   <p class="voz" id="a-voz" aria-live="polite">Seis telas, cada una por su lado. Prueba las tres maneras de ponerlas de acuerdo.</p>
 </section>
 
-<section class="oleo caso" id="granada">
+<section class="oleo caso par" id="granada">
+  <div class="cuadro tela" style="aspect-ratio:1000/620"><canvas role="img" aria-label="Fruta abierta con granos de un color sobre una piel de otro"></canvas></div>
+  <div class="lado">
   <h2>Dos vecinos que se llevan mal</h2>
   <p>Una naranja junto a un limón seco. Para Sala, dos colores vecinos y del mismo tono casan mal. Sepáralos.</p>
-  <div class="cuadro tela" style="aspect-ratio:1000/620"><canvas role="img" aria-label="Fruta abierta con granos de un color sobre una piel de otro"></canvas></div>
   <div class="regla"><label for="g-h">Separar los colores</label><input type="range" id="g-h" min="0" max="100" value="0"><output for="g-h"></output>
   <label for="g-t">Separar los tonos</label><input type="range" id="g-t" min="0" max="100" value="0"><output for="g-t"></output></div>
   <p class="voz" id="g-voz" aria-live="polite">Juntos y parecidos, ninguno manda.</p>
+  </div>
 </section>
 
-<div id="paso"><canvas class="o" role="img" aria-label="La hebra de lana baja y se convierte en una pincelada de óleo gris"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
+</div>
 
-<section class="oleo" id="juntos">
+<div class="entra" id="entra-oleo"><h2 class="oculto">El óleo</h2><canvas class="o" role="img" aria-label="Pintura espesa azul y naranja. La hebra de lana baja y se convierte en una pincelada gris que cruza los dos colores"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
+
+<div class="tramo" id="tramo-oleo" data-sigue="cuadros">
+<section class="oleo ancho" id="juntos">
   <h2>Juntos, se encienden</h2>
   <p>La hebra ya es pintura. Aquí hay dos naranjas pintadas al óleo. ¿Cuál está más viva?</p>
-  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Dos naranjas pintadas con la misma pintura, una sobre azul ultramar y otra sobre rojo anaranjado"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
-  <div class="fila"><button class="lleno" id="j-tira">Tirar de la hebra</button><button id="j-otra">Volver a empezar</button></div>
+  <div class="cuadro"><canvas class="o" role="img" aria-label="Dos naranjas pintadas con la misma pintura, una sobre azul ultramar y otra sobre rojo anaranjado"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
+  <div class="abajo"><div class="grupo">
   <p class="voz" id="j-voz" aria-live="polite">Elige y luego tira de la hebra: tapará los fondos.</p>
-  <p>Ahora cambia tú los fondos. El pincel no puede tocar las naranjas.</p>
-  <div class="fila tubos" id="j-tubos" role="group" aria-label="Color del pincel"></div>
-  <div class="fila" id="j-lados"><button data-x="0">Llenar el fondo izquierdo</button><button data-x="500">Llenar el derecho</button></div>
+  <div class="fila"><button class="lleno" id="j-tira">Tirar de la hebra</button><button id="j-otra">Volver a empezar</button></div>
   <p class="voces" id="j-ley" hidden>Es la misma ley, ahora al óleo. En el círculo de Chevreul, el contrario del naranja es el azul: por eso lo enciende tanto.</p>
+  </div><div class="grupo">
+  <p>Ahora cambia tú los fondos. El pincel no puede tocar las naranjas.</p>
+  <div class="pegotes" id="j-tubos" role="group" aria-label="Color del pincel"></div>
+  <div class="fila" id="j-lados"><button data-x="0">Llenar el izquierdo</button><button data-x="1">Llenar el derecho</button></div>
+  </div></div>
 </section>
 
-<section class="oleo" id="mezclados">
+<section class="oleo par" id="mezclados">
+  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Paleta con naranja, azul ultramar y blanco, una mancha de mezcla y la hebra gris encima"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
+  <div class="lado">
   <h2>Mezclados, se apagan</h2>
   <p>Mezcla los mismos dos colores hasta que la hebra desaparezca sobre la pintura.</p>
-  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Paleta con naranja, azul ultramar y blanco, una mancha de mezcla y la hebra gris encima"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
-  <div class="regla"><label for="m-azul">Azul</label><input type="range" id="m-azul" min="0" max="100" value="18"><output for="m-azul"></output>
-  <label for="m-blanco">Blanco</label><input type="range" id="m-blanco" min="0" max="100" value="8"><output for="m-blanco"></output></div>
+  <div class="gotas"><label for="m-azul">Azul</label><output for="m-azul"></output><img class="gota" data-n="0" alt=""><input type="range" id="m-azul" min="0" max="100" value="18"><img class="gota" data-n="1" alt="">
+  <label for="m-blanco">Blanco</label><output for="m-blanco"></output><span></span><input type="range" id="m-blanco" min="0" max="100" value="8"><img class="gota" data-n="2" alt=""></div>
   <p class="voz" id="m-voz" aria-live="polite"></p>
   <p class="voces">También puedes hacerlo a mano: toca un montón y arrastra el color por la mancha.</p>
   <p class="voces" id="m-sala" hidden>Para Emilio Sala, un color neutro es eso: la fusión de dos complementarios. No todas las parejas de tubos lo hacen tan limpio. Con azul y amarillo sale verde.</p>
+  </div>
 </section>
 
-<section class="oleo" id="pizca">
+<section class="oleo par d" id="pizca">
+  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Dos naranjas: la sombra de la izquierda lleva negro y la de la derecha, azul ultramar"></canvas></div>
+  <div class="lado">
   <h2>Una pizca hace sombra</h2>
   <p>Oscurece las dos naranjas a la vez. La izquierda lleva negro; la derecha, azul.</p>
-  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Dos naranjas: la sombra de la izquierda lleva negro y la de la derecha, azul ultramar"></canvas></div>
   <div class="regla"><label for="p-cant">Cantidad</label><input type="range" id="p-cant" min="0" max="100" value="22"><output for="p-cant"></output></div>
   <div class="dos"><p><b>Con negro</b><br><span id="p-n"></span></p><p><b>Con azul</b><br><span id="p-a"></span></p></div>
   <p class="voz" id="p-voz" aria-live="polite"></p>
+  </div>
 </section>
 
 <section class="oleo" id="paleta">
   <h2>Conoce tu paleta</h2>
   <p>Elige un tubo que mande. Cada columna le añade solo un poco de otro. Hacia abajo, cada vez más blanco. Toca una casilla para mezclarla.</p>
-  <div class="grupo"><p id="y-l1">Manda</p><div class="fila tubos" id="y-manda" role="group" aria-labelledby="y-l1"></div></div>
+  <div class="grupo"><p id="y-l1">Manda</p><div class="pegotes" id="y-manda" role="group" aria-labelledby="y-l1"></div></div>
   <div id="y-carta" role="group" aria-label="Carta de mezclas"></div>
   <div class="fila"><button class="lleno" id="y-todo">Llenar la carta</button><button id="y-gris" aria-pressed="false">Señalar los grises</button></div>
   <p class="voz" id="y-voz" aria-live="polite">Nueve columnas, cinco pasos hacia el blanco.</p>
@@ -277,7 +317,7 @@ button:disabled{opacity:.4;cursor:default}
   <h2>El color exacto que parece falso</h2>
   <p>A la izquierda, el modelo. A la derecha, tu tela. Toca una parte y se pondrá su color exacto. Empieza por la sombra de la mesa.</p>
   <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Una naranja sobre una mesa, pintada a la izquierda; a la derecha, la misma escena por pintar"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
-  <div class="grupo"><p id="q-l1">Fondo de tu tela</p><div class="fila tubos" id="q-fondo" role="group" aria-labelledby="q-l1"></div></div>
+  <div class="grupo"><p id="q-l1">Fondo de tu tela</p><div class="pegotes" id="q-fondo" role="group" aria-labelledby="q-l1"></div></div>
   <div class="grupo"><p id="q-l2">Poner el color de…</p><div class="fila" id="q-partes" role="group" aria-labelledby="q-l2"></div></div>
   <div class="fila"><button class="lleno" id="q-tira">Tirar de la hebra</button><button id="q-otra">Empezar de nuevo</button></div>
   <p class="voz" id="q-voz" aria-live="polite">Un solo color, sobre la tela vacía. ¿Te parecerá el mismo?</p>
@@ -294,23 +334,27 @@ button:disabled{opacity:.4;cursor:default}
   <p class="voces" id="r-sala" hidden>A Sala le parecía un deporte de «puntillistas y vibristas», aunque veía en la teoría un fondo de verdad. Su condición: el truco tiene que esconderse.</p>
 </section>
 
-<section class="oleo" id="veladuras">
+<section class="oleo par" id="veladuras">
+  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Dos paños con pliegues: uno cubierto con pintura transparente y otro con pintura opaca"></canvas></div>
+  <div class="lado">
   <h2>Un cristal de pintura</h2>
   <p>Debajo hay un paño ya seco. Cúbrelo de color: a la izquierda con una veladura, transparente; a la derecha con el mismo tubo y blanco.</p>
-  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Dos paños con pliegues: uno cubierto con pintura transparente y otro con pintura opaca"></canvas></div>
   <div class="regla"><label for="w-capa">Pintura</label><input type="range" id="w-capa" min="0" max="100" value="0"><output for="w-capa"></output></div>
-  <div class="grupo"><p id="w-l1">Tubo</p><div class="fila tubos" id="w-tubo" role="group" aria-labelledby="w-l1"></div></div>
+  <div class="grupo"><p id="w-l1">Tubo</p><div class="pegotes" id="w-tubo" role="group" aria-labelledby="w-l1"></div></div>
   <div class="grupo"><p id="w-l2">El paño de debajo</p><div class="fila" id="w-base" role="group" aria-labelledby="w-l2"><button data-n="gris" aria-pressed="true">Gris</button><button data-n="contrario" aria-pressed="false">Del color contrario</button></div></div>
   <p class="voz" id="w-voz" aria-live="polite">Sube la pintura poco a poco.</p>
+  </div>
 </section>
 
-<section class="oleo" id="halo">
+<section class="oleo par d" id="halo">
+  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Una mancha roja, como una brasa, con o sin halo alrededor"></canvas></div>
+  <div class="lado">
   <h2>Encender una luz</h2>
   <p>Una brasa sobre fondo oscuro. ¿Con qué halo brilla más?</p>
-  <div class="cuadro" style="aspect-ratio:1000/600"><canvas class="o" role="img" aria-label="Una mancha roja, como una brasa, con o sin halo alrededor"></canvas></div>
   <div class="grupo"><p id="b-l1">Halo</p><div class="fila" id="b-halo" role="group" aria-labelledby="b-l1"><button data-n="no" aria-pressed="true">Ninguno</button><button data-n="rojo" aria-pressed="false">De su color</button><button data-n="verde" aria-pressed="false">Del contrario</button></div></div>
   <div class="grupo"><p id="b-l2">Fondo</p><div class="fila" id="b-fondo" role="group" aria-labelledby="b-l2"><button data-n="oscuro" aria-pressed="true">Oscuro</button><button data-n="claro" aria-pressed="false">Claro</button></div></div>
   <p class="voz" id="b-voz" aria-live="polite">Prueba los tres antes de leer nada más.</p>
+  </div>
 </section>
 
 <section class="oleo" id="sombra">
@@ -325,15 +369,21 @@ button:disabled{opacity:.4;cursor:default}
   <p class="voces">Hazlo en casa: una vela, una ventana al atardecer, un papel y un lápiz. <a id="z-ventana" href="../blanco/#escena">Vuelve a la ventana de «¿De qué color es lo blanco?»</a></p></div>
 </section>
 
-<section class="oleo caso obra" id="sorolla">
+</div>
+<div class="entra" id="entra-cuadros"><h2 class="oculto">Los cuadros</h2><img src="obras/vangogh-detalle.jpg" alt="Detalle de un cuadro: trigo amarillo, un árbol verde y cipreses oscuros contra un cielo azul de nubes" loading="lazy"><canvas class="o" role="img" aria-label="La hebra gris cuelga delante del cuadro"></canvas></div>
+
+<div class="tramo" data-sigue="turno">
+<section class="oleo caso obra par" id="sorolla">
+  <figure><div class="cuadro tela" style="aspect-ratio:1280/1296"><canvas role="img" aria-label="Dos mujeres de blanco pasean por la orilla del mar" data-img="obras/sorolla.jpg"></canvas></div><figcaption>Joaquín Sorolla, <i>Paseo a orillas del mar</i>, 1909. Museo Sorolla, Madrid.</figcaption></figure>
+  <div class="lado">
   <h2>¿De qué color es ese vestido?</h2>
   <p>Toca el vestido blanco donde quieras. Verás el color que hay ahí, solo, y el de lo que tiene alrededor.</p>
-  <figure><div class="cuadro tela" style="aspect-ratio:1280/1296"><canvas role="img" aria-label="Dos mujeres de blanco pasean por la orilla del mar" data-img="obras/sorolla.jpg"></canvas></div><figcaption>Joaquín Sorolla, <i>Paseo a orillas del mar</i>, 1909. Museo Sorolla, Madrid.</figcaption></figure>
   <div class="muestras" aria-hidden="true"><i></i><i></i></div>
   <p class="voz" aria-live="polite"></p>
   <div class="fila"><button class="lleno tirar">Tirar de la hebra</button><button class="otro">Otro punto</button></div>
   <div class="regla"><label for="sorolla-q">Quitar los azules</label><input class="quita" type="range" id="sorolla-q" min="0" max="100" value="0"><output for="sorolla-q"></output></div>
   <p class="voces">Las sombras del blanco tiran al azul y al violeta. No consta que Sorolla leyera a Chevreul ni a Sala: podía saberlo mirando.</p>
+  </div>
 </section>
 
 <section class="oleo caso obra" id="delacroix">
@@ -369,7 +419,11 @@ button:disabled{opacity:.4;cursor:default}
   <p class="voces">En sus cartas de 1890, Seurat habla de las leyes de Chevreul y define la armonía por los contrarios. Los toques no se funden del todo: a cierta distancia, vibran.</p>
 </section>
 
-<section class="oleo caso" id="mentir">
+</div>
+<div class="entra" id="entra-turno"><h2 class="oculto">Tu turno</h2><canvas class="o" role="img" aria-label="Papeles recortados de colores vivos, unos sobre otros, con la hebra gris entre ellos"></canvas></div>
+
+<div class="tramo">
+<section class="oleo caso ancho" id="mentir">
   <h2>Haz mentir al color</h2>
   <p>Los dos cuadrados son iguales. Cambia solo los fondos hasta que parezcan dos colores distintos.</p>
   <div class="cuadro tela" style="aspect-ratio:1000/480"><canvas role="img" aria-label="Dos cuadrados del mismo color sobre dos fondos que puedes cambiar"></canvas></div>
@@ -380,27 +434,30 @@ button:disabled{opacity:.4;cursor:default}
   <p class="voces">«El color engaña continuamente», escribió el pintor Josef Albers. Estos juegos con papeles son suyos: los hacía en clase y los reunió en <i>La interacción del color</i>, de 1963.</p>
 </section>
 
-<section class="oleo caso" id="igualar">
+<section class="oleo caso par d" id="igualar">
+  <div class="cuadro tela" style="aspect-ratio:1000/480"><canvas role="img" aria-label="Dos cuadrados de grises distintos sobre dos fondos que puedes cambiar"></canvas></div>
+  <div class="lado">
   <h2>Y ahora, al revés</h2>
   <p>Estos dos sí son distintos. Busca dos fondos que los hagan parecer el mismo.</p>
-  <div class="cuadro tela" style="aspect-ratio:1000/480"><canvas role="img" aria-label="Dos cuadrados de grises distintos sobre dos fondos que puedes cambiar"></canvas></div>
   <div class="grupo"><div class="fila lados" role="group" aria-label="Qué fondo cambias"><button data-n="0" aria-pressed="true">Fondo izquierdo</button><button data-n="1" aria-pressed="false">Fondo derecho</button></div>
   <div class="papeles" role="group" aria-label="Papeles de color"></div></div>
   <p class="voz" aria-live="polite"></p>
   <div class="fila"><button class="lleno tirar">Tirar de la hebra</button></div>
-  
+  </div>
 </section>
 
-<section class="oleo caso" id="transparencia">
+<section class="oleo caso par" id="transparencia">
+  <div class="cuadro tela" style="aspect-ratio:1000/560"><canvas role="img" aria-label="Una tira amarilla y otra azul que se cruzan; el color del cruce lo eliges tú"></canvas></div>
+  <div class="lado">
   <h2>Papel que parece cristal</h2>
   <p>Un papel amarillo, otro azul y un tercero en el cruce. Todos son opacos. Haz que uno parezca transparente.</p>
-  <div class="cuadro tela" style="aspect-ratio:1000/560"><canvas role="img" aria-label="Una tira amarilla y otra azul que se cruzan; el color del cruce lo eliges tú"></canvas></div>
   <div class="regla"><label for="tp-entre">Del amarillo al azul</label><input type="range" id="tp-entre" min="0" max="100" value="8"><output for="tp-entre"></output><label for="tp-luz">Claridad</label><input type="range" id="tp-luz" min="0" max="100" value="50"><output for="tp-luz"></output></div>
   <p class="voz" aria-live="polite"></p>
   <div class="fila"><button class="lleno tirar">Tirar de la hebra</button><button id="tp-real" aria-pressed="false">Ver una veladura de verdad</button></div>
+  </div>
 </section>
 
-<section class="oleo caso" id="frontera">
+<section class="oleo caso ancho" id="frontera">
   <h2>El borde que se borra</h2>
   <p>Dos colores distintos, con un borde que se ve. Iguala su tono y el borde perderá fuerza.</p>
   <div class="fila tubos" role="group" aria-label="Pareja de colores"></div>
@@ -425,26 +482,28 @@ button:disabled{opacity:.4;cursor:default}
   <p>Elige un color y pinta con el pincel, o cubre una parte entera. La ventana no se toca.</p>
   <div class="cuadro" style="aspect-ratio:800/480"><canvas class="o" role="img" aria-label="Una casa con una ventana, pintada en pardos apagados"></canvas><canvas class="h" aria-hidden="true"></canvas></div>
   <p class="voz" id="sv-voz" aria-live="polite"></p>
-  <div class="fila tubos" id="sv-tubos" role="group" aria-label="Colores"></div>
+  <div class="pegotes" id="sv-tubos" role="group" aria-label="Colores"></div>
   <div class="grupo"><p id="sv-l">Cubrir una parte</p><div class="fila" id="sv-zonas" role="group" aria-labelledby="sv-l"></div></div>
   <div class="fila"><button class="lleno" id="sv-tira">Tirar de la hebra</button><button id="sv-antes" aria-pressed="false">Ver cómo estaba</button><button id="sv-otra">Empezar de nuevo</button></div>
 </section>
 
-<section class="oleo caso" id="tapiz">
+<section class="oleo caso ancho" id="tapiz">
   <h2>Tu tapiz</h2>
   <p>Cada parada que has probado ha dejado aquí su banda. La hebra las cruza todas.</p>
-  <div class="telar"><div class="cuadro tela" id="tz-marco"><canvas id="tz-tela" role="img" aria-label="Tapiz con una banda de color por cada parada probada, cruzado por la hebra gris"></canvas></div>
-  <figure><div class="cuadro tela" style="aspect-ratio:800/480"><canvas id="tz-obra" role="img" aria-label="El cuadro que has pintado alrededor de la ventana"></canvas></div><figcaption id="tz-pie"></figcaption></figure></div>
+  <div class="cuadro tela" id="tz-marco"><canvas id="tz-tela" role="img" aria-label="Tapiz con una banda de color por cada parada probada, cruzado por la hebra gris"></canvas></div>
   <p class="voz" aria-live="polite"></p>
   <button class="lleno solo tirar">Tirar de la hebra</button>
-  <div class="dos fuera"><p><b>Esta noche</b><br>Una vela, un lápiz de pie y un papel blanco junto a la ventana, cuando aún quede algo de luz. Mira de qué color es la sombra.</p><p><b>En el taller</b><br>Dos tubos contrarios y blanco, nada más. Pinta algo que tengas delante y saca de ahí todos los grises.</p></div>
   <blockquote>Ningún color está solo.</blockquote>
+  <div class="abajo"><figure><div class="cuadro tela" style="aspect-ratio:800/480"><canvas id="tz-obra" role="img" aria-label="El cuadro que has pintado alrededor de la ventana"></canvas></div><figcaption id="tz-pie"></figcaption></figure>
+  <div class="dos"><p><b>Esta noche</b><br>Una vela, un lápiz de pie y un papel blanco junto a la ventana, cuando aún quede algo de luz. Mira de qué color es la sombra.</p><p><b>En el taller</b><br>Dos tubos contrarios y blanco, nada más. Pinta algo que tengas delante y saca de ahí todos los grises.</p></div></div>
 </section>
+
+</div>
 
 <footer>
 <p>Los pigmentos se mezclan banda a banda, como pintura y no como luz. Sus curvas son aproximadas: tus tubos darán grises algo distintos. Tu pantalla y tus ojos también cuentan.</p>
 <p>M. E. Chevreul, <i>De la loi du contraste simultané des couleurs</i>, 1839, leído en la traducción inglesa de Spanton (prefacio y §§ 16, 77-81 y 373). Emilio Sala, <i>Gramática del color</i>, Madrid, 1906. Josef Albers, <i>Interaction of Color</i>, 1963: de ahí salen las ideas de cinco ejercicios de «Tu turno», con colores y dibujo propios.</p>
-<p>Imágenes: Delacroix, Van Gogh y Seurat, dominio público, The Metropolitan Museum of Art. Sorolla, Google Art Project en Wikimedia Commons. Al quitar un color se retoca una fotografía, no el cuadro. Los colores medidos son los de la foto.</p>
+<p>Imágenes: Delacroix, Van Gogh y Seurat, dominio público, The Metropolitan Museum of Art. Sorolla, Google Art Project en Wikimedia Commons. Al quitar un color se retoca una fotografía, no el cuadro. Los colores medidos son los de la foto. La entrada a «Los cuadros» es un detalle del Van Gogh, sin retocar.</p>
 <p>Lo que pintas aquí no sale de tu dispositivo.</p>
 </footer>
 <script src="pintura.js"></script>
@@ -456,6 +515,8 @@ button:disabled{opacity:.4;cursor:default}
 <script src="paleta.js"></script>
 <script src="cuadros.js"></script>
 <script src="turno.js"></script>
+<script src="entradas.js"></script>
+<script src="hilo.js"></script>
 <script src="indice.js"></script>
 </body>
 </html>

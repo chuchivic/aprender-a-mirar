@@ -23,12 +23,12 @@ alVer($('#acordes'),()=>{const[o,h]=document.querySelectorAll('#acordes canvas')
     for(const b of $('#q-partes').children)if(+b.dataset.n===i)b.setAttribute('aria-pressed',true);const n=puestas.size;
     escribe($('#q-voz'),n===1?'Es exactamente el color del modelo. ¿A que no lo parece?':n<5?`Ya hay ${n} colores. Mira cómo cambia el primero que pusiste.`:'Con todos sus vecinos, cada color ocupa su sitio. No has corregido ninguno.');if(n>1)$('#q-sala').hidden=false};
   const tapa=()=>{const[c,w,al]=ajusta(h);if(t<=0)return;const e=w/W,g=lim(w*.028,14,28),y=mez(-g,al+g,t),i=ultima??2,q=[[190+62,235+88,18],[60,430,24],[285,325,17],[150,200,26],[222,285,17]][i]||[285,325,17],P=[[60,70,26],[70,420,26],[285,325,17],[155,200,26],[228,288,17]][i];
-    c.fillStyle=NEUTROCSS;c.beginPath();c.rect(0,0,w,Math.max(0,y));for(const d of[0,M+5]){c.moveTo((P[0]+d+P[2])*e,P[1]*e);c.arc((P[0]+d)*e,P[1]*e,P[2]*e,0,Math.PI*2,true)}c.fill('evenodd');if(t<1)hebra(c,[[-20,y],[w+20,y]],g,t*300)};new ResizeObserver(tapa).observe(h);
+    c.save();c.beginPath();c.rect(0,0,w,c.canvas.height);for(const d of[0,M+5]){c.moveTo((P[0]+d+P[2])*e,P[1]*e);c.arc((P[0]+d)*e,P[1]*e,P[2]*e,0,Math.PI*2,true)}c.clip('evenodd');c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,Math.max(0,y));c.restore();if(t<1)hebra(c,[[-20,y],[w+20,y]],g,t*300)};new ResizeObserver(tapa).observe(h);
   const va=a=>{para();para=anima(t,a,1400,v=>{t=v;tapa()},()=>{$('#q-tira').textContent=a?'Destapar':'Tirar de la hebra'})};
   $('#q-tira').onclick=()=>{if(!puestas.size){escribe($('#q-voz'),'Pon antes algún color en tu tela.');return}va(t>.5?0:1);if(t<.5)escribe($('#q-voz'),`${TX[ultima]}, aquí y allí: el mismo color.`)};
   const vacia=()=>{puestas.clear();ultima=null;for(let y=0;y<H;y++)S.h.fill(0,y*W+M+5,(y+1)*W);for(const b of $('#q-partes').children)b.setAttribute('aria-pressed',false);tela();if(t)va(0)};
   $('#q-otra').onclick=()=>{vacia();escribe($('#q-voz'),'Tela limpia. Prueba con otro fondo u otro primer color.')};
-  $('#q-fondo').innerHTML=Object.entries(FONDO).map(([k,[n,q]])=>`<button data-n="${k}" aria-pressed="${k===prim}"><i style="background:${css(q)}"></i>${n}</button>`).join('');
+  $('#q-fondo').innerHTML=Object.entries(FONDO).map(([k,[n,q]],i)=>Taller.conMuestra(k,Taller.muestra('tela',q,i+4),n,k===prim)).join('');
   oye($('#q-fondo'),(n,b)=>{prim=n;marca($('#q-fondo'),b);tela();if(t)va(0);escribe($('#q-voz'),puestas.size?'Mismos colores, otro fondo. ¿Han cambiado?':'La tela también es un vecino.')});
   $('#q-partes').innerHTML=TX.map((x,i)=>`<button data-n="${i}" aria-pressed="false">${x}</button>`).join('');oye($('#q-partes'),n=>{if(t)va(0);pon(+n)});
   o.addEventListener('click',e=>{if(t)va(0);let x=e.offsetX/o.clientWidth*W;const y=e.offsetY/o.clientHeight*H;if(x>=M)x-=M+5;const i=parte(x,y);if(i>=0)pon(i)});o.style.cursor='pointer';o.style.touchAction='pan-y'});
@@ -66,7 +66,7 @@ alVer($('#veladuras'),()=>{const o=$('#veladuras canvas'),S=lienzo(o,W,H,{fondo:
   const pon=habla=>{const u=r.value/100,vel=PIG[tubo].slice(),op=mezcla({[tubo]:1,blanco:.8});vel[B]=.045;sale(r,Math.round(u*100)+' %');
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,g=G[i]*u;if(x<M){S.h[i]=g*.055;S.k.set(vel,i*C)}else{S.h[i]=g*.3;S.k.set(op,i*C)}}S.sucio(0,0,W,H);
     if(habla)escribe($('#w-voz'),u<.12?'Sube la pintura poco a poco.':u<.55?'A la izquierda, los pliegues siguen ahí: la luz entra, rebota en el paño y sale teñida.':base==='gris'?'La veladura se oscurece, pero deja ver el paño. La pintura con blanco lo tapa. Prueba ahora sobre el color contrario.':'Sobre su contrario, la veladura se vuelve honda y casi neutra en las sombras. Con blanco, lo de debajo ya da igual.')};
-  $('#w-tubo').innerHTML=Object.entries(TU).map(([k,[n]])=>`<button data-n="${k}" aria-pressed="${k===tubo}"><i style="background:${css(PIG[k])}"></i>${n}</button>`).join('');
+  const pw=Estudio.pegotes(Object.keys(TU));$('#w-tubo').innerHTML=Object.entries(TU).map(([k,[n]],i)=>Taller.conMuestra(k,pw[i],n,k===tubo)).join('');
   oye($('#w-tubo'),(n,b)=>{tubo=n;marca($('#w-tubo'),b);seco();pon(true)});oye($('#w-base'),(n,b)=>{base=n;marca($('#w-base'),b);seco();pon(true)});o.style.touchAction='pan-y';o.style.cursor='default';seco();pon()});
 
 /* 7. el halo */
@@ -74,8 +74,8 @@ alVer($('#halo'),()=>{const o=$('#halo canvas'),S=lienzo(o,W,H,{fondo:NEUTRO,tra
   /* se pinta una vez con pinceladas cortas; el trazador solo desordena un poco la distancia a la brasa */
   const D=560,T=new Float32Array(W*H);llena(S,null,q=>Q(q),{s:3,R:15,paso:17,largo:30,ang:.12});
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,j=S.h[i]>0?S.k[i*C]-.5:0,d=Math.hypot(x-X,(y-Y)*1.08);T[i]=lim((d+j*mez(8,34,lim((d-60)/60,0,1)))/D,0,1);if(!(S.h[i]>.15))S.h[i]=.15}
-  const pon=()=>{const osc=fondo==='oscuro',F=osc?mezcla({sombra:1,ultramar:.8,negro:.6}):mezcla({blanco:5,ocre:.5,negro:.05}),brasa=PIG.bermellon,nuc=mezcla({bermellon:1,naranja:1.2,amarillo:.3}),col=halo==='rojo'?mezcla({bermellon:1,laca:.35}):mezcla({viridiana:1,blanco:osc?.45:.5});
-    const LUT=Array.from({length:256},(_,i)=>{const d=i/255*D,h=halo==='no'||d<62?0:(osc?.62:.24)*Math.exp(-(d-62)/62),q=new Float32Array(C),m=lim((d-56)/9,0,1),n=lim(1-d/46,0,1);for(let b=0;b<C;b++)q[b]=mez(mez(brasa[b],nuc[b],n),mez(F[b],col[b],h),m);return q});
+  const pon=()=>{const osc=fondo==='oscuro',F=osc?mezcla({sombra:1,ultramar:.8,negro:.6}):mezcla({blanco:5,ocre:.5,negro:.05}),brasa=PIG.bermellon,nuc=mezcla({bermellon:1,naranja:1.2,amarillo:.3}),col=halo==='rojo'?mezcla({bermellon:1,laca:.35}):mezcla({viridiana:1,blanco:osc?.45:.5}),hondo=halo==='rojo'?mezcla({laca:1,bermellon:.7}):mezcla({viridiana:1,ultramar:.18});
+    const LUT=Array.from({length:256},(_,i)=>{const d=i/255*D,h=halo==='no'||d<50?0:(osc?.62:.24)*Math.exp(-Math.max(0,d-62)/62),q=new Float32Array(C),m=lim((d-56)/9,0,1),n=lim(1-d/46,0,1);for(let b=0;b<C;b++)q[b]=mez(mez(brasa[b],nuc[b],n),osc?mez(mez(F[b],hondo[b],lim(h*1.7,0,1)),col[b],h):mez(F[b],col[b],h),m);return q});
     for(let i=0;i<W*H;i++)S.k.set(LUT[lim(T[i]*255,0,255)|0],i*C);S.sucio(0,0,W,H)};
   const voz=()=>escribe($('#b-voz'),halo==='no'?'Un rojo vivo, pero pegado a la tela.':fondo==='oscuro'?(halo==='rojo'?'Es la receta de Sala: sobre oscuro, la luz tiñe lo que la rodea de su propio color.':'Sala discutía con quienes hacían esto sobre fondos oscuros en nombre de Chevreul. ¿Le das la razón?'):(halo==='rojo'?'Sobre claro, el halo del mismo color ensucia más que ilumina, según Sala. ¿Lo ves así?':'Sobre claro sí: aquí Sala aconseja el contrario, tan suave que nadie lo descubra.'));
   oye($('#b-halo'),(n,b)=>{halo=n;marca($('#b-halo'),b);pon();voz()});oye($('#b-fondo'),(n,b)=>{fondo=n;marca($('#b-fondo'),b);pon();voz()});o.style.touchAction='pan-y';o.style.cursor='default';pon()});
