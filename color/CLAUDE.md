@@ -40,6 +40,7 @@ De las 33 secciones se ven 14. Las otras 19 están dentro de un `.mas` al final 
 
 - `pintura.js` es una copia exacta de la de Blanco. Cambia las dos.
 - El color de partida no cambia nunca en los ejercicios de vecinos: solo lo de alrededor. Es la gracia; no «corrijas» el gris.
+- En `imitar`, «Ver cómo se busca» guarda aparte lo tuyo (`Pintura.Vuelta`) y el mismo botón lo devuelve. Tocar cualquier cosa da por bueno el ejemplo.
 - `imitar` es el ejercicio de Zorn de Blanco (`#z-busca`) con otros tubos, sin negro, y otros cuadros. El código es aparte: aquí no hay `Mano`. Si añades un cuadro, el anillo tiene que empezar en un color que salga (`busca().d` por debajo de 9).
 - La hebra se recalcula con las cajas `.cuadro` de cada sección. Si mueves un cuadro, mira que no pase por encima de un texto.
 - `#juntos` ocupa todo el ancho, así que lleva márgenes por los que se puede bajar la página con el dedo.
