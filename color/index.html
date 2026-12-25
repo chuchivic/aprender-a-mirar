@@ -104,6 +104,11 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-width:700px){/* la carta llega de lado a lado, y el lienzo que se pinta deja margen para bajar con el dedo */
 #y-carta{width:calc(100vw - 6px);margin-inline:calc(50% - 50vw + 3px);gap:2px;min-height:230px}#y-carta button{min-height:44px}#y-carta .cab{min-height:0}#y-voz{min-height:4.4em}#paleta .cuadro{aspect-ratio:5/4!important}
 #juntos>.cuadro{width:calc(100vw - 64px);height:calc(100vw - 64px);margin-inline:auto}#juntos .abajo>.grupo:last-child{order:-1}}
+/* móvil de pie y bajo, o con las barras del navegador puestas: que quepan el lienzo y sus mandos */
+@media(max-width:700px) and (min-height:481px) and (max-height:760px){#juntos>.cuadro{width:min(100vw - 64px,100svh - 390px);height:min(100vw - 64px,100svh - 390px)}#juntos .abajo{margin-top:0;gap:12px}#juntos .pegotes{min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 2px}#juntos .pegotes button{padding:0;width:auto;font-size:15px}#juntos .pegotes img{width:50px;height:50px}#juntos .pegotes span{padding:0 7px 2px}#j-lados,#j-voz+.fila{gap:7px}#j-lados button,#j-voz+.fila button{padding-inline:12px;font-size:17px}#j-voz{min-height:2.8em;font-size:18px}
+#i-mesa{gap:7px!important}#i-mesa figure{width:min(100%,calc(31svh*1.185))!important}#i-voz{min-height:2.7em;font-size:18px;line-height:1.35}}
+/* escritorio: lo que se pinta deja sitio debajo a sus mandos */
+@media(min-width:901px) and (min-height:481px) and (pointer:fine){#juntos>.cuadro{height:min(76svh,900px,100svh - 260px)}#salvar>.cuadro{width:min(100%,calc((100svh - 370px)*1.667))}}
 /* tablet: el óleo que se pinta deja margen para bajar con el dedo */
 @media(pointer:coarse) and (min-width:701px) and (min-height:481px){#juntos>.cuadro{width:calc(100vw - 128px);height:min(76svh,100vw - 128px);margin-inline:auto}}
 /* tablet tumbada: los cuadros grandes, con sus mandos al lado; y el lienzo no se mueve si cambia el texto */

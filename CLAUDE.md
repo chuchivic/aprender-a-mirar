@@ -62,6 +62,7 @@ Los cortes de pantalla que se repiten, para no inventar otros:
 
 - móvil de pie: `max-width` de 700 a 800 px, según la página
 - móvil tumbado: `(max-height:480px) and (min-aspect-ratio:1/1)`. El lienzo se queda fijo a la izquierda; el texto y los botones, a la derecha
+- móvil de pie y bajo, o con las barras del navegador puestas: a lo de arriba se le añade `(min-height:481px) and (max-height:760px)`. Encoge un poco el lienzo para que quepa con sus mandos
 - tablet de pie: `(pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1)`. Una columna y el lienzo a lo ancho
 - `pointer:coarse` está para que los arreglos de tablet no toquen el escritorio
 
