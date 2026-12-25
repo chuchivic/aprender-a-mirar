@@ -1,4 +1,4 @@
-/* La noche: la llama, el foco, la bisagra y el relamido */
+/* La noche: la llama, el foco, la bisagra y el pincel suave */
 {
 const $=s=>document.querySelector(s),{mezcla,lim,mez,azar}=Pintura,calma=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=mezcla;
 const texto=(s,t)=>{const e=$(s);if(e.textContent!==t)e.textContent=t},pulsa=(l,b)=>l.forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -100,7 +100,7 @@ let dir=[-.62,-.55,.56];
   dime();window.pruebaM={m,lejos};
 }
 
-/* ---------- 4. el relamido ---------- */
+/* ---------- 4. el pincel suave ---------- */
 {
   const E=.8,C=9,TOQUE=Q({blanco:7,amarillo:3.2});let modo='suave',ini=null,x,y,R,avisa=0,desp=0;const b={suave:$('#r-suave'),fresca:$('#r-fresca')},pon=n=>{modo=n;pulsa(Object.values(b),b[n])};
   /* pincel de pelo blando: promedia el color con el de alrededor y tumba el relieve */

@@ -5,7 +5,7 @@ Un bodegón con un limón, una jarra y un paño blanco, pintado a lo largo de un
 1. **La llama** (Savoldo). Mueves una vela y aparece el volumen. Luego haces redondo un limón con dos pinceles, claro y oscuro.
 2. **El foco** (La Tour y Caravaggio). Colocas un solo rayo de luz y comparas lo que dejas a oscuras.
 3. **La bisagra** (Velázquez). Te acercas a unos lazos hasta que son manchas. Después, tres manchas tuyas se convierten en un paño.
-4. **El relamido** (Cabanel). Un pincel suave funde el limón. Hay que saber parar.
+4. **El pincel suave** (Cabanel). Funde el limón hasta que no queda ni una pincelada. Hay que saber parar.
 5. **La ventana** (Monet). Entra el día y las sombras dejan de ser negras.
 6. **Las horas** (Monet). Pintas mientras la luz recorre un día en minuto y medio.
 7. **Cuatro colores** (Zorn). Mezclas pieles de cuadros reales con blanco, ocre, bermellón y negro.
