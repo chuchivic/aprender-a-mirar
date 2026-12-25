@@ -4,7 +4,7 @@
 const P=[['El caso',['caso','vecinos','ley'],['encajes','fantasma']],['La gramática',['tono','tres'],['ovillo','tabla','cafe','escaparate','granada']],['El óleo',['juntos','mezclados','imitar','acordes'],['pizca','paleta','roto','veladuras','halo','sombra']],['Los cuadros',['sorolla','vangogh'],['delacroix','seurat']],['Tu turno',['mentir','salvar','tapiz'],['igualar','transparencia','frontera','escalera']]];
 const nav=document.getElementById('indice'),d=nav.querySelector('details'),as=[...nav.querySelectorAll(':scope>a')];
 const enlaces=l=>l.map(i=>`<a href="#${i}">${document.querySelector('#'+i+' h2').textContent}</a>`).join('');
-document.getElementById('paradas').innerHTML=P.map(([t,l,g])=>`<div><b>${t}</b>${enlaces(l)}<small>Y además</small>${enlaces(g)}</div>`).join('');
+document.getElementById('paradas').innerHTML='<div class="ruta"></div>'+P.map(([t,l,g])=>`<div><b>${t}</b>${enlaces(l)}<small>Y además</small>${enlaces(g)}</div>`).join('');
 d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
 addEventListener('pointerdown',e=>{if(d.open&&!d.contains(e.target))d.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
 let q=false;const mira=()=>{q=false;let k=-1;P.forEach(([,l],i)=>{if(document.querySelector(as[i].hash).getBoundingClientRect().top<innerHeight*.4)k=i});as.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};

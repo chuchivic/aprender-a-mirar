@@ -4,7 +4,7 @@ Por qué un color cambia según su vecino. Empieza con una hebra gris de lana, p
 
 ## Dónde está cada parte
 
-Los textos y los estilos están en `index.html`. Los archivos cargan en este orden: `pintura`, `comun`, `caso`, `gramatica`, `color`, `estudio`, `paleta`, `imitar`, `cuadros`, `turno`, `entradas`, `mas`, `hilo`, `indice`.
+Los textos y los estilos están en `index.html`. Los archivos cargan en este orden: `pintura`, `comun`, `caso`, `gramatica`, `color`, `estudio`, `paleta`, `imitar`, `cuadros`, `turno`, `entradas`, `hilo`, `indice`, `mas`.
 
 | Parte | Archivo | Secciones |
 |---|---|---|
@@ -22,7 +22,7 @@ Los textos y los estilos están en `index.html`. Los archivos cargan en este ord
 
 ## El recorrido corto
 
-De las 33 secciones se ven 14. Las otras 19 están dentro de un `.mas` al final de su parte, con `hidden`, y las abre el botón del `.mas-b` de encima. También se abren con un enlace a ellas (índice, «Seguir donde lo dejaste» u otra página) o si ya se había tejido su banda.
+De las 33 secciones se ven 14. Las otras 19 están dentro de un `.mas` al final de su parte, con `hidden`, y las abre el botón del `.mas-b` de encima. En la primera pantalla y en el índice (`.ruta`) se elige corto o entero de golpe; se guarda en `color-ruta`. También se abren con un enlace a ellas (índice, «Seguir donde lo dejaste» u otra página) o si ya se había tejido su banda.
 
 - Para pasar una sección de un lado a otro, muévela en `index.html` y en la lista `P` de `indice.js`, que separa lo que se ve de lo guardado. Los botones y el tapiz cuentan solos.
 - El orden de la página no es el de la tabla. Ningún texto debe dar por vista una sección guardada.
@@ -34,7 +34,7 @@ De las 33 secciones se ven 14. Las otras 19 están dentro de un `.mas` al final 
 - `Taller` (`comun.js`): lana, telas y papeles. `alVer(elemento, f)` prepara cada sección al acercarse; `hebra` y `tejido` dibujan lana; `ENTRA` dice por dónde entra y sale la hebra en cada parte; `NEUTRO` y `GRIS` son el gris de la página, sacado de una mezcla.
 - `Estudio` (`color.js`): óleo. `lienzo` crea una superficie, `trazo` da una pincelada, `zona` limita dónde se pinta y `mano` atiende al dedo, al ratón y al lápiz.
 - Aquí no hay `Mano` ni sonido ni accidentes: son de Blanco.
-- `localStorage`, con `Taller.recuerda` y `Taller.apunta`: `color-hilos` (lo que se ha tocado, para el tapiz final), `color-inocente-ley` y `color-donde` (la última sección en la que alguien se paró; al llegar al tapiz se borra). Las dos primeras estaban en `sessionStorage` y aún se leen de ahí. Lo pintado en «Salva este cuadro» no se guarda.
+- `localStorage`, con `Taller.recuerda` y `Taller.apunta`: `color-hilos` (lo que se ha tocado, para el tapiz final), `color-inocente-ley` y `color-donde` (la última sección en la que alguien se paró; al llegar al tapiz se borra), más `color-ruta` (`corta` o `entera`). Las dos primeras estaban en `sessionStorage` y aún se leen de ahí. Lo pintado en «Salva este cuadro» no se guarda.
 
 ## Ojo
 

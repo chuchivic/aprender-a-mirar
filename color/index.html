@@ -132,6 +132,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 #sigue{color:inherit;display:inline-block;min-height:44px;padding:9px 0;text-underline-offset:5px}
 /* el recorrido corto: lo guardado de cada parte */
 .mas-b{position:relative;max-width:1180px;margin:auto;padding:clamp(56px,8vw,110px) max(4vw,16px) 0;display:grid;gap:10px;justify-items:start}.mas-b p:first-child{font-size:24px;line-height:1.25}.mas-b button{margin-top:6px}
+.ruta{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;font-size:17px;color:var(--s)}.ruta button{border:0;border-radius:0;padding:8px 0;font-size:17px;text-underline-offset:6px;background:none;color:inherit}.ruta button[aria-pressed=true]{background:none;color:var(--t);text-decoration:underline;text-decoration-thickness:2px}.ruta button:hover{text-decoration:underline;text-underline-offset:6px}.pie .ruta{justify-content:center}#paradas .ruta{grid-column:1/-1}
 #paradas small{display:block;color:var(--s);font-size:16px;margin-top:8px}
 #telas{z-index:0}.pared{background:#bdbdbb}
 </style>
@@ -147,6 +148,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   <p id="dice" aria-live="polite">Mira las dos hebras, sin pensarlo mucho.</p>
   <button id="tira" class="lleno" hidden>Tirar de la hebra</button>
   <a id="sigue" href="#caso" hidden>Seguir donde lo dejaste: «<span></span>»</a>
+  <div class="ruta"></div>
 </div>
 </div>
 
@@ -585,8 +587,8 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 <script src="cuadros.js"></script>
 <script src="turno.js"></script>
 <script src="entradas.js"></script>
-<script src="mas.js"></script>
 <script src="hilo.js"></script>
 <script src="indice.js"></script>
+<script src="mas.js"></script>
 </body>
 </html>
