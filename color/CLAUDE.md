@@ -18,7 +18,7 @@ Los textos y los estilos están en `index.html`. Los archivos cargan en este ord
 | Los cuadros | `cuadros.js` | `sorolla`, `delacroix`, `vangogh`, `seurat` |
 | Tu turno | `turno.js` | `mentir`, `igualar`, `transparencia`, `frontera`, `escalera`, `salvar`, `tapiz` |
 
-`entradas.js` pinta el título grande de cada parte (en el óleo lo hace `color.js`). `hilo.js` dibuja la hebra que baja por el margen. `indice.js` es la barra de arriba: si añades o quitas una sección, cámbiala también en su lista `P` y en `PARTES` de `../cuenta.js`.
+`entradas.js` pinta el título grande de cada parte (en el óleo lo hace `color.js`). `hilo.js` dibuja la hebra que baja por el margen. `indice.js` es la barra de arriba: si añades o quitas una sección, cámbiala también en su lista `P` y en `PARTES` de `../cuenta.js`, y dale su banda del tapiz en `COL` (`turno.js`).
 
 ## Piezas
 
