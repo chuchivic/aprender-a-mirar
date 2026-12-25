@@ -28,4 +28,5 @@ De `index.html`:
 - No se guarda nada: al recargar se empieza de cero.
 - En el inicio, con el dedo, la hoja manda sobre la página. Se baja tocando el dibujo de Del Sarto o la flecha.
 - Los botones que aún no sirven guardan su sitio, para que la hoja no salte al aparecer.
+- En «Tu línea», la hoja y el texto se alinean por arriba. El retrato cambia de largo con cada trazo y, centrados, la hoja saltaría.
 - El calco tiene que coincidir con la obra al girar el móvil o cambiar el tamaño de la ventana.

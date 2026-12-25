@@ -81,7 +81,8 @@ h1{font-size:clamp(92px,13.5vw,200px);line-height:.8;letter-spacing:-.035em;marg
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);margin-top:clamp(28px,4vw,48px);align-items:center}
 .hoja{position:relative;background:#f6ead3 url(img/papel.jpg);background-blend-mode:multiply;box-shadow:0 1px 1px #2f1d1240,0 22px 34px -20px #2f1d12a0;overflow:hidden}
 .hoja canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-#hojaL{aspect-ratio:1/1;max-height:76vh}#tuya{margin-top:clamp(64px,8vw,110px)}
+/* por arriba, no al centro: el retrato cambia de largo con cada trazo y movería la hoja */
+#linea .dos{align-items:start}#hojaL{aspect-ratio:1/1;max-height:76vh}#tuya{margin-top:clamp(64px,8vw,110px)}
 #retrato{font:400 clamp(24px,2.5vw,32px)/1.28 var(--t);margin-top:6px}
 .esc{margin:26px 0 22px;display:grid;gap:12px}
 .esc div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.2em;gap:12px;align-items:center;font-size:18px;line-height:1.2}
