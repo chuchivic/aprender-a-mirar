@@ -56,16 +56,17 @@ function pinta(c,s,k){if(s.salta){const b0=[];let t=[];for(const p of s.p){if(p[
 /* quien quiera oír el roce de la mano pone aquí su función (velocidad, material) */
 const L={roce:()=>{}};
 
-/* una hoja en la que se dibuja */
+/* una hoja en la que se dibuja. o.des: el botón de deshacer · o.fijo: aquí no se vuelve atrás · o.cambia(z): hay más o menos trazos · o.deshecho(z): se ha vuelto atrás */
 class Hoja{
-  constructor(cv,o){Object.assign(this,{cv,o,u:o.u,st:[],demo:true,w:0});this.c=cv.getContext('2d');
+  constructor(cv,o){Object.assign(this,{cv,o,u:o.u,st:[],demo:true,w:0,pasos:[]});this.c=cv.getContext('2d');if(o.des)o.des.onclick=()=>this.deshaz();
     new ResizeObserver(()=>this.mide()).observe(cv);
     cv.addEventListener('pointerdown',e=>{if(this.a||e.button)return;this.id=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch{}this.abre(...this.xy(e),e)});
     cv.addEventListener('pointermove',e=>{const xy=this.xy(e);o.mueve?.(...xy,e);if(!this.a||e.pointerId!==this.id)return;const l=e.getCoalescedEvents?.()||[];for(const x of l.length?l:[e])this.sigue(...this.xy(x),x)});
     const fin=e=>{if(this.a&&e.pointerId===this.id)this.cierra()};
     cv.addEventListener('pointerup',fin);
-    cv.addEventListener('pointercancel',e=>{if(!this.a||e.pointerId!==this.id)return;clearInterval(this.tic);L.roce(0,this.u);this.st.pop();this.a=null;this.todo()});
+    cv.addEventListener('pointercancel',e=>{if(!this.a||e.pointerId!==this.id)return;clearInterval(this.tic);L.roce(0,this.u);this.a=null;this.atras()});
     cv.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+      if(e.key==='z'||e.key==='Z'){e.preventDefault();if(this.a&&this.tecla)this.cierra();this.deshaz();return}
       if(e.key===' '){e.preventDefault();if(this.a)this.cierra();else this.k=this.k||[this.w/2,this.h/2],this.abre(...this.k,{timeStamp:performance.now()},1);return}
       if(!D)return;e.preventDefault();if(!this.k)this.k=[this.w/2,this.h/2];if(!this.a)this.abre(...this.k,{timeStamp:performance.now()},1);
       this.k=[lim(this.k[0]+D[0]*9,2,this.w-2),lim(this.k[1]+D[1]*9,2,this.h-2)];this.sigue(...this.k,{timeStamp:performance.now()});o.mueve?.(...this.k,e)});
@@ -74,15 +75,20 @@ class Hoja{
   mide(){const w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||w===this.w&&h===this.h)return;this.w=w;this.h=h;const d=Math.min(devicePixelRatio||1,2);this.cv.width=w*d;this.cv.height=h*d;this.c.setTransform(d,0,0,d,0,0);
     if(this.demo&&this.o.demo)this.st=this.o.demo(w,h);this.o.mide?.(this);this.todo()}
   todo(){const c=this.c;c.clearRect(0,0,this.w,this.h);this.o.debajo?.(c,this.w,this.h);for(const s of this.st)pinta(c,s,this.w/s.w)}
-  abre(x,y,e,tecla){if(this.demo){this.demo=false;if(this.o.demo&&!this.o.guarda){this.st=[];this.todo()}}
+  abre(x,y,e,tecla){this.anota();if(this.demo){this.demo=false;if(this.o.demo&&!this.o.guarda){this.st=[];this.todo()}}
     this.tecla=tecla;const p=e.pointerType==='pen'&&e.pressure?e.pressure:.6;
-    this.a={u:this.u,s:Math.random()*1e9|0,w:this.w,p:[[x,y,p,0]]};this.t0=this.tu=e.timeStamp;this.v=p;this.st.push(this.a);this.b=pincelada(this.c,this.a);this.b.pon(x,y,p);this.o.abre?.(this);
+    this.a={u:this.u,s:Math.random()*1e9|0,w:this.w,p:[[x,y,p,0]]};this.t0=this.tu=e.timeStamp;this.v=p;this.st.push(this.a);this.b=pincelada(this.c,this.a);this.b.pon(x,y,p);this.o.abre?.(this);this.mandos();
     this.tic=setInterval(()=>{const u=this.a?.p.at(-1);if(!u)return;const t=performance.now();if(t-this.tu<110||this.tecla)return;L.roce(0,this.u);const q=lim(Math.max(1,u[2])+.05,1,2.7);this.a.p.push([u[0],u[1],q,t-this.t0]);this.b.pon(u[0],u[1],q)},60)}
   sigue(x,y,e){const u=this.a.p.at(-1),dt=Math.max(1,e.timeStamp-this.tu),D=Math.hypot(x-u[0],y-u[1]);if(D<.6)return;const v=D/dt;this.tu=e.timeStamp;
     const meta=e.pointerType==='pen'&&e.pressure?e.pressure:lim(1.02-v*.33,.22,1);this.v=mez(this.v,meta,.22);
-    this.a.p.push([+x.toFixed(1),+y.toFixed(1),+this.v.toFixed(2),Math.round(e.timeStamp-this.t0)]);this.b.pon(x,y,this.v);L.roce(v,this.u)}
+    const q=[+x.toFixed(1),+y.toFixed(1),+this.v.toFixed(2),Math.round(e.timeStamp-this.t0)];this.a.p.push(q);this.b.pon(...q);L.roce(v,this.u)}
   cierra(){clearInterval(this.tic);L.roce(0,this.u);const u=this.a.p.at(-1);this.b.fin(u[0],u[1]);const s=this.a;this.a=null;this.o.cierra?.(s,this)}
-  limpia(){this.st=[];this.demo=false;this.k=null;this.todo()}
+  /* limpiar es un paso más: también se deshace */
+  limpia(){if(this.st.length)this.anota();this.st=[];this.demo=false;this.k=null;this.todo();this.mandos()}
+  anota(){this.pasos.push([this.st.slice(),this.demo]);if(this.pasos.length>200)this.pasos.shift()}
+  atras(){const p=this.pasos.pop();if(!p)return;[this.st,this.demo]=p;if(this.demo&&this.o.demo&&this.w)this.st=this.o.demo(this.w,this.h);this.o.deshecho?.(this);this.todo();this.mandos()}
+  deshaz(){if(!this.a&&!this.o.fijo&&this.pasos.length)this.atras()}
+  mandos(){const d=this.o.des;if(d){const si=this.pasos.length>0;if(!si&&document.activeElement===d)this.cv.focus({preventScroll:true});d.classList.toggle('va',si)}this.o.cambia?.(this)}
 }
 
 const curva=(u,w,s,n,f)=>({u,s,w,p:Array.from({length:n+1},(_,i)=>f(i/n,i))});

@@ -36,6 +36,8 @@ figcaption,.cred{font-size:17px;opacity:.86}
 #taller{height:100svh;min-height:540px;max-height:980px;padding:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(90vmax 90vmax at -12% 22%,#fff3d3,#fff3d300 70%) var(--p)}
 .cab{padding:clamp(18px,4vh,40px) 20px 4px;text-align:center}.cab p{margin:8px auto 0;min-height:2.9em;text-wrap:balance}#h{font-size:clamp(30px,4.4vw,52px)}
 #e{position:relative;min-height:0}#e canvas{position:absolute;inset:0;width:100%;height:100%;outline:0;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#e.gira canvas{cursor:grab}#e.tec canvas:focus{outline:2px solid var(--i);outline-offset:-4px}
+/* guardan su sitio aunque aún no haya nada que deshacer */
+.des{visibility:hidden}.des.va{visibility:visible}#de{position:absolute;right:max(8px,50% - 250px);bottom:0;z-index:2}
 #k{position:absolute;width:26px;height:26px;margin:-13px;border:2px solid #97381f;border-radius:50%;pointer-events:none}
 #sala{padding:8px 12px 22px;display:grid;gap:8px;justify-items:center}#sala .f{justify-content:center}
 /* grises */
@@ -79,7 +81,7 @@ figcaption,.cred{font-size:17px;opacity:.86}
 </section>
 <section id="taller">
   <div class="cab"><h2 id="h">Mancha solo la sombra</h2><p id="p" aria-live="polite"></p></div>
-  <div id="e"><canvas id="c" tabindex="0" role="img" aria-label="Silueta plana para manchar. Con teclado: flechas para mover el pincel, espacio para apoyarlo o levantarlo. Al girarla, las flechas la mueven."></canvas><i id="k" hidden></i></div>
+  <div id="e"><canvas id="c" tabindex="0" role="img" aria-label="Silueta plana para manchar. Con teclado: flechas para mover el pincel, espacio para apoyarlo o levantarlo. Al girarla, las flechas la mueven."></canvas><i id="k" hidden></i><button class="h des" id="de">Deshacer</button></div>
   <div id="sala"><div class="f" id="pinta"><button data-n=".88" aria-pressed="true">Sombra</button><button data-n=".45" aria-pressed="false">Media tinta</button><button data-n="0" aria-pressed="false">Quitar</button><button class="h" id="ej">Ejemplo</button></div>
   <div class="f" id="ver" hidden><button id="ba" aria-pressed="false">Verla en barro</button></div>
   <div class="f"><button class="si" id="gi" disabled>Gírala</button><button class="h" id="ot">Otra forma</button><button class="h" id="li">Limpiar</button></div></div>
@@ -127,8 +129,8 @@ figcaption,.cred{font-size:17px;opacity:.86}
 </section>
 </main>
 <script src="../cuenta.js"></script>
-<script src="bulto.js?v=2"></script>
-<script src="../lapiz.js"></script>
+<script src="bulto.js?v=3"></script>
+<script src="../lapiz.js?v=2"></script>
 <script>
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('[data-ojo]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.ojo).classList.toggle('ent');b.textContent=e?'Ábrelos':'Entorna los ojos';if(b.dataset.si)$('#hero .que').textContent=e?b.dataset.si:b.dataset.no});
@@ -155,8 +157,8 @@ const{Hoja,raya,curva,azar,mez}=Lapiz,MUESTRA={
   aguada:(w,h)=>[curva('aguada',w,1,160,t=>[mez(w*.09,w*.58,t),h*.45+Math.sin(t*9.5)*h*.2,1-.25*t,0]),curva('aguada',w,2,60,t=>[mez(w*.68,w*.9,t),h*(.6-.3*t),.8*(1-t)+.1,0])],
   conte:(w,h)=>[raya('conte',w,1,w*.06,h*.14,16,h*.6,40,w*.017,i=>1-i*.95),raya('conte',w,2,w*.06,h*.2,20,h*.5,16,w*.017,()=>.9)]};
 const vagas=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){vagas.unobserve(e.target);e.target._abre()}},{rootMargin:'700px'});
-for(const id in MUESTRA){const el=$('#'+id),lim=el.querySelector('.limpia');let z;el._abre=()=>z||=new Hoja(el.querySelector('.prueba canvas'),{u:id,guarda:1,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},abre(){lim.disabled=false}});vagas.observe(el);
-  lim.onclick=()=>{z.limpia();lim.disabled=true};el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{el._abre().u=b.dataset.u;el.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
+for(const id in MUESTRA){const el=$('#'+id),lim=el.querySelector('.limpia');lim.insertAdjacentHTML('afterend','<button class="des">Deshacer</button>');const des=lim.nextSibling;let z;el._abre=()=>z||=new Hoja(el.querySelector('.prueba canvas'),{u:id,guarda:1,des,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},cambia(z){lim.disabled=z.demo||!z.st.length}});vagas.observe(el);
+  lim.onclick=()=>z.limpia();el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{el._abre().u=b.dataset.u;el.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
 /* una mancha al azar, para convertirla en algo */
 let sem=5;
 function mancha(c,w,h){const r=azar(sem*7919),R=Math.min(w,h)*(.18+r()*.05),x=w*(.42+r()*.16),y=h*(.4+r()*.16);
@@ -168,7 +170,7 @@ function mancha(c,w,h){const r=azar(sem*7919),R=Math.min(w,h)*(.18+r()*.05),x=w*
   c.fillStyle='#5a3a20';c.globalAlpha=.16;forma(1.16,0);c.fill();forma(1.08,0);c.fill();c.globalAlpha=1;
   const d=c.createRadialGradient(x-R*.2,y-R*.2,R*.1,x,y,R*1.35);d.addColorStop(0,'#6b4425');d.addColorStop(.55,'#50301a');d.addColorStop(1,'#341d0f');c.fillStyle=d;forma(1,0);c.fill();c.strokeStyle='#2a160b';c.lineWidth=1.6;c.stroke();c.fillStyle='#3d2313';
   for(let i=0;i<16;i++){const a=r()*6.283,k=R*(1.4+r()*1.2);c.globalAlpha=.5+r()*.5;c.beginPath();c.arc(...pt(a,k),R*.055*r()**2+1,0,6.3);c.fill()}c.globalAlpha=1}
-const HM=new Hoja($('#hojaM canvas'),{u:'aguada',debajo:mancha});
+const HM=new Hoja($('#hojaM canvas'),{u:'aguada',fijo:1,debajo:mancha});
 $('#otraMancha').onclick=()=>{sem=Math.random()*9999|0;HM.limpia()};
 $$('[data-m]').forEach(b=>b.onclick=()=>{HM.u=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 }

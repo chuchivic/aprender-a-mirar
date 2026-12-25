@@ -14,7 +14,7 @@ De `lapiz.js` (objeto `Lapiz`):
 
 - `TIPO`: los materiales. Un comentario encima explica cada letra. `k` es la familia: `t` tiza, `l` tinta, `p` pincel.
 - `pincelada(c, s)`: pinta un trazo según su material. `pinta` lo repite entero.
-- `Hoja`: un lienzo en el que se dibuja (`abre`, `sigue`, `cierra`, `limpia`, `todo`). Los trazos están en `st`.
+- `Hoja`: un lienzo en el que se dibuja (`abre`, `sigue`, `cierra`, `limpia`, `todo`). Los trazos están en `st`. Vuelve atrás con `deshaz` (o la tecla Z); limpiar es un paso más. Con `des` se le da el botón, y con `fijo` no hay vuelta atrás.
 - `Lapiz.roce` es la función del sonido; la pone Trazo.
 
 De `index.html`:
@@ -27,6 +27,7 @@ De `index.html`:
 
 - No se guarda nada: al recargar se empieza de cero.
 - En el inicio, con el dedo, se dibuja tirando de la punta de la línea (`#punta`) o arrastrando de lado. Hacia abajo se baja la página, también encima de la hoja. Con ratón, lápiz y teclado se dibuja en cualquier sitio.
+- La punta de plata no lleva «Deshacer», porque no se borra. En el inicio solo está la tecla Z.
 - Los botones que aún no sirven guardan su sitio, para que la hoja no salte al aparecer.
 - En «Tu línea», la hoja y el texto se alinean por arriba. El retrato cambia de largo con cada trazo y, centrados, la hoja saltaría.
 - El calco tiene que coincidir con la obra al girar el móvil o cambiar el tamaño de la ventana.

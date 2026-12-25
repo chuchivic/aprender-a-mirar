@@ -35,6 +35,8 @@ section{padding:clamp(64px,8vw,120px) var(--g)}
 .intro{margin-top:18px;font-size:clamp(20px,1.7vw,23px);line-height:1.45}
 .nota,figcaption{color:var(--gris);font-size:17px;line-height:1.4}
 .fila{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:16px}
+/* guarda su sitio aunque aún no haya nada que deshacer */
+.des{visibility:hidden}.des.va{visibility:visible}
 
 /* inicio */
 #inicio{height:100vh;height:100svh;min-height:600px;max-height:1050px;overflow:clip}
@@ -204,7 +206,7 @@ nav{display:none}
   <p class="intro">Dibuja una espiral, o firma como firmas siempre. Sin pensarlo mucho.</p>
   <div class="dos">
     <div><div class="hoja" id="hojaL"><canvas id="cL" tabindex="0" role="img" aria-label="Hoja para tu espiral o tu firma. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
-    <div class="fila"><button id="otraLinea">Probar en una hoja limpia</button></div></div>
+    <div class="fila"><button id="otraLinea">Probar en una hoja limpia</button><button class="des" id="linea-des">Deshacer</button></div></div>
     <div>
       <p class="nota" id="dequien"></p>
       <p id="retrato" aria-live="polite"></p>
@@ -235,7 +237,7 @@ nav{display:none}
 <footer><div class="caja"><p>Las obras pertenecen al Metropolitan Museum of Art de Nueva York, que las ofrece en acceso abierto. En la portada, los <a href="https://www.metmuseum.org/art/collection/search/334646">Estudios de una cabeza y una mano</a> de Andrea del Sarto. A esa hoja y a las últimas manos se les ha quitado el fondo del papel; las demás son reproducciones recortadas de la hoja.</p><p>Lo que dibujas aquí no sale de tu dispositivo. <a href="#inicio">Volver a la primera línea</a></p></div></footer>
 
 <script src="../cuenta.js"></script>
-<script src="../lapiz.js"></script>
+<script src="../lapiz.js?v=2"></script>
 <script>
 {
 const{lim,mez,azar,TIPO,pincelada,Hoja,curva,raya}=Lapiz;
@@ -283,7 +285,8 @@ var H;
 H=new Hoja($('#lienzo'),{u:'sanguina',guarda:1,demo:lineaDemo,
   mide(z){if(!z.demo&&z.st[0]?.demo)z.st[0]=lineaDemo(z.w,z.h)[0];const s=z.st[0];if(z.demo&&s){if(!vuelo&&!calma){vuelo=1;z.st=[];trazaDemo(z,s)}frase=[s,FR0(z.w)]}if(!animando)dice()},
   abre(z){if(animando){cancelAnimationFrame(animando);animando=0;z.st.unshift(demoS);z.todo();z.b=pincelada(z.c,z.a)}},
-  cierra(s){frase=[s,FRASES[nf++%FRASES.length]];dice()}});
+  cierra(s){frase=[s,FRASES[nf++%FRASES.length]];dice()},
+  deshecho(z){if(z.demo&&demoS)demoS=z.st[0];const s=z.st.at(-1);frase=s&&[s,s.demo?FR0(z.w):FRASES[nf++%FRASES.length]];s?dice():(escribe(),punta())}});
 /* tirar de la punta: el trazo sale de donde acababa el anterior */
 {let id=null,o;pu.addEventListener('pointerdown',e=>{if(id!=null||H.a||e.button)return;id=e.pointerId;try{pu.setPointerCapture(id)}catch{}const p=[parseFloat(pu.style.left),parseFloat(pu.style.top)],q=H.xy(e);o=[p[0]-q[0],p[1]-q[1]];H.id=id;H.abre(...p,e);pu.classList.remove('pide')});
 pu.addEventListener('pointermove',e=>{if(e.pointerId!==id||!H.a)return;const l=e.getCoalescedEvents?.()||[];let q;for(const x of l.length?l:[e]){q=H.xy(x).map((v,i)=>v+o[i]);H.sigue(...q,x)}pu.style.left=q[0]+'px';pu.style.top=q[1]+'px'});
@@ -305,13 +308,15 @@ const MUESTRA={
     return[{u:'cana',w,s:1,salta:1,p:P},raya('cana',w,2,w*.34,h*.26,5,h*.2,14,9,()=>.7,4),raya('cana',w,4,w*.35,h*.54,-5,h*.2,14,9,()=>.6,-4),{u:'cana',w,s:3,salta:1,p:Q}]}};
 const perezosas=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){perezosas.unobserve(e.target);e.target._abre()}},{rootMargin:'700px'});
 const eras=$$('.era').map(el=>{const id=el.id,o=el.querySelector('.obra'),q=s=>el.querySelector(s),z={el,u:q('[data-u]')?.dataset.u||id,p:null,k:null};
+  /* la punta de plata no se borra: ahí no hay vuelta atrás */
+  const fijo=id==='plata',des=b=>{if(fijo)return;b.insertAdjacentHTML('afterend','<button class="des">Deshacer</button>');return b.nextSibling},dp=des(q('.limpia')),dk=des(q('.nueva'));if(dk)dk.hidden=true;
   el._abre=()=>{if(z.p)return;
-    z.p=new Hoja(q('.prueba canvas'),{u:z.u,guarda:1,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},abre(){q('.limpia').disabled=false}});z.k=new Hoja(q('.lam canvas'),{u:z.u,abre(){q('.nueva').disabled=false}});z.k.demo=false};
+    z.p=new Hoja(q('.prueba canvas'),{u:z.u,guarda:1,fijo,des:dp,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},cambia(z){q('.limpia').disabled=z.demo||!z.st.length}});z.k=new Hoja(q('.lam canvas'),{u:z.u,fijo,des:dk,cambia(z){q('.nueva').disabled=!z.st.length}});z.k.demo=false};
   perezosas.observe(el);
   el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{el._abre();z.u=z.p.u=z.k.u=b.dataset.u;el.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  q('.limpia').onclick=e=>{z.p.limpia();e.currentTarget.disabled=true};
-  q('.nueva').onclick=e=>{z.k.limpia();e.currentTarget.disabled=true};
-  q('.calca').onclick=e=>{el._abre();const s=o.classList.toggle('calcando');e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Quitar el calco':'Calcar';q('.solo').hidden=!s;q('.lam canvas').tabIndex=s?0:-1;q('.lam canvas').style.opacity=s?1:0;q('.nueva').hidden=!s};
+  q('.limpia').onclick=()=>z.p.limpia();
+  q('.nueva').onclick=()=>z.k.limpia();
+  q('.calca').onclick=e=>{el._abre();const s=o.classList.toggle('calcando');e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Quitar el calco':'Calcar';q('.solo').hidden=!s;q('.lam canvas').tabIndex=s?0:-1;q('.lam canvas').style.opacity=s?1:0;q('.nueva').hidden=!s;if(dk)dk.hidden=!s};
   q('.solo').onclick=e=>{const s=o.classList.toggle('sola');e.currentTarget.setAttribute('aria-pressed',s);e.currentTarget.textContent=s?'Ver el original debajo':'Ver solo mi calco'};
   return z});
 
@@ -348,7 +353,7 @@ let ult=null;function cinta(r){ult=r||ult;if(!ult?.cin.length)return;const sv=$(
   sv.innerHTML=`<path d="M${a.join('L')}L${b.join('L')}Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>`}
 new ResizeObserver(()=>cinta()).observe($('#cinta'));
 
-const HL=new Hoja($('#cL'),{u:'pluma',demo:(w,h)=>{const r=azar(21);let t0=0,q=null;return[curva('pluma',w,9,420,t=>{const a=t*6.283*4.3+2,R=t*Math.min(w,h)*.38+3,k=Math.sin(t*40)*.9+(r()-.5)*.7,x=w/2+Math.cos(a)*(R+k),y=h/2+Math.sin(a)*(R*.94+k);
+const HL=new Hoja($('#cL'),{u:'pluma',des:$('#linea-des'),deshecho(z){clearTimeout(z.tr);z.st.length?retrata(z,z.demo):$('#dequien').textContent='Hoja limpia. Cuando quieras.'},demo:(w,h)=>{const r=azar(21);let t0=0,q=null;return[curva('pluma',w,9,420,t=>{const a=t*6.283*4.3+2,R=t*Math.min(w,h)*.38+3,k=Math.sin(t*40)*.9+(r()-.5)*.7,x=w/2+Math.cos(a)*(R+k),y=h/2+Math.sin(a)*(R*.94+k);
     if(q)t0+=Math.hypot(x-q[0],y-q[1])/(.26+.5*t+.14*Math.sin(t*23))+(Math.abs(t-.62)<.0012?420:0);q=[x,y];return[x,y,.62+.36*Math.sin(a+.7),t0]})]},
   mide(z){if(z.demo)retrata(z,true)},cierra(s,z){clearTimeout(z.tr);z.tr=setTimeout(()=>retrata(z),500)},abre(z){clearTimeout(z.tr)}});
 $('#otraLinea').onclick=()=>{HL.limpia();$('#dequien').textContent='Hoja limpia. Cuando quieras.'};
