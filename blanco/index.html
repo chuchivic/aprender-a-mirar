@@ -10,12 +10,12 @@
 <meta property="og:description" content="Una experiencia sobre pintura, de la llama al mediodía. Se pinta con el dedo.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/blanco.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315100b'/%3E%3Cellipse cx='15' cy='17' rx='10' ry='7.6' fill='%23e8c832' transform='rotate(-11 15 17)'/%3E%3Cellipse cx='25.3' cy='14.6' rx='2.6' ry='2' fill='%23e8c832'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../volver.css?v=2">
+<link rel="stylesheet" href="../volver.css?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
 <style>
 @view-transition{navigation:auto}
-:root{--f:#15100b;--t:#efe0c6;--g:max(5vw,20px);--h:"IM Fell Double Pica","EB Garamond",Georgia,serif}
+:root{--cf:#17110c;--ct:#f4e6cc;--f:#15100b;--t:#efe0c6;--g:max(5vw,20px);--h:"IM Fell Double Pica","EB Garamond",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--f);scroll-behavior:smooth}
@@ -166,6 +166,8 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 .pie-b{display:block;padding-top:10px;min-height:6.4em;font-weight:400;line-height:1.35}.pie-b b{display:block;font:400 25px/1.2 var(--h)}
 #q-cierre{font:400 clamp(34px,5.4vw,76px)/1.08 var(--h);max-width:17em;margin-top:clamp(70px,10vw,150px);text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.marco img,.marco::after,.pregunta{transition:none}}
+/* la barra le deja su sitio al botón del sonido */
+#camino{padding-right:max(160px,calc(5vw + 130px))}#camino:not(.fuera)~#sonido{top:max(1px,env(safe-area-inset-top))}@media(max-width:800px),(max-height:480px),(pointer:coarse){#camino{padding-right:72px}#camino:not(.fuera)~#sonido{top:max(2px,env(safe-area-inset-top))}}
 /* sonido y créditos */
 #sonido{position:fixed;z-index:6;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:#17110ce0;color:#f4e6cc;font-size:17px;padding:8px 14px 10px}#sonido[aria-pressed=true]{background:#f4e6cc;color:#17110c;border-color:#17110c}
 #sonido::after{content:": no"}#sonido[aria-pressed=true]::after{content:": sí"}
@@ -361,6 +363,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 </div></footer>
 
 <script src="../cuenta.js"></script>
+<script src="../camino.js"></script>
 <script src="sonido.js"></script>
 <script src="pintura.js?v=2"></script>
 <script src="limon.js"></script>
@@ -369,7 +372,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 <script src="mano.js?v=2"></script>
 <script src="noche.js?v=3"></script>
 <script src="tarde.js?v=2"></script>
-<script src="final.js"></script>
+<script src="final.js?v=2"></script>
 <script src="ventana.js"></script>
 </body>
 </html>

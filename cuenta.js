@@ -32,7 +32,7 @@ setInterval(()=>{const a=performance.now(),d=Math.min(1.5,(a-ult)/1000);ult=a;if
   const n=ahora();if(!n)return;T[n]=(T[n]||0)+d;for(const[s,k]of TOPES)if(T[n]>=s)di(`${pag}/${n}/${k}`,`${pag}: ${n}, ${k}`)},500);
 for(const e of['pointerdown','pointermove','keydown','scroll','wheel'])addEventListener(e,()=>{vivo=performance.now()},{passive:true,capture:true});
 /* probar es soltar el dedo o el ratón en un lienzo o un botón, o usar en ellos el teclado. Un enlace no cuenta, y bajar la página tampoco */
-const MANDO='canvas,button,input,textarea,[role=application],[role=button]',probado=e=>{const c=e.target.closest?.(MANDO);if(!c)return;let n=mano;if(!n){for(const[k,s]of L)if(c.closest(s))n=k;n||=ahora()}if(n){di(`${pag}/${n}/llega`,`${pag}: ${n}, llega`);di(`${pag}/${n}/prueba`,`${pag}: ${n}, prueba`)}};
+const MANDO='canvas,button,input,textarea,[role=application],[role=button]',probado=e=>{const c=e.target.closest?.(MANDO);if(!c||c.closest('#camino,#donde'))return;/* moverse por la web no es probar */let n=mano;if(!n){for(const[k,s]of L)if(c.closest(s))n=k;n||=ahora()}if(n){di(`${pag}/${n}/llega`,`${pag}: ${n}, llega`);di(`${pag}/${n}/prueba`,`${pag}: ${n}, prueba`)}};
 addEventListener('pointerup',probado,true);
 addEventListener('keydown',e=>{if(/^(Arrow|Enter$| $)/.test(e.key))probado(e)},true);
 di('/'+(pag==='portada'?'':pag+'/'),document.title,false);

@@ -20,6 +20,10 @@ Y aún queda zumo, tres propinas:
 
 Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron en [Cacharros](https://github.com/chuchivic/cacharros), donde las direcciones antiguas redirigen aquí. Los créditos de las obras están dentro de cada página.
 
+## Por dónde vas
+
+`camino.js` apunta en el aparato la última parada y en qué parte ibas (`localStorage`, clave `por-donde`). En Blanco, Trazo y Sin línea hay una barra que se va al bajar y vuelve al subir, con la portada y «Dónde estoy»: las cinco paradas y las partes de esa página. En Pensar a mano se abre desde los verbos, y Color tiene su propio índice.
+
 ## Portada
 
 `index.html` abre con la habitación de «¿De qué color es lo blanco?» a oscuras, calculada en directo con `blanco/cuarto.js`. La llama sigue al dedo, al ratón o a las flechas, y al entrar en la experiencia continúa donde estaba (`sessionStorage`, clave `llama`).

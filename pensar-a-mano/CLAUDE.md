@@ -11,6 +11,8 @@ Los ejercicios y el origen están en el [README](README.md). Todo el código est
 - `verbo(i)` abre cada ejercicio: `soltar`, `buscar`, `preguntar`, `encontrar`, `insistir`, `decidir`. Cada uno llama a `entra(paso, modo)`, con modo `dibuja`, `ciego`, `goma` o `nada`, y a `escribe(html, botones)`.
 - `ejemplo` y `pasa` hacen la muestra que se dibuja sola; `muestra` enseña a los maestros después; `guion` y `pelicula` redibujan la hoja al final.
 
+- «Dónde estoy», delante de los verbos, abre el índice de `../camino.js`.
+
 ## Ojo
 
 - Los maestros salen siempre después del intento, nunca antes.
