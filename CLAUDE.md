@@ -36,6 +36,7 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 
 - Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
 - Código compacto, con nombres y comentarios en español. Sigue el estilo del archivo que toques y no lo reformatees.
+- El navegador puede guardar cada archivo diez minutos y mezclar la página nueva con un `.js` viejo. Si un cambio toca a la vez un `index.html` y un `.js` suyo, sube el número de ese `<script>` (`noche.js?v=2`), o el botón nuevo saldrá sin hacer nada.
 - Rutas relativas: el sitio cuelga de `/aprender-a-mirar/`, no de la raíz.
 - Lo que hace quien visita se queda en su aparato. Claves de `localStorage`: `blanco`, `mi-limon`, `pensar-a-mano`, `quedarse`, `no-me-cuentes` (quien no quiere salir en las estadísticas) y las de Color: `color-hilos`, `color-inocente-ley`, `color-donde` y `color-ruta`. De `sessionStorage`: `llama`. No las renombres ni cambies su formato sin seguir leyendo lo ya guardado. `mi-limon` la escribe `limones.js` y también la lee Sin línea.
 - Los programas de `taller/` generan imágenes. No hacen falta para ver la página; cada uno explica su uso al principio o en el README.
