@@ -4,7 +4,7 @@ Por qué un color cambia según su vecino. Empieza con una hebra gris de lana, p
 
 ## Dónde está cada parte
 
-Los textos y los estilos están en `index.html`. Los archivos cargan en este orden: `pintura`, `comun`, `caso`, `gramatica`, `color`, `estudio`, `paleta`, `imitar`, `cuadros`, `turno`, `entradas`, `hilo`, `indice`.
+Los textos y los estilos están en `index.html`. Los archivos cargan en este orden: `pintura`, `comun`, `caso`, `gramatica`, `color`, `estudio`, `paleta`, `imitar`, `cuadros`, `turno`, `entradas`, `mas`, `hilo`, `indice`.
 
 | Parte | Archivo | Secciones |
 |---|---|---|
@@ -18,7 +18,16 @@ Los textos y los estilos están en `index.html`. Los archivos cargan en este ord
 | Los cuadros | `cuadros.js` | `sorolla`, `delacroix`, `vangogh`, `seurat` |
 | Tu turno | `turno.js` | `mentir`, `igualar`, `transparencia`, `frontera`, `escalera`, `salvar`, `tapiz` |
 
-`entradas.js` pinta el título grande de cada parte (en el óleo lo hace `color.js`). `hilo.js` dibuja la hebra que baja por el margen. `indice.js` es la barra de arriba: si añades o quitas una sección, cámbiala también en su lista `P` y en `PARTES` de `../cuenta.js`, y dale su banda del tapiz en `COL` (`turno.js`).
+`entradas.js` pinta el título grande de cada parte (en el óleo lo hace `color.js`). `mas.js` guarda y abre lo que no está en el recorrido corto. `hilo.js` dibuja la hebra que baja por el margen. `indice.js` es la barra de arriba: si añades o quitas una sección, cámbiala también en su lista `P` y en `PARTES` de `../cuenta.js`, y dale su banda del tapiz en `COL` (`turno.js`).
+
+## El recorrido corto
+
+De las 33 secciones se ven 14. Las otras 19 están dentro de un `.mas` al final de su parte, con `hidden`, y las abre el botón del `.mas-b` de encima. También se abren con un enlace a ellas (índice, «Seguir donde lo dejaste» u otra página) o si ya se había tejido su banda.
+
+- Para pasar una sección de un lado a otro, muévela en `index.html` y en la lista `P` de `indice.js`, que separa lo que se ve de lo guardado. Los botones y el tapiz cuentan solos.
+- El orden de la página no es el de la tabla. Ningún texto debe dar por vista una sección guardada.
+- El tapiz está entero con las 13 bandas a la vista. Las guardadas son propina y solo ocupan sitio si se han probado.
+- Las estadísticas de cada botón son `color/mas-caso`, `mas-gramatica`, `mas-oleo`, `mas-cuadros` y `mas-turno`.
 
 ## Piezas
 

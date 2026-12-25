@@ -11,7 +11,7 @@ const PARTES={
   blanco:'llama=#s-llama pregunta=#s-pregunta savoldo=#s-savoldo limon-con-llama=#s-savoldo_.taller latour foco=#s-foco manchas=#s-foco2 bisagra=#s-bisagra bisagra-taller=#s-bisagra_.taller suavizar=#s-relamido ventana=#escena negro nieve horas=#s-horas pintar-horas=#h-taller zorn=#s-zorn buscar-color=#z-busca truco-del-azul=#z-truco sargent=#s-doce doce-pinceladas=#s-doce_.taller sorolla=#s-mediodia sabana=#s-taller bata=#s-bata vuelta=#s-vuelta final=#s-final',
   trazo:'inicio maestros plata pluma sanguina tizas grafito cana manos=#linea tu-linea=#linea_.dos beneficios papel',
   'sin-linea':'entornar=#hero silueta=#taller goya borde humo aguada seurat conte mancha papel',
-  color:'inicio caso encajes vecinos fantasma ley tono ovillo tres tabla cafe escaparate granada juntos mezclados pizca paleta imitar acordes roto veladuras halo sombra sorolla delacroix vangogh seurat mentir igualar transparencia frontera escalera salvar tapiz'};
+  color:'inicio mas-caso=#b-caso mas-gramatica=#b-gramatica mas-oleo=#b-oleo mas-cuadros=#b-cuadros mas-turno=#b-turno caso encajes vecinos fantasma ley tono ovillo tres tabla cafe escaparate granada juntos mezclados pizca paleta imitar acordes roto veladuras halo sombra sorolla delacroix vangogh seurat mentir igualar transparencia frontera escalera salvar tapiz'};
 const RAIZ=new URL('.',document.currentScript.src).pathname,pag=location.pathname.slice(RAIZ.length).split('/')[0].replace('index.html','')||'portada';
 const L=(PARTES[pag]||'').split(' ').filter(Boolean).map(p=>{const[n,s]=p.split('=');return[n,(s||'#'+n).replace(/_/g,' ')]});
 /* quién no cuenta: quien lo pide en su navegador, quien lo pide aquí y las pruebas en local */
