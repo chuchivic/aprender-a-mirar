@@ -54,8 +54,8 @@ h1{font-size:clamp(62px,min(11.4vw,20vh),190px);line-height:.88;letter-spacing:-
 
 /* que se puede bajar */
 #baja{position:absolute;right:calc(var(--g) - 10px);bottom:max(12px,env(safe-area-inset-bottom));white-space:nowrap;z-index:2;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;font:italic 400 22px/1.1 var(--t);text-decoration:none;text-shadow:0 1px 10px #0d0906c0}
-/* con el cuarto cerrado, en el centro y dentro de un aro, como en las demás páginas */
-#fijo:not(.abierto) #baja{left:50%;right:auto;translate:-50% 0;flex-direction:column;gap:8px;padding:0 10px;bottom:max(18px,env(safe-area-inset-bottom))}#fijo:not(.abierto) #baja svg{box-sizing:content-box;width:20px;height:32px;padding:14px 20px;border:2.4px solid var(--l);border-radius:52% 48% 50% 50%/50% 52% 48% 50%;background:#0d0906b0;stroke-width:3}
+/* con el cuarto cerrado no hay flecha: ya están los dos botones */
+#fijo:not(.abierto) #baja{display:none}
 .abierto #baja{text-shadow:none}#baja:hover span{text-decoration:underline;text-underline-offset:4px}
 #baja svg{flex:none;width:22px;height:36px;fill:none;stroke:var(--l);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:baja 2.2s ease-in-out infinite}
 @keyframes baja{0%,60%,100%{transform:none}30%{transform:translateY(7px)}}
@@ -92,19 +92,18 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
 #juntos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,56px);width:min(100%,1080px)}#juntos figure{margin:0;display:grid;gap:10px;justify-items:center}#juntos figcaption b{display:block;font:400 25px/1.2 var(--t)}
 #juntos.uno{grid-template-columns:minmax(0,560px);justify-content:center}
 
-@media(max-aspect-ratio:19/20){#hola{padding-bottom:138px;background:linear-gradient(0deg,#0d0906d8,#0d090600 26%)}#hola>div{display:contents}#hola p{margin:16px 0 auto;max-width:15em}h1{font-size:clamp(60px,19vw,170px)}}
+@media(max-aspect-ratio:19/20){#hola{background:linear-gradient(0deg,#0d0906d8,#0d090600 26%)}#hola>div{display:contents}#hola p{margin:16px 0 auto;max-width:15em}h1{font-size:clamp(60px,19vw,170px)}}
 @media(max-width:860px){
 .dice .con{grid-template-columns:112px minmax(0,1fr)}.dice img{width:112px;height:112px}.dice .con .ir{grid-column:1/-1;justify-self:start}
 .propinas{grid-template:none/minmax(0,1fr);gap:54px}.propinas article{grid-row:auto;grid-template-rows:auto;gap:18px}.propinas .vista{height:62vw}}
 @media(max-width:640px){
-#hola{padding-bottom:138px}
 .abierto #baja{bottom:clamp(20px,3.4vh,36px);min-height:50px;font-size:19px;gap:8px}.dice>*{align-content:space-between!important}
 .modos button,.modos button:first-child{text-align:center;padding:10px 0;font-size:17px;min-height:50px}
 .dice>*{grid-template-columns:minmax(0,1fr);justify-items:start}.dice .con{grid-template-columns:84px minmax(0,1fr);gap:12px 16px}.dice img{width:84px;height:104px}.dice p{font-size:18px;line-height:1.35}.dice h2{font-size:27px}
 #hola .fila{gap:4px 22px}
 .alto{grid-template-columns:minmax(0,1fr);align-content:start;padding-bottom:88vw}.alto img{width:104vw;right:-26vw;top:auto;bottom:-10vw;translate:none}}
 @media(max-width:700px){#juntos{grid-template-columns:minmax(0,1fr);gap:14px}#juntos .hoja{width:min(100%,calc(28svh*1.25))}#juntos figure{gap:4px}#juntos figcaption{font-size:16px}#juntos figcaption b{display:inline;font-size:20px;margin-right:8px}}
-@media(max-height:520px){#fijo:not(.abierto) #baja{left:auto;right:calc(var(--g) - 10px);translate:none;flex-direction:row;bottom:12px;gap:12px}.dice img{display:none}.dice .con{grid-template-columns:minmax(0,1fr) auto}#hola p{display:none}}
+@media(max-height:520px){.dice img{display:none}.dice .con{grid-template-columns:minmax(0,1fr) auto}#hola p{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 </style>
 </head>
@@ -124,7 +123,7 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
       <div class="modos" role="group" aria-label="Las cinco paradas"></div>
       <div class="dice" aria-live="polite"></div>
     </div>
-    <a id="baja" href="#recorrido"><span>Baja, hay más</span><svg viewBox="0 0 22 36" aria-hidden="true"><path d="M11.5 2C10 12 12.4 21 11 33M2.5 24.5C6 27 9 30 11 33.5c1.6-3.800 4.500-7 8.5-9.5"/></svg></a>
+    <a id="baja" href="#zumo"><span>Aún queda zumo</span><svg viewBox="0 0 22 36" aria-hidden="true"><path d="M11.5 2C10 12 12.4 21 11 33M2.5 24.5C6 27 9 30 11 33.5c1.6-3.800 4.500-7 8.5-9.5"/></svg></a>
   </div>
   <div id="recorrido"></div>
 </div>
@@ -205,8 +204,7 @@ const anda=()=>{raf=0;let m=0;Z=Z.map((v,k)=>{const d=meta[k]-v;m=Math.max(m,Mat
 const abre=k=>{foco=k;const f=fijo.clientWidth<700?.075:.055;meta=k<0?reparto():Array.from({length:N-1},(_,j)=>j<k?f*(j+1):1-f*(N-1-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));ds.forEach((d,j)=>d.classList.toggle('ve',j===k+1));if(!raf)raf=requestAnimationFrame(anda);pide()};
 bs.forEach((b,k)=>b.addEventListener('click',()=>abre(foco===k?-1:k)));
 esc.addEventListener('click',e=>{if(P<.9)return;const r=esc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,k=B.filter(v=>x>=v).length;abre(foco===k?-1:k)});
-const flecha=$('#baja'),dedo=matchMedia('(pointer:coarse)').matches;const sigue=()=>{const z=P>.6;flecha.hash=z?'zumo':'recorrido';flecha.firstChild.textContent=z?'Aún queda zumo':dedo?'Desliza':'Baja, hay más'};
-const baja=()=>{const h=fijo.clientHeight,y=lim(scrollY/h,0,1);let n=calma?+(y>.5):y;if(n>.985)n=1;if(n===P)return;const antes=P;P=n;fijo.style.setProperty('--p',P);fijo.classList.toggle('abierto',P>.6);fijo.classList.toggle('asoma',P>0);sigue();if(!antes)encaja();if(P<.3&&foco>=0)abre(-1);abiertas();pide()};
+const baja=()=>{const h=fijo.clientHeight,y=lim(scrollY/h,0,1);let n=calma?+(y>.5):y;if(n>.985)n=1;if(n===P)return;const antes=P;P=n;fijo.style.setProperty('--p',P);fijo.classList.toggle('abierto',P>.6);fijo.classList.toggle('asoma',P>0);if(!antes)encaja();if(P<.3&&foco>=0)abre(-1);abiertas();pide()};
 const mide=()=>{ALTO=$('#panel').offsetHeight;fijo.style.setProperty('--alto',ALTO+'px');if(foco<0){meta=reparto();Z=[...meta]}abiertas();encaja()};
 addEventListener('scroll',baja,{passive:true});const roP=new ResizeObserver(mide);roP.observe($('#panel'));roP.observe(fijo);
 /* las imágenes de las franjas se traen cuando la llama ya está encendida */
@@ -245,8 +243,8 @@ let enFinal=false;
 const vista=()=>{const f=location.hash==='#final';if(f&&!L.primero)return void(location.hash='zumo');$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;
  if(f){juntos(!!L.ultimo);scrollTo(0,0)}else{juntos(false);cuelga();if(enFinal&&location.hash)$(location.hash)?.scrollIntoView()}enFinal=f};
 addEventListener('hashchange',vista);vista();
-for(const a of[$('#hola .hilo'),flecha])a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);scrollTo({top:a.hash==='#zumo'?$('#zumo').offsetTop:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
-sigue();baja();
+for(const a of[$('#hola .hilo'),$('#baja')])a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);scrollTo({top:a.hash==='#zumo'?$('#zumo').offsetTop:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
+baja();
 }
 </script>
 </body>
