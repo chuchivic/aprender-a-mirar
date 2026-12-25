@@ -1,6 +1,6 @@
 /* La noche: la llama, el foco, la bisagra y el pincel suave */
 {
-const $=s=>document.querySelector(s),{mezcla,lim,mez,azar}=Pintura,calma=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=mezcla;
+const $=s=>document.querySelector(s),{mezcla,css,lim,mez,azar}=Pintura,calma=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=mezcla;
 const texto=(s,t)=>{const e=$(s);if(e.textContent!==t)e.textContent=t},pulsa=(l,b)=>l.forEach(x=>x.setAttribute('aria-pressed',x===b));
 const PX=()=>innerWidth<800?.8:1;
 
@@ -31,10 +31,10 @@ let dir=[-.62,-.55,.56];
   if(calma){p=q=[.3,.36]}
   new IntersectionObserver(e=>{ve=e[0].isIntersecting;pide()}).observe(cv);
 }
-/* el limón, solo con claro y oscuro */
+/* el limón, solo con claro, medio y oscuro */
 {
   const LISO=Q({ocre:4,amarillo:2.2,sombra:2}),CLARO=Q({blanco:6,amarillo:2.6,ocre:1}),OSCURO=Q({sombra:6,negro:1.6,ocre:.8}),MEDIO=Q({ocre:3,amarillo:3,blanco:1.4,sombra:.4});
-  const b={claro:$('#g-claro'),oscuro:$('#g-oscuro')},E=.8;let cual='claro',d=dir,usa={claro:0,oscuro:0};
+  const b={claro:$('#g-claro'),medio:$('#g-medio'),oscuro:$('#g-oscuro')},T={claro:CLARO,medio:MEDIO,oscuro:OSCURO},E=.8;let cual='claro',d=dir,usa={claro:0,medio:0,oscuro:0};
   const pon=n=>{cual=n;pulsa(Object.values(b),b[n])};
   const llama=()=>{d=[...dir];if(d[1]>-.12)d=[Math.sign(d[0]||-1)*.8,-.2,.56];const i=$('#g-llama').style,k=Math.min(46/Math.abs(d[0]||.01),44/Math.abs(d[1]));i.left=50+d[0]*k+'%';i.top=52+d[1]*k+'%';if(m.S){m.S.luz=[...d];m.S.rever=true}};
   const base=(m)=>{const r=azar(4),S=m.S;S.zona=null;const L=[];
@@ -42,16 +42,16 @@ let dir=[-.62,-.55,.56];
     for(let i=0;i<60;i++){const x=(i*.75488%1)*1100-50,y=520+(i*.56984%1)*300;L.push({q:Q({sombra:5,ocre:2.4+r(),blanco:.6+r()*.5,negro:.35}),R:36,l:.8,p:[[x-130,y+r()*14,.8],[x,y,.8],[x+130,y-r()*14,.7]]})}
     L.push({haz:S=>{S.seca(.5);S.zona=zona}});
     for(let i=0;i<17;i++){const v=-.8+i*.1;L.push({q:LISO,R:17,l:.9,p:[-1.1,-.4,.3,1.15].map(u=>[...Limon.mundo(u,v),.75])})}
-    L.push({haz:S=>{S.seca(.35);llama()}});m.tapa=true;L.push({haz:()=>{m.tapa=false}});m.cola=L;m.deprisa=true;usa={claro:0,oscuro:0}};
+    L.push({haz:S=>{S.seca(.35);llama()}});m.tapa=true;L.push({haz:()=>{m.tapa=false}});m.cola=L;m.deprisa=true;usa={claro:0,medio:0,oscuro:0}};
   let zona;
   const juzga=()=>{const S=m.S,A=[],B=[];for(let y=230;y<680;y+=14)for(let x=270;x<760;x+=14){const n=Limon.normal(x,y);if(!n)continue;const i=(Math.round(y*E)*S.W+Math.round(x*E))*4;A.push(Math.max(0,n[0]*d[0]+n[1]*d[1]+n[2]*d[2]));B.push(S.rgb[i]*.3+S.rgb[i+1]*.6+S.rgb[i+2]*.1)}
     const md=a=>a.reduce((s,v)=>s+v,0)/a.length,a=md(A),b2=md(B);let c=0,x=0,y=0;A.forEach((v,i)=>{const p=v-a,q=B[i]-b2;c+=p*q;x+=p*p;y+=q*q});return[c/Math.sqrt(x*y+1e-9),Math.sqrt(y/B.length)]};
   const m=new Mano($('#grisalla'),{W:800,H:640,E,percance:{s:'llama',libre:true},fondo:Q({sombra:6,ocre:1.2,negro:.9}),ancho:()=>10*PX(),
     prepara:m=>{zona=new Uint8Array(800*640);for(let y=0;y<640;y++)for(let x=0;x<800;x++)zona[y*800+x]=Limon.dentro(x/E,y/E)?1:0;base(m)},
-    empieza:m=>{m.pincel.moja(cual==='claro'?CLARO:OSCURO,.8,0);usa[cual]++},
-    acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.oscuro;if(n<4)return;
-      texto('#g-voz',s<13?'Todavía es una pegatina. Ponle más claro, o más oscuro.':r>.62?'Ya se puede coger con la mano.':r<-.15?'También es un limón, pero su llama está al otro lado.':!usa.oscuro?'Falta el oscuro, en el lado que no ve la llama.':!usa.claro?'Falta el claro, donde da la llama.':'Va cogiendo peso. Mira dónde está la llama.')})}});
-  b.claro.onclick=()=>pon('claro');b.oscuro.onclick=()=>pon('oscuro');
+    empieza:m=>{m.pincel.moja(T[cual],.8,0);usa[cual]++},
+    acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(n<4)return;
+      texto('#g-voz',s<13?'Todavía es una pegatina. Ponle más claro, o más oscuro.':r>.62?'Ya se puede coger con la mano.':r<-.15?'También es un limón, pero su llama está al otro lado.':!usa.oscuro?'Falta el oscuro, en el lado que no ve la llama.':!usa.claro?'Falta el claro, donde da la llama.':!usa.medio&&r>.3?'Va cogiendo peso. Pasa el medio por donde se juntan el claro y el oscuro.':'Va cogiendo peso. Mira dónde está la llama.')})}});
+  for(const n in b){b[n].style.setProperty('--c',css(T[n]));b[n].onclick=()=>pon(n)}
   $('#g-otra').onclick=()=>{base(m);texto('#g-voz','Otra vez plano.')};
   $('#g-ver').onclick=()=>{if(!m.S||m.tapa)return;const r=azar(9),L=[],J=a=>(r()-.5)*2*a;for(let i=0;i<120;i++){const s=J(.95),u0=-.95+r()*1.3,u1=Math.min(1.05,u0+.35+r()*.3),um=(u0+u1)/2,P=Limon.mundo(um,s*Limon.radio(um)*.94),n=Limon.normal(...P);if(!n)continue;const k=n[0]*d[0]+n[1]*d[1]+n[2]*d[2]+J(.1);
       L.push({k,q:k>.72?CLARO:k>.42?MEDIO:k>.2?LISO:OSCURO,R:k>.8?10:15,l:.75,p:[0,.33,.66,1].map(t=>{const u=mez(u0,u1,t);return[...Limon.mundo(u,s*Limon.radio(u)*.9),.6]})})}
