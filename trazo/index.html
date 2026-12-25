@@ -49,6 +49,11 @@ h1{font-size:clamp(92px,13.5vw,200px);line-height:.8;letter-spacing:-.035em;marg
 .lema p{margin-top:clamp(22px,4vh,38px);font-size:clamp(21px,1.9vw,27px);line-height:1.32;max-width:13.5em}
 #baja{display:none;position:absolute;z-index:4;left:0;right:0;bottom:0;height:56px;align-items:center;justify-content:center;font:26px/1 system-ui,sans-serif;text-decoration:none;color:var(--gris)}
 @media(pointer:coarse){#baja{display:flex}}
+/* con el dedo se tira de la punta de la línea; el resto de la hoja baja la página */
+#punta{display:none;position:absolute;z-index:5;width:92px;height:92px;margin:-46px;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#punta::before{content:"";position:absolute;inset:33px;border:2px solid var(--rojo);border-radius:50%;background:#97381f2e}#punta.pide::before{animation:late 1.8s ease-in-out infinite}@keyframes late{50%{transform:scale(1.5)}}
+#punta span{position:absolute;left:34px;top:68px;white-space:nowrap;font:italic 400 21px/1.2 var(--t);color:var(--rojo);pointer-events:none}#punta:not(.pide) span{display:none}
+@media(pointer:coarse){#punta{display:block}#punta[hidden]{display:none}}
 #cred{position:absolute;z-index:3;right:var(--g);bottom:14px;font-size:16px;color:var(--gris);max-width:none}
 
 /* maestros */
@@ -138,6 +143,7 @@ nav{display:none}
   <div class="lema"><h1>Trazo</h1><p>Esta mano la dibujó Andrea del Sarto en 1510. La línea sigue. Continúala tú.</p></div>
   <canvas id="lienzo" tabindex="0" role="img" aria-label="Hoja para dibujar con sanguina. Con el teclado: flechas para trazar, espacio para levantar o apoyar."></canvas>
   <canvas id="eco" aria-hidden="true"></canvas>
+  <div id="punta" class="pide" aria-hidden="true" hidden><span>Tira de aquí</span></div>
   <a id="baja" href="#maestros" aria-label="Bajar a los maestros">↓</a>
 </div>
 
@@ -245,13 +251,13 @@ $('#sonido').onclick=e=>{const b=e.currentTarget;
 
 
 /* inicio: la línea sale de la vara que sostiene la mano de Del Sarto */
-const eco=$('#eco'),ce=eco.getContext('2d'),im=$('#sarto');let vuelo=0,animando=0,frase=null,nf=0,demoS=null;
+const eco=$('#eco'),ce=eco.getContext('2d'),im=$('#sarto');let vuelo=0,animando=0,frase=null,nf=0,demoS=null;const tactil=matchMedia('(pointer:coarse)').matches,pu=$('#punta');
 const FRASES=['Nadie más la habría hecho igual.','Ha salido torcida, y está bien.','Ya estás dibujando.','La mano sabe más de lo que crees.','Otra. Más larga.','Eso ya es un gesto tuyo.','Sigue.'];
 const FR0=w=>w<=800?'Acaba de nacer.':'Esta línea no existía hace un momento.';
 const lineaDemo=(w,h)=>{const q=im.getBoundingClientRect(),z=$('#inicio').getBoundingClientRect(),X=q.left-z.left+q.width*.7,Y=q.top-z.top+q.width*.69*.548,m=w<=800,R=m?15:30;
   const lp=$('.lema p').getBoundingClientRect(),yb=m?Math.min(lp.bottom-z.top+74,h-64):h*.865;
-  const K=m?[[X,Y],[X+w*.018,Y+h*.05],[X+w*.1,Y+h*.13],[w*.93,mez(Y,yb,.62)],[w*.86,yb-6],[w*.66,yb-14],[w*.4,yb+4],[w*.2,yb-8],[w*.07,yb+4]]
-    :[[X,Y],[X+w*.007,Y+h*.05],[X+w*.03,Y+h*.12],[X+w*.03,mez(Y,yb,.6)],[X-w*.05,yb-h*.03],[X-w*.17,yb],[w*.42,yb-h*.045],[w*.26,yb+h*.012],[w*.13,yb-h*.012],[w*.052,yb+h*.015]];
+  const K=m?[[X,Y],[X+w*.018,Y+h*.05],[X+w*.1,Y+h*.13],[w*.93,mez(Y,yb,.62)],[w*.86,yb-6],[w*.66,yb-14],[w*.4,yb+4],...tactil?[[w*.17,yb-8]]:[[w*.2,yb-8],[w*.07,yb+4]]]
+    :[[X,Y],[X+w*.007,Y+h*.05],[X+w*.03,Y+h*.12],[X+w*.03,mez(Y,yb,.6)],[X-w*.05,yb-h*.03],[X-w*.17,yb],[w*.42,yb-h*.045],[w*.26,yb+h*.012],[w*.13,yb-h*.012],...tactil?[]:[[w*.052,yb+h*.015]]];
   const P=[];for(let i=0;i<K.length-1;i++){const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],d=K[Math.min(K.length-1,i+2)];for(let j=0;j<22;j++){const t=j/22,f=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t**3);P.push([f(0),f(1)])}}
   const i0=P.length*(m?.36:.46)|0,B=P[i0],L=[];P.forEach((p,i)=>{L.push([...p,lim(.55+.3*Math.sin(i*.11),.2,.9),i*14]);if(i===i0)for(let v=0;v<2;v++)for(let j=1;j<=26;j++){const a=j/26*6.283;L.push([B[0]-R*(1-v*.25)*Math.sin(a)-(v*26+j)*.35,B[1]-R*(1-v*.25)*(1-Math.cos(a)),.6,0])}});
   const s={u:'sanguina',s:11,w,demo:1,p:L};return[s]};
@@ -265,13 +271,23 @@ function escribe(s,txt){const d=Math.min(devicePixelRatio||1,2),w=eco.clientWidt
   if(largo>tw+16&&giro<4.5&&!atras){let l=(largo-tw)/2*(s.demo?.3:1),i=1;for(const ch of txt){const cw=ce.measureText(ch).width,o=l+cw/2;while(i<S.length-1&&ac[i]<o)i++;const a=S[Math.max(0,i-3)],b=S[Math.min(S.length-1,i+3)],t=(o-ac[i-1])/((ac[i]-ac[i-1])||1);
       ce.save();ce.translate(mez(S[i-1][0],S[i][0],t),mez(S[i-1][1],S[i][1],t));ce.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));ce.fillText(ch,-cw/2,-14);ce.restore();l+=cw}}
   else if(!s.demo){const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);ce.fillText(P.length<4?(txt='Un punto también vale.'):txt,lim(Math.min(...xs),16,Math.max(16,w-tw-16)),lim(Math.max(...ys)+tam+12,tam,h-12-$('#baja').offsetHeight))}}
-const dice=()=>{if(frase)escribe(...frase)};
-const H=new Hoja($('#lienzo'),{u:'sanguina',guarda:1,demo:lineaDemo,
-  mide(z){const s=z.st[0];if(z.demo&&s){if(!vuelo&&!calma){vuelo=1;z.st=[];trazaDemo(z,s)}frase=[s,FR0(z.w)]}if(!animando)dice()},
+/* la punta va donde acaba el último trazo */
+const punta=()=>{const s=H.st.at(-1);pu.hidden=!s||!!animando;if(!s)return;const k=H.w/s.w,p=s.p.at(-1);pu.style.left=lim(p[0]*k,24,H.w-24)+'px';pu.style.top=lim(p[1]*k,70,H.h-24)+'px';pu.classList.toggle('pide',!!s.demo)};
+const dice=()=>{if(frase)escribe(...frase);if(H)punta()};
+/* con el dedo sobre la hoja, de lado se dibuja y hacia abajo baja la página (touch-action:pan-y). Hasta saber cuál de las dos es, no se pinta nada. Va antes que la hoja */
+{const cv=$('#lienzo');let d=null;
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;e.stopImmediatePropagation();if(e.isPrimary&&!H.a)d={id:e.pointerId,p:H.xy(e)}});
+cv.addEventListener('pointermove',e=>{if(d?.id!==e.pointerId)return;const p=H.xy(e);if(Math.hypot(p[0]-d.p[0],p[1]-d.p[1])<7)return;const q=d.p;d=null;H.id=e.pointerId;H.abre(...q,e)});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>d=null)}
+var H;
+H=new Hoja($('#lienzo'),{u:'sanguina',guarda:1,demo:lineaDemo,
+  mide(z){if(!z.demo&&z.st[0]?.demo)z.st[0]=lineaDemo(z.w,z.h)[0];const s=z.st[0];if(z.demo&&s){if(!vuelo&&!calma){vuelo=1;z.st=[];trazaDemo(z,s)}frase=[s,FR0(z.w)]}if(!animando)dice()},
   abre(z){if(animando){cancelAnimationFrame(animando);animando=0;z.st.unshift(demoS);z.todo();z.b=pincelada(z.c,z.a)}},
   cierra(s){frase=[s,FRASES[nf++%FRASES.length]];dice()}});
-/* con el dedo, la hoja manda sobre la página; por el dibujo de Sarto y por la flecha de abajo se sigue bajando */
-$('#lienzo').addEventListener('touchstart',e=>{if(e.touches.length===1&&e.touches[0].clientY>$('.lema p').getBoundingClientRect().top)e.preventDefault()},{passive:false});
+/* tirar de la punta: el trazo sale de donde acababa el anterior */
+{let id=null,o;pu.addEventListener('pointerdown',e=>{if(id!=null||H.a||e.button)return;id=e.pointerId;try{pu.setPointerCapture(id)}catch{}const p=[parseFloat(pu.style.left),parseFloat(pu.style.top)],q=H.xy(e);o=[p[0]-q[0],p[1]-q[1]];H.id=id;H.abre(...p,e);pu.classList.remove('pide')});
+pu.addEventListener('pointermove',e=>{if(e.pointerId!==id||!H.a)return;const l=e.getCoalescedEvents?.()||[];let q;for(const x of l.length?l:[e]){q=H.xy(x).map((v,i)=>v+o[i]);H.sigue(...q,x)}pu.style.left=q[0]+'px';pu.style.top=q[1]+'px'});
+for(const n of['pointerup','pointercancel'])pu.addEventListener(n,e=>{if(e.pointerId!==id)return;id=null;if(H.a)H.cierra()})}
 function trazaDemo(z,s){demoS=s;const b=pincelada(z.c,s),t0=performance.now()+700;let i=0;
   const f=t=>{const k=lim((t-t0)/3200,0,1),e=k<.5?2*k*k:1-2*(1-k)**2,n=Math.floor(e*(s.p.length-1));for(;i<=n;i++)b.pon(...s.p[i]);
     if(k<1)animando=requestAnimationFrame(f);else{animando=0;if(!z.st.includes(s)){z.st.unshift(s);z.todo()}dice()}};animando=requestAnimationFrame(f)}
