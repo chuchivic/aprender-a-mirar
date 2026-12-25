@@ -117,8 +117,8 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
       <div id="franjas" aria-hidden="true"></div>
       <div id="asa" tabindex="0" role="application" aria-label="Llama. Muévela con las flechas."><span id="aviso">Mueve la llama</span></div>
     </div>
-    <div id="hola"><h1><span>Aprender</span> <span>a mirar</span></h1><div><p>Hay un paño blanco sobre la mesa. ¿Seguro que es blanco?</p>
-      <div class="fila"><a class="ir" href="blanco/">Entrar con la llama</a><a class="hilo" href="#recorrido">Hacer el recorrido entero</a></div></div></div>
+    <div id="hola"><h1><span>Aprender</span> <span>a mirar</span></h1><div><p id="h-p">Hay un paño blanco sobre la mesa. ¿Seguro que es blanco?</p>
+      <div class="fila"><a class="ir" id="h-ir" href="blanco/">Entrar con la llama</a><a class="hilo" id="h-ver" href="#recorrido">Ver las cinco paradas</a></div></div></div>
     <div id="panel">
       <div class="modos" role="group" aria-label="Las cinco paradas"></div>
       <div class="dice" aria-live="polite"></div>
@@ -151,8 +151,9 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
   <div class="fila" id="f-fin" hidden><button class="ir" id="f-rep">Verlos dibujarse otra vez</button><button class="hilo" id="f-otro">Dibujar otro</button><button class="hilo" id="f-bor">Borrar los dos</button></div>
   <a href="#zumo">Volver a la portada</a>
 </section>
-<footer><span>Lo que dibujas se queda en tu aparato.<span id="se-cuenta" hidden> Para saber qué gusta, <a href="https://www.goatcounter.com/">GoatCounter</a> cuenta cuánta gente llega a cada parte, cuánto se queda y si la prueba. Sin cookies.</span></span><a class="hilo" href="https://chuchivic.github.io/cacharros/">Más inventos en Cacharros</a></footer>
+<footer><span>Lo que dibujas se queda en tu aparato, y por dónde ibas también.<span id="se-cuenta" hidden> Para saber qué gusta, <a href="https://www.goatcounter.com/">GoatCounter</a> cuenta cuánta gente llega a cada parte, cuánto se queda y si la prueba. Sin cookies.</span></span><button class="hilo" id="olvida" hidden>Olvidar por dónde iba</button><a class="hilo" href="https://chuchivic.github.io/cacharros/">Más inventos en Cacharros</a></footer>
 <script src="cuenta.js"></script>
+<script src="camino.js"></script>
 <script src="limones.js"></script>
 <script src="blanco/cuarto.js"></script>
 <script>
@@ -166,9 +167,20 @@ const M=[
  ['Tanteo','tanteo','Pensar a mano','Para qué se dibuja. Una hoja y seis ejercicios cortos. No hace falta saber dibujar.','pensar-a-mano/','img/pensar.jpg'],
  ['Color','hilos','El color inocente','Por qué un color cambia según su vecino. Empiezas con una hebra gris y acabas pintando al óleo.','color/','color/obras/vangogh-detalle.jpg']],N=M.length;
 $('.modos').innerHTML=M.map(m=>`<button aria-pressed="false">${m[0]}</button>`).join('');
-$('.dice').innerHTML=`<div class="ve"><div><h2>Un limón, cinco maneras de mirarlo</h2><p>Este es el recorrido entero, en orden. Toca una franja y se abre.</p></div><a class="ir" href="blanco/">Empezar</a></div>`+
+$('.dice').innerHTML=`<div class="ve"><div><h2>Un limón, cinco maneras de mirarlo</h2><p>Este es el recorrido entero, en orden. Toca una franja y se abre.</p></div></div>`+
  M.map(m=>`<div class="con"><img src="${m[5]}" alt="" loading="lazy"><div><h2>${m[2]}</h2><p>${m[3]}</p></div><a class="ir" href="${m[4]}">Entrar</a></div>`).join('');
 const bs=[...document.querySelectorAll('.modos button')],ds=[...$('.dice').children];
+
+/* ---- si ya has estado, se sigue por donde ibas ---- */
+{const I={blanco:['Ibas por lo blanco. Sigue donde lo dejaste.','Seguir con la luz'],trazo:['Ibas por la línea. Sigue donde la dejaste.','Seguir con Trazo'],'sin-linea':['Ibas por la mancha. Sigue donde la dejaste.','Seguir con Sin línea'],'pensar-a-mano':['Tu hoja sigue donde la dejaste.','Seguir con la hoja'],color:['Ibas por el color. Sigue donde lo dejaste.','Seguir con el color']},
+ A=['','Ya has visto la luz. Ahora toca la línea.','Ya tienes la línea. Ahora toca la mancha.','Ya tienes la línea y la mancha. Falta saber para qué usarlas.','Tu hoja está terminada. Ahora toca el color.'];
+ const di=(p,b,h)=>{$('#h-p').textContent=p;$('#h-ir').textContent=b;$('#h-ir').setAttribute('href',h)},hola0=[$('#h-p').textContent,$('#h-ir').textContent,'blanco/'],bot=[...document.querySelectorAll('.dice .con .ir')];
+ const recuerda=()=>{const v=window.Camino?.lee(),i=v?M.findIndex(m=>m[4]===v.p+'/'):-1;bot.forEach((b,k)=>{b.textContent='Entrar';b.setAttribute('href',M[k][4])});$('#olvida').hidden=i<0;$('#aviso').classList.toggle('mudo',i>=0);
+  if(i<0)return di(...hola0);
+  if(v.fin)return i<N-1?di(A[i+1],'Seguir: '+M[i+1][2],M[i+1][4]):di('Hasta aquí, el recorrido. Pero aún queda zumo.','Ver las propinas','#zumo');
+  /* Pensar a mano y Color ya saben por dónde ibas */
+  const h=v.p+'/'+(v.s&&!/^(s-llama|inicio|hero)$/.test(v.s)&&v.p!=='color'?'#'+v.s:'');di(I[v.p][0],I[v.p][1],h);bot[i].textContent='Seguir';bot[i].setAttribute('href',h)};
+ recuerda();addEventListener('pageshow',e=>{if(e.persisted)recuerda()});$('#olvida').onclick=()=>{window.Camino.olvida();recuerda();$('#h-ir').focus({preventScroll:true});scrollTo({top:0,behavior:calma?'auto':'smooth'})}}
 
 /* ---- la llama ---- */
 const fijo=$('#fijo'),esc=$('#escena'),cv=$('#llama'),asa=$('#asa'),aviso=$('#aviso');
@@ -244,7 +256,7 @@ let enFinal=false;
 const vista=()=>{const f=location.hash==='#final';if(f&&!L.primero)return void(location.hash='zumo');$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;
  if(f){juntos(!!L.ultimo);scrollTo(0,0)}else{juntos(false);cuelga();if(enFinal&&location.hash)$(location.hash)?.scrollIntoView()}enFinal=f};
 addEventListener('hashchange',vista);vista();
-for(const a of[$('#hola .hilo'),$('#baja')])a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);scrollTo({top:a.hash==='#zumo'?$('#zumo').offsetTop:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
+for(const a of[$('#h-ver'),$('#baja')])a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);scrollTo({top:a.hash==='#zumo'?$('#zumo').offsetTop:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
 baja();
 }
 </script>
