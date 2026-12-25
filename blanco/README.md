@@ -14,7 +14,7 @@ Un bodegón con un limón, una jarra y un paño blanco, pintado a lo largo de un
 
 Al entrar y al salir se hace la misma pregunta: de qué color es una tela blanca. El final compara las dos respuestas y enseña ocho blancos sacados de los cuadros. En la llama, las horas y el mediodía puede haber un accidente (uno por sección), que se tapa o se guarda. Las respuestas y los accidentes guardados quedan en `localStorage` (clave `blanco`); «Borrarlo todo», en los créditos, los quita.
 
-Ratón, dedo, lápiz con presión o teclado (flechas y Espacio). Lo que pintas no sale del aparato.
+Ratón, dedo, lápiz con presión o teclado (flechas y Espacio). «Deshacer», o la tecla Z, quita la última pincelada, y también devuelve lo que borra «Empezar otra vez». Lo que pintas no sale del aparato.
 
 ## Archivos
 

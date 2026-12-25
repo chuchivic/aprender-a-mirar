@@ -48,7 +48,7 @@ let dir=[-.62,-.55,.56];
     const md=a=>a.reduce((s,v)=>s+v,0)/a.length,a=md(A),b2=md(B);let c=0,x=0,y=0;A.forEach((v,i)=>{const p=v-a,q=B[i]-b2;c+=p*q;x+=p*p;y+=q*q});return[c/Math.sqrt(x*y+1e-9),Math.sqrt(y/B.length)]};
   const m=new Mano($('#grisalla'),{W:800,H:640,E,percance:{s:'llama',libre:true},fondo:Q({sombra:6,ocre:1.2,negro:.9}),ancho:()=>10*PX(),
     prepara:m=>{zona=new Uint8Array(800*640);for(let y=0;y<640;y++)for(let x=0;x<800;x++)zona[y*800+x]=Limon.dentro(x/E,y/E)?1:0;base(m)},
-    vuelta:{ver:$('#g-ver'),estado:()=>({...usa}),pon:(e,ej)=>{usa=e;if(ej)texto('#g-voz','Lo tuyo, como estaba.')}},
+    vuelta:{ver:$('#g-ver'),des:$('#g-des'),voz:$('#g-voz'),estado:()=>({...usa}),pon:(e,ej)=>{usa=e;if(ej)texto('#g-voz','Lo tuyo, como estaba.')}},
     empieza:m=>{m.pincel.moja(T[cual],.8,0);usa[cual]++},
     acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(n<4)return;
       texto('#g-voz',s<13?'Todavía es una pegatina. Ponle más claro, o más oscuro.':r>.62?'Ya se puede coger con la mano.':r<-.15?'También es un limón, pero su llama está al otro lado.':!usa.oscuro?'Falta el oscuro, en el lado que no ve la llama.':!usa.claro?'Falta el claro, donde da la llama.':!usa.medio&&r>.3?'Va cogiendo peso. Pasa el medio por donde se juntan el claro y el oscuro.':'Va cogiendo peso. Mira dónde está la llama.')})}});
@@ -107,7 +107,7 @@ let dir=[-.62,-.55,.56];
     for(let j=1;j<S.H-1;j++)for(let i=1;i<S.W-1;i++){const p=j*S.W+i,h=S.h[p];if(h<.01)continue;const g=1+lim(((S.h[p-1]-S.h[p+1])*-l[0]+(S.h[p-S.W]-S.h[p+S.W])*-l[1])/n*.5,-.3,.3);for(let c=0;c<3;c++)D[p*4+c]=S.rgb[p*4+c]*g;D[p*4+3]=255*(1-Math.exp(-h*22))}
     x.putImageData(I,0,0);e.classList.add('lejos');$('#m-aleja').textContent='Acercarse';texto('#m-voz',k?'Tres manchas. O un paño que alguien dejó en la mesa.':'La mesa está vacía. Prueba a mancharla.')};
   const cerca=()=>{fuera=false;e.classList.remove('lejos');$('#m-aleja').textContent='Alejarse';dime()};
-  const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>30*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},vuelta:{ver:$('#m-ver'),estado:()=>k,pon:e=>{clearTimeout(tl);k=e;cerca()}},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)tl=setTimeout(lejos,calma?300:750)}});
+  const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>30*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},vuelta:{ver:$('#m-ver'),des:$('#m-des'),estado:()=>k,pon:e=>{clearTimeout(tl);k=e;cerca()}},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)tl=setTimeout(lejos,calma?300:750)}});
   $('#m-aleja').onclick=()=>fuera?cerca():lejos();
   $('#m-otra').onclick=()=>{clearTimeout(tl);m.plano();k=0;cerca()};
   $('#m-ver').onclick=()=>m.ensena(()=>{clearTimeout(tl);k=0;cerca();const pz=[[[150,330,.7],[300,430,.95],[520,460,.95],[760,380,.6]],[[170,250,.6],[330,300,.95],[520,330,.95],[740,290,.7]],[[230,200,.5],[360,215,.9],[500,250,.8],[610,225,.4]]];m.ritmo=.03;m.resto=1;m.cola=pz.flatMap((p,i)=>[{q:T[i][1],R:[62,56,40][i],l:1.2,p},{haz:()=>{k=i+1;dime();if(k===3)tl=setTimeout(lejos,900)}}])});

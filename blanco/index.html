@@ -50,6 +50,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e3b93c;cursor:po
 .tela canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .punta{position:absolute;border:1.5px solid #fff;box-shadow:0 0 0 1.5px #0008;border-radius:50%;translate:-50% -50%;pointer-events:none;opacity:0}
 .fila{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.voz{min-height:3em;margin-top:16px;font-style:italic}
+/* guarda su sitio aunque aún no haya nada que deshacer */
+.des{visibility:hidden}.des.va{visibility:visible}
 .tarro::before{content:"";display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-3px;border-radius:55% 45% 52% 48%;background:var(--c);box-shadow:0 0 0 1px currentColor}
 @media(max-width:900px){#g-tonos{gap:7px}#g-tonos button{padding-inline:10px}#g-tonos .tarro::before{margin-right:6px}}
 #g-llama{position:absolute;width:22px;height:34px;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 0 14px #ff9a30)}
@@ -211,7 +213,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
     <div><h3>Haz redondo este limón</h3><p>Ahora es una mancha plana. Claro donde le da la llama, oscuro donde no, y medio en el paso de uno a otro. No te puedes salir.</p>
       <div id="g-tonos" class="fila" role="group" aria-label="Pincel"><button id="g-claro" class="tarro" style="--c:#efe0a0" aria-pressed="true">Claro</button><button id="g-medio" class="tarro" style="--c:#c19a3f" aria-pressed="false">Medio</button><button id="g-oscuro" class="tarro" style="--c:#2b2119" aria-pressed="false">Oscuro</button></div>
       <p id="g-voz" class="voz" aria-live="polite"></p>
-      <div class="fila"><button id="g-ver">Ver cómo se hace</button><button id="g-otra">Empezar otra vez</button></div></div>
+      <div class="fila"><button id="g-ver">Ver cómo se hace</button><button id="g-otra">Empezar otra vez</button><button id="g-des" class="des">Deshacer</button></div></div>
   </div>
 </section>
 
@@ -243,7 +245,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
     <div id="m-escena" class="tela"><div id="m-mundo"><img src="escena/ancha-noche.webp" width="1600" height="1000" loading="lazy" alt=""><img class="hoja" src="escena/hoja-noche.webp" width="640" height="800" loading="lazy" alt=""><canvas id="m-copia" aria-hidden="true"></canvas></div><canvas id="manchas" tabindex="0" role="img" aria-label="Trozo de mesa muy de cerca. Flechas para mover el pincel, Espacio para apoyarlo o levantarlo."></canvas></div>
     <div><h3>Un paño en tres manchas</h3><p>Estás con la nariz pegada al cuadro. Pon tres manchas anchas, una encima de otra, sin dibujar nada. Luego te alejas.</p>
       <div id="m-tres" aria-hidden="true"><i style="--c:#8b8279"></i><i style="--c:#c3b9a9"></i><i style="--c:#f0e9da"></i></div><p id="m-voz" class="voz" aria-live="polite"></p>
-      <div class="fila"><button id="m-aleja">Alejarse</button><button id="m-ver">Ver cómo se hace</button><button id="m-otra">Empezar otra vez</button></div></div>
+      <div class="fila"><button id="m-aleja">Alejarse</button><button id="m-ver">Ver cómo se hace</button><button id="m-otra">Empezar otra vez</button><button id="m-des" class="des">Deshacer</button></div></div>
   </div>
 </section>
 
@@ -286,7 +288,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
     <div><h3>Pinta antes de que anochezca</h3><p id="h-dice">El día dura minuto y medio. El pincel coge el color que hay en ese sitio a esa hora. Tú eliges dónde y cuándo.</p>
       <div id="h-ve"><canvas id="h-modelo" role="img" aria-label="El bodegón, con la luz de cada hora"></canvas><div><p id="h-son"></p><label><input id="h-hora" type="range" min="7" max="21" step=".05" value="9" aria-label="Hora del día"></label></div></div>
       <label class="reg">Pincel <input id="h-ancho" type="range" min="4" max="42" value="13"></label>
-      <div class="fila"><button id="h-pausa">Poner el reloj</button><button id="h-ver">Ver cómo se hace</button></div><p id="h-voz" class="voz" aria-live="polite"></p></div>
+      <div class="fila"><button id="h-pausa">Poner el reloj</button><button id="h-ver">Ver cómo se hace</button><button id="h-des" class="des">Deshacer</button></div><p id="h-voz" class="voz" aria-live="polite"></p></div>
     <div class="tela"><canvas id="horas" tabindex="0" role="img" aria-label="Lienzo con el bodegón dibujado a carboncillo. Flechas para mover el pincel, Espacio para apoyarlo o levantarlo."></canvas></div>
   </div>
 <p class="puente caja">La luz va a parar un rato. Los tubos de pintura, también: quedan cuatro.</p>
@@ -329,7 +331,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
   <div><h2>Mediodía</h2><p>Verano de 1909, playa de Valencia. Sorolla pinta a Clotilde, su mujer, y a María, su hija mayor, vestidas de blanco.</p><p>Busca el blanco. En las faldas hay azul, en los velos hay arena y la sombrilla tira a rosa. Si preguntas de qué color es el vestido, todo el mundo dice que blanco.</p></div></div></div>
   <div id="s-taller"><div><h3>Una sábana al sol</h3><p>La hemos pintado con gris y parece de escayola. Dale sol: elige un blanco, mira dónde salen las rayas y píntalo ahí. El de tubo no está.</p>
       <div id="s-colores" role="group" aria-label="Blancos"></div><label class="reg" style="margin-top:12px">Pincel <input id="s-ancho" type="range" min="4" max="36" value="11"></label>
-      <p id="s-voz" class="voz" aria-live="polite"></p><div class="fila"><button id="s-aire" hidden>Que le dé el aire</button><button id="s-ver">Ver cómo se hace</button><button id="s-otra">Empezar otra vez</button></div></div>
+      <p id="s-voz" class="voz" aria-live="polite"></p><div class="fila"><button id="s-aire" hidden>Que le dé el aire</button><button id="s-ver">Ver cómo se hace</button><button id="s-otra">Empezar otra vez</button><button id="s-des" class="des">Deshacer</button></div></div>
     <div class="tela"><canvas id="mediodia" tabindex="0" role="img" aria-label="Lienzo con una sábana tendida en la playa. Flechas para mover el pincel, Espacio para apoyarlo o levantarlo."></canvas><canvas id="s-pista" aria-hidden="true"></canvas><canvas id="s-viento" aria-hidden="true"></canvas></div></div>
   <div class="caja" id="s-bata"><figure><img src="obras/sorolla-bata.webp" width="1280" height="2017" loading="lazy" alt="Dos mujeres en una caseta de playa; a la izquierda, una sábana hinchada por el viento."><figcaption><a href="https://commons.wikimedia.org/wiki/Category:After_the_Bath,_the_Pink_Robe_by_Joaqu%C3%ADn_Sorolla"><cite>La bata rosa</cite></a>. Joaquín Sorolla, 1916. Óleo sobre lienzo. Museo Sorolla, Madrid.</figcaption></figure>
   <img class="tira" src="obras/sorolla-sabana.webp" width="420" height="1240" loading="lazy" alt="Detalle de la sábana: azul, lila y unas manchas de crema donde da el sol."><div><h3>Él también tendió una</h3><p>La sábana de la izquierda es azul y lila casi entera. Solo es crema en los tres o cuatro sitios donde se cuela el sol.</p></div></div>
