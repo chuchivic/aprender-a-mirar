@@ -47,14 +47,14 @@ function fruta(S,cx,cy,r,tinta,s=1){const R=azar(s);S.zona=zona(S,(x,y)=>Math.hy
     trazo(S,tinta(luz),[[x-l,y+l*k+l*.25*v],[x,y+l*.12*v],[x+l,y+l*k*-1+l*.25*v]],r*.17,.8)}
   S.zona=null}
 
-/* pincel del visitante, con dedo, ratón o lápiz */
+/* pincel del visitante, con dedo, ratón o lápiz. vuelta: {des: el botón de deshacer, estado, pon}, como en Pintura.Vuelta, que es lo que devuelve */
 const pincel=new Pincel;
-function mano(S,{antes,durante,despues}){const cv=S.cv;let id=null,v,ux,uy,ut;
+function mano(S,{antes,durante,despues,vuelta}){const cv=S.cv,V=vuelta&&new Pintura.Vuelta(S,{...vuelta,al:()=>{const d=vuelta.des,si=V.pasos.length>0;if(!si&&document.activeElement===d)d.previousElementSibling.focus({preventScroll:true});d.classList.toggle('va',si)}});if(V)vuelta.des.onclick=()=>{if(id==null)V.deshaz()};let id=null,v,ux,uy,ut;
   const xy=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*S.W,(e.clientY-r.top)/r.height*S.H]};
-  cv.addEventListener('pointerdown',e=>{if(e.button||id!=null)return;const[x,y]=xy(e);if(antes(x,y)===false)return;id=e.pointerId;cv.setPointerCapture(id);v=.65;ux=x;uy=y;ut=e.timeStamp;pincel.baja(S,x,y,v,Math.max(26,15*S.W/cv.clientWidth))});
+  cv.addEventListener('pointerdown',e=>{if(e.button||id!=null)return;const[x,y]=xy(e);V?.abre();if(antes(x,y)===false){V?.deja();return}id=e.pointerId;cv.setPointerCapture(id);v=.65;ux=x;uy=y;ut=e.timeStamp;pincel.baja(S,x,y,v,Math.max(26,15*S.W/cv.clientWidth))});
   cv.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const l=e.getCoalescedEvents?.()||[],esc=S.W/cv.clientWidth;for(const a of l.length?l:[e]){const[x,y]=xy(a),d=Math.hypot(x-ux,y-uy)/esc;if(d<.4)continue;
       const m=a.pointerType==='pen'&&a.pressure?lim(a.pressure*1.25,.1,1):lim(.84-d/Math.max(1,a.timeStamp-ut)*.13,.42,.84);v=mez(v,m,.25);ux=x;uy=y;ut=a.timeStamp;pincel.mueve(x,y,v)}durante&&durante()});
-  const fin=e=>{if(e.pointerId!==id)return;pincel.sube();id=null;despues&&despues()};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin)}
+  const fin=e=>{if(e.pointerId!==id)return;pincel.sube();V?.cierra();id=null;despues&&despues()};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);return V}
 
 
 
@@ -104,7 +104,7 @@ alVer($('#juntos'),()=>{const[o,h]=document.querySelectorAll('#juntos canvas'),c
       for(let v=0;v<2;v++)for(let y=12;y<H+20;y+=34)for(let x=x0-20;x<x0+M;x+=120){const a=(R()-.5)*30;trazo(S,f(R()),[[x,y+a],[x+75,y-a*.4],[x+150,y+a*.5]],29,1.1)};
     S.zona=libre};
   const fondos=()=>{llena(0,q=>mezcla({ultramar:1,blanco:.12+.4*q}));llena(M,q=>mezcla({naranja:1,bermellon:.5+.5*q,amarillo:.3}));S.sucio(0,0,W,H)};
-  $('#j-lados').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!tubo)$('#j-tubos button').click();if(t)va(0);const x0=+b.dataset.x?M:0;for(let y=0;y<H;y++)for(let x=x0;x<x0+M;x++)if(!dentro(x,y))S.h[y*W+x]=0;llena(x0,()=>PIG[tubo])};
+  $('#j-lados').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;if(!tubo)$('#j-tubos button').click();if(t)va(0);const x0=+b.dataset.x?M:0;V.paso(()=>{for(let y=0;y<H;y++)for(let x=x0;x<x0+M;x++)if(!dentro(x,y))S.h[y*W+x]=0;llena(x0,()=>PIG[tubo])},x0,0,x0+M-1,H)};
   const empieza=()=>{S.zona=null;S.k.set(K);S.h.set(A);fondos()};empieza();
   const tapa=()=>{const[c,w,al]=ajusta(h),e=w/W,g=lim(w*.03,14,30),y=mez(-g,al+g,t);if(t<=0)return;
     c.save();c.beginPath();c.rect(0,0,w,al);for(const x of cs){c.moveTo((x+r-2)*e,cy*e);c.arc(x*e,cy*e,(r-2)*e,0,Math.PI*2,true)}c.clip('evenodd');c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,Math.max(0,y));c.restore();if(t<1)brocha(c,[[-20,y],[w/2,y],[w+20,y]],g)};
@@ -112,10 +112,10 @@ alVer($('#juntos'),()=>{const[o,h]=document.querySelectorAll('#juntos canvas'),c
   const rot=()=>{$('#j-tira').textContent=t>.5?'Destapar los fondos':'Tirar de la hebra'};
   const va=a=>{para();para=anima(t,a,1500,v=>{t=v;tapa()},()=>{rot();if(a){$('#j-voz').textContent='Son la misma naranja, copiada punto por punto. Solo cambiaba el vecino.';$('#j-ley').hidden=false}})};
   $('#j-tira').onclick=()=>va(t>.5?0:1);
-  $('#j-otra').onclick=()=>{empieza();va(0);$('#j-voz').textContent='El azul y el rojo han vuelto. ¿Cuál está más viva?'};
+  $('#j-otra').onclick=()=>{V.paso(empieza);va(0);$('#j-voz').textContent='El azul y el rojo han vuelto. ¿Cuál está más viva?'};
   const pg=pegotes(TUBOS.map(t=>t[0]));$('#j-tubos').innerHTML=TUBOS.map(([n,x],i)=>`<button data-n="${n}" aria-pressed="false"><img src="${pg[i]}" alt=""><span>${x}</span></button>`).join('');
   $('#j-tubos').onclick=e=>{const b=e.target.closest('button');if(!b)return;tubo=b.dataset.n;for(const x of $('#j-tubos').children)x.setAttribute('aria-pressed',x===b);if(t)va(0);$('#j-voz').textContent='Pinta alrededor de una naranja y compárala con la otra.'};
-  mano(S,{antes:()=>{if(!tubo)$('#j-tubos button').click();if(t){va(0)}pincel.moja(PIG[tubo],1.1)}})});
+  const V=mano(S,{vuelta:{des:$('#j-des'),pon:()=>{if(t)va(0)}},antes:()=>{if(!tubo)$('#j-tubos button').click();if(t){va(0)}pincel.moja(PIG[tubo],1.1)}})});
 
 /* 2. mezclados */
 alVer($('#mezclados'),()=>{const[o,h]=document.querySelectorAll('#mezclados canvas'),W=1000,H=600,S=lienzo(o,W,H,{fondo:NEUTRO,trama:.1,brillo:.4});

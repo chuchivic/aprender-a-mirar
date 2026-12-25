@@ -97,11 +97,11 @@ alVer($('#salvar'),()=>{const[o,h]=document.querySelectorAll('#salvar canvas'),v
   const tapa=()=>{const[c,w,al]=ajusta(h),e=w/W,th=lim(w*.028,14,28),y=mez(-th,al+th,t);if(antes&&obra.antes){c.drawImage(obra.antes,0,0,w,al);return}if(t<=0)return;c.save();c.beginPath();c.rect(0,0,w,al);c.rect(389*e,249*e,82*e,86*e);c.clip('evenodd');c.fillStyle=NEUTROCSS;c.fillRect(0,0,w,Math.max(0,y));c.restore();if(t<1)hebra(c,[[-20,y],[w+20,y]],th,t*300)};
   const abre=()=>{antes=false;$('#sv-antes').setAttribute('aria-pressed',false);para();t=0;b.textContent='Tirar de la hebra';tapa()};
   const pg=Estudio.pegotes(TU.map(x=>x[1]));$('#sv-tubos').innerHTML=TU.map(([n],i)=>Taller.conMuestra(i,pg[i],n,!i)).join('');$('#sv-tubos').onclick=e=>{const x=e.target.closest('button');if(x){tubo=+x.dataset.n;marca($('#sv-tubos'),x)}};
-  $('#sv-zonas').innerHTML=NZ.map((n,i)=>`<button data-n="${i}">${n}</button>`).join('');$('#sv-zonas').onclick=e=>{const x=e.target.closest('button');if(!x)return;abre();const q=TU[tubo][1];llena(+x.dataset.n,()=>q);S.sucio(0,0,W,H);obra.tocada=true;juzga();guardaObra()};
+  $('#sv-zonas').innerHTML=NZ.map((n,i)=>`<button data-n="${i}">${n}</button>`).join('');$('#sv-zonas').onclick=e=>{const x=e.target.closest('button');if(!x)return;abre();const q=TU[tubo][1],n=+x.dataset.n,[a,c,d,f]=caja[n];V.paso(()=>llena(n,()=>q),a,d,c,f);S.sucio(0,0,W,H);obra.tocada=true;juzga();guardaObra()};
   $('#sv-antes').onclick=e=>{const a=!antes;abre();antes=a;e.currentTarget.setAttribute('aria-pressed',a);tapa()};
-  $('#sv-otra').onclick=()=>{abre();inicio();obra.tocada=false;obra.ahora=null;juzga();alTejer.forEach(f=>f())};
+  const nada=()=>{obra.tocada=false;obra.ahora=null;juzga();alTejer.forEach(f=>f())};$('#sv-otra').onclick=()=>{abre();V.paso(inicio);nada()};
   b.onclick=()=>{const a=t>.5?0:1;if(antes)abre();para();para=anima(t,a,1500,x=>{t=x;tapa()},()=>{b.textContent=a?'Devolver el cuadro':'Tirar de la hebra';if(a)escribe(v,'La misma pintura del principio, punto por punto. Solo han cambiado sus vecinos.');else juzga()})};
-  mano(S,{antes:(x,y)=>{if(t||antes)abre();if(ven(x,y)){escribe(v,'Esa no. Es la única que no se toca.');return false}pincel.moja(TU[tubo][1],1.15)},despues:()=>{obra.tocada=true;juzga();guardaObra()}});
+  const V=mano(S,{vuelta:{des:$('#sv-des'),estado:()=>obra.tocada,pon:e=>{abre();if(e){obra.tocada=true;juzga();guardaObra()}else nada()}},antes:(x,y)=>{if(t||antes)abre();if(ven(x,y)){escribe(v,'Esa no. Es la única que no se toca.');return false}pincel.moja(TU[tubo][1],1.15)},despues:()=>{obra.tocada=true;juzga();guardaObra()}});
   inicio();obra.antes=foto(S);juzga();new ResizeObserver(tapa).observe(h)});
 
 /* 7. el tapiz: una banda por parada; el color entra solo donde se ha tocado algo */

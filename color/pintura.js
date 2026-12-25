@@ -140,9 +140,11 @@ class Vuelta{
   constructor(S,o={}){Object.assign(this,{S,o,pasos:[],ej:null})}
   abre(){this.e=this.o.estado?.();this.S.diario=new Map}
   deja(){this.S.diario=null}
+  /* un paso sin pincel: f cambia la pintura dentro del recuadro, o en todo el lienzo */
+  paso(f,...R){this.abre();this.S.apunta(...R.length?R:[0,0,this.S.W,this.S.H]);f();this.cierra()}
   cierra(){if(this.ej)return;const D=this.S.diario;this.S.diario=null;if(D?.size)this.mete({D,e:this.e})}
-  /* veinte pasos, y no más de 240 trozos entre todos: unos 40 MB en el peor caso */
-  mete(p){if(!this.o.des)return;const P=this.pasos;P.push(p);while(P.length>1&&(P.length>20||P.reduce((s,q)=>s+q.D.size,0)>240))P.shift();this.o.al?.()}
+  /* veinte pasos, y no más de 360 trozos entre todos: unos 60 MB en el peor caso */
+  mete(p){if(!this.o.des)return;const P=this.pasos;P.push(p);while(P.length>1&&(P.length>20||P.reduce((s,q)=>s+q.D.size,0)>360))P.shift();this.o.al?.()}
   /* algo que pinta sin pincel en un recuadro, como un accidente */
   aparte(R,quita){const S=this.S,D=S.diario;S.diario=new Map;S.apunta(...R);const p={D:S.diario,e:this.o.estado?.(),quita};S.diario=D;this.mete(p)}
   deshaz(){if(this.ej||this.S.diario||!this.pasos.length)return false;const p=this.pasos.pop();p.quita?.();this.S.repon(p.D);this.o.pon?.(p.e);this.o.al?.();return true}

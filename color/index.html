@@ -28,6 +28,8 @@ header a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 #telas canvas{position:absolute;inset:0}
 .pie{padding:20px max(5vw,16px) 26px;min-height:232px;display:grid;gap:12px;justify-items:center;align-content:start;text-align:center}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* guarda su sitio aunque aún no haya nada que deshacer */
+.des{visibility:hidden}.des.va{visibility:visible}
 .pie .fila{justify-content:center}
 button{font:500 18px/1.2 "EB Garamond",Georgia,serif;color:inherit;background:none;border:1.4px solid currentColor;border-radius:14px 11px 15px 10px/11px 15px 10px 14px;min-height:44px;padding:8px 16px 10px;cursor:pointer}
 button:hover{background:#0001}
@@ -316,7 +318,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   </div><div class="grupo">
   <p>Ahora cambia tú los fondos. El pincel no puede tocar las naranjas.</p>
   <div class="pegotes" id="j-tubos" role="group" aria-label="Color del pincel"></div>
-  <div class="fila" id="j-lados"><button data-x="0">Llenar el izquierdo</button><button data-x="1">Llenar el derecho</button></div>
+  <div class="fila" id="j-lados"><button data-x="0">Llenar el izquierdo</button><button data-x="1">Llenar el derecho</button><button class="des" id="j-des">Deshacer</button></div>
   </div></div>
 </section>
 
@@ -381,7 +383,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   <p class="voz" id="y-voz" aria-live="polite">Nueve columnas, cinco pasos hacia el blanco.</p>
   <p>Pinta con la última mezcla que hayas tocado.</p>
   <div class="cuadro" style="aspect-ratio:1000/480"><canvas class="o" role="img" aria-label="Tela pequeña para probar tus mezclas con el pincel"></canvas></div>
-  <button class="solo" id="y-limpia">Tela limpia</button>
+  <div class="fila"><button id="y-limpia">Tela limpia</button><button class="des" id="y-des">Deshacer</button></div>
   <p class="voces">El ejercicio es del pintor Richard Schmid, que lo cuenta en su libro <i>Alla Prima</i>: una carta con los tubos puros y otra por cada color que manda. En casa lleva días. Vale la pena.</p>
 </section>
 
@@ -506,7 +508,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   <p class="voz" id="sv-voz" aria-live="polite"></p>
   <div class="pegotes" id="sv-tubos" role="group" aria-label="Colores"></div>
   <div class="grupo"><p id="sv-l">Cubrir una parte</p><div class="fila" id="sv-zonas" role="group" aria-labelledby="sv-l"></div></div>
-  <div class="fila"><button class="lleno" id="sv-tira">Tirar de la hebra</button><button id="sv-antes" aria-pressed="false">Ver cómo estaba</button><button id="sv-otra">Empezar de nuevo</button></div>
+  <div class="fila"><button class="lleno" id="sv-tira">Tirar de la hebra</button><button id="sv-antes" aria-pressed="false">Ver cómo estaba</button><button id="sv-otra">Empezar de nuevo</button><button class="des" id="sv-des">Deshacer</button></div>
 </section>
 
 <div class="mas-b" id="b-turno"><p>Lo siguiente es tu tapiz. Si quieres jugar más antes, hay cuatro engaños guardados.</p><p class="voces"></p><button aria-expanded="false" aria-controls="mas-turno"></button></div>
@@ -580,12 +582,12 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 <script src="comun.js"></script>
 <script src="caso.js"></script>
 <script src="gramatica.js"></script>
-<script src="color.js"></script>
+<script src="color.js?v=2"></script>
 <script src="estudio.js"></script>
-<script src="paleta.js"></script>
+<script src="paleta.js?v=2"></script>
 <script src="imitar.js?v=2"></script>
 <script src="cuadros.js"></script>
-<script src="turno.js"></script>
+<script src="turno.js?v=2"></script>
 <script src="entradas.js"></script>
 <script src="hilo.js"></script>
 <script src="indice.js"></script>

@@ -19,5 +19,5 @@ alVer($('#paleta'),()=>{const g=$('#y-carta'),v=$('#y-voz');let m=2,K,gris=false
   g.onclick=e=>{const b=e.target.closest('button');if(b)coge(b.dataset.k)};
   $('#y-todo').onclick=()=>{T.forEach((_,j)=>{for(let i=0;i<F;i++)hechas.add(j+'-'+i)});ve();v.textContent='Fíjate en la última fila: casi blanca, y al mismo tono en todas las columnas.'};
   $('#y-gris').onclick=e=>{gris=!gris;e.currentTarget.setAttribute('aria-pressed',gris);if(gris){T.forEach((_,j)=>{for(let i=0;i<F;i++)hechas.add(j+'-'+i)});const n=T.map((t,j)=>[t[0],j]).filter(([,j])=>j!==8&&j!==m&&K[j].slice(0,3).some(q=>lab(q).C<15)).map(x=>x[0].toLowerCase());v.textContent=m===8?'Aquí todo tira al gris porque manda el negro. Compáralo con los grises que salen de dos colores.':n.length?`Un poco de ${n.join(' o de ')} ya lo lleva hacia el gris, sin nada de negro.`:'Con solo un poco, ningún tubo lo apaga del todo. Quedan pardos y tonos rotos. Para llegar al gris hay que echar más.'}ve()};
-  mano(S,{antes:()=>{if(!cargada)coge(m+'-0');const[j,i]=cargada.split('-').map(Number);pincel.moja(K[j][i],1.15)}});$('#y-limpia').onclick=()=>S.limpia();nueva()});
+  const V=mano(S,{vuelta:{des:$('#y-des')},antes:()=>{if(!cargada)coge(m+'-0');const[j,i]=cargada.split('-').map(Number);pincel.moja(K[j][i],1.15)}});$('#y-limpia').onclick=()=>V.paso(()=>S.limpia());nueva()});
 }
