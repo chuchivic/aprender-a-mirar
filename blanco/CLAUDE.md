@@ -26,6 +26,7 @@ Los textos, el orden y todos los estilos están en `index.html`. El comportamien
 ## Buscar un color (`#z-busca`)
 
 - Sobre un montón, el pincel solo se carga (`coge`); empieza a pintar al salir a la madera. Lo hace el `gesto` de esa `Mano`.
+- Hay dos limpiezas: `#z-trapo` vacía el pincel y `#z-madera` borra las mezclas y repone los montones. Ninguna toca lo puesto en el cuadro; eso es `#z-quita`.
 - `aqui` es el sitio del anillo en el cuadro, de 0 a 1. `suyo` lee ahí el color de la foto, sin contar las pinceladas, que van en otro lienzo (`#z-prueba`).
 - `busca` da la receta más cercana y a qué distancia se queda: por encima de 9, ese color no sale con cuatro tubos. `CARAS` dice dónde empieza el anillo; si añades un cuadro, comprueba que ese sitio sí sale.
 

@@ -90,9 +90,10 @@ let hayGL=false;
       mueve:(x,y,p)=>{const i=cual4(x,y);if(i>=0){if(sobre){m.pincel.sube();sobre=false}if(i!==en){en=i;coge(i)}return}en=-1;if(!sobre){sobre=true;m.pincel.baja(m.S,x,y,p,r0,0)}else m.pincel.mueve(x,y,p)},
       sube:()=>{if(sobre)m.pincel.sube()}},
     acaba:m=>{montones(m.S);if(sobre&&m.pincel.carga>.02){llena=true;if(!probado)texto('#z-voz','Cuando quieras, ponlo en el cuadro.')}muestra()}});
-  $('#z-tubos').innerHTML=O.map(([n,t])=>`<button data-n="${n}" class="tarro" style="--c:${css(PIG[n])}">${t}</button>`).join('')+'<button id="z-trapo">Limpiar el pincel</button>';
+  $('#z-tubos').innerHTML=O.map(([n,t])=>`<button data-n="${n}" class="tarro" style="--c:${css(PIG[n])}">${t}</button>`).join('')+'<button id="z-trapo">Limpiar el pincel</button><button id="z-madera">Limpiar la paleta</button>';
   $('#z-tubos').onclick=e=>{const b=e.target.closest('[data-n]');if(b&&!m.cola.length)coge(O.findIndex(o=>o[0]===b.dataset.n),.1)};
   $('#z-trapo').onclick=()=>{if(m.cola.length)return;m.pincel.trapo();llena=false;texto('#z-voz','Limpio. Toca el cuadro para elegir otro color, o coge pintura.');muestra()};
+  $('#z-madera').onclick=()=>{if(!m.S||m.cola.length)return;m.S.limpia();montones(m.S);window.Sonido?.raspa();texto('#z-voz',llena?'Paleta limpia. El pincel sigue cargado.':'Paleta limpia. Coge pintura.')};
   $('#z-quita').onclick=e=>{x2.clearRect(0,0,CW,CH);delete puestas[cual];e.currentTarget.hidden=true;texto('#z-voz','');$('#z-ver').focus({preventScroll:true})};
   const elige=async n=>{if(n===cual||m.cola.length)return;cual=n;aqui=[...CARAS[n]];$('#z-aqui').classList.remove('puesta');pulsa($$('#z-pieles button'),$(`#z-pieles [data-p=${n}]`));foto.src=`obras/cara-${n}.webp`;foto.alt=$(`#z-pieles [data-p=${n}]`).getAttribute('aria-label');x2.clearRect(0,0,CW,CH);if(puestas[n])x2.putImageData(puestas[n],0,0);$('#z-quita').hidden=!puestas[n];texto('#z-voz','');muestra();
     if(!D[n]){try{await foto.decode()}catch{return}if(cual!==n)return;const c=document.createElement('canvas');c.width=CW;c.height=CH;const k=c.getContext('2d',{willReadFrequently:true});k.drawImage(foto,0,0,CW,CH);D[n]=k.getImageData(0,0,CW,CH).data;muestra()}};
