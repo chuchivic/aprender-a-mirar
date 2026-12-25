@@ -50,32 +50,61 @@ let hayGL=false;
 
 /* ---------- 7. cuatro colores ---------- */
 {
-  const O=[['blanco','Blanco'],['ocre','Ocre'],['bermellon','Bermellón'],['negro','Negro']],W=700,PR=W/4*.27,PY=PR*1.5,H=430;
-  const PIEL={infanta:['La mejilla de la infanta',[244,186,176]],bacon:['La señora Bacon, junto a la nariz',[177,141,110]],pareja:['La frente de Juan de Pareja',[159,106,83]],zorn:['Zorn, en la sombra',[138,93,82]]};
-  let cual='bacon',llena=false,receta=null;
+  const O=[['blanco','Blanco'],['ocre','Ocre'],['bermellon','Bermellón'],['negro','Negro']],W=700,PR=W/4*.27,PY=PR*1.5,H=430,CW=960,CH=810;
+  /* dónde empieza el anillo en cada cara */
+  const CARAS={bacon:[.60,.66],infanta:[.53,.63],pareja:[.42,.24],zorn:[.48,.78]};
+  let cual='',llena=false,aqui=[0,0],busca1=null,probado=false;const foto=$('#z-cara'),cp=$('#z-prueba'),x2=cp.getContext('2d'),puestas={},D={};
   const montones=S=>O.forEach(([n],i)=>S.monton((i+.5)*W/4,PY,PR,PIG[n],i+1));
-  const mira=()=>{const k=m.pincel.color(),e=$('#z-mio');if(!llena){e.style.background='';e.textContent='Tu pincel, limpio';texto('#z-voz','');return}
-    const l=lab(k),t=aLab(PIEL[cual][1]),d=[t[0]-l.L,t[1]-l.a,t[2]-l.b],D=Math.hypot(...d);e.style.background=css(k);e.style.color=l.L>55?'#2a1c12':'#fff6e8';e.textContent='Tu mezcla';
-    const A=[[Math.abs(d[0]),d[0]>0?'Está oscura. Pide blanco.':'Está clara. Un poco de negro, con cuidado.'],[Math.abs(d[1])*1.15,d[1]>0?'Le falta rojo.':'Demasiado rojo. Tápalo con ocre o blanco.'],[Math.abs(d[2]),d[2]>0?'Le falta ocre.':'Demasiado fría. Un poco de ocre.']].sort((a,b)=>b[0]-a[0]);
-    texto('#z-voz',D<6?'Esa es. Con cuatro tubos.':(D<13?'Muy cerca. ':'')+A[0][1])};
-  const m=new Mano($('#z-paleta'),{W,H,fondo:Q({ocre:5,sombra:3,bermellon:.5,blanco:.7}),trama:.12,brillo:.6,ancho:()=>17*PX(),
-    prepara:m=>{const S=m.S,v=(x,y)=>.86+.09*Math.sin(y*.16+2.2*Math.sin(x*.006+y*.011)+.8*Math.sin(x*.017))+.05*Math.sin(y*.9+x*.01);carbon(S,(x,y)=>1-Math.sqrt(v(x,y)));montones(S);mira()},
-    empieza:(m,x,y)=>{const i=Math.floor(x/W*4);if(y<PY+PR*1.2&&Math.hypot(x-(i+.5)*W/4,y-PY)<PR*1.3){llena?m.pincel.pizca(PIG[O[i][0]],.45):m.pincel.moja(PIG[O[i][0]],1,0);llena=true}},
-    acaba:m=>{montones(m.S);if(m.pincel.carga>.02)llena=true;mira()}});
-  $('#z-tubos').innerHTML=O.map(([n,t])=>`<button data-n="${n}" class="tarro" style="--c:${css(PIG[n])}">${t}</button>`).join('');
-  const echa=(n,t=.16)=>{llena?m.pincel.pizca(PIG[n],t):m.pincel.moja(PIG[n],1,0);llena=true;mira()};
-  $('#z-tubos').onclick=e=>{const b=e.target.closest('button');if(b){m.cola=[];echa(b.dataset.n)}};
-  $('#z-trapo').onclick=()=>{m.pincel.trapo();llena=false;m.cola=[];mira()};
-  const elige=n=>{cual=n;const[t,c]=PIEL[n];$('#z-suyo').style.background=`rgb(${c})`;$('#z-suyo').style.color=c[1]>120?'#2a1c12':'#fff6e8';texto('#z-suyo',t);pulsa($$('#z-pieles button'),$(`#z-pieles [data-p=${n}]`));mira()};
+  /* el color del cuadro alrededor de un punto, sin contar lo que se le ha puesto encima */
+  const suyo=([x,y],R=13)=>{const d=D[cual];if(!d)return null;const o=[0,0,0];let n=0;for(let j=-R;j<=R;j+=2)for(let i=-R;i<=R;i+=2){if(i*i+j*j>R*R)continue;const k=(lim(y*CH+j|0,0,CH-1)*CW+lim(x*CW+i|0,0,CW-1))*4;o[0]+=d[k];o[1]+=d[k+1];o[2]+=d[k+2];n++}return o.map(v=>v/n)};
+  const dista=(l,t)=>Math.hypot(t[0]-l.L,t[1]-l.a,t[2]-l.b);
+  const muestra=()=>{const c=suyo(aqui),e=$('#z-suyo'),q=$('#z-aqui').style;q.left=aqui[0]*100+'%';q.top=aqui[1]*100+'%';if(c){e.style.background=`rgb(${c.map(Math.round)})`;e.style.color=aLab(c)[0]>55?'#2a1c12':'#fff6e8'}
+    const p=$('#z-mio');if(!llena){p.style.background='';p.style.color='';p.textContent='Tu pincel, limpio';return}const k=m.pincel.color();p.style.background=css(k);p.style.color=lab(k).L>55?'#2a1c12':'#fff6e8';p.textContent='Tu pincel'};
+  /* todas las mezclas en partes enteras: sirven para la receta y para saber si un color sale con cuatro tubos */
+  const NEGRO=lab(PIG.negro).L;let G4=null;const tabla=()=>G4||=(()=>{const o=[];for(let w=0;w<=20;w++)for(let y=0;y<=8;y++)for(let r=0;r<=6;r++)for(const k of[0,1,2,3,5,8]){if(w+y+r+k)o.push([[w,y,r,k],lab(Q({blanco:w+1e-6,ocre:y,bermellon:r,negro:k}))])}return o})();
+  const busca=()=>{const t=aLab(suyo(aqui));let b=1e9,o,d0=0;for(const[p,l]of tabla()){const e=dista(l,t),d=e+p.reduce((a,b)=>a+b)*.05;if(d<b){b=d;o=p;d0=e}}return{p:o,d:d0}};
+  const juzga=()=>{const c=suyo(aqui);if(!c)return;const l=lab(m.pincel.color()),t=aLab(c),d=[t[0]-l.L,t[1]-l.a,t[2]-l.b],E=Math.hypot(...d);if(E<6.5)return texto('#z-voz','Ese es. Ya no se ve dónde la has puesto. Mueve el anillo y busca otro.');
+    if(t[0]<NEGRO-7)return texto('#z-voz','Eso es más oscuro que el negro del tubo. Prueba donde dé la luz.');
+    if(busca().d>9)return texto('#z-voz','Ese no sale con estos cuatro tubos. Prueba en otro sitio del cuadro.');
+    const A=[[Math.abs(d[0]),d[0]>0?'Está oscuro. Pide blanco.':'Está claro. Un poco de negro, con cuidado.'],[Math.abs(d[1])*1.15,d[1]>0?'Le falta rojo.':'Demasiado rojo. Tápalo con ocre o blanco.'],[Math.abs(d[2]),d[2]>0?'Le falta ocre.':'Demasiado amarillo. Blanco o negro lo enfrían.']].sort((a,b)=>b[0]-a[0]);texto('#z-voz',(E<13?'Muy cerca. ':'Se ve. ')+A[0][1])};
+
+  /* poner el color en el cuadro: cerdas sueltas, todas del mismo color */
+  const pelos=Array.from({length:30},(_,i)=>[(i/29*2-1),azar(i+3)(),(azar(i+40)()-.5)*7]);let col=[0,0,0],ux,uy,largo=0;
+  const cerdas=(x,y)=>{const a=Math.atan2(y-uy,x-ux),l=Math.hypot(x-ux,y-uy);if(l<1)return;const R=21;x2.lineCap='round';x2.lineWidth=2.6;for(const[o,z,v]of pelos){if(largo>90+z*260)continue;const X=-Math.sin(a)*o*R,Y=Math.cos(a)*o*R,q=Math.cos(a)*z*7,w=Math.sin(a)*z*7;x2.strokeStyle=`rgb(${col.map(c=>lim(c+v,0,255)|0)})`;x2.beginPath();x2.moveTo(ux+X+q,uy+Y+w);x2.lineTo(x+X+q,y+Y+w);x2.stroke()}largo+=l;ux=x;uy=y};
+  const moja=()=>{const c=css(m.pincel.color()).match(/\d+/g).map(Number);col=c;largo=0};
+  const toque=()=>{const[x,y]=[aqui[0]*CW,aqui[1]*CH];moja();ux=x-26;uy=y+12;for(let i=1;i<=6;i++)cerdas(x-26+i*9,y+12-i*4);puesto()};
+  const puesto=()=>{probado=true;$('#z-aqui').classList.add('puesta');puestas[cual]=x2.getImageData(0,0,CW,CH);$('#z-quita').hidden=false;window.Sonido?.roce(.8)};
+  {let id=null,pinta=false;const xy=e=>{const r=cp.getBoundingClientRect();return[lim((e.clientX-r.left)/r.width,0,1),lim((e.clientY-r.top)/r.height,0,1)]};
+    cp.addEventListener('pointerdown',e=>{if(e.button||id!=null||!D[cual]||m.cola.length)return;id=e.pointerId;try{cp.setPointerCapture(id)}catch{}aqui=xy(e);$('#z-aqui').classList.remove('puesta');pinta=llena;if(pinta){moja();ux=aqui[0]*CW;uy=aqui[1]*CH}muestra();if(!pinta)texto('#z-voz','Ese es el que buscas. Coge pintura.')});
+    cp.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const p=xy(e);if(pinta)cerdas(p[0]*CW,p[1]*CH);else{aqui=p;muestra()}});
+    const fin=e=>{if(e.pointerId!==id)return;id=null;if(!pinta)return;if(largo<20)toque();else{aqui=[(aqui[0]+ux/CW)/2,(aqui[1]+uy/CH)/2];puesto();muestra()}juzga()};cp.addEventListener('pointerup',fin);cp.addEventListener('pointercancel',fin);
+    cp.addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d){e.preventDefault();aqui=[lim(aqui[0]+d[0]*.02,.02,.98),lim(aqui[1]+d[1]*.024,.02,.98)];$('#z-aqui').classList.remove('puesta');muestra()}else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(llena&&D[cual]&&!m.cola.length){toque();juzga()}}})}
+
+  /* coger pintura no es pintar: sobre un montón el pincel solo se carga, y empieza a dejar pintura al salir a la madera */
+  const cual4=(x,y)=>{const i=lim(Math.floor(x/W*4),0,3);return Math.hypot(x-(i+.5)*W/4,y-PY)<PR*1.22?i:-1};
+  const coge=(i,t=.2)=>{const n=O[i][0],ya=llena;ya?m.pincel.pizca(PIG[n],t):m.pincel.moja(PIG[n],1,0);llena=true;const c=$('#z-coge');c.style.left=(i+.5)*25+'%';c.style.top=PY/H*100+'%';c.classList.remove('va');void c.offsetWidth;c.classList.add('va');muestra();texto('#z-voz',ya?(probado?'':'Cuando quieras, ponlo en el cuadro.'):`${O[i][1]} en el pincel. Ahora otro.`)};
+  let en=-1,sobre=false,r0=0;
+  const m=new Mano($('#z-paleta'),{W,H,fondo:Q({ocre:5,sombra:3,bermellon:.5,blanco:.7}),trama:.12,brillo:.6,ancho:()=>12*PX(),
+    prepara:m=>{const S=m.S,v=(x,y)=>.86+.09*Math.sin(y*.16+2.2*Math.sin(x*.006+y*.011)+.8*Math.sin(x*.017))+.05*Math.sin(y*.9+x*.01);carbon(S,(x,y)=>1-Math.sqrt(v(x,y)));montones(S);muestra()},
+    gesto:{baja:(x,y,p,r)=>{r0=r;en=cual4(x,y);sobre=en<0;if(sobre)m.pincel.baja(m.S,x,y,p,r,0);else coge(en)},
+      mueve:(x,y,p)=>{const i=cual4(x,y);if(i>=0){if(sobre){m.pincel.sube();sobre=false}if(i!==en){en=i;coge(i)}return}en=-1;if(!sobre){sobre=true;m.pincel.baja(m.S,x,y,p,r0,0)}else m.pincel.mueve(x,y,p)},
+      sube:()=>{if(sobre)m.pincel.sube()}},
+    acaba:m=>{montones(m.S);if(sobre&&m.pincel.carga>.02){llena=true;if(!probado)texto('#z-voz','Cuando quieras, ponlo en el cuadro.')}muestra()}});
+  $('#z-tubos').innerHTML=O.map(([n,t])=>`<button data-n="${n}" class="tarro" style="--c:${css(PIG[n])}">${t}</button>`).join('')+'<button id="z-trapo">Limpiar el pincel</button>';
+  $('#z-tubos').onclick=e=>{const b=e.target.closest('[data-n]');if(b&&!m.cola.length)coge(O.findIndex(o=>o[0]===b.dataset.n),.1)};
+  $('#z-trapo').onclick=()=>{if(m.cola.length)return;m.pincel.trapo();llena=false;texto('#z-voz','Limpio. Toca el cuadro para elegir otro color, o coge pintura.');muestra()};
+  $('#z-quita').onclick=e=>{x2.clearRect(0,0,CW,CH);delete puestas[cual];e.currentTarget.hidden=true;texto('#z-voz','');$('#z-ver').focus({preventScroll:true})};
+  const elige=async n=>{if(n===cual||m.cola.length)return;cual=n;aqui=[...CARAS[n]];$('#z-aqui').classList.remove('puesta');pulsa($$('#z-pieles button'),$(`#z-pieles [data-p=${n}]`));foto.src=`obras/cara-${n}.webp`;foto.alt=$(`#z-pieles [data-p=${n}]`).getAttribute('aria-label');x2.clearRect(0,0,CW,CH);if(puestas[n])x2.putImageData(puestas[n],0,0);$('#z-quita').hidden=!puestas[n];texto('#z-voz','');muestra();
+    if(!D[n]){try{await foto.decode()}catch{return}if(cual!==n)return;const c=document.createElement('canvas');c.width=CW;c.height=CH;const k=c.getContext('2d',{willReadFrequently:true});k.drawImage(foto,0,0,CW,CH);D[n]=k.getImageData(0,0,CW,CH).data;muestra()}};
   $('#z-pieles').onclick=e=>{const b=e.target.closest('button');if(b)elige(b.dataset.p)};
-  /* la receta: se prueba con partes enteras y se echa de verdad en el pincel */
-  const busca=()=>{const t=aLab(PIEL[cual][1]);let b=1e9,o;for(let w=1;w<=20;w++)for(let y=0;y<=8;y++)for(let r=0;r<=6;r++)for(let k=0;k<=3;k++){const l=lab(Q({blanco:w,ocre:y,bermellon:r,negro:k})),d=Math.hypot(l.L-t[0],l.a-t[1],l.b-t[2])+(w+y+r+k)*.05;if(d<b){b=d;o=[w,y,r,k]}}return o};
-  $('#z-ver').onclick=()=>{if(!m.S)return;const p=busca();m.pincel.trapo();llena=false;m.S.limpia();montones(m.S);const L=[],y0=PY+PR*1.2+(H-PY-PR*1.2)/2;let s=0;
-    p.forEach((n,i)=>{if(!n)return;const q=PIG[O[i][0]];s+=n;const t=n/s;L.push({haz:()=>{echa(O[i][0],t);texto('#z-voz','')}});const c=m.pincel;L.push({haz:S=>{const x0=(i+.5)*W/4;c.baja(S,x0,PY+PR*.5,.5,22,0);for(let k=1;k<=8;k++)c.mueve(mez(x0,W/2,k/8),mez(PY+PR*.5,y0,k/8),.5);c.sube();c.moja(suma(p,i),1,0)}});for(let g=0;g<5;g++)L.push({haz:S=>{c.moja(suma(p,i),1,0);c.baja(S,W/2-90,y0+g*13-26,.75,26,0);for(let k=1;k<=10;k++)c.mueve(W/2-90+18*k,y0+g*13-26+16*Math.sin(k*.9+g),.75);c.sube()}})});
-    L.push({haz:S=>{montones(S);llena=true;mira();const N=['de blanco','de ocre','de bermellón','de negro'];texto('#z-voz','Partes: '+p.map((n,i)=>n?n+' '+N[i]:'').filter(Boolean).join(', ')+'.')}});m.cola=L;m.ritmo=.07;m.resto=1};
+  /* la receta: se prueba con partes enteras, se echa de verdad en el pincel y se pone en el cuadro */
+  $('#z-ver').onclick=()=>{if(!m.S||!D[cual]||m.cola.length)return;const{p,d}=busca();if(d>9){texto('#z-voz','Ese no sale con estos cuatro tubos. Mueve el anillo a otro sitio.');return}m.pincel.trapo();llena=false;m.S.limpia();montones(m.S);const L=[],y0=PY+PR*1.2+(H-PY-PR*1.2)/2;let s=0;
+    const orden=[0,1,2,3].filter(i=>p[i]);
+    orden.forEach((i,j)=>{const n=p[i];s+=n;const t=n/s;L.push({haz:()=>{coge(i,t);texto('#z-voz','')}});const c=m.pincel;L.push({haz:S=>{const x0=(i+.5)*W/4;c.baja(S,x0,PY+PR*1.25,.5,22,0);for(let k=1;k<=8;k++)c.mueve(mez(x0,W/2,k/8),mez(PY+PR*1.25,y0,k/8),.5);c.sube();c.moja(suma(p,i),1,0);muestra()}});for(let g=0;g<5;g++)L.push({haz:S=>{c.moja(suma(p,i),1,0);c.baja(S,W/2-90,y0+g*13-26,.75,26,0);for(let k=1;k<=10;k++)c.mueve(W/2-90+18*k,y0+g*13-26+16*Math.sin(k*.9+g),.75);c.sube()}})});
+    L.push({haz:S=>{montones(S);m.pincel.moja(suma(p,3),1,0);llena=true;muestra();toque();const N=['de blanco','de ocre','de bermellón','de negro'];texto('#z-voz','Partes: '+p.map((n,i)=>n?n+' '+N[i]:'').filter(Boolean).join(', ')+'. ¿La ves?')}});m.cola=L;m.ritmo=.07;m.resto=1};
   const suma=(p,i)=>Q(Object.fromEntries(O.slice(0,i+1).map(([n],j)=>[n,p[j]+1e-6])));
   $('#z-gris').style.setProperty('--gris',css(Q({negro:1,blanco:4,ocre:.45})));$('#z-tapa').onclick=e=>{const t=$('#z-gris').classList.toggle('solo');e.target.textContent=t?'Volver a ponerlos':'Tapar el ocre y el rojo';texto('#z-gvoz',t?'Gris. Sin más.':'')};
-  elige('bacon');window.pruebaZ={m,busca,elige};
+  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();elige('bacon')}},{rootMargin:'900px 0px'}).observe($('#z-mesa'));window.pruebaZ={m,busca,elige,juzga,pon:(x,y)=>{aqui=[x,y];muestra()},get aqui(){return aqui}};
 }
 
 /* ---------- 8. doce pinceladas ---------- */

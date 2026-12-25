@@ -8,7 +8,7 @@ Un bodegón con un limón, una jarra y un paño blanco, pintado a lo largo de un
 4. **El pincel suave** (Cabanel). Funde el limón hasta que no queda ni una pincelada. Hay que saber parar.
 5. **La ventana** (Monet). Entra el día y las sombras dejan de ser negras.
 6. **Las horas** (Monet). Pintas mientras la luz recorre un día en minuto y medio.
-7. **Cuatro colores** (Zorn). Mezclas pieles de cuadros reales con blanco, ocre, bermellón y negro.
+7. **Cuatro colores** (Zorn). Buscas un color de un cuadro real con blanco, ocre, bermellón y negro, y lo pones encima. Si es ese, la pincelada desaparece.
 8. **Doce pinceladas** (Sargent). Un limón sin retocar. Las doce son una regla nuestra.
 9. **Mediodía** (Sorolla). Una sábana al sol, sin blanco de tubo, que luego se lleva el aire.
 
