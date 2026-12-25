@@ -48,6 +48,6 @@ Todo en `percance.js`. `TIPOS` tiene los tres (`espatula`, `seco`, `borde`); cad
 
 - El foco apunta al cuerpo de las cosas (`Cuarto.centro`) y se gira si algo le hace sombra (`Cuarto.llega`).
 - La portada usa `cuarto.js`, y Color tiene una copia de `pintura.js`.
-- La llama entra donde estaba en la portada (`llama`, en `sessionStorage`).
+- La llama entra donde estaba en la portada (`llama`, en `sessionStorage`). La flecha de bajar (`#baja`) sale cuando se ha movido un poco (`va`, en `noche.js`).
 - `ventana.js` no usa `Mano`: son dos cuadros ya pintados, noche y día, y un mapa que dice cuánta luz llega a cada pincelada.
 - Para mirar por dentro desde la consola: `pruebaG` (limón de la llama), `pruebaM` (manchas), `pruebaR` (relamido), `prueba` (ventana), `pruebaH` (horas), `pruebaZ` (Zorn), `pruebaD` (doce), `pruebaS` (sábana), `pruebaF` (final).

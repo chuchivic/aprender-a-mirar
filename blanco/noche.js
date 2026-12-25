@@ -20,12 +20,14 @@ let dir=[-.62,-.55,.56];
     const f=c.pant(c.c.limon),dx=(x-f[0])*cv.clientWidth,dy=(y-f[1])*cv.clientHeight,m=Math.hypot(dx,dy)||1;dir=[dx/m*.83,dy/m*.83,.56];
     if(!calma)pide()};
   c=new Cuarto(cv,{al:()=>pide()});
-  const a=(e,sube)=>{const r=cv.getBoundingClientRect();tocada=true;$('#aviso-llama').classList.add('mudo');q=[lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top-(sube?58:0))/r.height,.04,.86)];pide()};
+  /* la flecha de bajar sale cuando la llama ya se ha movido un poco; con ratón no cuenta el salto hasta el cursor */
+  let anda=0,n0=0,raton=false;const va=(x,y,cuenta=true)=>{if(cuenta&&(anda+=Math.hypot(x-q[0],y-q[1]))>.2)$('#baja').classList.remove('mudo');q=[x,y];pide()};
+  const a=(e,sube)=>{const r=cv.getBoundingClientRect();tocada=true;$('#aviso-llama').classList.add('mudo');const m=e.pointerType==='mouse';va(lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top-(sube?58:0))/r.height,.04,.86),!m||raton);raton=m};
   let id=null;
   $('#s-llama').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(!e.target.closest('a,button'))a(e)}else if(e.pointerId===id)a(e,true)});
   /* con el dedo sobre el cuadro aún no se sabe si vas a mover la llama o a bajar la página: se espera al gesto */
-  let quieta=false,q0;const baja=e=>{id=e.pointerId;q0=q;quieta=e.pointerType==='touch'&&e.currentTarget===cv;if(!quieta)a(e,e.pointerType!=='mouse');try{e.currentTarget.setPointerCapture(id)}catch{}};for(const el of[asa,cv]){el.addEventListener('pointerdown',baja);el.addEventListener('pointerup',e=>{if(quieta&&id===e.pointerId)a(e,true);id=null});el.addEventListener('pointercancel',()=>{if(id!=null){q=q0;pide()}id=null})}
-  asa.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D)return;e.preventDefault();tocada=true;$('#aviso-llama').classList.add('mudo');q=[lim(q[0]+D[0]*.03,.02,.98),lim(q[1]+D[1]*.04,.04,.86)];pide()});
+  let quieta=false,q0;const baja=e=>{id=e.pointerId;q0=q;n0=anda;quieta=e.pointerType==='touch'&&e.currentTarget===cv;if(!quieta)a(e,e.pointerType!=='mouse');try{e.currentTarget.setPointerCapture(id)}catch{}};for(const el of[asa,cv]){el.addEventListener('pointerdown',baja);el.addEventListener('pointerup',e=>{if(quieta&&id===e.pointerId)a(e,true);id=null});el.addEventListener('pointercancel',()=>{if(id!=null){q=q0;anda=n0;pide()}id=null})}
+  asa.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D)return;e.preventDefault();tocada=true;$('#aviso-llama').classList.add('mudo');va(lim(q[0]+D[0]*.03,.02,.98),lim(q[1]+D[1]*.04,.04,.86))});
   if(calma){p=q=[.3,.36]}
   new IntersectionObserver(e=>{ve=e[0].isIntersecting;pide()}).observe(cv);
 }
