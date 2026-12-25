@@ -31,5 +31,5 @@ Los materiales y la hoja (`Lapiz.Hoja`) están en `../lapiz.js`, que también us
 - Lo que se hace con línea va en Trazo, no aquí.
 
 - La luz entra siempre por la izquierda, en el dibujo y en el cálculo.
-- Con el dedo sobre la pieza girada se mueve la pieza; por los lados se baja la página.
+- Con el dedo sobre la silueta se mancha, y sobre la pieza girada se mueve la pieza. Alrededor se baja la página: ahí la mancha no se vería (`enSilueta`, `enFigura`).
 - La portada enseña una pieza girando con fotos fijas de `img/gira/`.
