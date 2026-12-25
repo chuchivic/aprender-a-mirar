@@ -59,18 +59,29 @@ let dir=[-.62,-.55,.56];
 
 /* ---------- 2. el foco ---------- */
 {
-  const cv=$('#foco'),asa=$('#asa-foco'),an=$('#f-angulo'),aa=$('#f-ancho');let ve=false,pid=0,uv=null,modo='';
+  const cv=$('#foco'),asa=$('#asa-foco'),an=$('#f-angulo'),aa=$('#f-ancho'),md=$('#s-foco .mandos');let ve=false,pid=0,uv=null,modo='',giro=0;
   const pide=()=>{if(!pid&&ve)pid=requestAnimationFrame(()=>{pid=0;pinta()})};
-  const pinta=()=>{if(!c.listo)return;if(!uv||modo!==c.m){modo=c.m;uv=c.pant([c.c.limon[0]-.2,c.c.limon[1],c.c.limon[2]])}
-    const T=c.toca(...uv);
-    const g=an.value*Math.PI/180,s=[Math.sin(g)*.95,.62,Math.cos(g)*.55+.28],m=Math.hypot(...s);c.mira=T;c.X=s.map(v=>-v/m);c.L=T.map((v,i)=>v+s[i]/m*7);c.ancho=aa.value/100*.16;c.dibuja();asa.style.left=uv[0]*100+'%';asa.style.top=uv[1]*100+'%'};
+  const pto=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),uno=v=>{const m=Math.hypot(...v);return v.map(x=>x/m)};
+  /* a qué se apunta: si cerca del aro hay limón o jarra, a eso, y no al hueco que deja ver la pared */
+  const blanco=()=>{const{clientWidth:w,clientHeight:h}=cv;let p=uv;if(c.cosa(...uv)<2)busca:for(const r of[8,15])for(let i=0;i<12;i++){const q=[uv[0]+Math.cos(i*.5236)*r/w,uv[1]+Math.sin(i*.5236)*r/h];if(q.every(v=>v>0&&v<1)&&c.cosa(...q)>1){p=q;break busca}}return[c.toca(...p),c.cara(...p),c.cosa(...p)]};
+  /* el aro no se mete debajo de los mandos */
+  const aparta=()=>{const r=cv.getBoundingClientRect(),m=md.getBoundingClientRect(),W=r.width,H=r.height,x=uv[0]*W,y=uv[1]*H,a=m.left-r.left-26,b=m.right-r.left+26,d=m.top-r.top-26,e=m.bottom-r.top+26;if(x<=a||x>=b||y<=d||y>=e)return;
+    const o=[[x-a,a,y],[b-x,b,y],[y-d,x,d],[e-y,x,e]].filter(q=>q[1]>20&&q[1]<W-20&&q[2]>20&&q[2]<H-20).sort((p,q)=>p[0]-q[0])[0];if(o)uv=[o[1]/W,o[2]/H]};
+  const pinta=ya=>{if(!c.listo)return;if(!uv||modo!==c.m){modo=c.m;uv=c.pant([c.c.limon[0]-.2,c.c.limon[1],c.c.limon[2]])}aparta();
+    const[T,n,cosa]=blanco(),g=an.value*Math.PI/180,s=uno([Math.sin(g)*.95,.62,Math.cos(g)*.55+.28]),v=uno(c.c.cam.map((x,i)=>x-T[i]+(i===1?1.2:0)));
+    /* si algo le hace sombra a lo que señalas, el foco da la vuelta hacia tu lado, solo lo justo para verlo */
+    const da=t=>{const l=uno(s.map((x,i)=>mez(x,v[i],t)));return[l,Math.min(1,c.llega(T,l)*1.6)*Math.min(1,Math.max(0,pto(n,l))*3)]};
+    let t=0,mejor=[-1,0];for(let k=0;k<=12;k++){const q=da(k/12)[1];if(q>mejor[0]+.02)mejor=[q,k/12];if(q>.85)break}t=mejor[1];
+    giro=ya===true||calma||Math.abs(t-giro)<.012?t:mez(giro,t,.22);
+    const[l]=da(giro),z=cosa>1&&c.centro(cosa),A=z?T.map((x,i)=>mez(x,z[i],.55)):T;/* en las cosas se apunta hacia su centro: así el haz no se va por el borde a la pared */
+    c.mira=T;c.X=l.map(x=>-x);c.L=A.map((x,i)=>x+l[i]*7);c.ancho=aa.value/100*.16;c.dibuja();asa.style.left=uv[0]*100+'%';asa.style.top=uv[1]*100+'%';if(giro!==t)pide()};
   const c=new Cuarto(cv,{al:()=>pide()});Object.assign(c,{llama:0,tinte:[1.02,.80,.52]});
   const a=e=>{const r=cv.getBoundingClientRect();uv=[lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top)/r.height,.05,.95)];pide()};let id=null,u0,quieto=false;
   for(const el of[asa,cv]){el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;u0=uv;quieto=e.pointerType==='touch'&&el===cv;if(!quieto)a(e);try{el.setPointerCapture(id)}catch{}});el.addEventListener('pointermove',e=>{if(e.pointerId===id)a(e)});el.addEventListener('pointerup',e=>{if(quieto&&id===e.pointerId)a(e);id=null});el.addEventListener('pointercancel',()=>{if(id!=null){uv=u0;pide()}id=null})}
   asa.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D||!uv)return;e.preventDefault();uv=[lim(uv[0]+D[0]*.025,.02,.98),lim(uv[1]+D[1]*.035,.05,.95)];pide()});
   an.oninput=aa.oninput=pide;
   const oscuro=x=>{const t=document.createElement('canvas');t.width=200;t.height=146;const k=t.getContext('2d',{willReadFrequently:true});k.drawImage(x,0,0,200,146);const d=k.getImageData(0,0,200,146).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]*.2126+d[i+1]*.7152+d[i+2]*.0722<40)n++;return Math.round(n/292)};
-  $('#f-fija').onclick=async()=>{pinta();const f=$('#f-tuya'),W=cv.width,H=cv.height,w=Math.min(W,H*1.366),h=w/1.366,x=lim(uv[0]*W-w/2,0,W-w),y=lim(uv[1]*H-h/2,0,H-h);f.width=1000;f.height=732;f.getContext('2d').drawImage(cv,x,y,w,h,0,0,1000,732);
+  $('#f-fija').onclick=async()=>{pinta(true);const f=$('#f-tuya'),W=cv.width,H=cv.height,w=Math.min(W,H*1.366),h=w/1.366,x=lim(uv[0]*W-w/2,0,W-w),y=lim(uv[1]*H-h/2,0,H-h);f.width=1000;f.height=732;f.getContext('2d').drawImage(cv,x,y,w,h,0,0,1000,732);
     const mio=oscuro(f),ca=$('#caravaggio');$('#f-par').classList.add('dos');$('#f-mia').hidden=false;try{await ca.decode()}catch{}let suyo=96;try{suyo=oscuro(ca)}catch{}
     texto('#f-cuenta',`Tú has dejado casi a oscuras el ${mio} % del cuadro. Caravaggio, en esta foto, el ${suyo} %.`+(mio>suyo?' Le has ganado.':mio===suyo?' Empate.':mio<60?' Se te ve casi toda la habitación.':''));$('#f-par').scrollIntoView({behavior:calma?'auto':'smooth',block:'center'})};
   new IntersectionObserver(e=>{ve=e[0].isIntersecting;pide()},{rootMargin:'100px'}).observe(cv);

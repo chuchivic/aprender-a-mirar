@@ -56,7 +56,7 @@ class C{
     tx(0,im[0],g.NEAREST);tx(1,im[1],g.NEAREST);tx(2,im[2],g.NEAREST);tx(4,im[4],g.LINEAR);tx(5,im[5],g.LINEAR);tx(6,im[6],g.LINEAR);tx(7,im[7],g.LINEAR);
     /* volumen: 80 × 40 × 50, guardado en una lámina de 10 × 5 cortes */
     const c=document.createElement('canvas');c.width=800;c.height=200;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im[3],0,0);const D=x.getImageData(0,0,800,200).data,v=new Uint8Array(160000);
-    for(let k=0;k<50;k++)for(let j=0;j<40;j++)for(let i=0;i<80;i++)v[(k*40+j)*80+i]=D[(((k/10|0)*40+j)*800+(k%10)*80+i)*4];
+    for(let k=0;k<50;k++)for(let j=0;j<40;j++)for(let i=0;i<80;i++)v[(k*40+j)*80+i]=D[(((k/10|0)*40+j)*800+(k%10)*80+i)*4];this.vol=v;
     g.activeTexture(g.TEXTURE8);g.bindTexture(g.TEXTURE_3D,g.createTexture());g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage3D(g.TEXTURE_3D,0,g.R8,80,40,50,0,g.RED,g.UNSIGNED_BYTE,v);for(const q of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_3D,q,g.LINEAR);for(const q of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T,g.TEXTURE_WRAP_R])g.texParameteri(g.TEXTURE_3D,q,g.CLAMP_TO_EDGE);
     const[w,h]=TAM[m],n=m==='alta'?.27:.36;this.lw=Math.round(w*n);this.lh=Math.round(h*n);tx(3,null,g.LINEAR);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,this.lw,this.lh,0,g.RGBA,g.UNSIGNED_BYTE,null);this.fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,this.fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,g.getParameter(g.TEXTURE_BINDING_2D),0)}
   /* los colores que se ven ahora mismo, de arriba abajo */
@@ -68,6 +68,18 @@ class C{
   /* qué se toca al señalar un punto de la pantalla */
   toca(x,y){const i=this.im[0];if(this.mz!==this.m){this.mz=this.m;const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const k=c.getContext('2d',{willReadFrequently:true});k.drawImage(i,0,0);this.dz=k.getImageData(0,0,c.width,c.height).data}
     const u=this.vista[0]+x*this.vista[2],v=this.vista[1]+y*this.vista[3],X=Math.min(i.width-1,u*i.width|0),Y=Math.min(i.height-1,v*i.height|0),n=(Y*i.width+X)*4,{cam,ad,de,ar}=this.c,d=[0,1,2].map(j=>ad[j]+de[j]*(u-.5)+ar[j]*(.5-v)),z=(3+12*(this.dz[n]*256+this.dz[n+1])/65535)/Math.hypot(...d);return cam.map((c,j)=>c+d[j]*z)}
+  /* el centro de una cosa en la habitación (2 limón, 3 jarra), sacado de lo que se ve de ella */
+  centro(k){this.toca(.5,.5);if(this.mc!==this.m){this.mc=this.m;this.cc={}}return this.cc[k]||=(()=>{const{width:w,height:h}=this.im[0],{cam,ad,de,ar}=this.c,s=[0,0,0];let n=0;
+    for(let y=4;y<h;y+=8)for(let x=4;x<w;x+=8){const i=(y*w+x)*4;if((this.dz[i+2]&7)!==k)continue;const d=[0,1,2].map(j=>ad[j]+de[j]*(x/w-.5)+ar[j]*(.5-y/h)),z=(3+12*(this.dz[i]*256+this.dz[i+1])/65535)/Math.hypot(...d);d.forEach((v,j)=>s[j]+=cam[j]+v*z);n++}
+    return s.map(v=>v/n)})()}
+  /* hacia dónde mira la superficie en un punto de la pantalla */
+  cara(x,y){const i=this.im[1];if(this.mn!==this.m){this.mn=this.m;const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const k=c.getContext('2d',{willReadFrequently:true});k.drawImage(i,0,0);this.dn=k.getImageData(0,0,c.width,c.height).data}
+    const X=Math.min(i.width-1,(this.vista[0]+x*this.vista[2])*i.width|0),Y=Math.min(i.height-1,(this.vista[1]+y*this.vista[3])*i.height|0),n=(Y*i.width+X)*4,v=[0,1,2].map(j=>this.dn[n+j]/127-128/127),m=Math.hypot(...v)||1;return v.map(a=>a/m)}
+  /* cuánta luz llega a p desde la dirección l: 1 toda, 0 tapada. La misma cuenta que LUZ, para un solo punto */
+  llega(p,l){const v=this.vol,{O,T}=this.c,D=[80,40,50];if(!v)return 1;let s=1,r=.05;
+    for(let j=0;j<26&&r<7;j++){let e=0;const f=[0,1,2].map(i=>{const q=(p[i]+l[i]*(.04+r)-O[i])/T[i],c=Math.max(0,Math.min(1,q));e+=((q-c)*T[i])**2;return Math.max(0,Math.min(D[i]-1.001,c*D[i]-.5))}),b=f.map(Math.floor),w=f.map((x,i)=>x-b[i]);let h=0;
+      for(let k=0;k<8;k++){const o=[k&1,k>>1&1,k>>2];h+=v[((b[2]+o[2])*40+b[1]+o[1])*80+b[0]+o[0]]/255*o.reduce((a,z,i)=>a*(z?w[i]:1-w[i]),1)}
+      h=h*.6-.1+Math.sqrt(e);s=Math.min(s,10*h/r+.35);if(s<.02)return 0;r+=Math.max(.03,Math.min(.35,h))}return s}
   uv(p){const{cam,ad,de,ar}=this.c,q=p.map((v,i)=>v-cam[i]),D=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],z=D(q,ad);return[D(q,de)/z/D(de,de)+.5,.5-D(q,ar)/z/D(ar,ar)]}
   pant(p){const[u,v]=this.uv(p);return[(u-this.vista[0])/this.vista[2],(v-this.vista[1])/this.vista[3]]}
   dibuja(){if(!this.listo)return;const g=this.gl,{cv,m}=this;if(!g){const x=cv.getContext('2d'),i=this.im[4],v=this.vista;x.drawImage(i,v[0]*i.width,v[1]*i.height,v[2]*i.width,v[3]*i.height,0,0,cv.width,cv.height);if(this.ancho>=1){x.globalCompositeOperation='multiply';x.fillStyle=`rgb(${this.tinte.map((v,j)=>Math.min(255,Math.sqrt(v*.9+this.amb[j])*245|0))})`;x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='source-over';return}const[a,b]=this.pant(this.ancho?this.mira:this.L),R=cv.height*(this.ancho?this.ancho*4:.75),G=x.createRadialGradient(a*cv.width,b*cv.height,0,a*cv.width,b*cv.height,R);G.addColorStop(0,'#c06a20');G.addColorStop(1,'#050302');x.globalCompositeOperation='multiply';x.fillStyle=G;x.fillRect(0,0,cv.width,cv.height);x.globalCompositeOperation='source-over';return}
