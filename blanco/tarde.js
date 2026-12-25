@@ -35,7 +35,7 @@ let hayGL=false;
   const corre=()=>{if(anda||calma)return;anda=true;fin=false;rot('Parar el reloj');ant=performance.now();requestAnimationFrame(tic)};
   const m=new Mano(cv,{W,H,percance:{s:'horas'},fondo:Q({blanco:7,ocre:2.2,sombra:.6}),ancho:()=>+$('#h-ancho').value*PX(),prepara:m=>{m.S.luz=[-.6,-.5,.6];dibujo()},
     vuelta:{ver:$('#h-ver'),des:$('#h-des'),voz:$('#h-voz'),estado:()=>({h,fin,empezado,hechas:hechas.slice()}),pon:(e,ej)=>{hechas=e.hechas;if(!ej)return;h=e.h;fin=e.fin;empezado=e.empezado;anda=guiada=false;rot(fin?'Otro día':empezado?'Seguir':'Poner el reloj');texto('#h-voz','Lo tuyo, como estaba.');dime();pinta()}},
-    empieza:(m,x,y)=>{if(!c.listo)return false;if(!empezado){empezado=true;corre()}R=m.R();m.pincel.moja(color(x/W,y/H),1,0)},
+    empieza:(m,x,y)=>{if(!c.listo)return false;if(guiada){guiada=false;texto('#h-voz','');corre()}if(!empezado){empezado=true;corre()}R=m.R();m.pincel.moja(color(x/W,y/H),1,0)},
     gesto:{baja:(x,y,p,r)=>{marca(x,y,r);m.pincel.baja(m.S,x,y,p,r,0)},mueve:(x,y,p)=>{marca(x,y,R);m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()},acaba:()=>{if((calma||fin)&&!guiada)texto('#h-voz',cuenta())}});
   const amanece=()=>{hechas=new Float32Array(180*144);h=7;fin=false;empezado=false;guiada=false;anda=false;rot('Poner el reloj');texto('#h-voz','');dime();pinta()},nuevo=()=>{m.plano();amanece()};
   bt.onclick=()=>{if(guiada){guiada=false;m.cola=[];rot('Seguir');texto('#h-voz','');return}if(m.vuelta?.ej&&!fin){m.vuelve();if(fin)return}if(fin){nuevo();return}if(anda){anda=false;rot('Seguir')}else{empezado=true;corre()}};if(calma){rot();bt.onclick=nuevo;texto('#h-dice','Mueve la hora cuando quieras. El pincel coge el color que hay en ese sitio a esa hora. Tú eliges dónde y cuándo.')}

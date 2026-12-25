@@ -4,7 +4,7 @@ const{Superficie,Vuelta,Pincel,lim,mez}=Pintura,calma=matchMedia('(prefers-reduc
 const bucle=()=>{pid=0;for(const m of vivos)m.paso();if(vivos.size)pid=requestAnimationFrame(bucle)};
 return class Mano{
   /* o: W, H, fondo, ancho (px de pantalla), prepara(m), empieza(m,x,y), acaba(m), gesto {baja,mueve,sube}
-     vuelta {estado, pon, ver: el botón del ejemplo, des: el de deshacer, voz: dónde se dice, sigue: tocar el lienzo da por bueno el ejemplo}: para que el ejemplo no borre lo tuyo */
+     vuelta {estado, pon, ver: el botón del ejemplo, des: el de deshacer, voz: dónde se dice, sigue: tocar el lienzo da por bueno el ejemplo; sin eso, solo si no había nada tuyo}: para que el ejemplo no borre lo tuyo */
   constructor(cv,o){Object.assign(this,{cv,o,pincel:new Pincel,robot:new Pincel,cola:[],n:0,ritmo:.5,listo:false});
     new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){if(!this.S)this.nace();vivos.add(this);if(!pid)pid=requestAnimationFrame(bucle)}else vivos.delete(this)},{rootMargin:'500px 0px'}).observe(cv)}
   nace(){const{cv,o}=this;this.S=new Superficie(cv,o.W,o.H,{fondo:o.fondo,trama:o.trama??.5,brillo:o.brillo??.5});new ResizeObserver(()=>this.S.mide()).observe(cv);this.S.mide();this.escucha();if(o.vuelta)this.vuelta=new Vuelta(this.S,{...o.vuelta,al:()=>this.mandos()});if(o.vuelta?.des)o.vuelta.des.onclick=()=>this.deshaz();o.prepara(this);this.listo=true}
@@ -26,7 +26,7 @@ return class Mano{
     const g=o.gesto||{baja:(x,y,p,R)=>this.pincel.baja(S,x,y,p,R,0),mueve:(x,y,p)=>this.pincel.mueve(x,y,p),sube:()=>this.pincel.sube()};
     const xy=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*S.W,(e.clientY-r.top)/r.height*S.H]};
     const abre=(x,y,p)=>{if(this.cola.length){if(o.espera){this.deprisa=true;o.espera();return false}if(this.deprisa&&!this.vuelta?.ej||this.tapa)return false;if(!this.vuelta?.ej)this.cola=[]}
-      const V=this.vuelta;if(V?.ej){if(o.vuelta.sigue){this.cola=[];V.acepta()}else{this.vuelve();return false}}V?.abre();if(o.empieza&&o.empieza(this,x,y)===false){V?.deja();return false}g.baja(x,y,p,this.R());v=p;ux=x;uy=y;ut=performance.now();return true};
+      const V=this.vuelta;if(V?.ej){if(o.vuelta.sigue||o.vuelta.des&&!V.pasos.length){this.cola=[];V.acepta()}else{this.vuelve();return false}}V?.abre();if(o.empieza&&o.empieza(this,x,y)===false){V?.deja();return false}g.baja(x,y,p,this.R());v=p;ux=x;uy=y;ut=performance.now();return true};
     const sigue=(x,y,e,esc)=>{const t=e.timeStamp||performance.now(),d=Math.hypot(x-ux,y-uy)/esc;if(d<.4)return;const vel=d/Math.max(1,t-ut),m=e.pointerType==='pen'&&e.pressure?lim(e.pressure*1.25,.1,1):lim(.82-vel*.13,.4,.82);v=mez(v,m,.25);ux=x;uy=y;ut=t;window.Sonido?.roce(vel*1.6);g.mueve(x,y,v)};
     const cierra=()=>{g.sube();this.vuelta?.cierra();id=null;tecla=false;this.n++;o.acaba?.(this);if(o.percance)Percance.mira(this,o.percance,ux,uy)};
     cv.addEventListener('pointerdown',e=>{if(e.button||id!=null)return;if(tecla)cierra();const p=e.pointerType==='pen'&&e.pressure?lim(e.pressure*1.25,.1,1):.62;if(abre(...xy(e),p)){id=e.pointerId;try{cv.setPointerCapture(id)}catch{}}punta.style.opacity=0});
