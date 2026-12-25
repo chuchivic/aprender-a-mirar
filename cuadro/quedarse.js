@@ -131,7 +131,7 @@ async function despierta(si) {
 /* ---- la voz ---- */
 let escena = '', vacia = 0;
 function di(nombre, html, botones = {}, foco = true) {
-  escena = nombre;
+  escena = nombre; window.Cuenta?.en(nombre);
   clearTimeout(vacia); document.body.classList.toggle('entrada', nombre === 'entrada'); document.body.classList.toggle('final', nombre === 'final');
   voz.classList.remove('calla'); voz.inert = false;
   voz.innerHTML = html;

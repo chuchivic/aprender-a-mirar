@@ -38,4 +38,14 @@ La pared de «Quedarse» (`img/pared.webp` y `portada/quedarse.jpg`) se dibuja c
 
 La sanguina de Trazo es de Andrea del Sarto (Metropolitan Museum of Art, acceso abierto).
 
+## Estadísticas
+
+`cuenta.js` cuenta, con [GoatCounter](https://www.goatcounter.com/) y sin cookies, cuánta gente llega a cada parte. Cada aviso se llama `experiencia/parte/qué`:
+
+- `llega`: ha estado dos segundos, o la ha tocado
+- `10s`, `30s`, `60s`: el tiempo que lleva en ella, con la pestaña a la vista
+- `prueba`: ha dibujado, arrastrado o pulsado algo
+
+Por ejemplo, `blanco/sabana/30s`. Para ver qué gusta, compara cada aviso con el `llega` de su parte. Mucho tiempo y poca `prueba` suele querer decir que algo no se entiende. Abre cualquier página con `#no-me-cuentes` al final para que no te cuente a ti. No cuenta en local. El nombre de la cuenta va en `CODIGO`; vacío, no se envía nada.
+
 En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.

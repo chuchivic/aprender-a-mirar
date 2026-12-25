@@ -26,6 +26,7 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 - `volver.css`: el enlace a la portada. Color y Limón no lo usan: tienen el suyo.
 - `pintura.js`: el motor de óleo. Hay dos copias idénticas, `blanco/pintura.js` y `color/pintura.js`. Si cambias una, cambia la otra y prueba las dos experiencias.
 - `lapiz.js`: los materiales y las hojas de papel de Trazo y de Sin línea. Lo de línea va en Trazo y lo de mancha en Sin línea.
+- `cuenta.js`: las estadísticas, con GoatCounter y sin cookies. Va en las ocho páginas, antes que los demás scripts. Si añades, quitas o cambias de `id` una sección, cámbiala en su lista `PARTES`; Limón, Quedarse y Pensar a mano avisan con `Cuenta.en(nombre)`. No envíes nunca lo que alguien dibuja o escribe.
 - `blanco/cuarto.js` también lo usa la portada, que además toma imágenes de `blanco/obras/`, `color/obras/` y `trazo/img/`.
 - `limon/taller/mesa.mjs` pinta con `blanco/pintura.js`.
 - Las tipografías (IM Fell Double Pica para títulos, EB Garamond para texto), los márgenes y los cortes de pantalla están repetidos en cada página. Un cambio «en todas» son ocho `index.html`: repásalos uno a uno.
@@ -33,10 +34,10 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 
 ## Código
 
-- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
+- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
 - Código compacto, con nombres y comentarios en español. Sigue el estilo del archivo que toques y no lo reformatees.
 - Rutas relativas: el sitio cuelga de `/aprender-a-mirar/`, no de la raíz.
-- Lo que hace quien visita se queda en su aparato. Claves de `localStorage`: `blanco`, `mi-limon`, `pensar-a-mano`, `quedarse`. De `sessionStorage`: `llama` y las de Color. No las renombres ni cambies su formato sin seguir leyendo lo ya guardado. `mi-limon` la escribe `limones.js` y también la lee Sin línea.
+- Lo que hace quien visita se queda en su aparato. Claves de `localStorage`: `blanco`, `mi-limon`, `pensar-a-mano`, `quedarse` y `no-me-cuentes` (quien no quiere salir en las estadísticas). De `sessionStorage`: `llama` y las de Color. No las renombres ni cambies su formato sin seguir leyendo lo ya guardado. `mi-limon` la escribe `limones.js` y también la lee Sin línea.
 - Los programas de `taller/` generan imágenes. No hacen falta para ver la página; cada uno explica su uso al principio o en el README.
 
 ## Textos

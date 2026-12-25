@@ -107,6 +107,7 @@ nav button.hecho{opacity:1}
 </div>
 <div id="carpeta" hidden tabindex="-1"></div>
 
+<script src="../cuenta.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -293,7 +294,7 @@ const DEDO=matchMedia('(pointer:coarse)').matches?'el dedo':'el ratón o el láp
 function bienvenida(){E.fase=0;const pinta=ms=>{retira();cv.setTransform(1,0,0,1,0,0);cv.globalAlpha=1;cv.fillStyle='#7a3b1c';const l=Math.max(13,Math.min(19,(rect[2]*cam.k)/26));cv.font=`italic ${l*D}px "IM Fell Double Pica",Georgia,serif`;VERBOS.forEach((v,i)=>{const z=zona(i);cv.fillText((i+1)+'. '+v,(z[0]*cam.k+cam.x+6)*D,(z[1]*cam.k+cam.y+l+2)*D)});pasa([0,1,2,3,4].flatMap(i=>{const z=zona(i);return ejemplo(i,[z[0]+30,z[1]+40+l/cam.k,z[2]-30,z[3]-10])}),ms)};
   let ya=0;entra({asentada(){pinta(ya++?0:9000)}},'nada');menu();
   escribe('<h1>Pensar a mano</h1><p class="que">Dibujar también sirve para averiguar qué piensas.</p><p>Son seis ejercicios cortos en una sola hoja, unos diez minutos. No hace falta saber dibujar. Al final, tu hoja se redibuja sola y ves cómo has pensado.</p>',fila(B('Empezar',()=>portada(),'ll'),casa()));ir(entera(),0)}
-function portada(hay){E.fase=0;retira();let aqui=0;entra({fina:2,abre(){clearInterval(aqui);punta.className=''},cierra(s){if(largo(s)<120)return;modo='nada';escribe('<h2>Ahí está</h2><p class="que">Todavía no sabes qué es, y ya no está solo en tu cabeza.</p><p>Esa línea se queda en la hoja. Los seis ejercicios pasarán a su alrededor.</p>',fila(B('Primer ejercicio',()=>verbo(0),'ll'),B('Otra línea más',()=>portada())));ir(entera(),300)}},hay?'nada':'dibuja');etq='tu primera línea';U='color';menu();
+function portada(hay){E.fase=0;window.Cuenta?.en('portada');retira();let aqui=0;entra({fina:2,abre(){clearInterval(aqui);punta.className=''},cierra(s){if(largo(s)<120)return;modo='nada';escribe('<h2>Ahí está</h2><p class="que">Todavía no sabes qué es, y ya no está solo en tu cabeza.</p><p>Esa línea se queda en la hoja. Los seis ejercicios pasarán a su alrededor.</p>',fila(B('Primer ejercicio',()=>verbo(0),'ll'),B('Otra línea más',()=>portada())));ir(entera(),300)}},hay?'nada':'dibuja');etq='tu primera línea';U='color';menu();
   const t=document.createElement('div');t.className='tono';t.setAttribute('role','radiogroup');t.setAttribute('aria-label','Tu color');
   COLORES.forEach(([n,c],i)=>{const b=B('',()=>{E.col=i;document.documentElement.style.setProperty('--col',c);[...t.children].forEach((x,j)=>x.setAttribute('aria-checked',j===i));rehaz();guarda()});b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.setAttribute('aria-checked',E.col===i);b.style.setProperty('--c',c);t.append(b)});
   if(hay)escribe('<h1>Pensar a mano</h1><p class="que">Tu hoja sigue aquí, como la dejaste.</p>',fila(B('Seguir con mi hoja',()=>E.vuelve>6?fin():verbo(Math.max(0,(E.vuelve||1)-1)),'ll'),B('Empezar otra',nueva),casa()));
@@ -303,7 +304,7 @@ function portada(hay){E.fase=0;retira();let aqui=0;entra({fina:2,abre(){clearInt
   ir(entera(),0)}
 function nueva(){try{localStorage.removeItem(LL)}catch{}Object.assign(E,{S:[],H:[],hechos:[],fase:0,vuelve:0});crea();monta();cam={k:0,x:0,y:0};bienvenida()}
 
-function verbo(i){E.fase=E.vuelve=i+1;suceso('v',{z:i});[soltar,buscar,preguntar,encontrar,insistir,decidir][i](zona(i));menu();guarda()}
+function verbo(i){E.fase=E.vuelve=i+1;window.Cuenta?.en(['soltar','buscar','preguntar','encontrar','insistir','decidir'][i]);suceso('v',{z:i});[soltar,buscar,preguntar,encontrar,insistir,decidir][i](zona(i));menu();guarda()}
 const listo=(i,dato)=>{if(!E.hechos.includes(i))E.hechos.push(i);muestra(i,dato);menu();guarda()};
 
 const de6=n=>`<small>${n} de 6</small>`;
@@ -379,7 +380,7 @@ function guion(){const L=[];let zi=-1,fin=0,t=0;const pon=(o,d)=>{L.push({...o,a
     const pausa=lim(h.t-fin,0,2600);if(pausa>40)pon({k:'p'},pausa);
     if(h.k==='s'){const d=Math.max(30,dura(E.S[h.i]));pon({k:'s',i:h.i},d);fin=h.t+d}else{pon(h.k==='c'||h.k==='g'?{...h,fijo:1}:h,h.k==='c'?700:h.k==='g'?350:20);fin=h.t}});
   let f=0,v=0;for(const x of L)x.fijo?f+=x.b-x.a:v+=x.b-x.a;const meta=lim(v/3,Math.min(v,9000),Math.max(20000,60000-f)),q=v?Math.min(1,meta/v):1;t=0;for(const x of L){const d=(x.b-x.a)*(x.fijo?1:q);x.q=x.fijo?1:q;x.a=t;x.b=t+=d}return[L,t]}
-function pelicula(){E.fase=E.vuelve=7;entra({},'nada');document.body.classList.add('cine');for(const s of E.S)if(s)s.ca=0;cine=1;borrosa();todo(cm,baseM());
+function pelicula(){E.fase=E.vuelve=7;window.Cuenta?.en('pelicula');entra({},'nada');document.body.classList.add('cine');for(const s of E.S)if(s)s.ca=0;cine=1;borrosa();todo(cm,baseM());
   const[L,T]=guion();escribe('<h2 id="esc">Una línea</h2><p class="aux">Tu hoja, desde el principio.</p><div class="barra"><i></i></div>',fila(B('Saltar',()=>{vivo=false;fin()},'ll')));
   let vivo=true,n=0,b=null,j=0,t0=0;const base=baseM();ir(entera(),500);
   const cuadro=t=>{if(!vivo||!cine)return;if(!t0)t0=t+900;const q=t-t0;let bb=null;$('.barra i').style.transform=`scaleX(${lim(q/T,0,1)})`;
@@ -396,7 +397,7 @@ function pelicula(){E.fase=E.vuelve=7;entra({},'nada');document.body.classList.a
     if(bb)todo(cm,base,bb);pintaF();
     if(n>=L.length){vivo=false;punta.className='';setTimeout(()=>{if(cine)fin()},700);return}requestAnimationFrame(cuadro)};
   requestAnimationFrame(cuadro)}
-function fin(){cine=null;E.fase=E.vuelve=7;document.body.classList.remove('cine');entra({},'nada');menu();rehaz();
+function fin(){cine=null;window.Cuenta?.en('final');E.fase=E.vuelve=7;document.body.classList.remove('cine');entra({},'nada');menu();rehaz();
   let seg=false;escribe('<p class="que" style="font-size:clamp(28px,2.9vw,40px)">¿Sigue siendo lo que pensabas al empezar?</p><p>No hace falta contestar. Prueba ahora en papel: una sola hoja, seis verbos y sin goma hasta el final.</p>',
     fila(B('Ver otra vez',()=>pelicula(),'ll'),B('Solo la hoja',()=>sola(true)),B('Empezar otra',b=>{if(seg)nueva();else{seg=true;b.textContent='Sí, dejar esta'}}),B('De dónde sale esto',creditos),Object.assign(casa(),{href:'../color/',textContent:'Seguir con El color inocente'}),casa()));ir(entera(),1200);guarda()}
 function sola(x){document.body.classList.toggle('sola',x);ir(entera(),600);if(x)V.focus()}
