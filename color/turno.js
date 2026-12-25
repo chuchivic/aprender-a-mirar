@@ -4,10 +4,9 @@ const{NEUTRO,NEUTROCSS,GRISCSS,hebra,ajusta,anima,alVer,calma,$,labDe,lin,rgbLin
 const lch=(L,c,h)=>rgbLin(lin(L,c,h)),escribe=(e,t)=>{if(e.textContent!==t)e.textContent=t},marca=(g,b)=>{for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)};
 const giro=(a,b)=>Math.abs((a-b+540)%360-180);
 const mando=(e,f)=>{let q=false;e.addEventListener('input',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;f()})}});return e};
-/* memoria de esta visita: solo en el dispositivo */
-const lee=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},guarda=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}};
-const hilos=lee('color-hilos')||{},alTejer=[];
-const teje=(id,cols)=>{hilos[id]=cols||hilos[id]||1;guarda('color-hilos',hilos);alTejer.forEach(f=>f())};
+/* lo tejido: una entrada por parada probada */
+let hilos={};try{const v=JSON.parse(Taller.recuerda('color-hilos'));if(v&&typeof v==='object'&&!Array.isArray(v))hilos=v}catch{}const alTejer=[];
+const teje=(id,cols)=>{hilos[id]=cols||hilos[id]||1;Taller.apunta('color-hilos',JSON.stringify(hilos));alTejer.forEach(f=>f())};
 
 /* papeles para los fondos: ocho colores en claro y en oscuro, y tres neutros */
 const PAP=[...[[25,'rojo'],[58,'naranja'],[92,'amarillo'],[140,'verde'],[200,'verde azulado'],[268,'azul'],[310,'violeta'],[350,'rosa']].flatMap(([h,n])=>[[82,h===92?70:34,h,n+' claro'],[h===92?52:34,h===92?50:42,h===140?162:h,n+' oscuro']]),[97,0,0,'blanco'],[55,0,0,'gris'],[10,0,0,'negro']].map(([L,c,h,n])=>({L,c,h,n,css:lch(L,c,h)}));
@@ -121,5 +120,8 @@ alVer($('#tapiz'),()=>{const cv=$('#tz-tela'),q=$('#tz-obra'),v=$('#tapiz .voz')
   const habla=()=>{const n=IDS.filter(i=>hilos[i]).length;escribe(v,n===IDS.length?'Está entero. Has pasado la hebra por todas las paradas.':n?`Has tejido ${n} de ${IDS.length} bandas. Donde se ve la urdimbre, aún no has tocado nada.`:'El telar está vacío. Vuelve arriba y toca algo: aparecerá aquí.')};
   const todo=()=>{sucia=true;pinta();cuadro();if(t<.5)habla()};let pen=0;alTejer.push(()=>{clearTimeout(pen);pen=setTimeout(todo,120)});
   b.onclick=()=>{const a=t>.5?0:1;para();para=anima(t,a,2400,x=>{t=x;pinta()},()=>{b.textContent=a?'Volver a tejer':'Tirar de la hebra';if(a)escribe(v,'Ha pasado por todos los colores y sale como entró.');else habla()})};
+  /* destejer pide dos toques */
+  const d=$('#tz-borra');let seguro=0;const deja=()=>{seguro=0;d.textContent='Destejer y empezar de nuevo'},hay=()=>{d.hidden=!IDS.some(i=>hilos[i])};alTejer.push(hay);hay();
+  d.onclick=()=>{if(!seguro){d.textContent='Sí, destejer';escribe(v,'Se borra el tapiz entero. ¿Seguro?');seguro=setTimeout(()=>{deja();if(t<.5)habla()},6000);return}clearTimeout(seguro);deja();hilos={};Taller.apunta('color-hilos');Taller.apunta('color-donde');sucia=true;hay();b.focus({preventScroll:true});todo()};
   habla();new ResizeObserver(()=>{pinta();cuadro()}).observe(cv)});
 }

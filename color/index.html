@@ -129,6 +129,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 #i-final{display:grid;gap:8px}
 @media(max-width:700px) and (max-aspect-ratio:1/1){#i-mesa{grid-template-columns:minmax(0,1fr);gap:9px}#i-cuadros{order:-2}#i-mesa figure{order:-1;gap:5px;width:min(100%,calc(36svh*1.185));justify-self:center}#i-mesa figcaption{font-size:15px;line-height:1.2}#i-par{order:-1}#i-cuadros button{width:56px;height:56px}#i-par span{min-height:46px;padding:8px 14px}#i-botes{gap:6px}#i-botes .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#i-tubos button{display:grid;justify-items:center;gap:4px;padding:8px 2px 9px;font-size:16px}#i-botes .fila+.fila{grid-template-columns:1fr 1fr}#i-botes .fila+.fila button{padding-inline:4px}}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#i-mesa{gap:8px 14px;grid-template-columns:minmax(0,calc(56svh*1.185)) minmax(0,calc(56svh*1.628));justify-content:center}#i-mesa figcaption{font-size:15px;line-height:1.2}#i-par span{min-height:50px;padding:6px 14px}#i-cuadros button{width:50px;height:50px}#i-botes{gap:6px}#i-botes .fila{gap:6px}#i-botes button{padding:7px 9px 9px;font-size:16px}#i-tubos i{width:16px;height:16px}}
+#sigue{color:inherit;display:inline-block;min-height:44px;padding:9px 0;text-underline-offset:5px}
 #telas{z-index:0}.pared{background:#bdbdbb}
 </style>
 </head>
@@ -142,6 +143,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   <div class="fila" id="elige"><button data-r="i">La de la izquierda</button><button data-r="d">La de la derecha</button><button data-r="n">Son iguales</button></div>
   <p id="dice" aria-live="polite">Mira las dos hebras, sin pensarlo mucho.</p>
   <button id="tira" class="lleno" hidden>Tirar de la hebra</button>
+  <a id="sigue" href="#caso" hidden>Seguir donde lo dejaste: «<span></span>»</a>
 </div>
 </div>
 
@@ -535,10 +537,10 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 
 <section class="oleo caso ancho" id="tapiz">
   <h2>Tu tapiz</h2>
-  <p>Cada parada que has probado ha dejado aquí su banda. La hebra las cruza todas.</p>
+  <p>Cada parada que has probado ha dejado aquí su banda. La hebra las cruza todas. Si lo dejas a medias, otro día sigue aquí.</p>
   <div class="cuadro tela" id="tz-marco"><canvas id="tz-tela" role="img" aria-label="Tapiz con una banda de color por cada parada probada, cruzado por la hebra gris"></canvas></div>
   <p class="voz" aria-live="polite"></p>
-  <button class="lleno solo tirar">Tirar de la hebra</button>
+  <div class="fila"><button class="lleno tirar">Tirar de la hebra</button><button id="tz-borra" hidden>Destejer y empezar de nuevo</button></div>
   <blockquote>Ningún color está solo.</blockquote>
   <div class="abajo"><figure><div class="cuadro tela" style="aspect-ratio:800/480"><canvas id="tz-obra" role="img" aria-label="El cuadro que has pintado alrededor de la ventana"></canvas></div><figcaption id="tz-pie"></figcaption></figure>
   <div class="dos"><p><b>Esta noche</b><br>Una vela, un lápiz de pie y un papel blanco junto a la ventana, cuando aún quede algo de luz. Mira de qué color es la sombra.</p><p><b>En el taller</b><br>Dos tubos contrarios y blanco, nada más. Pinta algo que tengas delante y saca de ahí todos los grises.</p></div></div>
@@ -551,7 +553,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 <p>Los pigmentos se mezclan banda a banda, como pintura y no como luz. Sus curvas son aproximadas: tus tubos darán grises algo distintos. Tu pantalla y tus ojos también cuentan.</p>
 <p>M. E. Chevreul, <i>De la loi du contraste simultané des couleurs</i>, 1839, leído en la traducción inglesa de Spanton (prefacio y §§ 16, 77-81 y 373). Emilio Sala, <i>Gramática del color</i>, Madrid, 1906. Josef Albers, <i>Interaction of Color</i>, 1963: de ahí salen las ideas de cinco ejercicios de «Tu turno», con colores y dibujo propios.</p>
 <p>Imágenes: Delacroix, Gauguin, Manet, Renoir, Seurat y Van Gogh, dominio público, The Metropolitan Museum of Art. Sorolla, Google Art Project en Wikimedia Commons. Al quitar un color se retoca una fotografía, no el cuadro. Los colores medidos son los de la foto. La entrada a «Los cuadros» es un detalle del Van Gogh, sin retocar.</p>
-<p>Lo que pintas aquí no sale de tu dispositivo.</p>
+<p>Lo que pintas aquí no sale de tu dispositivo. El tapiz, tu ley y por dónde ibas se guardan en este navegador, para otro día.</p>
 </footer>
 <script src="../cuenta.js"></script>
 <script src="pintura.js"></script>

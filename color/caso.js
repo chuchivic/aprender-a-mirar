@@ -97,7 +97,7 @@ alVer($('#fantasma'),()=>{const cv=$('#fantasma canvas'),P={rojo:['un azul verdo
   new ResizeObserver(pinta).observe(cv)});
 
 /* 5. la ley */
-{const a=$('#l-tuya'),K='color-inocente-ley';try{a.value=sessionStorage.getItem(K)||''}catch{}
-  a.oninput=()=>{try{sessionStorage.setItem(K,a.value)}catch{}};
+{const a=$('#l-tuya'),K='color-inocente-ley';a.value=Taller.recuerda(K)||'';
+  a.oninput=()=>Taller.apunta(K,a.value||null);
   $('#l-ver').onclick=()=>{const s=$('#l-suya');s.hidden=false;s.focus({preventScroll:true});s.scrollIntoView({block:'nearest'})}}
 }

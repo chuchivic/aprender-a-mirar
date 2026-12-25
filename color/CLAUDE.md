@@ -25,7 +25,7 @@ Los textos y los estilos están en `index.html`. Los archivos cargan en este ord
 - `Taller` (`comun.js`): lana, telas y papeles. `alVer(elemento, f)` prepara cada sección al acercarse; `hebra` y `tejido` dibujan lana; `ENTRA` dice por dónde entra y sale la hebra en cada parte; `NEUTRO` y `GRIS` son el gris de la página, sacado de una mezcla.
 - `Estudio` (`color.js`): óleo. `lienzo` crea una superficie, `trazo` da una pincelada, `zona` limita dónde se pinta y `mano` atiende al dedo, al ratón y al lápiz.
 - Aquí no hay `Mano` ni sonido ni accidentes: son de Blanco.
-- `sessionStorage`: `color-hilos` (lo que se ha tocado, para el tapiz final) y `color-inocente-ley`. Se pierden al cerrar la pestaña, a propósito.
+- `localStorage`, con `Taller.recuerda` y `Taller.apunta`: `color-hilos` (lo que se ha tocado, para el tapiz final), `color-inocente-ley` y `color-donde` (la última sección en la que alguien se paró; al llegar al tapiz se borra). Las dos primeras estaban en `sessionStorage` y aún se leen de ahí. Lo pintado en «Salva este cuadro» no se guarda.
 
 ## Ojo
 

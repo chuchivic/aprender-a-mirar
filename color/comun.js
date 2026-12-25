@@ -45,5 +45,7 @@ function ovillo(c,x,y,r,col,s=1){const R=azar(s*31+7);c.save();c.beginPath();c.a
 function muestra(tipo,q,s=1){const p=document.createElement('canvas');p.width=p.height=132;const c=p.getContext('2d'),R=azar(s*17+3);if(tipo==='lana')ovillo(c,66,66,56,css(q),s);else{c.translate(66,66);c.rotate((R()-.5)*.24);c.beginPath();if(tipo==='tela'){const n=9,l=52;for(let k=0;k<4;k++){for(let i=0;i<n;i++){const u=-l+i/n*2*l,v=-l-(i&1?6:0);c.lineTo(...[[u,v],[-v,u],[-u,-v],[v,-u]][k])}}}else{c.moveTo(-54,-50);c.lineTo(52,-54);c.lineTo(55,51);c.lineTo(-51,54)}c.closePath();c.fillStyle=tipo==='tela'?c.createPattern(tejido(q,s),'repeat'):css(q);c.fill()}return p.toDataURL()}
 /* botón con su muestra y su nombre */
 const conMuestra=(n,src,t,p)=>`<button data-n="${n}"${p==null?'':` aria-pressed="${p}"`}><img src="${src}" alt=""><span>${t}</span></button>`;
-window.Taller={redondea,denso,ENTRA,letrero,ovillo,muestra,conMuestra,GRIS,GRISCSS,GL,NEUTRO,NEUTROCSS,hebra,curva,ajusta,anima,tejido,alVer,calma,$};
+/* memoria: lo tejido, tu ley y por dónde ibas. Solo en este aparato. Antes iba en sessionStorage: lo que quede ahí se aprovecha */
+const recuerda=k=>{try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch{return null}},apunta=(k,v)=>{try{if(v==null){localStorage.removeItem(k);sessionStorage.removeItem(k)}else localStorage.setItem(k,v)}catch{}};
+window.Taller={recuerda,apunta,redondea,denso,ENTRA,letrero,ovillo,muestra,conMuestra,GRIS,GRISCSS,GL,NEUTRO,NEUTROCSS,hebra,curva,ajusta,anima,tejido,alVer,calma,$};
 }
