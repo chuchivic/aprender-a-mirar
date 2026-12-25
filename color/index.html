@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>El color inocente</title>
-<meta name="claude:search" content="Experiencia interactiva sobre teoría del color, del telar al óleo. Se investiga por qué un negro parecía flojo en los tapices: encajes sobre telas, un gris que se tiñe, imágenes que aparecen al retirar un papel. Después se miden tonos, se cruzan pigmentos y se viste un escaparate. La hebra se vuelve óleo: mezclas, veladuras, toques separados y sombras de color. Mira cuatro cuadros por dentro y termina salvando uno.">
+<meta name="claude:search" content="Experiencia interactiva sobre teoría del color, del telar al óleo. Se investiga por qué un negro parecía flojo en los tapices: encajes sobre telas, un gris que se tiñe, imágenes que aparecen al retirar un papel. Después se miden tonos, se cruzan pigmentos y se viste un escaparate. La hebra se vuelve óleo: mezclas, veladuras, toques separados y sombras de color. Con cuatro tubos y sin negro se imitan colores de Manet, Van Gogh, Gauguin y Renoir. Mira cuatro cuadros por dentro y termina salvando uno.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ningún color está solo. Una hebra gris que nunca cambia te lleva del telar al óleo, engañándote en cada parada.">
 <meta property="og:title" content="El color inocente">
@@ -108,15 +108,27 @@ button:disabled{opacity:.4;cursor:default}
 :is(#delacroix,#vangogh,#seurat)>figure,:is(#acordes,#salvar)>.cuadro{grid-area:1/1/span 30/2;position:sticky;top:64px;margin:0}:is(#delacroix,#vangogh,#seurat,#acordes,#salvar)>h2{font-size:42px}:is(#delacroix,#vangogh,#seurat) .regla{grid-template-columns:minmax(0,1fr) auto;grid-auto-flow:dense}:is(#delacroix,#vangogh,#seurat) .regla label{grid-column:1}:is(#delacroix,#vangogh,#seurat) .regla output{grid-column:2}:is(#delacroix,#vangogh,#seurat) .regla input{grid-column:1/3}}
 /* móvil tumbado: el lienzo se queda a la vista a la izquierda; texto y mandos corren a la derecha */
 @media(max-height:480px) and (min-aspect-ratio:1/1){.entra{height:calc(100svh - 48px);min-height:300px}.tramo{padding-bottom:70px}
-section.oleo:has(.cuadro):not(#paleta,#tapiz){grid-template-columns:minmax(0,54vw) minmax(0,1fr);gap:0 26px;align-items:start;padding-top:52px}
-section.oleo:not(#paleta,#tapiz)>.cuadro,section.oleo:not(#tapiz)>figure{grid-area:1/1/span 30/2;position:sticky;top:55px;order:0;width:min(100%,calc((100svh - 64px)*var(--r,1.6)));height:auto;margin:0;justify-self:center}
-section.oleo:not(#paleta,#tapiz)>:not(.cuadro,figure,.lado),section.oleo .lado>*{grid-column:2;max-width:100%;margin-bottom:12px}
-section.oleo .lado{display:contents}section.oleo:not(#paleta,#tapiz)>h2,section.oleo .lado>h2{font-size:30px}section.oleo>p,section.oleo .lado>p{font-size:18px}.voz{min-height:0}
+section.oleo:has(.cuadro):not(#paleta,#imitar,#tapiz){grid-template-columns:minmax(0,54vw) minmax(0,1fr);gap:0 26px;align-items:start;padding-top:52px}
+section.oleo:not(#paleta,#imitar,#tapiz)>.cuadro,section.oleo:not(#tapiz)>figure{grid-area:1/1/span 30/2;position:sticky;top:55px;order:0;width:min(100%,calc((100svh - 64px)*var(--r,1.6)));height:auto;margin:0;justify-self:center}
+section.oleo:not(#paleta,#imitar,#tapiz)>:not(.cuadro,figure,.lado),section.oleo .lado>*{grid-column:2;max-width:100%;margin-bottom:12px}
+section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,section.oleo .lado>h2{font-size:30px}section.oleo>p,section.oleo .lado>p{font-size:18px}.voz{min-height:0}
 #tabla{--r:1}#sorolla{--r:.87}#delacroix{--r:1.2}#vangogh{--r:1.13}#seurat{--r:1.33}section.oleo>figure figcaption{font-size:15px;line-height:1.25}
 #juntos{--r:1.333}#juntos>.cuadro{aspect-ratio:4/3}#juntos h2{font-size:34px}#juntos .abajo{grid-template-columns:minmax(0,1fr);margin:0}#juntos .abajo>.grupo:last-child{order:-1}
 .regla{grid-template-columns:minmax(0,1fr) auto;grid-auto-flow:dense}.regla label{grid-column:1}.regla output{grid-column:2;grid-row:auto}.regla input{grid-column:1/3}.pegotes{min-height:0}.pegotes button{width:70px}.pegotes img{width:52px;height:52px}
 #paleta{grid-template-columns:minmax(0,54vw) minmax(0,1fr);gap:12px 26px;align-items:start}#paleta>*{grid-column:1}#paleta #y-carta{width:100%;margin-inline:0}#tapiz figure>.cuadro{max-width:calc((100svh - 64px)*1.667)}#paleta>.cuadro{grid-area:1/2/span 30/3;position:sticky;top:55px;aspect-ratio:1/1!important;width:min(100%,calc(100svh - 64px))}#paleta h2{font-size:32px}#paradas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.pegotes img{transition:none}}
+/* buscar un color: el cuadro y la paleta, siempre a la vista los dos */
+#i-mesa{display:grid;grid-template-columns:minmax(0,1.185fr) minmax(0,1.628fr);gap:18px clamp(20px,2.6vw,36px);margin-top:8px;align-items:start}
+#imitar .cuadro{aspect-ratio:960/810;overflow:hidden}#imitar .cuadro>:is(img,canvas){position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}#i-prueba:focus-visible{outline-offset:-4px}
+#i-aqui{position:absolute;width:34px;height:34px;translate:-50% -50%;transition:width .4s,height .4s;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000a,inset 0 0 0 1.5px #0006;pointer-events:none}#i-aqui.puesta{width:15%;height:auto;aspect-ratio:1}
+#i-tabla{position:relative;aspect-ratio:700/430;border-radius:16px 12px 18px 11px;overflow:hidden;box-shadow:0 22px 44px -26px #000b}#i-tabla canvas{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#i-coge{position:absolute;width:22%;aspect-ratio:1;translate:-50% -50%;border:3px solid var(--t);border-radius:50%;opacity:0;scale:.7;pointer-events:none}#i-coge.va{animation:coge .6s ease-out}@keyframes coge{20%{opacity:1}100%{opacity:0;scale:1.05}}
+#i-cuadros{display:flex;gap:12px}#i-cuadros button{padding:0;width:66px;height:66px;border:0;border-radius:5px;overflow:hidden}#i-cuadros img{display:block;width:100%;height:100%}#i-cuadros button[aria-pressed=true]{outline:3px solid var(--t);outline-offset:3px}
+#i-botes{display:grid;gap:9px}#i-botes .fila{gap:9px}
+#i-par{display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 1px #0004}#i-par span{min-height:104px;display:flex;align-items:flex-end;padding:12px 18px;font-size:17px;line-height:1.2}
+#i-final{display:grid;gap:8px}
+@media(max-width:700px) and (max-aspect-ratio:1/1){#i-mesa{grid-template-columns:minmax(0,1fr);gap:9px}#i-cuadros{order:-2}#i-mesa figure{order:-1;gap:5px;width:min(100%,calc(36svh*1.185));justify-self:center}#i-mesa figcaption{font-size:15px;line-height:1.2}#i-par{order:-1}#i-cuadros button{width:56px;height:56px}#i-par span{min-height:46px;padding:8px 14px}#i-botes{gap:6px}#i-botes .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#i-tubos button{display:grid;justify-items:center;gap:4px;padding:8px 2px 9px;font-size:16px}#i-botes .fila+.fila{grid-template-columns:1fr 1fr}#i-botes .fila+.fila button{padding-inline:4px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#i-mesa{gap:8px 14px;grid-template-columns:minmax(0,calc(56svh*1.185)) minmax(0,calc(56svh*1.628));justify-content:center}#i-mesa figcaption{font-size:15px;line-height:1.2}#i-par span{min-height:50px;padding:6px 14px}#i-cuadros button{width:50px;height:50px}#i-botes{gap:6px}#i-botes .fila{gap:6px}#i-botes button{padding:7px 9px 9px;font-size:16px}#i-tubos i{width:16px;height:16px}}
 #telas{z-index:0}.pared{background:#bdbdbb}
 </style>
 </head>
@@ -332,6 +344,21 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#tapiz)>h2,section.
   <p class="voces">El ejercicio es del pintor Richard Schmid, que lo cuenta en su libro <i>Alla Prima</i>: una carta con los tubos puros y otra por cada color que manda. En casa lleva días. Vale la pena.</p>
 </section>
 
+<section class="oleo" id="imitar">
+  <h2>Haz que desaparezca</h2>
+  <p>El anillo marca un color del cuadro. Búscalo con cuatro tubos y ponlo encima. Si es ese, tu pincelada no se verá.</p>
+  <p>Aquí no hay negro. Para oscurecer un color o apagarlo, échale una pizca de su contrario.</p>
+  <div id="i-mesa">
+    <figure><div class="cuadro"><img id="i-foto" width="960" height="810" alt=""><canvas class="o" id="i-prueba" width="960" height="810" tabindex="0" role="application" aria-label="El cuadro. Flechas para mover el anillo, Espacio para poner tu color ahí."></canvas><i id="i-aqui"></i></div><figcaption id="i-pie"></figcaption></figure>
+    <div id="i-tabla"><canvas id="i-paleta" role="img" aria-label="Paleta gris con cuatro montones: blanco, amarillo, carmín y ultramar. También puedes mezclar con los botones."></canvas><i id="i-coge"></i></div>
+    <div id="i-cuadros" role="group" aria-label="Cuadro"><button data-c="barca" aria-label="En barca, de Manet"><img src="obras/mini-barca.webp" width="150" height="150" loading="lazy" alt=""></button><button data-c="lirios" aria-label="Lirios, de Van Gogh"><img src="obras/mini-lirios.webp" width="150" height="150" loading="lazy" alt=""></button><button data-c="orana" aria-label="Ia Orana Maria, de Gauguin"><img src="obras/mini-orana.webp" width="150" height="150" loading="lazy" alt=""></button><button data-c="playa" aria-label="A la orilla del mar, de Renoir"><img src="obras/mini-playa.webp" width="150" height="150" loading="lazy" alt=""></button></div>
+    <div id="i-botes"><div id="i-tubos" class="fila tubos" role="group" aria-label="Echar una pizca"></div><div class="fila"><button id="i-trapo">Limpiar el pincel</button><button id="i-limpia">Limpiar la paleta</button></div></div>
+    <div id="i-par"><span id="i-suyo">El del cuadro</span><span id="i-mio">Tu pincel, limpio</span></div>
+    <div id="i-final"><p id="i-voz" class="voz" aria-live="polite"></p><div class="fila"><button class="lleno" id="i-ver">Ver cómo se busca</button><button id="i-quita" hidden>Quitar mis pinceladas</button></div></div>
+  </div>
+  <p class="voces">Con caras y tubos de tierra es otro juego: está en <a href="../blanco/#z-busca">¿De qué color es lo blanco?</a></p>
+</section>
+
 <section class="oleo" id="acordes">
   <h2>El color exacto que parece falso</h2>
   <p>A la izquierda, el modelo. A la derecha, tu tela. Toca una parte y se pondrá su color exacto. Empieza por la sombra de la mesa.</p>
@@ -523,7 +550,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#tapiz)>h2,section.
 <footer>
 <p>Los pigmentos se mezclan banda a banda, como pintura y no como luz. Sus curvas son aproximadas: tus tubos darán grises algo distintos. Tu pantalla y tus ojos también cuentan.</p>
 <p>M. E. Chevreul, <i>De la loi du contraste simultané des couleurs</i>, 1839, leído en la traducción inglesa de Spanton (prefacio y §§ 16, 77-81 y 373). Emilio Sala, <i>Gramática del color</i>, Madrid, 1906. Josef Albers, <i>Interaction of Color</i>, 1963: de ahí salen las ideas de cinco ejercicios de «Tu turno», con colores y dibujo propios.</p>
-<p>Imágenes: Delacroix, Van Gogh y Seurat, dominio público, The Metropolitan Museum of Art. Sorolla, Google Art Project en Wikimedia Commons. Al quitar un color se retoca una fotografía, no el cuadro. Los colores medidos son los de la foto. La entrada a «Los cuadros» es un detalle del Van Gogh, sin retocar.</p>
+<p>Imágenes: Delacroix, Gauguin, Manet, Renoir, Seurat y Van Gogh, dominio público, The Metropolitan Museum of Art. Sorolla, Google Art Project en Wikimedia Commons. Al quitar un color se retoca una fotografía, no el cuadro. Los colores medidos son los de la foto. La entrada a «Los cuadros» es un detalle del Van Gogh, sin retocar.</p>
 <p>Lo que pintas aquí no sale de tu dispositivo.</p>
 </footer>
 <script src="../cuenta.js"></script>
@@ -534,6 +561,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#tapiz)>h2,section.
 <script src="color.js"></script>
 <script src="estudio.js"></script>
 <script src="paleta.js"></script>
+<script src="imitar.js"></script>
 <script src="cuadros.js"></script>
 <script src="turno.js"></script>
 <script src="entradas.js"></script>

@@ -1,6 +1,6 @@
 /* Índice: cinco partes arriba y todas las paradas en el desplegable. */
 {
-const P=[['El caso',['caso','encajes','vecinos','fantasma','ley']],['La gramática',['tono','ovillo','tres','tabla','cafe','escaparate','granada']],['El óleo',['juntos','mezclados','pizca','paleta','acordes','roto','veladuras','halo','sombra']],['Los cuadros',['sorolla','delacroix','vangogh','seurat']],['Tu turno',['mentir','igualar','transparencia','frontera','escalera','salvar','tapiz']]];
+const P=[['El caso',['caso','encajes','vecinos','fantasma','ley']],['La gramática',['tono','ovillo','tres','tabla','cafe','escaparate','granada']],['El óleo',['juntos','mezclados','pizca','paleta','imitar','acordes','roto','veladuras','halo','sombra']],['Los cuadros',['sorolla','delacroix','vangogh','seurat']],['Tu turno',['mentir','igualar','transparencia','frontera','escalera','salvar','tapiz']]];
 const nav=document.getElementById('indice'),d=nav.querySelector('details'),as=[...nav.querySelectorAll(':scope>a')];
 document.getElementById('paradas').innerHTML=P.map(([t,l])=>`<div><b>${t}</b>${l.map(i=>`<a href="#${i}">${document.querySelector('#'+i+' h2').textContent}</a>`).join('')}</div>`).join('');
 d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
