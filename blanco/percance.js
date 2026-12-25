@@ -42,14 +42,16 @@ const TIPOS={
       for(const[j,h,...q]of nuevo){S.h[j]=h;for(let b=0;b<q.length;b++)S.k[j*C+b]=q[b]}
       S.sucio(...K);return++k<n}}}};
 const copia=(S,[a,b,c,d])=>{const w=c-a,k=new Float32Array(w*(d-b)*C),h=new Float32Array(w*(d-b));for(let y=b;y<d;y++){const i=y*S.W+a,j=(y-b)*w;h.set(S.h.subarray(i,i+w),j);k.set(S.k.subarray(i*C,(i+w)*C),j*C)}return{k,h}};
-const pasa=(m,sec,tipo,x,y,q,libre)=>{const S=m.S,p=TIPOS[tipo](S,x,y,q),R=p.caja.map((v,i)=>Math.round(lim(v,0,i%2?S.H:S.W))),antes=copia(S,R);let despues;hechos.add(sec);
+const pasa=(m,sec,tipo,x,y,q,libre)=>{const S=m.S,p=TIPOS[tipo](S,x,y,q),R=p.caja.map((v,i)=>Math.round(lim(v,0,i%2?S.H:S.W))),antes=copia(S,R);let despues,vivo=true,aviso;hechos.add(sec);
+  /* si se deshace, el accidente y su aviso se van juntos */
+  const quita=()=>{vivo=false;aviso?.remove()};m.vuelta?.aparte(R,quita);
   const suelta=f=>{const z=S.zona;if(libre)S.zona=null;const r=f();S.zona=z;return r};
   if(tipo==='espatula')window.Sonido?.raspa();else window.Sonido?.roce(tipo==='seco'?2:.8);
-  const paso=()=>{let r=true;for(let i=0;i<(calma?1e3:1)&&r;i++)r=suelta(p.paso);if(r)requestAnimationFrame(paso);else{despues=copia(S,R);ofrece()}};
-  const ofrece=()=>{const e=document.createElement('div');e.className='percance';if((R[1]+R[3])/2>S.H/2)e.classList.add('arriba');e.innerHTML='<span role="status"></span><button>Taparlo</button><button>Me lo quedo</button>';const M=matchMedia('(max-width:800px),(max-height:480px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1)').matches;M?m.cv.parentNode.after(e):m.cv.parentNode.append(e);
+  const paso=()=>{if(!vivo)return;let r=true;for(let i=0;i<(calma?1e3:1)&&r;i++)r=suelta(p.paso);if(r)requestAnimationFrame(paso);else{despues=copia(S,R);ofrece()}};
+  const ofrece=()=>{const e=aviso=document.createElement('div');e.className='percance';if((R[1]+R[3])/2>S.H/2)e.classList.add('arriba');e.innerHTML='<span role="status"></span><button>Taparlo</button><button>Me lo quedo</button>';const M=matchMedia('(max-width:800px),(max-height:480px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1)').matches;M?m.cv.parentNode.after(e):m.cv.parentNode.append(e);
     const[t,no,si]=e.children;requestAnimationFrame(()=>t.textContent=DICE[tipo]);const adios=s=>{const f=e.contains(document.activeElement);no.remove();si.remove();t.textContent=s;if(f)m.cv.focus({preventScroll:true});setTimeout(()=>e.remove(),2600)};
     /* tapar devuelve solo lo que no hayas repintado después */
-    no.onclick=()=>{const[a,b,c,d]=R,w=c-a;for(let Y=b;Y<d;Y++)for(let X=a;X<c;X++){const i=Y*S.W+X,j=(Y-b)*w+X-a;if(S.h[i]!==despues.h[j]||antes.h[j]===despues.h[j]&&antes.k[j*C]===despues.k[j*C])continue;S.h[i]=antes.h[j];for(let o=0;o<C;o++)S.k[i*C+o]=antes.k[j*C+o]}S.sucio(...R);adios('Tapado. Aquí no ha pasado nada.')};
+    no.onclick=()=>{const[a,b,c,d]=R,w=c-a;for(let Y=b;Y<d;Y++)for(let X=a;X<c;X++){const i=Y*S.W+X,j=(Y-b)*w+X-a;if(S.h[i]!==despues.h[j]||antes.h[j]===despues.h[j]&&antes.k[j*C]===despues.k[j*C])continue;S.h[i]=antes.h[j];for(let o=0;o<C;o++)S.k[i*C+o]=antes.k[j*C+o]}S.sucio(...R);const P=m.vuelta?.pasos;if(P?.at(-1)?.quita===quita){P.pop();m.mandos()}adios('Tapado. Aquí no ha pasado nada.')};
     si.onclick=()=>{S.pinta();const s=m.cv.width/S.W,l=Math.min(Math.max(R[2]-R[0],R[3]-R[1],150*S.W/720),S.H),cx=lim((R[0]+R[2])/2,l/2,S.W-l/2),cy=lim((R[1]+R[3])/2,l/2,S.H-l/2),c=document.createElement('canvas');c.width=c.height=360;c.getContext('2d').drawImage(m.cv,(cx-l/2)*s,(cy-l/2)*s,l*s,l*s,0,0,360,360);
       const L=(Memoria.get('percances')||[]).filter(v=>v.s!==sec);L.push({s:sec,t:tipo,i:c.toDataURL('image/jpeg',.82)});Memoria.pon('percances',L);dispatchEvent(new Event('percance'));adios('Guardado. Lo verás al final.')}};
   paso()};

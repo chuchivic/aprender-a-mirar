@@ -48,14 +48,15 @@ let dir=[-.62,-.55,.56];
     const md=a=>a.reduce((s,v)=>s+v,0)/a.length,a=md(A),b2=md(B);let c=0,x=0,y=0;A.forEach((v,i)=>{const p=v-a,q=B[i]-b2;c+=p*q;x+=p*p;y+=q*q});return[c/Math.sqrt(x*y+1e-9),Math.sqrt(y/B.length)]};
   const m=new Mano($('#grisalla'),{W:800,H:640,E,percance:{s:'llama',libre:true},fondo:Q({sombra:6,ocre:1.2,negro:.9}),ancho:()=>10*PX(),
     prepara:m=>{zona=new Uint8Array(800*640);for(let y=0;y<640;y++)for(let x=0;x<800;x++)zona[y*800+x]=Limon.dentro(x/E,y/E)?1:0;base(m)},
+    vuelta:{ver:$('#g-ver'),estado:()=>({...usa}),pon:(e,ej)=>{usa=e;if(ej)texto('#g-voz','Lo tuyo, como estaba.')}},
     empieza:m=>{m.pincel.moja(T[cual],.8,0);usa[cual]++},
     acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(n<4)return;
       texto('#g-voz',s<13?'Todavía es una pegatina. Ponle más claro, o más oscuro.':r>.62?'Ya se puede coger con la mano.':r<-.15?'También es un limón, pero su llama está al otro lado.':!usa.oscuro?'Falta el oscuro, en el lado que no ve la llama.':!usa.claro?'Falta el claro, donde da la llama.':!usa.medio&&r>.3?'Va cogiendo peso. Pasa el medio por donde se juntan el claro y el oscuro.':'Va cogiendo peso. Mira dónde está la llama.')})}});
   for(const n in b){b[n].style.setProperty('--c',css(T[n]));b[n].onclick=()=>pon(n)}
-  $('#g-otra').onclick=()=>{base(m);texto('#g-voz','Otra vez plano.')};
-  $('#g-ver').onclick=()=>{if(!m.S||m.tapa)return;const r=azar(9),L=[],J=a=>(r()-.5)*2*a;for(let i=0;i<120;i++){const s=J(.95),u0=-.95+r()*1.3,u1=Math.min(1.05,u0+.35+r()*.3),um=(u0+u1)/2,P=Limon.mundo(um,s*Limon.radio(um)*.94),n=Limon.normal(...P);if(!n)continue;const k=n[0]*d[0]+n[1]*d[1]+n[2]*d[2]+J(.1);
+  $('#g-otra').onclick=()=>{if(!m.plano())return;usa={claro:0,medio:0,oscuro:0};llama();texto('#g-voz','Otra vez plano.')};
+  $('#g-ver').onclick=()=>m.ensena(()=>{const r=azar(9),L=[],J=a=>(r()-.5)*2*a;for(let i=0;i<120;i++){const s=J(.95),u0=-.95+r()*1.3,u1=Math.min(1.05,u0+.35+r()*.3),um=(u0+u1)/2,P=Limon.mundo(um,s*Limon.radio(um)*.94),n=Limon.normal(...P);if(!n)continue;const k=n[0]*d[0]+n[1]*d[1]+n[2]*d[2]+J(.1);
       L.push({k,q:k>.72?CLARO:k>.42?MEDIO:k>.2?LISO:OSCURO,R:k>.8?10:15,l:.75,p:[0,.33,.66,1].map(t=>{const u=mez(u0,u1,t);return[...Limon.mundo(u,s*Limon.radio(u)*.9),.6]})})}
-    L.sort((a,b)=>a.k-b.k);L.push({haz:()=>texto('#g-voz','Claro, medio, oscuro. No hay más truco.')});m.cola=L;m.ritmo=.6;texto('#g-voz','')};
+    L.sort((a,b)=>a.k-b.k);L.push({haz:()=>texto('#g-voz','Claro, medio, oscuro. No hay más truco. Lo tuyo sigue guardado.')});m.cola=L;m.ritmo=.6;texto('#g-voz','')});
   llama();new IntersectionObserver(e=>{if(e[0].isIntersecting&&!m.n)llama()}).observe($('#grisalla'));window.pruebaG={m,juzga};
 }
 
@@ -99,17 +100,17 @@ let dir=[-.62,-.55,.56];
   s.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(mov<5){const a=+r.value,b=a>50?0:100;if(calma)return pon(b);const t=performance.now();(function f(n){const k=lim((n-t)/1100,0,1);pon(mez(a,b,k*k*(3-2*k)));if(k<1)requestAnimationFrame(f)})(t)}});s.addEventListener('pointercancel',()=>id=null);new ResizeObserver(()=>pon(+r.value)).observe(s);
 }
 {
-  const T=[['gris oscuro',{blanco:3,sombra:2,ultramar:.35,negro:.3}],['gris claro',{blanco:7,sombra:.7,ocre:.4,ultramar:.1}],['casi blanco',{blanco:12,ocre:.35}]].map(([n,o])=>[n,Q(o)]),FONDO=Q({sombra:6,ocre:1.7,negro:1.1,blanco:.35});let k=0,fuera=false;
+  const T=[['gris oscuro',{blanco:3,sombra:2,ultramar:.35,negro:.3}],['gris claro',{blanco:7,sombra:.7,ocre:.4,ultramar:.1}],['casi blanco',{blanco:12,ocre:.35}]].map(([n,o])=>[n,Q(o)]),FONDO=Q({sombra:6,ocre:1.7,negro:1.1,blanco:.35});let k=0,fuera=false,tl=0;
   const e=$('#m-escena'),cv=$('#manchas'),copia=$('#m-copia');
   const dime=()=>{texto('#m-voz',k<3?`Mancha ${k+1} de 3: ${T[k][0]}.`:'');pulsa(document.querySelectorAll('#m-tres i'),null);document.querySelectorAll('#m-tres i').forEach((x,i)=>x.classList.toggle('ya',i<k))};
   const lejos=()=>{if(fuera||!m.S)return;fuera=true;const S=m.S;S.pinta();copia.width=S.W;copia.height=S.H;const x=copia.getContext('2d'),I=x.createImageData(S.W,S.H),D=I.data,l=S.luz,n=Math.hypot(...l);
     for(let j=1;j<S.H-1;j++)for(let i=1;i<S.W-1;i++){const p=j*S.W+i,h=S.h[p];if(h<.01)continue;const g=1+lim(((S.h[p-1]-S.h[p+1])*-l[0]+(S.h[p-S.W]-S.h[p+S.W])*-l[1])/n*.5,-.3,.3);for(let c=0;c<3;c++)D[p*4+c]=S.rgb[p*4+c]*g;D[p*4+3]=255*(1-Math.exp(-h*22))}
     x.putImageData(I,0,0);e.classList.add('lejos');$('#m-aleja').textContent='Acercarse';texto('#m-voz',k?'Tres manchas. O un paño que alguien dejó en la mesa.':'La mesa está vacía. Prueba a mancharla.')};
   const cerca=()=>{fuera=false;e.classList.remove('lejos');$('#m-aleja').textContent='Alejarse';dime()};
-  const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>30*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)setTimeout(lejos,calma?300:750)}});
+  const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>30*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},vuelta:{ver:$('#m-ver'),estado:()=>k,pon:e=>{clearTimeout(tl);k=e;cerca()}},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)tl=setTimeout(lejos,calma?300:750)}});
   $('#m-aleja').onclick=()=>fuera?cerca():lejos();
-  $('#m-otra').onclick=()=>{k=0;m.cola=[];m.S?.limpia();cerca()};
-  $('#m-ver').onclick=()=>{if(!m.S)return;k=0;m.S.limpia();cerca();const pz=[[[150,330,.7],[300,430,.95],[520,460,.95],[760,380,.6]],[[170,250,.6],[330,300,.95],[520,330,.95],[740,290,.7]],[[230,200,.5],[360,215,.9],[500,250,.8],[610,225,.4]]];m.ritmo=.03;m.resto=1;m.cola=pz.flatMap((p,i)=>[{q:T[i][1],R:[62,56,40][i],l:1.2,p},{haz:()=>{k=i+1;dime();if(k===3)setTimeout(lejos,900)}}])};
+  $('#m-otra').onclick=()=>{clearTimeout(tl);m.plano();k=0;cerca()};
+  $('#m-ver').onclick=()=>m.ensena(()=>{clearTimeout(tl);k=0;cerca();const pz=[[[150,330,.7],[300,430,.95],[520,460,.95],[760,380,.6]],[[170,250,.6],[330,300,.95],[520,330,.95],[740,290,.7]],[[230,200,.5],[360,215,.9],[500,250,.8],[610,225,.4]]];m.ritmo=.03;m.resto=1;m.cola=pz.flatMap((p,i)=>[{q:T[i][1],R:[62,56,40][i],l:1.2,p},{haz:()=>{k=i+1;dime();if(k===3)tl=setTimeout(lejos,900)}}])});
   dime();window.pruebaM={m,lejos};
 }
 

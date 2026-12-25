@@ -90,6 +90,12 @@ class Superficie{
   sucio(x0,y0,x1,y1){const s=this.s;x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(this.W,Math.ceil(x1));y1=Math.min(this.H,Math.ceil(y1));if(x1<=x0||y1<=y0)return;
     this.s=s?[Math.min(s[0],x0),Math.min(s[1],y0),Math.max(s[2],x1),Math.max(s[3],y1)]:[x0,y0,x1,y1]}
   mide(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(this.cv.clientWidth*d),h=Math.round(this.cv.clientHeight*d);if(this.gl&&w&&(w!==this.cv.width||h!==this.cv.height)){this.cv.width=w;this.cv.height=h;this.rever=true}}
+  /* volver atrás: mientras hay un diario abierto, antes de tocar un trozo de 64×64 se guarda cómo estaba. Si no tenía pintura fresca basta con anotarlo.
+     Lo seco (sec, hs) no se guarda */
+  apunta(x0,y0,x1,y1){const D=this.diario;if(!D)return;const{W,H,k,h}=this,G=64,n=Math.ceil(W/G);x0=Math.max(0,x0/G|0);y0=Math.max(0,y0/G|0);x1=Math.min(n-1,x1/G|0);y1=Math.min(Math.ceil(H/G)-1,y1/G|0);
+    for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const t=j*n+i;if(D.has(t))continue;const w=Math.min(G,W-i*G),a=Math.min(G,H-j*G),p=j*G*W+i*G,v={h:new Float32Array(w*a)};for(let y=0;y<a;y++)v.h.set(h.subarray(p+y*W,p+y*W+w),y*w);
+      if(v.h.some(z=>z>0)){v.k=new Float32Array(w*a*C);for(let y=0;y<a;y++)v.k.set(k.subarray((p+y*W)*C,(p+y*W+w)*C),y*w*C);D.set(t,v)}else D.set(t,null)}}
+  repon(D){const{W,H,k,h}=this,G=64,n=Math.ceil(W/G);for(const[t,v]of D){const x=t%n*G,y0=(t/n|0)*G,w=Math.min(G,W-x),a=Math.min(G,H-y0);for(let y=0;y<a;y++){const p=(y0+y)*W+x;if(v){h.set(v.h.subarray(y*w,y*w+w),p);k.set(v.k.subarray(y*w*C,(y*w+w)*C),p*C)}else h.fill(0,p,p+w)}this.sucio(x,y0,x+w,y0+a)}}
   /* capa de pintura de grosor h sobre el fondo seco (Kubelka-Munk con espesor) */
   capa(i,b){const g=this.sec[i*B+b]/255,Rg=g*g,h=this.h[i];if(h<=.002)return Rg;
     const S=this.k[i*C+B],q=this.k[i*C+b]/S,R=1+q-Math.sqrt(q*q+2*q),I=1/R,z=S*h*CUERPO*(I-R);if(z>7)return R;
@@ -116,7 +122,7 @@ class Superficie{
     g.viewport(0,0,this.cv.width,this.cv.height);const l=Math.hypot(...this.luz);g.uniform3f(this.U('L'),this.luz[0]/l,this.luz[1]/l,this.luz[2]/l);
     g.uniform1f(this.U('trama'),this.trama);g.uniform1f(this.U('brillo'),this.brillo);g.drawArrays(g.TRIANGLES,0,3)}
   /* un montón de pintura recién salido del tubo */
-  monton(x,y,r,q,s=1){const R=azar(s*97),f=[R()*6,R()*6,R()*6];
+  monton(x,y,r,q,s=1){this.apunta(x-r*1.5,y-r*1.5,x+r*1.5,y+r*1.5);const R=azar(s*97),f=[R()*6,R()*6,R()*6];
     for(let j=Math.max(0,y-r*1.4|0);j<Math.min(this.H,y+r*1.4);j++)for(let i=Math.max(0,x-r*1.4|0);i<Math.min(this.W,x+r*1.4);i++){
       const a=Math.atan2(j-y,i-x),d=Math.hypot(i-x,j-y)/(r*(1+.09*Math.sin(a*2+f[0])+.06*Math.sin(a*3+f[1])+.03*Math.sin(a*7+f[2])));if(d>=1)continue;
       const n=j*this.W+i,z=Math.sqrt(1-d*d)*(r*.17)+.35*Math.sin(d*9+a*1.0+f[1])*(1-d);this.h[n]=Math.max(.3,z);for(let b=0;b<C;b++)this.k[n*C+b]=q[b]}
@@ -125,7 +131,26 @@ class Superficie{
   raspa(f=.05){for(let i=0;i<this.h.length;i++)this.h[i]*=f*(.5+1.6*(1-TR[((i/this.W|0)&255)*256+(i%this.W&255)]));this.sucio(0,0,this.W,this.H)}
   /* limpiar con un trapo el hueco de una forma: dentro(x,y) */
   reserva(dentro,x0,y0,x1,y1){for(let y=y0|0;y<y1;y++)for(let x=x0|0;x<x1;x++)if(dentro(x,y))this.h[y*this.W+x]*=.03;this.sucio(x0,y0,x1,y1)}
-  limpia(){this.h.fill(0);this.sucio(0,0,this.W,this.H)}
+  limpia(){this.apunta(0,0,this.W,this.H);this.h.fill(0);this.sucio(0,0,this.W,this.H)}
+}
+
+/* ---- lo hecho, paso a paso ---- */
+/* o.estado(): lo que la sección tiene que recordar además de la pintura · o.pon(e,ej): lo devuelve (ej: al volver del ejemplo) · o.al(): algo ha cambiado */
+class Vuelta{
+  constructor(S,o={}){Object.assign(this,{S,o,pasos:[],ej:null})}
+  abre(){this.e=this.o.estado?.();this.S.diario=new Map}
+  deja(){this.S.diario=null}
+  cierra(){const D=this.S.diario;this.S.diario=null;if(D?.size)this.mete({D,e:this.e})}
+  /* veinte pasos, y no más de 240 trozos entre todos: unos 40 MB en el peor caso */
+  mete(p){const P=this.pasos;P.push(p);while(P.length>1&&(P.length>20||P.reduce((s,q)=>s+q.D.size,0)>240))P.shift();this.o.al?.()}
+  /* algo que pinta sin pincel en un recuadro, como un accidente */
+  aparte(R,quita){const S=this.S,D=S.diario;S.diario=new Map;S.apunta(...R);const p={D:S.diario,e:this.o.estado?.(),quita};S.diario=D;this.mete(p)}
+  deshaz(){if(this.ej||this.S.diario||!this.pasos.length)return false;const p=this.pasos.pop();p.quita?.();this.S.repon(p.D);this.o.pon?.(p.e);this.o.al?.();return true}
+  /* el ejemplo se pinta en un lienzo limpio y lo tuyo se queda aparte */
+  ensena(){if(this.ej)return;this.ej={e:this.o.estado?.(),D:this.S.diario=new Map};this.S.limpia();this.o.al?.()}
+  vuelve(){const j=this.ej;if(!j)return;this.S.diario=this.ej=null;this.S.repon(j.D);this.o.pon?.(j.e,true);this.o.al?.()}
+  /* o se sigue desde donde lo ha dejado el ejemplo */
+  acepta(){if(!this.ej)return;this.S.diario=this.ej=null;this.o.al?.()}
 }
 
 /* ---- pincel ---- */
@@ -156,6 +181,7 @@ class Pincel{
     this.resto=l-(s-e)}
   paso(x,y,p,f1=1){const s1=mez(1,f1,.75);const S=this.S,{W,H,k,h,zona:Z}=S,{o,v,z,L,q,f}=this,a=this.a??-.6,tx=Math.cos(a),ty=Math.sin(a),nx=-ty,ny=tx;
     const R=this.r*(.5+.62*p),n=Math.round(lim(this.r*2.4,20,N)),rk=Math.max(1.15,R*2/n*1.55),rr=rk*rk,rt=S.trama>0?1:.4;
+    const Z0=(this.pelo?R*1.6:R*1.15+rk)+8;S.apunta(x-Z0,y-Z0,x+Z0,y+Z0);
     for(let i=0;i<n;i++){
       const w=o[i]+Math.sin(this.d*.012+f[i])*.035,bx=x+nx*w*R+tx*v[i]*R*.34,by=y+ny*w*R+ty*v[i]*R*.34;
       const l=L[i],llega=l*1.9+p*.95-.62-z[i]*.42,borde=Math.abs(w)>.84?1.45:1;let pone=0,coge=0;
@@ -175,5 +201,5 @@ class Pincel{
       for(const[i,j]of[[0,0],[1,0],[0,1]]){const m=(Y+j)*W+X+i;if(!(Z&&!Z[m])&&X>1&&Y>1&&X<W-2&&Y<H-2){const u=.07*Math.min(1,this.carga*2),t=u/(u+h[m]*.3+1e-5);for(let b=0;b<C;b++)k[m*C+b]+=(q[b]-k[m*C+b])*t;h[m]+=u}}}
     S.sucio(x-E,y-E,x+E,y+E)}
 }
-window.Pintura={PIG,CUBRE,lab,TR,Superficie,Pincel,mezcla,css,lineal,azar,lim,mez};
+window.Pintura={PIG,CUBRE,lab,TR,Superficie,Vuelta,Pincel,mezcla,css,lineal,azar,lim,mez};
 }

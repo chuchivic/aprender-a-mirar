@@ -20,6 +20,7 @@ Los textos, el orden y todos los estilos están en `index.html`. El comportamien
 - `Pintura.Superficie(lienzo, W, H, {fondo, trama, brillo})`: la física va en la CPU y el relieve en WebGL2. `k` es el color (8 bandas y una de cubriente), `h` el grosor, `sec` lo seco. `zona` limita dónde se puede pintar. Tras tocar `k` o `h` hay que llamar a `sucio(x0,y0,x1,y1)`.
 - `Pintura.mezcla({ocre:3, blanco:1})` da un color de pintura. Los pigmentos son los de `ESPECTRO`.
 - `new Mano(lienzo, opciones)`: se crea al acercarse (`nace`) y solo trabaja a la vista. Opciones: `W`, `H`, `fondo`, `ancho()` en píxeles de pantalla, `prepara`, `empieza`, `acaba`, `gesto`, `espera`, `percance`, `E` (escala). `cola` son las pinceladas que da la página; `m.S` es la superficie.
+- `Pintura.Vuelta`: guarda la pintura fresca por trozos de 64×64 (`S.diario`) para poder volver atrás. Con `vuelta:{ver, estado, pon}` en su `Mano`, el botón del ejemplo (`m.ensena`) deja lo tuyo aparte y pasa a ser «Volver a lo mío». `estado` es lo que la sección recuerda además de la pintura. Lo seco (`sec`) no se guarda. Las doce pinceladas van por su lado: se repiten desde `serie`.
 - `Memoria.get/pon/borra`: la clave `blanco` de `localStorage`, con `antes`, `ahora` y `percances`.
 - `Sonido.roce()`, `Sonido.raspa()`: llámalos con `window.Sonido?.`
 
