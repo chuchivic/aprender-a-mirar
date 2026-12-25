@@ -19,6 +19,7 @@ Cómo se hace redondo algo plano, sin dibujar contornos. No tiene README.
 - `F`: las siluetas (jarra, pera, limón). Si hay un limón guardado en la portada (`mi-limon`) y su contorno se cierra, se añade.
 - `T` es la mancha, un lienzo en grises: blanco es papel y negro es sombra.
 - `levanta()` convierte la mancha en alturas: busca la forma cuya pendiente se parece a esa sombra. Sin mancha sale un recorte plano. `malla()` hace la pieza y WebGL2 la gira.
+- `pasos` son las fotos de la mancha para «Deshacer»; limpiar y cambiar de forma también son pasos. `ej` es lo tuyo mientras se ve el ejemplo, y «Lo mío» lo devuelve.
 - `lee` es el resultado (`casi plana`, `hueca`…) y `D` lo que se dice de cada uno. Ninguno es un error.
 - `pinta()` es el modo de manchar y `gira()` el de girar (`modo` 0 y 1).
 
@@ -29,6 +30,7 @@ Los materiales y la hoja (`Lapiz.Hoja`) están en `../lapiz.js`, que también us
 ## Ojo
 
 - Lo que se hace con línea va en Trazo, no aquí.
+- La mancha de tinta no se deshace (`fijo`): lo dice su texto.
 
 - La luz entra siempre por la izquierda, en el dibujo y en el cálculo.
 - Con el dedo sobre la silueta se mancha, y sobre la pieza girada se mueve la pieza. Alrededor se baja la página: ahí la mancha no se vería (`enSilueta`, `enFigura`).
