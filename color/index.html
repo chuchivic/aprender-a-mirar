@@ -83,6 +83,8 @@ button:disabled{opacity:.4;cursor:default}
 #tapiz blockquote{font-size:clamp(38px,7vw,96px);line-height:1.05;margin:clamp(20px,4vw,50px) 0;max-width:min(100%,8em)}
 @media(max-width:900px){#paradas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#indice>a:not([aria-current]){display:none}#indice:not(:has(a[aria-current]))>a:first-of-type{display:inline-flex}#paradas{grid-template-columns:minmax(0,1fr)}#indice{gap:12px;font-size:16px}summary{font-size:0}summary::before{content:"Índice";font-size:16px}}
+/* el final, igual que en volver.css */
+.seguir{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-top:12px}.seguir a{display:inline-flex;align-items:center;min-height:52px;font:500 20px/1.2 "EB Garamond",Georgia,serif;color:inherit;text-underline-offset:4px}.seguir a:first-child{padding:9px 24px 12px;border-radius:15px 12px 16px 11px/12px 16px 11px 15px;background:var(--t);color:var(--p);text-decoration:none}.seguir a:hover{text-decoration:underline}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .entra{position:relative;height:max(calc(100svh - 48px),460px)}.entra canvas,.entra img{position:absolute;inset:0;width:100%;height:100%}.entra img{object-fit:cover;object-position:72% 100%}
 #entra-oleo .o{-webkit-mask-image:linear-gradient(#000 84%,#0000 99%);mask-image:linear-gradient(#000 84%,#0000 99%)}
@@ -566,7 +568,8 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   <blockquote>Ningún color está solo.</blockquote>
   <div class="abajo"><figure><div class="cuadro tela" style="aspect-ratio:800/480"><canvas id="tz-obra" role="img" aria-label="El cuadro que has pintado alrededor de la ventana"></canvas></div><figcaption id="tz-pie"></figcaption></figure>
   <div class="dos"><p><b>Esta noche</b><br>Una vela, un lápiz de pie y un papel blanco junto a la ventana, cuando aún quede algo de luz. Mira de qué color es la sombra.</p><p><b>En el taller</b><br>Dos tubos contrarios y blanco, nada más. Pinta algo que tengas delante y saca de ahí todos los grises.</p></div></div>
-  <p>Hasta aquí, el recorrido. Pero <a href="../#zumo">aún queda zumo</a>.</p>
+  <p>Hasta aquí, el recorrido. Pero aún queda zumo: tres propinas, en la portada.</p>
+  <div class="seguir"><a href="../#zumo">Seguir: las propinas</a><a href="../">Dejarlo por hoy</a></div>
 </section>
 
 </div>

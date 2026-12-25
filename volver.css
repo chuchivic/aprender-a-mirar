@@ -6,3 +6,8 @@ h1 .volver{display:inline-block;padding:0 .35em 0 0;font-size:min(1em,28px);font
 .volver:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .volver.suelto{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));margin:0;padding:10px 4px;font:600 16px/1.3 system-ui,sans-serif;letter-spacing:0;text-decoration:underline;text-underline-offset:4px}
 .volver.suelto.alto{top:env(safe-area-inset-top);padding-top:4px}
+/* El final de cada parada: un botón para la siguiente y otro, más callado, para dejarlo. Los colores los pone cada página: --sf, fondo, y --st, texto. */
+.seguir{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-top:30px}
+.seguir a{display:inline-flex;align-items:center;min-height:52px;font:500 20px/1.2 "EB Garamond",Georgia,serif;text-underline-offset:4px}
+.seguir a:first-child{padding:9px 24px 12px;border-radius:15px 12px 16px 11px/12px 16px 11px 15px;background:var(--sf,#2c1b11);color:var(--st,#fbeed6);text-decoration:none}
+.seguir a:hover{text-decoration:underline}
