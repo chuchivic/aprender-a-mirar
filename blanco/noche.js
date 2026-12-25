@@ -50,7 +50,7 @@ let dir=[-.62,-.55,.56];
     prepara:m=>{zona=new Uint8Array(800*640);for(let y=0;y<640;y++)for(let x=0;x<800;x++)zona[y*800+x]=Limon.dentro(x/E,y/E)?1:0;base(m)},
     vuelta:{ver:$('#g-ver'),des:$('#g-des'),voz:$('#g-voz'),estado:()=>({...usa}),pon:(e,ej)=>{usa=e;if(ej)texto('#g-voz','Lo tuyo, como estaba.')}},
     empieza:m=>{m.pincel.moja(T[cual],.8,0);usa[cual]++},
-    acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(n<4)return;
+    acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(!n)return;/* las tres primeras solo dicen qué se ve */if(n<4)return void texto('#g-voz',!!usa.claro+!!usa.medio+!!usa.oscuro>1?'Ya hay dos tonos. Empieza a tener un lado y otro.':usa.claro?'Una mancha clara. Ella sola todavía es plana.':usa.oscuro?'Una mancha oscura. Ella sola todavía es plana.':'El medio casi no se ve. Hará falta uno más claro o más oscuro.');
       texto('#g-voz',s<13?'Todavía es una pegatina. Ponle más claro, o más oscuro.':r>.62?'Ya se puede coger con la mano.':r<-.15?'También es un limón, pero su llama está al otro lado.':!usa.oscuro?'Falta el oscuro, en el lado que no ve la llama.':!usa.claro?'Falta el claro, donde da la llama.':!usa.medio&&r>.3?'Va cogiendo peso. Pasa el medio por donde se juntan el claro y el oscuro.':'Va cogiendo peso. Mira dónde está la llama.')})}});
   for(const n in b){b[n].style.setProperty('--c',css(T[n]));b[n].onclick=()=>pon(n)}
   $('#g-otra').onclick=()=>{if(!m.plano())return;usa={claro:0,medio:0,oscuro:0};llama();texto('#g-voz','Otra vez plano.')};

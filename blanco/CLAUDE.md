@@ -33,7 +33,7 @@ Los textos, el orden y todos los estilos están en `index.html`. El comportamien
 
 ## La sábana (`#s-mediodia`)
 
-`alto` es el relieve de los pliegues; de él sale `mapa`, con la luz de cada punto y el blanco que le toca (`ZONAS`). La base gris, las rayas de `ensena` y «Ver cómo se hace» salen del mismo mapa.
+`alto` es el relieve de los pliegues; de él sale `mapa`, con la luz de cada punto y el blanco que le toca (`ZONAS`). La base gris, las rayas de `ensena` y «Ver un ejemplo» salen del mismo mapa.
 
 ## Accidentes
 

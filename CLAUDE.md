@@ -46,6 +46,7 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 
 - Español de España, de tú. Frases cortas y concretas, con algo de humor seco. Nada de tono de folleto ni de clase.
 - Primero se prueba y luego se explica. Los botones dicen lo que hacen: «Que entre la jarra», «Aquí paro».
+- El mismo botón se llama igual en todas: «Deshacer», «Ver un ejemplo» (o «Ejemplo», donde no cabe) y «Volver a lo mío»; para vaciar, «Otro papel» si es papel y «Empezar otra vez» si es pintura. Si el nombre es parte del juego («Raspar todo», «Destejer»), se queda.
 - No se puntúa ni se juzga lo que hace la gente.
 - Se dice qué es interpretación, qué está retocado y qué es regla nuestra. No inventes datos de obras, autores ni fechas: compruébalos en la ficha del museo.
 - Los cuadros son de dominio público, y las fotos salen del Met en acceso abierto o de Wikimedia Commons. Antes de añadir una, comprueba la licencia de la foto, no solo la del cuadro. Toda imagen lleva su crédito en la página, dudas incluidas.

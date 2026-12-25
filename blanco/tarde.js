@@ -19,7 +19,7 @@ let hayGL=false;
   /* hora, sol, sombra */
   const LUZ=[[7,[.95,.46,.26],[.17,.19,.33]],[9,[.98,.75,.48],[.20,.25,.39]],[13,[.70,.65,.56],[.25,.29,.38]],[17,[1.04,.73,.38],[.23,.25,.42]],[19.4,[1.12,.40,.15],[.19,.15,.32]],[20.4,[.22,.07,.05],[.10,.11,.24]],[21,[0,0,0],[.055,.075,.17]]];
   let h=9,anda=false,empezado=false,ant=0,foto=null,fh=-9,hechas=new Float32Array(180*144),R=20,fin=false,guiada=false;
-  const rot=t=>{bt.textContent=calma?'Lienzo limpio':t};
+  const rot=t=>{bt.textContent=calma?'Empezar otra vez':t};
   const nombra=x=>{const n=Math.floor(x+.25),k=n%12||12;return(k===1?'la ':'las ')+NUM[k]+(n<12?' de la mañana':n<14?' del mediodía':n<20?' de la tarde':' de la noche')};
   const pinta=()=>{if(!c.listo)return;let i=0;while(i<LUZ.length-2&&LUZ[i+1][0]<h)i++;const[a,b]=[LUZ[i],LUZ[i+1]],t=lim((h-a[0])/(b[0]-a[0]),0,1);c.tinte=a[1].map((v,j)=>mez(v,b[1][j],t));c.amb=a[2].map((v,j)=>mez(v,b[2][j],t));
     const f=(h-13.6)/7*1.25,s=[Math.sin(f)*1.05,.2+.8*Math.max(0,Math.cos(f)),.5],m=Math.hypot(...s),p=c.c.limon;c.L=p.map((v,j)=>v+s[j]/m*9);c.X=s.map(v=>-v/m);c.ancho=3;foto=c.foto();fh=h};
@@ -36,7 +36,7 @@ let hayGL=false;
   const m=new Mano(cv,{W,H,percance:{s:'horas'},fondo:Q({blanco:7,ocre:2.2,sombra:.6}),ancho:()=>+$('#h-ancho').value*PX(),prepara:m=>{m.S.luz=[-.6,-.5,.6];dibujo()},
     vuelta:{ver:$('#h-ver'),des:$('#h-des'),voz:$('#h-voz'),estado:()=>({h,fin,empezado,hechas:hechas.slice()}),pon:(e,ej)=>{hechas=e.hechas;if(!ej)return;h=e.h;fin=e.fin;empezado=e.empezado;anda=guiada=false;rot(fin?'Otro día':empezado?'Seguir':'Poner el reloj');texto('#h-voz','Lo tuyo, como estaba.');dime();pinta()}},
     empieza:(m,x,y)=>{if(!c.listo)return false;if(guiada){guiada=false;texto('#h-voz','');corre()}if(!empezado){empezado=true;corre()}R=m.R();m.pincel.moja(color(x/W,y/H),1,0)},
-    gesto:{baja:(x,y,p,r)=>{marca(x,y,r);m.pincel.baja(m.S,x,y,p,r,0)},mueve:(x,y,p)=>{marca(x,y,R);m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()},acaba:()=>{if((calma||fin)&&!guiada)texto('#h-voz',cuenta())}});
+    gesto:{baja:(x,y,p,r)=>{marca(x,y,r);m.pincel.baja(m.S,x,y,p,r,0)},mueve:(x,y,p)=>{marca(x,y,R);m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()},acaba:()=>{if(!guiada)texto('#h-voz',calma||fin?cuenta():`Esa pincelada es de ${nombra(h)}.`)}});
   const amanece=()=>{hechas=new Float32Array(180*144);h=7;fin=false;empezado=false;guiada=false;anda=false;rot('Poner el reloj');texto('#h-voz','');dime();pinta()},nuevo=()=>{m.plano();amanece()};
   bt.onclick=()=>{if(guiada){guiada=false;m.cola=[];rot('Seguir');texto('#h-voz','');return}if(m.vuelta?.ej&&!fin){m.vuelve();if(fin)return}if(fin){nuevo();return}if(anda){anda=false;rot('Seguir')}else{empezado=true;corre()}};if(calma){rot();bt.onclick=nuevo;texto('#h-dice','Mueve la hora cuando quieras. El pincel coge el color que hay en ese sitio a esa hora. Tú eliges dónde y cuándo.')}
   reloj.oninput=()=>{h=+reloj.value;if(anda){anda=false;rot('Seguir')}empezado=true;fin=false;dime();pinta()};
@@ -189,7 +189,7 @@ let hayGL=false;
       X.push({haz:S=>{S.seca(.3);const A=[];for(let i=0;i<=40;i++)A.push([mez(izq(0),der(0),i/40)*W,sup(i/40)*H]);for(let i=0;i<=40;i++){const v=i/40;A.push([der(v)*W,mez(sup(1),inf(1),v)*H])}for(let i=40;i>=0;i--)A.push([mez(izq(1),der(1),i/40)*W,inf(i/40)*H]);for(let i=40;i>=0;i--){const v=i/40;A.push([izq(v)*W,mez(sup(0),inf(0),v)*H])}linea(S,A,1,.3);m.tapa=false}});
       m.tapa=true;m.deprisa=true;m.cola=X;if(!calma&&hayGL)$('#s-aire').hidden=false},
     empieza:(m,x,y)=>{calla();calladita();if(!dentro(x,y)){texto('#s-voz','Fuera de la sábana ya está pintado.');return false}if(busco){busco=false;cual=mira(x,y);pal();texto('#s-voz',`Ahí yo veo ${C[cual][1]}. Te lo he puesto en el pincel.`)}m.pincel.moja(qd(cual,x,y),1.05,0);px=x;py=y},
-    gesto:{baja:(x,y,p,r)=>m.pincel.baja(m.S,x,y,p,r,0),mueve:(x,y,p)=>{if(Math.hypot(x-px,y-py)>9){px=x;py=y;const c=m.pincel.L.slice();m.pincel.moja(qd(cual,x,y),1,.45);m.pincel.L.set(c)}m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()}});let px=0,py=0;
+    gesto:{baja:(x,y,p,r)=>m.pincel.baja(m.S,x,y,p,r,0),mueve:(x,y,p)=>{if(Math.hypot(x-px,y-py)>9){px=x;py=y;const c=m.pincel.L.slice();m.pincel.moja(qd(cual,x,y),1,.45);m.pincel.L.set(c)}m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()},acaba:()=>{if(/^(Un paso atrás\.|Lo tuyo, como estaba\.)?$/.test($('#s-voz').textContent))texto('#s-voz',`Eso es ${C[cual][1]}. De lejos sigue siendo blanco.`)}});let px=0,py=0;
   const caida=(x,y,l)=>{const p=[],[u0]=uv(x,y);for(const t of[-1,-.35,.35,1]){const Y=lim(y+t*l,H*.08,H*.93),v=lim((Y/H-.09)/.79,0,1);p.push([(izq(v)+u0*(der(v)-izq(v)))*W+t*l*.10,Y,.6])}return p};
   /* primero las sombras, luego el sol */
   $('#s-ver').onclick=()=>listo(m,()=>m.ensena(()=>{m.deprisa=false;calla();calladita();busco=false;pal();const r=azar(5),L=[],O=['sombra','mar','arena','trasluz','sol'];for(const[R,n,l]of[[13,480,22],[6.5,1500,13]])for(let i=0;i<n;i++){const x=((i+R*7)*.75488%1)*W,y=((i+R*3)*.56984%1)*H;if(!dentro(x,y))continue;const k=mira(x,y);if(k==='trasluz'&&R>9)continue;L.push({o:O.indexOf(k)+(R<10?.5:0),q:q(k,lim(nivel(k,da(x,y))+Math.round((r()-.5)*1.6),0,NIV)),R:R*(.8+r()*.4),l:k==='sol'?1:.7,p:caida(x,y,l*(.7+r()*.6))})}
