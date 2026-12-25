@@ -140,7 +140,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 #s-mediodia{--fondo:#faf5e6;--tinta:#17365c}
 #s-obra{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,70px);align-items:end}
 #s-taller{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(22px,4vw,60px);align-items:center;max-width:1200px;margin:clamp(60px,8vw,120px) auto 0}
-#s-taller .tela{aspect-ratio:5/6;width:min(100%,calc(88svh*.8333))}#s-viento{position:absolute;inset:0;pointer-events:none;opacity:0}
+#s-taller .tela{aspect-ratio:5/6;width:min(100%,calc(88svh*.8333))}#s-viento,#s-pista{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}#s-pista{transition:opacity .5s}#s-pista.va{opacity:.8}
 #s-colores{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}#s-colores small{display:block;font-size:15px;font-weight:400;padding-left:27px}#s-colores button{text-align:left}
 #s-bata{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,4fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:clamp(60px,8vw,120px)}
 /* la pregunta, los accidentes y el final */
@@ -324,10 +324,10 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 <section id="s-mediodia" class="dia"><div class="caja"><div id="s-obra">
   <figure><img src="obras/sorolla-paseo.webp" width="1280" height="1296" loading="lazy" alt="Dos mujeres vestidas de blanco pasean por la orilla, con velos, sombrilla y viento."><figcaption><a href="https://commons.wikimedia.org/wiki/Category:Strolling_along_the_Seashore_by_Joaqu%C3%ADn_Sorolla"><cite>Paseo a orillas del mar</cite></a>. Joaquín Sorolla, 1909. Óleo sobre lienzo. Museo Sorolla, Madrid.</figcaption></figure>
   <div><h2>Mediodía</h2><p>Verano de 1909, playa de Valencia. Sorolla pinta a Clotilde, su mujer, y a María, su hija mayor, vestidas de blanco.</p><p>Busca el blanco. En las faldas hay azul, en los velos hay arena y la sombrilla tira a rosa. Si preguntas de qué color es el vestido, todo el mundo dice que blanco.</p></div></div></div>
-  <div id="s-taller"><div><h3>Una sábana al sol</h3><p>Está tendida en la playa y hace aire. Elige con qué blanco pintas cada pliegue. El de tubo no está.</p>
+  <div id="s-taller"><div><h3>Una sábana al sol</h3><p>La hemos pintado con gris y parece de escayola. Dale sol: elige un blanco, mira dónde salen las rayas y píntalo ahí. El de tubo no está.</p>
       <div id="s-colores" role="group" aria-label="Blancos"></div><label class="reg" style="margin-top:12px">Pincel <input id="s-ancho" type="range" min="4" max="36" value="11"></label>
       <p id="s-voz" class="voz" aria-live="polite"></p><div class="fila"><button id="s-aire" hidden>Que le dé el aire</button><button id="s-ver">Ver cómo se hace</button><button id="s-otra">Empezar otra vez</button></div></div>
-    <div class="tela"><canvas id="mediodia" tabindex="0" role="img" aria-label="Lienzo con una sábana tendida en la playa. Flechas para mover el pincel, Espacio para apoyarlo o levantarlo."></canvas><canvas id="s-viento" aria-hidden="true"></canvas></div></div>
+    <div class="tela"><canvas id="mediodia" tabindex="0" role="img" aria-label="Lienzo con una sábana tendida en la playa. Flechas para mover el pincel, Espacio para apoyarlo o levantarlo."></canvas><canvas id="s-pista" aria-hidden="true"></canvas><canvas id="s-viento" aria-hidden="true"></canvas></div></div>
   <div class="caja" id="s-bata"><figure><img src="obras/sorolla-bata.webp" width="1280" height="2017" loading="lazy" alt="Dos mujeres en una caseta de playa; a la izquierda, una sábana hinchada por el viento."><figcaption><a href="https://commons.wikimedia.org/wiki/Category:After_the_Bath,_the_Pink_Robe_by_Joaqu%C3%ADn_Sorolla"><cite>La bata rosa</cite></a>. Joaquín Sorolla, 1916. Óleo sobre lienzo. Museo Sorolla, Madrid.</figcaption></figure>
   <img class="tira" src="obras/sorolla-sabana.webp" width="420" height="1240" loading="lazy" alt="Detalle de la sábana: azul, lila y unas manchas de crema donde da el sol."><div><h3>Él también tendió una</h3><p>La sábana de la izquierda es azul y lila casi entera. Solo es crema en los tres o cuatro sitios donde se cuela el sol.</p></div></div>
 </section>

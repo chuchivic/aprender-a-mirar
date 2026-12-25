@@ -10,7 +10,7 @@ Un bodegón con un limón, una jarra y un paño blanco, pintado a lo largo de un
 6. **Las horas** (Monet). Pintas mientras la luz recorre un día en minuto y medio.
 7. **Cuatro colores** (Zorn). Buscas un color de un cuadro real con blanco, ocre, bermellón y negro, y lo pones encima. Si es ese, la pincelada desaparece.
 8. **Doce pinceladas** (Sargent). Un limón sin retocar. Las doce son una regla nuestra.
-9. **Mediodía** (Sorolla). Una sábana al sol, sin blanco de tubo, que luego se lleva el aire.
+9. **Mediodía** (Sorolla). Una sábana pintada en grises, a la que se le da sol con cinco blancos. Al elegir uno, unas rayas enseñan dónde va. Luego se la lleva el aire.
 
 Al entrar y al salir se hace la misma pregunta: de qué color es una tela blanca. El final compara las dos respuestas y enseña ocho blancos sacados de los cuadros. En la llama, las horas y el mediodía puede haber un accidente (uno por sección), que se tapa o se guarda. Las respuestas y los accidentes guardados quedan en `localStorage` (clave `blanco`); «Borrarlo todo», en los créditos, los quita.
 

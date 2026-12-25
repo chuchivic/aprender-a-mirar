@@ -149,32 +149,46 @@ let hayGL=false;
   const W=600,H=720,izq=v=>.15+.035*Math.sin(v*4+.4)-.02*v,der=v=>.87-.05*v+.04*Math.sin(v*5+1),sup=u=>.09+.022*Math.sin(u*Math.PI)*1.6,inf=u=>.88+.022*Math.sin(u*8+.6)-.05*u;
   const uv=(x,y)=>{x/=W;y/=H;const v0=lim((y-.09)/.79,0,1),u=(x-izq(v0))/(der(v0)-izq(v0));return[u,(y-sup(u))/(inf(u)-sup(u))]},dentro=(x,y)=>{const[u,v]=uv(x,y);return u>0&&u<1&&v>0&&v<1};
   const C={sol:['Al sol','crema',[252,243,216]],sombra:['En sombra','azul violeta',[158,170,214]],mar:['Hacia el mar','azul verdoso',[170,205,212]],arena:['Cerca de la arena','rosa tostado',[222,186,166]],trasluz:['Al trasluz','dorado',[243,214,150]]};
-  /* la sábana: pliegues que bajan desde las pinzas, con el sol a la derecha */
-  const mira=(x,y)=>{const[u,v]=uv(x,y),f=u*3.1+.32*Math.sin(v*2.4+u*2)-v*.55,s=Math.cos(f*Math.PI*2)+.35*Math.cos(f*Math.PI*4+1.3*v+.7);
-    if(s>.42)return'sol';if(s>.12)return'trasluz';if(v>.70+.05*Math.sin(u*9))return'arena';if(u<.34&&s<-.35)return'mar';return'sombra'};
+  /* la sábana: pliegues largos, cada uno con su ancho, y la comba que hace la tela entre pinza y pinza. De su relieve sale cuánto le da el sol, que está a la derecha */
+  const PINZAS=[.04,.37,.68,.97],LARGOS=[[.10,.02,.055,.9],[.30,-.07,.075,1],[.53,.10,.05,.75],[.70,.05,.09,1.15],[.93,-.05,.05,.8]],COMBAS=[[.05,.010],[.13,.013],[.23,.010]],ss=(a,b,t)=>{const k=lim((t-a)/(b-a),0,1);return k*k*(3-2*k)};
+  const alto=(u,v)=>{let h=0;const e=.45+.55*ss(0,.35,v);for(const[c,s,w,a]of LARGOS){const q=(u-c-s*v-.018*Math.sin(v*5+c*9))/(w*(.75+.5*v));h+=a*w*Math.exp(-q*q)*e}
+    if(v<.45)for(let i=0;i<3;i++){const s=(u-PINZAS[i])/(PINZAS[i+1]-PINZAS[i]);if(s<=0||s>=1)continue;const b=4*s*(1-s);for(const[d,a]of COMBAS)h+=a*Math.sqrt(b)*Math.exp(-(((v-d*b*1.25-.012)/.026)**2))}return h};
+  /* luz de cada punto (1 de frente al sol) y qué blanco le toca, a media resolución */
+  const mapa=(()=>{let M;return()=>M||=(()=>{const w=W/2,h=H/2,luz=new Float32Array(w*h),z=new Uint8Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const[u,v]=uv(i*2+1,j*2+1);if(u<=0||u>=1||v<=0||v>=1)continue;const a=(alto(u-.004,v)-alto(u+.004,v))/.008,b=(alto(u,v-.004)-alto(u,v+.004))/.008*.8,m=Math.hypot(a,b,.75),d=(a*.76-b*.443+.75*.475)/m,k=j*w+i;luz[k]=d;
+    z[k]=d>.5?0:d>.2&&a>0?1:v>.68+.03*Math.sin(u*9)?2:u<.40+.06*Math.sin(v*5)?3:4}return{luz,z}})()})(),ZONAS=['sol','trasluz','arena','mar','sombra'],en2=(x,y)=>lim(y>>1,0,H/2-1)*(W/2)+lim(x>>1,0,W/2-1);
+  const da=(x,y)=>mapa().luz[en2(x,y)],mira=(x,y)=>ZONAS[mapa().z[en2(x,y)]];
   let cual='sol',busco=false,vacio=null,marea=null;const cv=$('#mediodia'),vt=$('#s-viento');let zona,mascara;
   const pal=()=>{pulsa($$('#s-colores button'),busco?$('#s-puro'):$(`#s-colores [data-n=${cual}]`))};
   $('#s-colores').innerHTML=Object.entries(C).map(([n,[t,k,c]])=>`<button data-n="${n}" class="tarro" style="--c:rgb(${c})" aria-pressed="false">${t}<small>${k}</small></button>`).join('')+'<button id="s-puro" class="tarro" style="--c:#fff" aria-pressed="false">Blanco puro<small>&nbsp;</small></button>';
-  $('#s-colores').onclick=e=>{const b=e.target.closest('button');if(!b)return;calla();if(b.id==='s-puro'){busco=true;texto('#s-voz','De ese no queda. Toca la sábana donde lo pondrías y miramos.')}else{busco=false;cual=b.dataset.n;texto('#s-voz','')}pal()};
-  const Tn={},q=n=>Tn[n]||=tono(C[n][2]);
-  const m=new Mano(cv,{W,H,percance:{s:'mediodia'},fondo:Q({ocre:4,blanco:5,sombra:.8}),ancho:()=>+$('#s-ancho').value*PX(),
+  $('#s-colores').onclick=e=>{const b=e.target.closest('button');if(!b)return;calla();if(b.id==='s-puro'){busco=true;calladita();texto('#s-voz','De ese no queda. Toca la sábana donde lo pondrías y miramos.')}else{busco=false;cual=b.dataset.n;texto('#s-voz','');if(m.S&&!m.tapa)ensena()}pal()};
+  const Tn={},NIV=6,
+    /* cada blanco tiene su claro y su oscuro: la tela sigue teniendo bulto se pinte con el que se pinte */
+    nivel=(n,d)=>Math.round(NIV*(n==='sol'?ss(.35,.95,d):n==='trasluz'?ss(-.1,.6,d):ss(-.4,.45,d))),q=(n,k=NIV)=>Tn[n+k]||=tono(C[n][2].map((v,i)=>v*mez(n==='sol'?[.89,.84,.79][i]:n==='trasluz'?.88:[.72,.73,.79][i],1.03,k/NIV)).map(v=>lim(v,0,255))),qd=(n,x,y)=>q(n,nivel(n,da(x,y))),Gr=[],gris=g=>Gr[g=Math.round(g/3)]||=Q({negro:1,blanco:mezclaGris(g*3)}),BL=g=>gris(g)[8],mezclaGris=g=>{let a=.02,b=60;for(let i=0;i<14;i++){const m=Math.sqrt(a*b);lineal(Q({negro:1,blanco:m}))[1]<(g/255)**2.2?a=m:b=m}return a};
+  /* enseña dónde va el blanco elegido: unas rayas sobre su sitio, que se borran solas */
+  const pista=$('#s-pista');let tp=0;const ensena=()=>{const w=pista.width=300,h=pista.height=360,k=pista.getContext('2d'),I=k.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){if((x+y)%8>1||!dentro(x*2,y*2)||mira(x*2,y*2)!==cual)continue;const i=(y*w+x)*4;I.data[i]=23;I.data[i+1]=54;I.data[i+2]=92;I.data[i+3]=235}k.putImageData(I,0,0);pista.classList.add('va');clearTimeout(tp);tp=setTimeout(()=>pista.classList.remove('va'),2600)},calladita=()=>{clearTimeout(tp);pista.classList.remove('va')};
+  let vista=false;new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting||vista)return;vista=true;o.disconnect();const f=()=>m.S&&!m.tapa?m.n||m.cola.length||busco||ensena():setTimeout(f,400);setTimeout(f,500)},{threshold:.5}).observe(cv);
+  const m=new Mano(cv,{W,H,percance:{s:'mediodia'},fondo:Q({cobalto:2.2,viridiana:.7,blanco:5}),ancho:()=>+$('#s-ancho').value*PX(),
     prepara:m=>{zona=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)zona[y*W+x]=dentro(x,y)?1:0;const r=azar(12),L=[],J=a=>(r()-.5)*2*a;m.S.luz=[.62,-.5,.6];
       for(let i=0;i<200;i++){const y=(i*.56984%1)*H*.80,x=(i*.75488%1)*W*1.1-30,t=y/H/.8,c=t<.12?[150+J(8),196+J(8),226]:[mez(38,96,t)+J(16),mez(104,168,t)+J(16),mez(168,186,t)+J(12)];L.push({q0:c,R:t<.12?24:15,l:.9,p:[[x-60,y+J(5),.7],[x,y+J(4),.8],[x+60,y+J(5),.6]]})}
       for(let i=0;i<34;i++){const y=H*(.14+r()*.6),x=r()*W;L.push({q0:[236,240,232],R:5+y/H*6,l:1.1,p:[[x-16-r()*24,y,.4],[x,y+J(2),.7],[x+16+r()*20,y+J(3),.3]]})}
       for(let i=0;i<60;i++){const y=H*(.78+(i*.56984%1)*.24),x=(i*.75488%1)*W*1.1-30;L.push({q0:[226+J(10),194+J(12),150+J(12)],R:22,l:.9,p:[[x-70,y+J(6),.8],[x,y,.8],[x+70,y+J(6),.6]]})}
       for(let i=0;i<16;i++){const x=110+r()*400,y=H*(.905+r()*.045);L.push({q0:[150+J(8),128+J(8),148+J(8)],R:10,l:.8,p:[[x-50,y,.5],[x,y+J(2),.8],[x+50,y,.4]]})}
+      for(const u of PINZAS){const x=mez(izq(0),der(0),u)*W,y=sup(u)*H;L.push({q0:[196,150,92],R:6,l:1.3,p:[[x,y-22,.8],[x+1,y-4,.8],[x,y+10,.8]]})}
       L.push({q0:[92,66,52],R:4,l:1.2,p:[[0,H*.085,.8],[W*.25,H*.1,.8],[W*.5,H*.108,.8],[W*.75,H*.1,.8],[W,H*.08,.8]]});
       const X=L.map(s=>({haz:(S,me)=>me.pon({...s,q:tono(s.q0.map(v=>lim(v,0,255)))})}));
       X.push({haz:S=>{S.seca(.5);S.colorea(0,0,W,H);vacio=new Uint8ClampedArray(S.rgb);S.zona=zona}});
-      /* imprimación: los pliegues, apenas dichos */
-      const I={sol:[214,212,214],trasluz:[206,202,200],sombra:[176,180,200],mar:[180,188,202],arena:[190,180,186]};
-      for(let i=0;i<330;i++){const x=(i*.75488%1)*W,y=(i*.56984%1)*H;if(!dentro(x,y))continue;X.push({haz:(S,me)=>me.pon({q:tono(I[mira(x,y)]),R:13,l:.7,p:caida(x,y,26)})})}
+      /* debajo, la sábana entera en grises: ya tiene bulto, pero no le da el sol */
+      const dg=(x,y)=>96+118*lim((da(x,y)+.1)/1.02,0,1)**.9;
+      X.push({haz:S=>{const T=[];for(let i=0;i<W*H;i++){if(!zona[i])continue;const x=i%W,y=i/W|0,g=Math.round((dg(x,y)+5*Math.sin(x*.9+Math.sin(y*.05)*2)*Math.sin(y*.07+x*.4))/3),t=T[g]||=gris(g*3).slice(0,8).map((k,_,a)=>{const v=k/BL(g*3);return 255*Math.sqrt(1+v-Math.sqrt(v*v+2*v))});for(let b=0;b<8;b++)S.sec[i*8+b]=t[b]}S.sucio(0,0,W,H)}});
+      for(let i=0;i<420;i++){const x=(i*.75488%1)*W,y=(i*.56984%1)*H;if(!dentro(x,y))continue;X.push({haz:(S,me)=>me.pon({q:gris(dg(x,y)+J(5)),R:8,l:.45,p:caida(x,y,18)})})}
       X.push({haz:S=>{S.seca(.3);const A=[];for(let i=0;i<=40;i++)A.push([mez(izq(0),der(0),i/40)*W,sup(i/40)*H]);for(let i=0;i<=40;i++){const v=i/40;A.push([der(v)*W,mez(sup(1),inf(1),v)*H])}for(let i=40;i>=0;i--)A.push([mez(izq(1),der(1),i/40)*W,inf(i/40)*H]);for(let i=40;i>=0;i--){const v=i/40;A.push([izq(v)*W,mez(sup(0),inf(0),v)*H])}linea(S,A,1,.3);m.tapa=false}});
       m.tapa=true;m.deprisa=true;m.cola=X;if(!calma&&hayGL)$('#s-aire').hidden=false},
-    empieza:(m,x,y)=>{calla();if(!dentro(x,y)){texto('#s-voz','Fuera de la sábana ya está pintado.');return false}if(busco){busco=false;cual=mira(x,y);pal();texto('#s-voz',`Ahí yo veo ${C[cual][1]}. Te lo he puesto en el pincel.`)}m.pincel.moja(q(cual),1.05,0)}});
+    empieza:(m,x,y)=>{calla();calladita();if(!dentro(x,y)){texto('#s-voz','Fuera de la sábana ya está pintado.');return false}if(busco){busco=false;cual=mira(x,y);pal();texto('#s-voz',`Ahí yo veo ${C[cual][1]}. Te lo he puesto en el pincel.`)}m.pincel.moja(qd(cual,x,y),1.05,0);px=x;py=y},
+    gesto:{baja:(x,y,p,r)=>m.pincel.baja(m.S,x,y,p,r,0),mueve:(x,y,p)=>{if(Math.hypot(x-px,y-py)>9){px=x;py=y;const c=m.pincel.L.slice();m.pincel.moja(qd(cual,x,y),1,.45);m.pincel.L.set(c)}m.pincel.mueve(x,y,p)},sube:()=>m.pincel.sube()}});let px=0,py=0;
   const caida=(x,y,l)=>{const p=[],[u0]=uv(x,y);for(const t of[-1,-.35,.35,1]){const Y=lim(y+t*l,H*.08,H*.93),v=lim((Y/H-.09)/.79,0,1);p.push([(izq(v)+u0*(der(v)-izq(v)))*W+t*l*.10,Y,.6])}return p};
-  $('#s-ver').onclick=()=>listo(m,()=>{m.deprisa=false;calla();busco=false;pal();const r=azar(5),L=[];for(const[R,n,l]of[[17,230,34],[10,260,24]])for(let i=0;i<n;i++){const x=((i+R*7)*.75488%1)*W,y=((i+R*3)*.56984%1)*H;if(!dentro(x,y))continue;const k=mira(x,y);L.push({k,q:q(k),R:R*(.8+r()*.4),l:k==='sol'?1.15:.85,p:caida(x,y,l*(.7+r()*.6))})}
-    L.push({haz:()=>texto('#s-voz','Cinco blancos, y ninguno es blanco. Dale aire.')});m.cola=L;m.ritmo=1.6;texto('#s-voz','')});
+  /* primero las sombras, luego el sol */
+  $('#s-ver').onclick=()=>listo(m,()=>{m.deprisa=false;calla();calladita();busco=false;pal();m.S.limpia();const r=azar(5),L=[],O=['sombra','mar','arena','trasluz','sol'];for(const[R,n,l]of[[13,480,22],[6.5,1500,13]])for(let i=0;i<n;i++){const x=((i+R*7)*.75488%1)*W,y=((i+R*3)*.56984%1)*H;if(!dentro(x,y))continue;const k=mira(x,y);if(k==='trasluz'&&R>9)continue;L.push({o:O.indexOf(k)+(R<10?.5:0),q:q(k,lim(nivel(k,da(x,y))+Math.round((r()-.5)*1.6),0,NIV)),R:R*(.8+r()*.4),l:k==='sol'?1:.7,p:caida(x,y,l*(.7+r()*.6))})}
+    L.sort((a,b)=>a.o-b.o);L.push({haz:()=>texto('#s-voz','Cinco blancos, y ninguno es blanco. Dale aire.')});m.cola=L;m.ritmo=4;texto('#s-voz','')});
   $('#s-otra').onclick=()=>{if(!m.S||m.tapa)return;calla();m.cola=[];m.S.limpia();texto('#s-voz','')};
 
   /* el aire mueve lo que has pintado */
