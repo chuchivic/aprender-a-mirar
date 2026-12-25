@@ -18,6 +18,7 @@ Siete experiencias interactivas sobre dibujo y pintura, más una portada. HTML, 
 | `color/` | El color inocente | El color y sus vecinos | un `.js` por parte; `comun.js` tiene lo que comparten |
 | `limon/` | ¿Dónde pongo el limón? | La composición | un `.js` por parte; ver su README |
 | `cuadro/` | Quedarse | Mirar un solo cuadro | `quedarse.js` |
+| `cueva/` | Una pared a oscuras | Prueba, sin enlazar: una antorcha y lo que esconde la roca | `cueva.js`; ver su `CLAUDE.md` |
 
 Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, color. Limón, Quedarse y «Tu limón» son propinas, fuera del recorrido.
 
