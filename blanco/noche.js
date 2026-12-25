@@ -44,7 +44,7 @@ let dir=[-.62,-.55,.56];
   let zona;
   const juzga=()=>{const S=m.S,A=[],B=[];for(let y=230;y<680;y+=14)for(let x=270;x<760;x+=14){const n=Limon.normal(x,y);if(!n)continue;const i=(Math.round(y*E)*S.W+Math.round(x*E))*4;A.push(Math.max(0,n[0]*d[0]+n[1]*d[1]+n[2]*d[2]));B.push(S.rgb[i]*.3+S.rgb[i+1]*.6+S.rgb[i+2]*.1)}
     const md=a=>a.reduce((s,v)=>s+v,0)/a.length,a=md(A),b2=md(B);let c=0,x=0,y=0;A.forEach((v,i)=>{const p=v-a,q=B[i]-b2;c+=p*q;x+=p*p;y+=q*q});return[c/Math.sqrt(x*y+1e-9),Math.sqrt(y/B.length)]};
-  const m=new Mano($('#grisalla'),{W:800,H:640,E,percance:{s:'llama',libre:true},fondo:Q({sombra:6,ocre:1.2,negro:.9}),ancho:()=>15*PX(),
+  const m=new Mano($('#grisalla'),{W:800,H:640,E,percance:{s:'llama',libre:true},fondo:Q({sombra:6,ocre:1.2,negro:.9}),ancho:()=>10*PX(),
     prepara:m=>{zona=new Uint8Array(800*640);for(let y=0;y<640;y++)for(let x=0;x<800;x++)zona[y*800+x]=Limon.dentro(x/E,y/E)?1:0;base(m)},
     empieza:m=>{m.pincel.moja(cual==='claro'?CLARO:OSCURO,.8,0);usa[cual]++},
     acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.oscuro;if(n<4)return;
@@ -93,7 +93,7 @@ let dir=[-.62,-.55,.56];
     for(let j=1;j<S.H-1;j++)for(let i=1;i<S.W-1;i++){const p=j*S.W+i,h=S.h[p];if(h<.01)continue;const g=1+lim(((S.h[p-1]-S.h[p+1])*-l[0]+(S.h[p-S.W]-S.h[p+S.W])*-l[1])/n*.5,-.3,.3);for(let c=0;c<3;c++)D[p*4+c]=S.rgb[p*4+c]*g;D[p*4+3]=255*(1-Math.exp(-h*22))}
     x.putImageData(I,0,0);e.classList.add('lejos');$('#m-aleja').textContent='Acercarse';texto('#m-voz',k?'Tres manchas. O un paño que alguien dejó en la mesa.':'La mesa está vacía. Prueba a mancharla.')};
   const cerca=()=>{fuera=false;e.classList.remove('lejos');$('#m-aleja').textContent='Alejarse';dime()};
-  const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>38*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)setTimeout(lejos,calma?300:750)}});
+  const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>30*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)setTimeout(lejos,calma?300:750)}});
   $('#m-aleja').onclick=()=>fuera?cerca():lejos();
   $('#m-otra').onclick=()=>{k=0;m.cola=[];m.S?.limpia();cerca()};
   $('#m-ver').onclick=()=>{if(!m.S)return;k=0;m.S.limpia();cerca();const pz=[[[150,330,.7],[300,430,.95],[520,460,.95],[760,380,.6]],[[170,250,.6],[330,300,.95],[520,330,.95],[740,290,.7]],[[230,200,.5],[360,215,.9],[500,250,.8],[610,225,.4]]];m.ritmo=.03;m.resto=1;m.cola=pz.flatMap((p,i)=>[{q:T[i][1],R:[62,56,40][i],l:1.2,p},{haz:()=>{k=i+1;dime();if(k===3)setTimeout(lejos,900)}}])};
@@ -115,7 +115,7 @@ let dir=[-.62,-.55,.56];
     if(avisa<1&&R2<.85){avisa=1;texto('#r-voz','Da gusto. Se cierran los surcos y la cáscara parece porcelana.')}
     if(avisa<2&&(R2<.62||C2<.88)){avisa=2;texto('#r-voz','Aquí sabría parar Cabanel.')}
     if(avisa<3&&(R2<.42||C2<.74)){avisa=3;texto('#r-voz','Ya es de jabón. Dale una sola pincelada fresca, donde brilla.');b.fresca.classList.add('llama')}};
-  const m=new Mano($('#relamido'),{W:800,H:640,E,fondo:Q({sombra:5,ocre:3,blanco:1.6}),ancho:()=>modo==='suave'?46*PX():11,
+  const m=new Mano($('#relamido'),{W:800,H:640,E,fondo:Q({sombra:5,ocre:3,blanco:1.6}),ancho:()=>modo==='suave'?30*PX():8,
     espera:()=>texto('#r-voz','Un segundo, que lo termino.'),prepara:m=>nuevo(m),empieza:m=>{if(modo==='fresca')m.pincel.moja(TOQUE,1.3,0);if(!ini)ini=mide()},
     acaba:()=>{requestAnimationFrame(()=>{if(modo==='fresca'){b.fresca.classList.remove('llama');texto('#r-voz',avisa>1?'Ha vuelto a despertar. Ahora no la repases.':'Una pincelada encima de otras. Se nota menos cuando ya hay muchas.')}else juzga()})},
     gesto:{baja:(a,c,p,r)=>{x=a;y=c;R=r;desp=0;modo==='suave'?funde(m.S,x,y,R,.3):m.pincel.baja(m.S,a,c,p,r,0)},
