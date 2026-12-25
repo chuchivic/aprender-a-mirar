@@ -5,8 +5,8 @@ Experiencias interactivas sobre dibujo y pintura, para el navegador. Sin compila
 El recorrido tiene cinco paradas:
 
 1. **[¿De qué color es lo blanco?](blanco/)**: qué hace la luz con las cosas. De la vela al mediodía. Es la puerta de entrada.
-2. **[Trazo](trazo/)**: con qué se dibuja. Cuatro siglos de tizas, plumas y aguadas.
-3. **[Sin línea](sin-linea/)**: cómo se hace redondo algo plano. Se mancha la sombra de una silueta y se gira.
+2. **[Trazo](trazo/)**: con qué se hace una línea. Cuatro siglos de plumas, tizas y lápices.
+3. **[Sin línea](sin-linea/)**: cómo se hace redondo algo plano. Se mancha la sombra de una silueta y se gira. Con carboncillo, aguada y barra conté.
 4. **[Pensar a mano](pensar-a-mano/)**: para qué se dibuja. Una hoja y seis ejercicios.
 5. **[El color inocente](color/)**: por qué un color cambia según su vecino. De Chevreul al óleo.
 
@@ -29,6 +29,8 @@ Al bajar, el mismo bodegón se abre en cinco franjas, una por parada: luz (el cu
 Después viene «Aún queda zumo» (`#zumo`), con las tres propinas. El medio limón (`img/medio-limon.webp`) se pinta con `taller/medio-limon.html`. En la hoja se dibuja un limón de memoria; quien lo hace puede dibujar otro después, en `index.html#final`, y ver los dos juntos. `limones.js` lleva la hoja, el trazo y la memoria: los dibujos se quedan en `localStorage` (clave `mi-limon`).
 
 En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hacia dónde baja la superficie y se busca la altura que mejor encaja, con el contorno fijo. La jarra de tiza se pinta con `taller/jarra.py`. Los once giros de `img/gira/` son capturas suyas.
+
+`lapiz.js` son los lápices, tintas y pinceles sobre papel. Lo usan Trazo, para la línea, y Sin línea, para la mancha.
 
 Las nueve mesas de `img/mesa/` son capturas de «¿Dónde pongo el limón?».
 

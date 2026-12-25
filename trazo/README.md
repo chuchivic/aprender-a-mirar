@@ -4,15 +4,14 @@ El placer de dibujar a mano, contado con dibujos originales de los maestros anti
 
 **Pruébalo:** https://chuchivic.github.io/aprender-a-mirar/trazo/
 
-- **Nueve hojas, de 1482 a 1888**: punta de plata, pluma, sanguina, carboncillo, aguada, tres tizas, grafito, conté y caña. Cada material se comporta de una manera y se puede probar.
+- **Seis hojas, de 1482 a 1888**: punta de plata, pluma, sanguina, tres tizas, grafito y caña. Lo que va a manchas (carboncillo, aguada, conté) está en [Sin línea](../sin-linea/). Cada material se comporta de una manera y se puede probar.
 - **Papel de calco** sobre cada obra: la repasas y luego ves solo tu dibujo.
 - **Tu línea**: describe la velocidad, la firmeza, las curvas y las pausas de tu trazo. Es un juego, no grafología.
-- **Una mancha** al azar para convertirla en algo, sin botón de deshacer.
 - **Ocho retos** en papel, con un reloj de cinco minutos.
 
 Ratón, dedo o lápiz digital, con presión si el aparato la da. Teclado: flechas para trazar, Espacio para levantar o apoyar. Lo que dibujas no sale del aparato.
 
-Todo está en un único `index.html`, sin compilación ni dependencias. Las tipografías vienen de Google Fonts.
+La página es `index.html`; los materiales y las hojas en que se dibuja están en `../lapiz.js`. Sin compilación ni dependencias. Las tipografías vienen de Google Fonts.
 
 ## Imágenes
 

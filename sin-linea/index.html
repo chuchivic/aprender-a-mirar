@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sin línea</title>
-<meta name="claude:search" content="Experiencia web en español para aprender a ver el volumen sin dibujar contornos. Se entornan los ojos ante un cuadro de La Tour, se mancha la sombra de una silueta y se gira en relieve, se cuentan los grises de una estampa de Goya, se borra el borde de una jarra y se miran dibujos de Seurat.">
+<meta name="claude:search" content="Experiencia web en español para aprender a ver el volumen sin dibujar contornos. Se entornan los ojos ante un cuadro de La Tour, se mancha la sombra de una silueta y se gira en relieve, se cuentan los grises de una estampa de Goya, se borra el borde de una jarra, se prueban el carboncillo, la aguada y la barra conté junto a dibujos de Leonardo, Rembrandt y Seurat, y se convierte en algo una mancha de tinta.">
 <meta name="description" content="¿Cómo se hace redondo algo plano? Mancha solo la sombra de una silueta, gírala y mira el volumen que le has puesto.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/sin-linea.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cbb999'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23fbf4e3'/%3E%3Cpath d='M20 6.9A10 10 0 0 1 10 24a13 13 0 0 0 10-17.1Z' fill='%2333241d'/%3E%3C/svg%3E">
@@ -44,21 +44,26 @@ figcaption,.cred{font-size:17px;opacity:.86}
 #goya .que,#borde .que{min-height:4.4em}
 /* el borde */
 #tiza{position:relative;aspect-ratio:9/10;width:min(100%,70svh,684px);justify-self:center}#tiza>*{position:absolute;inset:0;width:100%;height:100%}#tiza canvas{touch-action:none;cursor:crosshair;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}#una{opacity:0;transition:opacity .7s;pointer-events:none}#una.v{opacity:1}
+/* con qué se mancha: la hoja de un maestro y un papel para probar */
+.mat{background:var(--f)}.mat figure{margin:0;display:grid;gap:12px;justify-self:center;width:min(100%,calc(78svh*(var(--r))))}.mat figure img{width:100%;height:auto;box-shadow:0 22px 34px -20px #2f1d12a0}.an{font:italic 400 clamp(22px,2.2vw,28px)/1.1 var(--t);color:#7d2f18;margin-bottom:-8px}
+.prueba{position:relative;width:100%;height:clamp(190px,30svh,280px);background:#f1e4c9 url(../trazo/img/papel.jpg);background-blend-mode:multiply;box-shadow:inset 0 0 0 1px #2f1d1233}.prueba canvas,#hojaM canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.prueba span{position:absolute;right:12px;bottom:6px;font-style:italic;font-size:17px;opacity:.86;pointer-events:none}
+#conte{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(40px,7vh,72px)}#conte>div:first-child{display:grid;gap:16px;justify-items:start}
+#mancha{background:#d3b893;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#hojaM{position:relative;width:min(100%,92svh);aspect-ratio:4/3;background:#f1e4c9 url(../trazo/img/papel.jpg);background-blend-mode:multiply;box-shadow:0 22px 34px -20px #2f1d12a0;overflow:hidden}
 /* Seurat */
 #seurat{background:#b9ab90}.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:36px}.par figure{margin:0;display:grid;gap:14px;align-content:start;justify-items:start}.par .ojo{width:100%;aspect-ratio:3/4}
 #papel{background:#f3ead6}#papel ol{margin:28px 0;padding:0 0 0 1.4em;display:grid;gap:14px;max-width:34em}#papel li::marker{font-family:var(--t)}#papel .no{font:italic 400 clamp(24px,3vw,34px)/1.2 var(--t);margin-bottom:34px}
 #papel .sig{font:400 clamp(24px,3vw,34px)/1.2 var(--t);margin-bottom:40px}#papel .cred{max-width:44em;margin-top:12px}
 @media(max-width:760px){#hero{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:58px 22px;align-content:start}#hero .ojo{order:-1;height:46svh;width:100%;aspect-ratio:auto}#hero .ojo img{object-position:50% 2%}#hero .q{margin:8px 0 12px}#hero .que{min-height:4.4em;margin-bottom:6px}#hero .cred{margin-top:10px}
-.dos,.par{grid-template-columns:minmax(0,1fr)}.pila{width:min(100%,33svh)}#goya{padding-block:28px}#goya>div{gap:10px}#goya .que{min-height:5.8em}#tiza{width:min(100%,58svh)}#goya .pila{order:-1}#sala button{padding-inline:12px;font-size:17px}#sala button.h{padding-inline:5px}#sala .f{gap:6px}}
+.dos,.par,#mancha,#conte{grid-template-columns:minmax(0,1fr)}.mat figure{width:min(100%,calc(56svh*(var(--r))))}#aguada figure{width:100%;order:-1}#hojaM{aspect-ratio:1/1;width:min(100%,58svh)}.pila{width:min(100%,33svh)}#goya{padding-block:28px}#goya>div{gap:10px}#goya .que{min-height:5.8em}#tiza{width:min(100%,58svh)}#goya .pila{order:-1}#sala button{padding-inline:12px;font-size:17px}#sala button.h{padding-inline:5px}#sala .f{gap:6px}}
 @media(max-width:380px){#sala{padding-bottom:14px}#sala button{padding-inline:9px}#sala button.h{padding-inline:4px}#sala .f{gap:4px;column-gap:6px}.cab{padding-inline:12px}.cab p{font-size:18px}}
 @media(max-width:760px) and (max-height:700px){#goya{padding-block:20px}.pila{width:min(100%,28svh)}#goya .que{min-height:4.4em}}
 /* tablet de pie: la jarra de tiza, a lo ancho */
-@media(pointer:coarse) and (min-width:761px) and (max-width:1100px) and (max-aspect-ratio:1/1){#borde{grid-template-columns:minmax(0,1fr)}#tiza{width:min(100%,62svh)}#borde .que{min-height:3em}}
+@media(pointer:coarse) and (min-width:761px) and (max-width:1100px) and (max-aspect-ratio:1/1){#borde{grid-template-columns:minmax(0,1fr)}#tiza{width:min(100%,62svh)}#borde .que{min-height:3em}.mat,#mancha{grid-template-columns:minmax(0,1fr)}#aguada figure{order:-1}.mat figure{width:min(100%,calc(56svh*(var(--r))))}}
 /* móvil tumbado: el dibujo a un lado, el texto y los botones al otro */
 @media(max-height:480px) and (min-aspect-ratio:1/1){section{padding-block:32px}
 #hero{padding-block:48px 14px;grid-template-columns:minmax(0,1fr) auto}#hero .ojo{order:0;height:auto;width:min(40vw,54svh);aspect-ratio:1220/1790}#hero h1{font-size:46px}#hero .q{font-size:22px;margin:6px 0 10px}#hero .que{min-height:3em;margin-bottom:8px}#hero .cred{margin-top:10px}
 #taller{min-height:330px;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(330px,44vw)}#e{grid-row:1/3;grid-column:1}.cab,#sala{grid-column:2;padding-inline:0 14px}.cab{padding-top:16px}.cab p{margin-top:4px;font-size:18px}#h{font-size:30px}#sala{align-content:end;padding-bottom:14px;gap:6px}#sala button{padding-inline:12px}#sala button.h{padding-inline:6px}#sala .f{gap:6px}
-.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#goya .pila{order:0;width:min(100%,58svh)}#goya .que,#borde .que{min-height:3em}#goya>div{gap:12px}#tiza{width:min(100%,76svh)}.par{grid-template-columns:repeat(2,minmax(0,1fr))}.par .ojo{width:min(100%,60svh)}}
+.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#goya .pila{order:0;width:min(100%,58svh)}#goya .que,#borde .que{min-height:3em}#goya>div{gap:12px}#tiza{width:min(100%,76svh)}.prueba{height:46svh}#mancha,#conte{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#hojaM{aspect-ratio:4/3;width:min(100%,96svh)}#mancha .f{gap:6px}#mancha .h{padding-inline:4px}.par{grid-template-columns:repeat(2,minmax(0,1fr))}.par .ojo{width:min(100%,60svh)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -90,20 +95,39 @@ figcaption,.cred{font-size:17px;opacity:.86}
   <div class="f"><button class="si" id="b-una" aria-pressed="false" hidden>Ver qué hay ahí</button><button id="b-todo">Borrarla entera</button><button class="h" id="b-otra" hidden>Volver a la tiza</button></div></div>
   <div id="tiza"><img src="img/jarra.webp" width="900" height="1000" alt="Una jarra y un limón iluminados desde la izquierda. El lado derecho de la jarra se funde con el fondo oscuro." draggable="false"><img id="una" src="img/una.webp" alt="" draggable="false"><canvas width="900" height="1000"></canvas></div>
 </section>
+<section id="humo" class="dos mat" style="--r:1124/1500;--f:#cdbfb2">
+  <figure><img src="img/virgen.webp" width="1132" height="1500" loading="lazy" alt="Cabeza de la Virgen, inclinada y con los párpados bajos. La sombra de la cara no tiene bordes."><figcaption>Leonardo da Vinci, <cite>Cabeza de la Virgen</cite>, 1510-1513. Piedra negra, carboncillo y sanguina.</figcaption></figure>
+  <div><p class="an">Carboncillo y difumino</p><h2>Como el humo</h2><p>Se frota con el dedo hasta que la línea desaparece. La sombra entra en la luz sin que nadie sepa dónde empieza.</p><p>Leonardo pedía sombras sin trazos ni bordes, como el humo. De ahí viene la palabra «sfumato».</p>
+  <div class="prueba"><canvas tabindex="0" role="img" aria-label="Papel para probar el carboncillo. Flechas para mover, Espacio para apoyar o levantar."></canvas><span>Pruébalo aquí</span></div>
+  <div class="f"><button data-u="humo" aria-pressed="true">Carboncillo</button><button data-u="sanguina" aria-pressed="false">Un toque rojo</button><button class="limpia" disabled>Otro papel</button></div></div>
+</section>
+<section id="aguada" class="dos mat" style="--r:1600/1238;--f:#ead3b3">
+  <div><p class="an">Pincel y aguada</p><h2>De un golpe</h2><p>La tinta se mezcla con agua y el pincel pone la sombra entera de una vez.</p><p>Rembrandt no dibuja solo a la lectora. Dibuja la luz que sube de la página y le da en la cara. El papel sin tocar hace el resto.</p>
+  <div class="prueba"><canvas tabindex="0" role="img" aria-label="Papel para probar el pincel. Flechas para mover, Espacio para apoyar o levantar."></canvas><span>Pruébalo aquí</span></div>
+  <div class="f"><button class="limpia" disabled>Otro papel</button></div></div>
+  <figure><img src="img/lectora.webp" width="1600" height="1238" loading="lazy" alt="Una mujer lee inclinada sobre un libro. Unas pocas manchas pardas ponen toda la sombra."><figcaption>Rembrandt, <cite>Mujer leyendo</cite>, siglo XVII. Pluma y pincel, tinta y aguada parda.</figcaption></figure>
+</section>
 <section id="seurat"><h2>Seurat dibujaba así</h2><p style="margin-top:14px">Barra negra y un papel con relieve. La barra solo toca lo alto del grano, y lo que queda blanco es la luz.</p>
   <div class="par"><figure><div class="ojo" id="ma"><img class="a" src="img/madre.webp" alt="Una mujer cose con la cabeza inclinada. Su cuerpo se funde con la oscuridad." loading="lazy"><img class="b" src="img/madre-2.webp" alt="" loading="lazy"></div><figcaption>Su madre, cosiendo. Busca dónde acaba el hombro de la izquierda.</figcaption><button data-ojo="#ma">Entorna los ojos</button></figure>
   <figure><div class="ojo" id="aj"><img class="a" src="img/aman-jean.webp" alt="Un hombre joven con barba, de perfil, dibujando. La chaqueta es una sola mancha negra." loading="lazy"><img class="b" src="img/aman-jean-2.webp" alt="" loading="lazy"></div><figcaption>Su amigo Aman-Jean. El fondo se aclara junto a la cabeza, y así se recorta sola.</figcaption><button data-ojo="#aj">Entorna los ojos</button></figure></div>
+  <div id="conte"><div><p>Prueba la barra. Despacio cubre el grano; deprisa solo lo roza.</p><button class="limpia" disabled>Otro papel</button></div><div class="prueba"><canvas tabindex="0" role="img" aria-label="Papel para probar la barra conté. Flechas para mover, Espacio para apoyar o levantar."></canvas><span>Pruébalo aquí</span></div></div>
+</section>
+<section id="mancha" class="dos">
+  <div><div id="hojaM"><canvas tabindex="0" role="img" aria-label="Hoja con una mancha de tinta. Pinta encima para convertirla en algo. Flechas para mover, Espacio para apoyar o levantar."></canvas></div>
+  <div class="f"><button data-m="aguada" aria-pressed="true">Con tinta</button><button data-m="clara" aria-pressed="false">Con blanco</button><button class="h" id="otraMancha">Otra mancha</button></div></div>
+  <div><h2>La mancha también dibuja</h2><p>Leonardo aconsejaba a sus alumnos pararse ante las paredes manchadas. Decía que ahí se encuentran paisajes, batallas, caras y gestos.</p><p>A ti se te acaba de caer la tinta. Gira la cabeza, entorna los ojos y añade lo que falte. No hay botón de deshacer.</p></div>
 </section>
 <section id="papel"><h2>Coge un lápiz. Ahora.</h2><p style="margin-top:16px">Lo que has hecho aquí con el dedo se aprende de verdad en un papel. Diez minutos, un limón y cualquier hoja que tengas a mano.</p>
   <ol><li>Pon un limón en la mesa, con una sola lámpara a un lado.</li><li>Tumba el lápiz y mancha con el costado de la mina, no con la punta. También vale un pincel, o el dedo, mojado en café.</li><li>Entorna los ojos y mancha la sombra: la del limón y la que cae en la mesa, de una vez.</li><li>Vuelve a manchar solo donde esté más oscuro. Lo demás, déjalo en blanco.</li></ol>
   <p class="no">Prohibido dibujar el contorno.</p>
   <p style="margin-bottom:34px">El primero saldrá raro. Haz otro al lado: ahí empieza.</p>
   <p class="sig">Ya tienes la línea y la mancha. <a href="../pensar-a-mano/">Pensar a mano</a> va de para qué usarlas.</p>
-  <p class="cred">Las obras son del Metropolitan Museum of Art, en acceso abierto: <a href="https://www.metmuseum.org/art/collection/search/436839">La Tour</a>, <a href="https://www.metmuseum.org/art/collection/search/360417">Goya</a> y Seurat (<a href="https://www.metmuseum.org/art/collection/search/334652">la madre</a>, <a href="https://www.metmuseum.org/art/collection/search/339751">Aman-Jean</a>). Están recortadas, y las versiones de pocos tonos son propias. El museo cataloga la estampa de Goya solo como aguatinta.</p>
+  <p class="cred">Las obras son del Metropolitan Museum of Art, en acceso abierto: <a href="https://www.metmuseum.org/art/collection/search/436839">La Tour</a>, <a href="https://www.metmuseum.org/art/collection/search/360417">Goya</a>, <a href="https://www.metmuseum.org/art/collection/search/337496">Leonardo</a>, <a href="https://www.metmuseum.org/art/collection/search/347891">Rembrandt</a> y Seurat (<a href="https://www.metmuseum.org/art/collection/search/334652">la madre</a>, <a href="https://www.metmuseum.org/art/collection/search/339751">Aman-Jean</a>). Están recortadas, y las versiones de pocos tonos son propias. El museo cataloga la estampa de Goya solo como aguatinta.</p>
   <p class="cred">El relieve es una interpretación. Una misma mancha puede venir de muchas formas, y aquí sale la más sencilla: la sombra dice dónde la superficie deja de mirar a la luz.</p>
 </section>
 </main>
 <script src="bulto.js"></script>
+<script src="../lapiz.js"></script>
 <script>
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('[data-ojo]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.ojo).classList.toggle('ent');b.textContent=e?'Ábrelos':'Entorna los ojos';if(b.dataset.si)$('#hero .que').textContent=e?b.dataset.si:b.dataset.no});
@@ -124,6 +148,28 @@ for(const n of['pointerup','pointercancel'])c.addEventListener(n,e=>{if(e.pointe
 $('#b-todo').onclick=()=>{if(quieto){g.clearRect(0,0,900,1000);$('#b-otra').hidden=false;return mira()}let y=0;const paso=()=>{borra([0,y],[900,y]);y+=22;y<1040?requestAnimationFrame(paso):mira()};paso()};
 $('#b-una').onclick=e=>{const v=una.classList.toggle('v');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Volver a la jarra':'Ver qué hay ahí';q.textContent=v?'Una sola mancha. El fondo y la sombra de la jarra tienen el mismo tono, sin nada que los separe.':'La línea ya no está y la jarra sigue entera. Por la derecha, el borde lo pones tú.'};
 $('#b-otra').onclick=pon;tz.onload=pon;tz.src='img/tiza.webp';
+/* con qué se mancha: un papel de prueba por material */
+const{Hoja,raya,curva,azar,mez}=Lapiz,MUESTRA={
+  humo:(w,h)=>[raya('humo',w,1,w*.07,h*.14,26,h*.6,44,w*.014,(i,t)=>Math.max(.05,.98-i)*(1-.35*t))],
+  aguada:(w,h)=>[curva('aguada',w,1,160,t=>[mez(w*.09,w*.58,t),h*.45+Math.sin(t*9.5)*h*.2,1-.25*t,0]),curva('aguada',w,2,60,t=>[mez(w*.68,w*.9,t),h*(.6-.3*t),.8*(1-t)+.1,0])],
+  conte:(w,h)=>[raya('conte',w,1,w*.06,h*.14,16,h*.6,40,w*.017,i=>1-i*.95),raya('conte',w,2,w*.06,h*.2,20,h*.5,16,w*.017,()=>.9)]};
+const vagas=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){vagas.unobserve(e.target);e.target._abre()}},{rootMargin:'700px'});
+for(const id in MUESTRA){const el=$('#'+id),lim=el.querySelector('.limpia');let z;el._abre=()=>z||=new Hoja(el.querySelector('.prueba canvas'),{u:id,guarda:1,demo:(w,h)=>{const W=Math.max(w,520);return MUESTRA[id](W,h*W/w)},abre(){lim.disabled=false}});vagas.observe(el);
+  lim.onclick=()=>{z.limpia();lim.disabled=true};el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{el._abre().u=b.dataset.u;el.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b))})}
+/* una mancha al azar, para convertirla en algo */
+let sem=5;
+function mancha(c,w,h){const r=azar(sem*7919),R=Math.min(w,h)*(.18+r()*.05),x=w*(.42+r()*.16),y=h*(.4+r()*.16);
+  const f=Array.from({length:6},(_,i)=>[i+2,r()*6.3,(.17+r()*.1)/(i*.7+1)]),el=.8+r()*.5,g=r()*3.1;
+  const rad=a=>R*(1+f.reduce((s,[n,p,k])=>s+k*Math.sin(n*a+p),0)),pt=(a,k)=>{const X=Math.cos(a)*k*el,Y=Math.sin(a)*k/el;return[x+X*Math.cos(g)-Y*Math.sin(g),y+X*Math.sin(g)+Y*Math.cos(g)]};
+  const forma=(k,q)=>{c.beginPath();for(let a=0;a<6.283;a+=.04)c.lineTo(...pt(a+q,rad(a+q)*k));c.closePath()};
+  c.fillStyle='#3a2112';
+  for(let i=0;i<7;i++){const a=r()*6.283,k=rad(a),l=k*(1.12+r()*.55),n=R*(.03+r()*.06),A=pt(a-.16,k*.9),B=pt(a+.16,k*.9),C=pt(a,l),M=pt(a,k*1.12);c.beginPath();c.moveTo(...A);c.quadraticCurveTo(...M,...C);c.quadraticCurveTo(...M,...B);c.fill();c.beginPath();c.arc(...C,n,0,6.3);c.fill()}
+  c.fillStyle='#5a3a20';c.globalAlpha=.16;forma(1.16,0);c.fill();forma(1.08,0);c.fill();c.globalAlpha=1;
+  const d=c.createRadialGradient(x-R*.2,y-R*.2,R*.1,x,y,R*1.35);d.addColorStop(0,'#6b4425');d.addColorStop(.55,'#50301a');d.addColorStop(1,'#341d0f');c.fillStyle=d;forma(1,0);c.fill();c.strokeStyle='#2a160b';c.lineWidth=1.6;c.stroke();c.fillStyle='#3d2313';
+  for(let i=0;i<16;i++){const a=r()*6.283,k=R*(1.4+r()*1.2);c.globalAlpha=.5+r()*.5;c.beginPath();c.arc(...pt(a,k),R*.055*r()**2+1,0,6.3);c.fill()}c.globalAlpha=1}
+const HM=new Hoja($('#hojaM canvas'),{u:'aguada',debajo:mancha});
+$('#otraMancha').onclick=()=>{sem=Math.random()*9999|0;HM.limpia()};
+$$('[data-m]').forEach(b=>b.onclick=()=>{HM.u=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 }
 </script>
 </body>

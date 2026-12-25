@@ -161,8 +161,8 @@ const $=s=>document.querySelector(s),calma=matchMedia('(prefers-reduced-motion:r
 /* las paradas, en orden: pestaña, imagen de su franja, título, frase, enlace y foto */
 const M=[
  ['Luz','','¿De qué color es lo blanco?','Un paño, de la vela al mediodía. Entras con una llama, pasas por Caravaggio, Velázquez y Monet, y sales al sol de Sorolla.','blanco/','blanco/obras/sorolla-bata.webp'],
- ['Línea','linea','Trazo','Con qué se dibuja. Tizas, plumas y aguadas, de Leonardo a Van Gogh. Pruebas las suyas y descubres cómo es tu línea.','trazo/','img/trazo.jpg'],
- ['Mancha','mancha','Sin línea','Cómo se hace redondo algo plano. Manchas la sombra de una silueta, la giras y tiene bulto.','sin-linea/','img/gira/3.webp'],
+ ['Línea','linea','Trazo','Con qué se hace una línea. Plumas, tizas y una caña, de Leonardo a Van Gogh. Pruebas las suyas y descubres cómo es tu línea.','trazo/','img/trazo.jpg'],
+ ['Mancha','mancha','Sin línea','Cómo se hace redondo algo plano. Manchas la sombra de una silueta, la giras y tiene bulto. Y pruebas el carboncillo y la aguada.','sin-linea/','img/gira/3.webp'],
  ['Tanteo','tanteo','Pensar a mano','Para qué se dibuja. Una hoja y seis ejercicios cortos. No hace falta saber dibujar.','pensar-a-mano/','img/pensar.jpg'],
  ['Color','hilos','El color inocente','Por qué un color cambia según su vecino. Empiezas con una hebra gris y acabas pintando al óleo.','color/','color/obras/vangogh-detalle.jpg']],N=M.length;
 $('.modos').innerHTML=M.map(m=>`<button aria-pressed="false">${m[0]}</button>`).join('');
