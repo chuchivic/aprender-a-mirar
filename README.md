@@ -53,3 +53,11 @@ La sanguina de Trazo es de Andrea del Sarto (Metropolitan Museum of Art, acceso 
 Por ejemplo, `blanco/sabana/30s`. Para ver qué gusta, compara cada aviso con el `llega` de su parte. Mucho tiempo y poca `prueba` suele querer decir que algo no se entiende. Abre cualquier página con `#no-me-cuentes` al final para que no te cuente a ti. No cuenta en local. El nombre de la cuenta va en `CODIGO`; vacío, no se envía nada.
 
 En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.
+
+## Lo que queda
+
+- **Probar en un móvil de verdad.** Hasta ahora solo se ha visto en un navegador simulado. Sobre todo, la barra que vuelve al subir (Blanco, Trazo y Sin línea) y que la sábana de Blanco y «Juntos», de Color, quepan con sus botones.
+- **Mirar las estadísticas de Blanco** cuando haya unas semanas de datos: comparar el `llega` de cada parte y ver dónde cae.
+- **Solo si cae**, reordenar Blanco o darle un recorrido corto, como el de Color.
+
+«Ejemplo», en Sin línea y Pensar a mano, se queda así: «Ver un ejemplo» no cabe en el móvil.
