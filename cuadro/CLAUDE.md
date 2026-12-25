@@ -8,7 +8,7 @@ Todo el código está en `quedarse.js`, en el mismo orden que el recorrido y con
 - `ve({x, y, z})`: mueve la mirada. `x` e `y` van de 0 a 1 sobre el cuadro; `z` es cuánto se acerca.
 - `cuenta(dura, fin, cada)`: el reloj. `VISTAZO` y `RATO` son los segundos de cada espera.
 - `PREGUNTAS`: pregunta, respuesta, encuadre y líneas que señalan. Las coordenadas están medidas en la foto.
-- `mio`: lo que hace quien visita (`marcas`, `notas`, `trazos`). Se guarda en `localStorage`, clave `quedarse`.
+- `mio`: lo que hace quien visita (`marcas`, `notas`, `trazos` y `visto`, si ya se miró el minuto). Se guarda en `localStorage`, clave `quedarse`. Con algo guardado, `entrada` ofrece «Seguir con mis marcas»: va a las preguntas, o al minuto si aún no se había mirado.
 
 ## Ojo
 

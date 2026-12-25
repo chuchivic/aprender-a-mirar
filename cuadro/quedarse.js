@@ -13,6 +13,8 @@ const limita = (v, a, b) => Math.min(b, Math.max(a, v));
 const CLAVE = 'quedarse';
 const nada = () => ({marcas: [], notas: [], trazos: []});
 let mio = nada();
+/* lo de otro día: hay algo si se señaló, se escribió, se dibujó o se miró el minuto */
+const deAntes = () => { try { const v = JSON.parse(localStorage.getItem(CLAVE)); return v && (v.visto || v.marcas?.length || v.notas?.length || v.trazos?.length) ? {...nada(), ...v} : null } catch { return null } };
 const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(mio)) } catch {} };
 
 /* ---- el cuadro ---- */
@@ -153,18 +155,27 @@ function entrada() {
   reloj = null; senal = null; capa.replaceChildren(); mira.hidden = hoja.hidden = true; sala.className = '';
   despierta(false); ensena(false); tocable(false); nombra('El sitio del cuadro, vacío.');
   cam = {x: .5, y: .5, z: 1}; destino = viaje = null; lienzo.classList.remove('dentro'); aclara(0);
-  di('entrada', `<h1>Quedarse</h1><p>Diez minutos ante un solo cuadro. Lo verás cinco segundos y se irá.</p>
+  const v = deAntes(), creditos = () => $('#creditos').showModal();
+  const marcas = v && (v.marcas.length || v.notas.length || v.trazos.length);
+  if (v) di('entrada', `<h1>Quedarse</h1><p>${marcas ? 'Lo que señalaste la otra vez sigue aquí.' : 'La otra vez ya te quedaste un minuto.'}</p>
+    <div class="fila"><button class="si" id="b-sigue">${marcas ? 'Seguir con mis marcas' : 'Ir a las preguntas'}</button><button id="b-ver">Empezar otra vez</button><button class="hilo" id="b-cred">Créditos</button></div>`,
+    {'b-sigue': () => trae($('#b-sigue'), () => { mio = v; v.visto ? pregunta(0) : aviso() }), 'b-ver': vistazo, 'b-cred': creditos}, false);
+  else di('entrada', `<h1>Quedarse</h1><p>Diez minutos ante un solo cuadro. Lo verás cinco segundos y se irá.</p>
     <div class="fila"><button class="si" id="b-ver">Ver el cuadro</button><button class="hilo" id="b-cred">Créditos</button></div>`,
-    {'b-ver': vistazo, 'b-cred': () => $('#creditos').showModal()}, false);
+    {'b-ver': vistazo, 'b-cred': creditos}, false);
 }
-
-/* 1. Un vistazo */
-async function vistazo() {
-  const b = $('#b-ver'); b.disabled = true; b.textContent = 'Trayendo el cuadro…';
+async function trae(b, sigue) {              // espera a la foto; si no llega, lo dice
+  b.disabled = true; b.textContent = 'Trayendo el cuadro…';
   try { await lista } catch {
     b.disabled = false; b.textContent = 'Volver a cargar'; b.onclick = () => location.reload();
     voz.querySelector('p').textContent = 'El cuadro no ha llegado. Puede ser la conexión.'; return;
   }
+  sigue();
+}
+
+/* 1. Un vistazo */
+function vistazo() { trae($('#b-ver'), echa) }
+function echa() {
   mio = nada(); escena = 'vistazo';
   calla(); sala.className = 'quieta'; nombra(CUADRO); pinta(); ensena(true);
   cuenta(VISTAZO + .6, () => { ensena(false); cuenta(.7, recuerdo) });
@@ -246,6 +257,7 @@ function asoma() {                           // alguien ha tocado: aquí seguimo
 }
 function finRato() {
   clearTimeout(ocultar); despierta(false); sala.className = ''; tocable(false);
+  mio.visto = true; guarda();
   di('finrato', `<h2>Ha pasado un minuto.</h2><div class="fila"><button class="si" id="f-s">Seguir</button><button id="f-m">Quedarme otro poco</button></div>`,
     {'f-s': () => pregunta(0), 'f-m': quedarse});
 }
@@ -525,7 +537,7 @@ lienzo.addEventListener('keydown', e => {
 });
 
 $('#c-cierra').onclick = () => $('#creditos').close();
-$('#c-borra').onclick = e => { mio = nada(); pintaHoja(); try { localStorage.removeItem(CLAVE) } catch {} e.target.textContent = 'Borrado' };
+$('#c-borra').onclick = e => { mio = nada(); pintaHoja(); try { localStorage.removeItem(CLAVE) } catch {} e.target.textContent = 'Borrado'; if (escena === 'entrada') entrada() };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && escena === 'quedarse' && reloj && !reloj.parado) despierta(true) });
 
 entrada();
