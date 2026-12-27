@@ -56,6 +56,12 @@ En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.
 
 ## Lo que queda
 
+- **Blanco: que se note que la ventana se abre y se cierra** (`#escena`, `blanco/ventana.js`). Pedido el 27 de diciembre de 2026, sin hacer. Cerrada tiene «Abrir», pero nada dice que la hoja se pueda arrastrar. Abierta desaparece el botón y no hay nada que diga que se cierra; en un móvil de 390 px de ancho solo asoma una tira de la hoja en el borde izquierdo. Plan:
+  1. Un botón que está siempre: «Abrir» con la ventana cerrada y «Cerrar» con la ventana abierta. Abierta, va junto a «Toca una sombra». Cerrar la mueve sola, como al abrir pero en la mitad de tiempo, y vuelven la noche y «Fuera ya es de día». A medio abrir tampoco desaparece (hoy no queda ningún botón).
+  2. Una marca pequeña de dos flechas sobre el tirador, cerrada y abierta, que se va la primera vez que arrastras la hoja. Tiene que caber entera en la tira que asoma en el móvil.
+  3. Si con eso no basta, que en vertical la hoja abierta asome al menos 44 px. Toca el sombreador y el dibujo sin WebGL, así que solo si hace falta.
+
+  Al hacerlo: subir a `ventana.js?v=2`, mirar que el botón quepa con las etiquetas de los colores en los dos móviles (de pie y tumbado) y probar con dedo, teclado y movimiento reducido.
 - **Probar en un móvil de verdad.** Hasta ahora solo se ha visto en un navegador simulado. Sobre todo, la barra que vuelve al subir (Blanco, Trazo y Sin línea) y que la sábana de Blanco y «Juntos», de Color, quepan con sus botones.
 - **Mirar las estadísticas de Blanco** cuando haya unas semanas de datos: comparar el `llega` de cada parte y ver dónde cae.
 - **Solo si cae**, reordenar Blanco o darle un recorrido corto, como el de Color.
