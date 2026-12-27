@@ -95,7 +95,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e3b93c;cursor:po
 #antes p{font:400 clamp(28px,3.4vw,44px)/1.1 var(--h);text-shadow:0 1px 14px #000}#antes button{pointer-events:auto;background:#15100b99}
 .mudo{opacity:0!important;visibility:hidden;transition:opacity .5s,visibility 0s .5s!important}
 #luego{position:absolute;left:0;right:0;bottom:0;padding:0 var(--g) clamp(16px,3vh,30px);color:#24224a;transition:opacity 1s;pointer-events:none}
-#luego p{font:400 clamp(24px,2.6vw,34px)/1.1 var(--h);margin-bottom:12px}
+#luego p{font:400 clamp(24px,2.6vw,34px)/1.1 var(--h)}
+#luego .cab{display:flex;gap:14px 26px;align-items:center;margin-bottom:12px}#cerrar{pointer-events:auto;background:#eeecf8d9}#luego.mudo #cerrar{pointer-events:none}
+#luego.entre p,#luego.entre .chips{visibility:hidden}
+#flechas{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#eeecf8;color:#24224a;box-shadow:0 0 0 1.5px #24224a,0 3px 10px #0008;pointer-events:none;display:grid;place-items:center}#flechas svg{width:20px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--g)*-1);padding:3px var(--g);scrollbar-width:none}.chips button{flex:none;pointer-events:auto;background:#eeecf8d9;min-height:44px;padding:7px 14px 9px;font-size:17px}.chips button[aria-pressed=true]{background:#24224a;color:#f1effb;border-color:#24224a}
 #par{position:absolute;z-index:3;pointer-events:none;width:252px;translate:-50% 0;color:#24224a;transition:opacity .25s}
 #par i{position:absolute;left:50%;top:-34px;width:20px;height:20px;margin-left:-10px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #24224a}
@@ -190,7 +193,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 @media (pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1){#q-blancos{grid-template-columns:repeat(4,minmax(0,1fr))}.taller .tela,#h-taller .tela{width:min(100%,65svh)}#s-taller .tela{width:min(100%,50svh)}.taller,#h-taller,#s-taller{gap:20px}}
 /* móvil tumbado: el lienzo se queda a la vista y lo demás corre a su lado */
 @media(max-height:480px) and (min-aspect-ratio:1/1){#z-gris{max-width:calc((100svh - 62px)*1.579);margin-inline:auto}.cuarto,#escena{min-height:300px}#s-llama h1{font-size:30px}.pie{padding-bottom:14px}#aviso-llama{font-size:20px}
-.mandos{top:auto;bottom:12px;width:300px}.mandos p{font-size:22px;margin-bottom:2px;padding-right:0}.mandos button{margin-top:2px}#antes{padding-bottom:16px}#antes p{font-size:28px}#luego p{font-size:22px;margin-bottom:6px}#luego{padding-bottom:12px}
+.mandos{top:auto;bottom:12px;width:300px}.mandos p{font-size:22px;margin-bottom:2px;padding-right:0}.mandos button{margin-top:2px}#antes{padding-bottom:16px}#antes p{font-size:28px}#luego p{font-size:22px}#luego .cab{margin-bottom:6px}#luego{padding-bottom:12px}
 .taller,.taller.vuelta,#h-taller,#s-taller{display:grid;grid-template:auto 1fr/auto minmax(0,1fr);gap:0 28px;align-items:start}:is(.taller,#h-taller,#s-taller)>.tela{order:0;grid-area:1/1/3/2;position:sticky;top:7svh;height:86svh;width:auto;max-width:52vw}:is(.taller,#h-taller,#s-taller)>div:not(.tela){grid-column:2;grid-row:2}:is(.taller,#h-taller,#s-taller)>.percance{grid-row:1;margin:0 0 12px}
 #m-escena{width:52vw!important;height:auto!important}h3{font-size:27px}.fila{margin-top:12px}.voz{margin-top:8px;min-height:1.5em}.fila button,#d-colores button,#s-colores button{padding-inline:12px}#s-colores{margin-top:12px}
 .pregunta .caja{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.paleta{height:70svh}
@@ -269,8 +272,9 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 <div id="escena">
   <canvas id="cuadro" role="img" aria-label="Bodegón pintado al óleo: un limón, una jarra de barro y un paño blanco junto a una ventana cerrada, a la luz de una vela."></canvas>
   <div id="hoja" role="slider" tabindex="0" aria-label="Contraventana. Flechas para abrir y cerrar." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Cerrada"></div>
+  <span id="flechas" class="mudo" aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M2 6h16M6 2 2 6l4 4M14 2l4 4-4 4"/></svg></span>
   <div id="antes"><p>Fuera ya es de día.</p><button id="abrir">Abrir</button></div>
-  <div id="luego" class="mudo"><p>Toca una sombra.</p><div class="chips" role="group" aria-label="Comparar un color de noche y de día"></div></div>
+  <div id="luego" class="mudo entre"><div class="cab"><p>Toca una sombra.</p><button id="cerrar">Cerrar</button></div><div class="chips" role="group" aria-label="Comparar un color de noche y de día"></div></div>
   <div id="par" class="mudo" aria-live="polite"><i></i><div><span id="pn"></span><span id="pd"></span></div></div>
 </div>
 <section id="negro"><div class="caja"><h2>¿Dónde está el negro?</h2><div>
@@ -376,7 +380,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 <script src="noche.js?v=4"></script>
 <script src="tarde.js?v=3"></script>
 <script src="final.js?v=2"></script>
-<script src="ventana.js"></script>
+<script src="ventana.js?v=2"></script>
 <script src="../compartir.js" defer data-en=".seguir" data-como="despues" data-frase></script>
 </body>
 </html>
