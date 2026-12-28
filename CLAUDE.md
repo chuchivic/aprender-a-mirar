@@ -56,7 +56,7 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 
 - Todo funciona con dedo, ratón, lápiz y teclado (flechas para mover o trazar; Espacio o Intro para actuar).
 - Al dibujar con el dedo no se mueve la página. El lienzo y sus mandos se ven a la vez, también con el móvil tumbado, y los botones salen enteros.
-- Respeta `prefers-reduced-motion`. El sonido empieza apagado.
+- Respeta `prefers-reduced-motion`. El sonido viene puesto: el botón sale marcado y arranca con el primer toque o tecla (antes no deja el navegador).
 - Botones de 44 px como poco para el dedo.
 
 Los cortes de pantalla que se repiten, para no inventar otros:

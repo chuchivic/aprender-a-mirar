@@ -139,7 +139,7 @@ nav{display:none}
 <div id="inicio">
   <header>
     <a class="volver" href="../">Aprender a mirar</a><nav aria-label="Secciones"><a href="#maestros">Los maestros</a><a href="#linea">Tu línea</a><a href="#beneficios">Lo que te da</a><a href="#papel">En papel</a></nav>
-    <button id="sonido" aria-pressed="false">Oír el roce</button>
+    <button id="sonido" aria-pressed="true">Silenciar el lápiz</button>
   </header>
   <img id="sarto" src="img/sarto.webp" width="1900" height="1310" alt="Cabeza de niño de perfil y mano que sostiene una vara, dibujo a sanguina de Andrea del Sarto" fetchpriority="high">
   <div class="lema"><h1>Trazo</h1><p>Esta mano la dibujó Andrea del Sarto en 1510. La línea sigue. Continúala tú.</p></div>
@@ -248,10 +248,12 @@ const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* sonido: ruido filtrado que sigue la velocidad de la mano */
 let au=null,gan,fil;
 Lapiz.roce=(v,u)=>{if(!au)return;const f={l:4600,p:900,t:2500}[TIPO[u].k];fil.frequency.setTargetAtTime(f*(.8+Math.min(v,3)*.2),au.currentTime,.03);gan.gain.setTargetAtTime(Math.min(v,2.5)*.07,au.currentTime,.03)};
-$('#sonido').onclick=e=>{const b=e.currentTarget;
-  if(au){au.close();au=null}else try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
-    const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null}
+function abreRoce(){if(au){au.resume();return}try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
+    const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null}}
+$('#sonido').onclick=e=>{const b=e.currentTarget;if(au){au.close();au=null}else abreRoce();
   b.setAttribute('aria-pressed',!!au);b.textContent=au?'Silenciar el lápiz':'Oír el lápiz'};
+/* el sonido viene puesto: arranca con el primer toque o tecla, que es cuando el navegador deja */
+for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,()=>{if($('#sonido').getAttribute('aria-pressed')==='true'&&!document.hidden)abreRoce()},true);
 
 
 /* inicio: la línea sale de la vara que sostiene la mano de Del Sarto */

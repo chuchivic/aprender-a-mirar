@@ -192,11 +192,14 @@ let gd=0;const LL='pensar-a-mano';
 function guarda(){clearTimeout(gd);gd=setTimeout(()=>{E.t=ahora();try{localStorage.setItem(LL,JSON.stringify(E,(k,v)=>k==='bb'||k==='ca'?undefined:v))}catch{}},500)}
 
 /* ---------- sonido ---------- */
-let au=null,gan,fil;
+let au=null,gan,fil,quiere=true;
 const roce=v=>{if(!au)return;fil.frequency.setTargetAtTime((U==='tinta'?4300:U==='barra'?620:1000)*(.8+Math.min(v,3)*.25),au.currentTime,.03);gan.gain.setTargetAtTime(Math.min(v,2.5)*.075,au.currentTime,.03)};
-function sonido(b){if(au){au.close();au=null}else try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
-  const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null}
-  b.textContent=au?'Silenciar':'Oír el roce'}
+function abreRoce(){if(au){au.resume();return}try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
+  const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null;quiere=false}}
+function sonido(b){if(au){au.close();au=null;quiere=false}else{quiere=true;abreRoce()}
+  b.textContent=quiere?'Silenciar':'Oír el roce'}
+/* el sonido viene puesto: arranca con el primer toque o tecla, que es cuando el navegador deja */
+for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,()=>{if(quiere&&!document.hidden)abreRoce()},true);
 
 /* ---------- la mano ---------- */
 let U='carbon',a=null,br=null,brM=null,idp=null,tu=0,ts=0,vv=.5,tecla=false,kb=null,modo='nada',etq='',paso={};
@@ -286,7 +289,7 @@ const siguiente=()=>{const d=document.createElement('div');d.className='seguir';
 const nota=$('#nota'),carpeta=$('#carpeta'),nav=$('nav');let tic=0;
 const B=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=()=>f(b);return b};
 const fila=(...b)=>{const d=document.createElement('div');d.className='fila';d.append(...b.filter(Boolean));return d};
-function escribe(html,...n){nota.innerHTML=html;nota.append(...n.filter(Boolean),E.fase?B(au?'Silenciar':'Oír el roce',sonido,'son'):'');nota.scrollTop=0}
+function escribe(html,...n){nota.innerHTML=html;nota.append(...n.filter(Boolean),E.fase?B(quiere?'Silenciar':'Oír el roce',sonido,'son'):'');nota.scrollTop=0}
 function utiles(sin){if(sin&&U==='barra')U='carbon';const f=fila();f.classList.add('mat');f.setAttribute('role','group');f.setAttribute('aria-label','Material');for(const[u,n]of[['carbon','Carbón'],...(sin?[]:[['barra','Mancha']]),['tinta','Tinta'],['color',COLORES[E.col][0]]]){const b=B(n,()=>{U=u;[...f.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});b.setAttribute('aria-pressed',U===u);f.append(b)}return f}
 const mios=(f)=>E.S.filter(s=>s&&!s.c&&f(s));
 const largo=s=>{let L=0;for(let i=1;i<s.p.length;i++)L+=Math.hypot(s.p[i][0]-s.p[i-1][0],s.p[i][1]-s.p[i-1][1]);return L};

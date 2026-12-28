@@ -1,4 +1,4 @@
-/* Sonido, siempre apagado al entrar: el roce del pincel, la espátula, la llama y el viento. Todo sintetizado aquí. */
+/* Sonido, puesto al entrar: el roce del pincel, la espátula, la llama y el viento. Todo sintetizado aquí. */
 window.Sonido=(()=>{
 const b=document.querySelector('#sonido');let c=null,ruido,rg,rf,vg,ll=0,fuego=false,aire=false;
 const lazo=(tipo,f,q)=>{const s=c.createBufferSource(),fi=c.createBiquadFilter(),g=c.createGain();s.buffer=ruido;s.loop=true;fi.type=tipo;fi.frequency.value=f;fi.Q.value=q;g.gain.value=0;s.connect(fi).connect(g).connect(c.destination);s.start(0,Math.random()*1.5);return[g,fi]};
@@ -9,6 +9,8 @@ const viento=v=>{aire=v;if(c)vg.gain.setTargetAtTime(v?.16:0,c.currentTime,v?.7:
 /* cada aviso dura un instante: si la mano para, el roce se apaga solo */
 const roce=(v,tono=1500)=>{if(!c)return;const t=c.currentTime;rf.frequency.setTargetAtTime(tono*(.75+Math.min(v,3)*.22),t,.04);rg.gain.cancelScheduledValues(t);rg.gain.setTargetAtTime(Math.min(v,2.2)*.085,t,.03);rg.gain.setTargetAtTime(0,t+.09,.05)};
 b.onclick=()=>{if(c){c.close();c=null;clearTimeout(ll)}else try{enciende()}catch{c=null}b.setAttribute('aria-pressed',!!c)};
+/* el sonido viene puesto: arranca con el primer toque o tecla, que es cuando el navegador deja */
+for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,()=>{if(b.getAttribute('aria-pressed')!=='true')return;if(c){if(!document.hidden)c.resume()}else try{enciende()}catch{c=null;b.setAttribute('aria-pressed',false)}},true);
 /* en móvil el botón se aparta al bajar y vuelve al subir */
 let y0=scrollY;addEventListener('scroll',()=>{const d=scrollY-y0;if(Math.abs(d)<8)return;b.classList.toggle('fuera',d>0&&scrollY>innerHeight*.4);y0=scrollY},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():c.resume()});

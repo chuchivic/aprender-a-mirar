@@ -20,7 +20,7 @@ Ratón, dedo, lápiz con presión o teclado (flechas y Espacio). «Deshacer», o
 
 - `pintura.js`: el motor de óleo. Cada punto guarda color y grosor; los pigmentos se mezclan como pintura y no como luz. Lo comparte con «El color inocente».
 - `mano.js`: pintar con dedo, ratón, lápiz o teclado en cualquier lienzo.
-- `sonido.js`: el roce, la espátula, la llama y el viento, sintetizados. Apagado al entrar.
+- `sonido.js`: el roce, la espátula, la llama y el viento, sintetizados. Puesto al entrar; empieza con el primer toque o tecla.
 - `percance.js`: los accidentes, al modo de Richard Schmid (un golpe de espátula, una pincelada seca, un borde perdido), y lo que se guarda en el aparato.
 - `cuarto.js`: la habitación con una luz que se mueve.
 - `noche.js`, `ventana.js` y `tarde.js`: las secciones.
