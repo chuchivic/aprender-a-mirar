@@ -44,6 +44,8 @@ alVer($('#imitar'),()=>{
     const fin=e=>{if(e.pointerId!==id)return;id=null;if(!pinta)return llama();if(largo<20)toque();else{aqui=[(aqui[0]+ux/CW)/2,(aqui[1]+uy/CH)/2];puesto();muestra()}juzga()};cp.addEventListener('pointerup',fin);cp.addEventListener('pointercancel',fin);
     cp.addEventListener('keydown',e=>{const v={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(v){e.preventDefault();if(cola.length)return;V.acepta();aqui=[lim(aqui[0]+v[0]*.02,.02,.98),lim(aqui[1]+v[1]*.024,.02,.98)];anillo.classList.remove('puesta');muestra();if(!llena)llama()}else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(e.repeat||!D[cual]||cola.length)return;V.acepta();if(llena){toque();juzga()}else di('El pincel está limpio. Coge pintura.')}})}
 
+  /* con el pincel limpio, el anillo se busca arrastrando: amaga él. Con pintura, arrastrar pinta */
+  window.Amago?.(cp,g=>{anillo.style.marginLeft=g*13+'px'},{puede:()=>D[cual]&&!llena&&!cola.length&&!anillo.classList.contains('puesta')});
   /* coger pintura no es pintar: sobre un montón el pincel solo se carga, y deja pintura al salir a la paleta */
   const monton=(x,y)=>{const i=lim(Math.floor(x/W*4),0,3);return Math.hypot(x-(i+.5)*W/4,y-PY)<PR*1.22?i:-1};
   const coge=(i,t=.2)=>{const ya=llena,q=PIG[O[i][0]];ya?P.pizca(q,t):P.moja(q,1,0);llena=true;const c=$('#i-coge');c.style.left=(i+.5)*25+'%';c.style.top=PY/H*100+'%';c.classList.remove('va');void c.offsetWidth;c.classList.add('va');muestra();di(ya?probado?'':'Cuando quieras, ponlo en el cuadro.':`${O[i][1]} en el pincel. Ahora otro.`)};

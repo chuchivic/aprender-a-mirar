@@ -31,6 +31,8 @@ let x0=null,t0;caja.onpointerdown=e=>{if(!elegido)return;para();x0=e.clientX;t0=
 caja.onpointermove=e=>{if(x0!=null)pon(t0+(t0>.5?-1:1)*Math.abs(e.clientX-x0)/(caja.clientWidth*.45))};
 caja.onpointerup=caja.onpointercancel=()=>{if(x0==null)return;x0=null;estado()};
 new ResizeObserver(pinta).observe(caja);
+/* las telas ceden un poco, pero solo cuando ya has contestado */
+window.Amago?.(caja,g=>pon(g*.035),{de:[caja,$('#tira')],puede:()=>elegido&&!vista&&t===0});
 }
 
 /* ---- óleo ---- */

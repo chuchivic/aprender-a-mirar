@@ -83,6 +83,8 @@ let dir=[-.62,-.55,.56];
   for(const el of[asa,cv]){el.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;u0=uv;quieto=e.pointerType==='touch'&&el===cv;if(!quieto)a(e);try{el.setPointerCapture(id)}catch{}});el.addEventListener('pointermove',e=>{if(e.pointerId===id)a(e)});el.addEventListener('pointerup',e=>{if(quieto&&id===e.pointerId)a(e);id=null});el.addEventListener('pointercancel',()=>{if(id!=null){uv=u0;pide()}id=null})}
   asa.addEventListener('keydown',e=>{const D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!D||!uv)return;e.preventDefault();uv=[lim(uv[0]+D[0]*.025,.02,.98),lim(uv[1]+D[1]*.035,.05,.95)];pide()});
   an.oninput=aa.oninput=pide;
+  /* el foco amaga hacia el limón, y la luz con él */
+  let b0=null;window.Amago?.(cv,g=>{if(!uv)return;b0??=uv;uv=[b0[0]+g*.045,b0[1]];if(!g)b0=null;pide()},{de:[asa,cv]});
   const oscuro=x=>{const t=document.createElement('canvas');t.width=200;t.height=146;const k=t.getContext('2d',{willReadFrequently:true});k.drawImage(x,0,0,200,146);const d=k.getImageData(0,0,200,146).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]*.2126+d[i+1]*.7152+d[i+2]*.0722<40)n++;return Math.round(n/292)};
   $('#f-fija').onclick=async()=>{pinta(true);const f=$('#f-tuya'),W=cv.width,H=cv.height,w=Math.min(W,H*1.366),h=w/1.366,x=lim(uv[0]*W-w/2,0,W-w),y=lim(uv[1]*H-h/2,0,H-h);f.width=1000;f.height=732;f.getContext('2d').drawImage(cv,x,y,w,h,0,0,1000,732);
     const mio=oscuro(f),ca=$('#caravaggio');$('#f-par').classList.add('dos');$('#f-mia').hidden=false;try{await ca.decode()}catch{}let suyo=96;try{suyo=oscuro(ca)}catch{}
@@ -98,6 +100,8 @@ let dir=[-.62,-.55,.56];
   s.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x0=e.clientX;v0=+r.value;mov=0;try{s.setPointerCapture(id)}catch{}});
   s.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const d=e.clientX-x0;mov=Math.max(mov,Math.abs(d));pon(v0+d/s.clientWidth*150)});
   s.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(mov<5){const a=+r.value,b=a>50?0:100;if(calma)return pon(b);const t=performance.now();(function f(n){const k=lim((n-t)/1100,0,1);pon(mez(a,b,k*k*(3-2*k)));if(k<1)requestAnimationFrame(f)})(t)}});s.addEventListener('pointercancel',()=>id=null);new ResizeObserver(()=>pon(+r.value)).observe(s);
+  /* el cuadro se acerca un poco y vuelve; el mando va con él */
+  let a0=null;window.Amago?.(s,g=>{a0??=+r.value;pon(a0+g*5);if(!g)a0=null},{de:[s,r]});
 }
 {
   const T=[['gris oscuro',{blanco:3,sombra:2,ultramar:.35,negro:.3}],['gris claro',{blanco:7,sombra:.7,ocre:.4,ultramar:.1}],['casi blanco',{blanco:12,ocre:.35}]].map(([n,o])=>[n,Q(o)]),FONDO=Q({sombra:6,ocre:1.7,negro:1.1,blanco:.35});let k=0,fuera=false,tl=0;

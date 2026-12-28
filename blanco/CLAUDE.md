@@ -4,7 +4,7 @@ Qué hace cada sección y cada archivo está en el [README](README.md). Aquí, p
 
 ## Dónde está cada sección
 
-Los textos, el orden y todos los estilos están en `index.html`. El comportamiento, en estos archivos, que cargan en este orden: `sonido`, `pintura`, `limon`, `cuarto`, `percance`, `mano`, `noche`, `tarde`, `final`, `ventana`.
+Los textos, el orden y todos los estilos están en `index.html`. El comportamiento, en estos archivos, que cargan en este orden: `sonido`, `pintura`, `limon`, `cuarto`, `percance`, `mano`, `../amago`, `noche`, `tarde`, `final`, `ventana`.
 
 | Archivo | Secciones | Lienzos |
 |---|---|---|

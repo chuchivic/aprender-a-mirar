@@ -4,7 +4,7 @@ Por qué un color cambia según su vecino. Empieza con una hebra gris de lana, p
 
 ## Dónde está cada parte
 
-Los textos y los estilos están en `index.html`. Los archivos cargan en este orden: `pintura`, `comun`, `caso`, `gramatica`, `color`, `estudio`, `paleta`, `imitar`, `cuadros`, `turno`, `entradas`, `hilo`, `indice`, `mas`.
+Los textos y los estilos están en `index.html`. Los archivos cargan en este orden: `pintura`, `comun`, `caso`, `gramatica`, `../amago`, `color`, `estudio`, `paleta`, `imitar`, `cuadros`, `turno`, `entradas`, `hilo`, `indice`, `mas`.
 
 | Parte | Archivo | Secciones |
 |---|---|---|
