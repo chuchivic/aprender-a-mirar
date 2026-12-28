@@ -12,7 +12,8 @@ Cómo se hace redondo algo plano, sin dibujar contornos. No tiene README.
 6. `#aguada`: pincel y aguada, con Rembrandt.
 7. `#seurat`: barra negra sobre papel con relieve. Se prueba en `#conte`.
 8. `#mancha`: una mancha de tinta al azar que se convierte en algo.
-9. `#papel`: coger un lápiz de verdad.
+9. `#bodegon`: la sombra del limón y la jarra, para la franja de la portada (`../bodegon.js`).
+10. `#papel`: coger un lápiz de verdad.
 
 ## bulto.js
 

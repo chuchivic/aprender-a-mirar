@@ -251,7 +251,7 @@ footer p{max-width:42em;font-size:17px}
 <script src="../camino.js?v=3"></script>
 <script src="../roce.js"></script>
 <script src="../lapiz.js?v=2"></script>
-<script src="../bodegon.js"></script>
+<script src="../bodegon.js?v=3"></script>
 <script>
 {
 const{lim,mez,azar,TIPO,pincelada,Hoja,curva,raya}=Lapiz;
@@ -376,7 +376,7 @@ let crono=null;const pon=()=>{const m=$('#manos');m.classList.toggle('va',!!cron
  $('#b-otro').onclick=()=>{HB.limpia();di('')};
  $('#b-quita').onclick=()=>{Bodegon.quita('linea');ya();$('#b-otro').focus({preventScroll:true});di('Quitado. En la portada vuelve a estar la nuestra.')};
  /* la portada se abre por esa franja */
- $('#b-ya').onclick=()=>{if(!Bodegon.pon('linea',HB.st))return di('Este navegador no deja guardar nada, así que no puede ir a la portada.');try{sessionStorage.setItem('franja','linea')}catch{}location.href='../#recorrido'}}
+ $('#b-ya').onclick=()=>{if(!Bodegon.lleva('linea',{S:HB.st.map(({u,s,w,p})=>({u,s,w,p:p.map(q=>q.slice(0,3))}))}))di('Este navegador no deja guardar nada, así que no puede ir a la portada.')}}
 
 const RETOS=[['Dibuja tu mano sin mirar el papel.','Los ojos en la mano y el lápiz a su aire. No vale espiar.'],['Dibuja lo que tengas delante sin levantar el lápiz.','Si te pierdes, vuelve por la misma línea. Eso también se dibuja.'],
 ['Dibuja una taza con la otra mano.','Saldrá torpe y viva, como los dibujos de cuando tenías seis años.'],['Dibuja el hueco entre dos sillas.','Las sillas no, solo el borde del aire. Al acabar estarán ahí.'],

@@ -51,7 +51,7 @@ h1{font-size:clamp(62px,min(11.4vw,20vh),190px);line-height:.88;letter-spacing:-
 #panel{position:absolute;inset:auto 0 0;background:var(--v);transform:translateY(calc((1 - var(--p,0))*101%));visibility:hidden}.asoma #panel{visibility:visible}
 .modos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .modos button{font:400 clamp(17px,2vw,27px)/1.1 var(--t);color:inherit;background:none;border:0;border-top:5px solid transparent;text-align:left;padding:13px 6px 13px 14px;min-height:58px;cursor:pointer}.modos button:first-child{padding-left:var(--g)}
-.modos button:hover{background:#fff1}.mios button{display:flex;flex-direction:column;gap:3px}.modos i{font-size:max(.76em,17px);color:var(--l)}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
+.modos button:hover{background:#fff1}.mios button{display:flex;flex-direction:column;gap:3px}#guarda{justify-self:start}#guarda[hidden]{display:none}.modos i{font-size:max(.76em,17px);color:var(--l)}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
 .dice{display:grid;padding:8px var(--g) clamp(20px,3.4vh,36px)}
 .dice>*{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 44px;align-items:center;align-content:center;visibility:hidden;opacity:0;transition:opacity .35s}
 .dice>.ve{visibility:visible;opacity:1}
@@ -168,7 +168,7 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
 <script src="camino.js?v=3"></script>
 <script src="amago.js"></script>
 <script src="limones.js"></script>
-<script src="bodegon.js"></script>
+<script src="bodegon.js?v=3"></script>
 <script src="blanco/cuarto.js"></script>
 <script>
 {
@@ -207,7 +207,9 @@ let tx=0,ty=0,c,ALTO=0,prende=calma?1:0,p=[.5,.36],q=[...p],tocada=false,ve=true
 const pide=()=>{if(!pid&&ve)pid=requestAnimationFrame(paso)};
 const paso=t=>{pid=0;const dt=Math.min(60,t-u||16);if(dt<14&&!calma)return pide();u=t;t0+=dt/1000;if(!c.listo)return;
  if(!tocada&&!calma)q=[(c.m==='alta'?.34:.55)+(c.m==='alta'?.16:.08)*Math.sin(t0*.42-1.2),(c.m==='alta'?.47:.4)+.05*Math.sin(t0*.7)];
- const top=B[0]<1?Math.max(.03,B[0]-.05):.98,k=calma?1:1-Math.exp(-dt/(tocada?70:260)),z=[Math.min(q[0],top),Math.max(q[1],P*(ALTO/fijo.clientHeight+.13))];if(B[0]<1&&!tocada)z[0]=B[0]*.5;p=p.map((v,i)=>v+(z[i]-v)*k);
+ const top=B[0]<1?Math.max(.03,B[0]-.05):.98,k=calma?1:1-Math.exp(-dt/(tocada?70:260)),z=[Math.min(q[0],top),Math.max(q[1],P*(ALTO/fijo.clientHeight+.13))];if(B[0]<1&&!tocada)z[0]=B[0]*.5;
+ /* su vela: donde la dejó, apretada a lo que mida la franja */
+ const su=P>.3&&!tocada&&Bodegon.get('luz');if(su){const l=c.c.limon,[x,y]=c.pant([l[0]+su.L[0],l[1]+su.L[1],2.55]);z[0]=lim(x,.05,.95)*(B[0]<1?B[0]-.02:1);z[1]=lim(y,.08,.82)}p=p.map((v,i)=>v+(z[i]-v)*k);
  const L=c.aqui(...p,2.55);L[1]=Math.max(L[1],.3);c.L=L;c.t=calma?0:t0;c.fuerza=1.55*(calma?1:1+.05*Math.sin(t0*8.3)+.04*Math.sin(t0*21+1)+.03*Math.sin(t0*3.1));
  /* al llegar, la vela se enciende sola: chispa, un tropiezo y ya */
  if(prende<1){prende=Math.min(1,prende+dt/1700);const e=prende*prende*(3-2*prende)*(1-.45*Math.exp(-(((prende-.42)/.07)**2)));c.fuerza*=.1+.9*e;c.llama=Math.min(1,.15+e)}else{c.llama=1;fijo.classList.remove('oscuro')}c.dibuja();$('#sin-luz').hidden=true;
@@ -216,7 +218,7 @@ const paso=t=>{pid=0;const dt=Math.min(60,t-u||16);if(dt<14&&!calma)return pide(
 const F=M.slice(1).map(()=>{const i=new Image;i.alt='';$('#franjas').append(i);return i});
 /* las franjas van en el mismo encuadre que el cuarto */
 /* la suya, si la ha dibujado; si no, la nuestra */
-const trae1=(i,k,o)=>{const n=M[k+1][1],v=Bodegon.get(n),q=n+o+(v?.t||'');if(i.dataset.q===q)return;i.dataset.q=q;const pon=u=>{if(i.dataset.q===q)i.src=u},n0=()=>pon(`img/${o}-${n}.webp`);v?Bodegon.franja(n,o).then(pon,n0):n0()};
+const trae1=(i,k,o)=>{const f=M[k+1][1],n=f==='hilos'?'color':f,v=Bodegon.get(n),q=n+o+(v?.t||'');if(i.dataset.q===q)return;i.dataset.q=q;const pon=u=>{if(i.dataset.q===q)i.src=u},n0=()=>pon(`img/${o}-${f}.webp`);v?Bodegon.franja(n,o).then(pon,n0):n0()};
 const encaja=()=>{const v=c?.vista,o=c?.m;if(!v||!o)return;F.forEach((i,k)=>{if(P)trae1(i,k,o);i.style.cssText=`left:${-v[0]/v[2]*100}%;top:${-v[1]/v[3]*100}%;width:${100/v[2]}%;height:${100/v[3]}%`});recorta()};
 /* cada recorte se da en la pantalla y se pasa a la foto */
 const recorta=()=>{const v=c?.vista;if(!v)return;const X=x=>v[0]+x*v[2];F.forEach((i,k)=>{const a=B[k],b=k<N-2?B[k+1]:1;i.style.clipPath=b-a<.0005?'inset(0 0 0 100%)':`inset(0 ${(1-X(b))*100}% 0 ${X(a)*100}%)`})};
@@ -250,11 +252,21 @@ addEventListener('scroll',baja,{passive:true});const roP=new ResizeObserver(mide
 /* las imágenes de las franjas se traen cuando la llama ya está encendida */
 addEventListener('load',()=>setTimeout(()=>{const o=c.m||'ancha';F.forEach((i,k)=>trae1(i,k,o))},900));
 /* cuáles son suyas: lo dicen la pestaña y el texto. Al volver de dibujar una, se abre esa */
-const suyas=()=>{Bodegon.lee();const n=M.map(m=>!!Bodegon.get(m[1]));$('.modos').classList.toggle('mios',n.some(Boolean));bs.forEach((b,k)=>{b.innerHTML=M[k][0]+(n[k]?' <i>tuya</i>':'');
-  const p=ds[k+1].querySelector('p');if(n[k])p.innerHTML=`Esta franja la has dibujado tú. <a href="${M[k][4]}#bodegon">Cambiarla</a>`;else p.textContent=M[k][3]});
- ds[0].querySelector('p').textContent=n.some(Boolean)?'La línea ya es tuya. Las demás, de momento, son nuestras. Toca una franja y se abre.':'Este es el recorrido entero, en orden. Toca una franja y se abre.';
- if(P)encaja();let f='';try{f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja')}catch{}const k=M.findIndex(m=>f&&m[1]===f);
- if(k>0){const b=ds[k+1].querySelector('.ir');if(M[k+1]){b.textContent=fijo.clientWidth<700?'Siguiente':'Seguir: '+M[k+1][2];b.setAttribute('href',M[k+1][4])}setTimeout(()=>{if(P>.9)abre(k)},calma?0:900)}};
+const CINCO=['luz','linea','mancha','tanteo','color'],QUE=['La vela está donde la dejaste.','Esta franja la has dibujado tú.','Esta sombra la has puesto tú.','Aquí has tanteado tú.','Estos colores los has elegido tú.'];
+const suyas=()=>{Bodegon.lee();const n=CINCO.map(k=>!!Bodegon.get(k)),cuantas=n.filter(Boolean).length;$('.modos').classList.toggle('mios',cuantas>0);bs.forEach((b,k)=>{b.innerHTML=M[k][0]+(n[k]?` <i>${k<3?'tuya':'tuyo'}</i>`:'');
+  const p=ds[k+1].querySelector('p');if(n[k])p.innerHTML=`${QUE[k]} <a href="${M[k][4]}#bodegon">Cambiarla</a>`;else p.textContent=M[k][3]});
+ const d0=ds[0].firstElementChild;d0.querySelector('h2').textContent=cuantas===5?'Tu bodegón':'Un limón, cinco maneras de mirarlo';
+ d0.querySelector('p').textContent=cuantas===5?'Las cinco franjas son tuyas. Toca una para volver a ella.':cuantas?`Llevas ${['','una franja','dos franjas','tres franjas','cuatro franjas'][cuantas]}. Las demás, de momento, son nuestras.`:'Este es el recorrido entero, en orden. Toca una franja y se abre.';
+ $('#guarda').hidden=cuantas<5;
+ if(P)encaja();pide();let f='';try{f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja')}catch{}const k=CINCO.indexOf(f);
+ if(k>=0){const b=ds[k+1].querySelector('.ir');if(M[k+1]){b.textContent=fijo.clientWidth<700?'Siguiente':'Seguir: '+M[k+1][2];b.setAttribute('href',M[k+1][4])}/* con las cinco, se enseña el bodegón entero */if(cuantas<5)setTimeout(()=>{if(P>.9)abre(k)},calma?0:900)}};
+/* la imagen: lo que se ve con las franjas abiertas y en su sitio */
+ds[0].insertAdjacentHTML('beforeend','<button class="ir" id="guarda" hidden>Guardar la imagen</button>');
+$('#guarda').onclick=async()=>{c.dibuja();const o=document.createElement('canvas'),W=o.width=cv.width,H=o.height=cv.height,g=o.getContext('2d'),v=c.vista;g.drawImage(cv,0,0);
+ F.forEach((i,k)=>{if(!i.naturalWidth)return;g.save();g.beginPath();g.rect(B[k]*W,0,((k<N-2?B[k+1]:1)-B[k])*W,H);g.clip();g.drawImage(i,-v[0]/v[2]*W,-v[1]/v[3]*H,W/v[2],H/v[3]);g.restore()});
+ const b=await new Promise(r=>o.toBlob(r,'image/png')),f=new File([b],'mi-bodegon.png',{type:'image/png'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-bodegon.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 suyas();addEventListener('pageshow',e=>{if(e.persisted)suyas()});
 
 /* ---- la mesa: nueve fotos, que se cargan al acercarse ---- */

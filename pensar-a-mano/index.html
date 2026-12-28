@@ -98,6 +98,8 @@ a{color:inherit;text-underline-offset:.18em}
 #camino.arriba{z-index:3;color:var(--luz);height:44px;top:max(14px,env(safe-area-inset-top));padding:0 34px}.sola #camino,.cine #camino{visibility:hidden}#camino a,#camino button{min-height:44px}#camino button:hover{background:none}#app nav{justify-content:center;margin:0 150px 0 170px}
 @media(max-aspect-ratio:1/1),(max-width:700px) and (min-height:481px){#camino.arriba{top:max(2px,env(safe-area-inset-top));padding:0 16px}#app nav{margin:42px -8px 0;justify-content:space-between}#app::before{height:calc(max(4px,env(safe-area-inset-top)) + 88px)}}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#camino.arriba{top:max(4px,env(safe-area-inset-top));padding:0 16px;gap:10px}#camino a,#camino button{font-size:16px}#app nav{margin:0 128px 0 118px;gap:0}#app nav button{font-size:clamp(13px,2.1vw,18px);padding-inline:clamp(3px,.8vw,10px)}}
+/* el bodegón: el último ejercicio, encima de la hoja */
+#bod{margin:auto;width:min(1040px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:18px clamp(14px,3vw,34px);border:0;border-radius:3px;color:var(--tinta);background:#dfc197 url(img/papel.jpg);background-blend-mode:multiply;overscroll-behavior:contain}#bod::backdrop{background:#140a04cc}#bod h2{font:400 36px/1.05 var(--t);margin-bottom:6px}#bod .ll{background:var(--tinta);color:var(--luz);border-color:var(--tinta)}#bod>p:last-child{margin-top:12px}
 </style>
 </head>
 <body>
@@ -105,6 +107,7 @@ a{color:inherit;text-underline-offset:.18em}
 <canvas id="vivo" tabindex="0" role="img" aria-label="La hoja. Dibuja con el dedo, el ratón o el lápiz. Con teclado: flechas para mover, espacio para apoyar o levantar."></canvas>
 <i id="punta"></i>
 <button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
+<dialog id="bod" aria-labelledby="bod-t"><h2 id="bod-t">Ahora, el bodegón</h2><p>Busca el limón y la jarra con muchas líneas, sin borrar. Será tu franja en la portada.</p><div id="bg"></div><p><button type="button" id="bod-x">Volver a mi hoja</button></p></dialog>
 <div id="app">
   <nav aria-label="Verbos"></nav>
   <div id="nota"></div>
@@ -404,7 +407,7 @@ function pelicula(){E.fase=E.vuelve=7;window.Cuenta?.en('pelicula');entra({},'na
   requestAnimationFrame(cuadro)}
 function fin(){cine=null;window.Cuenta?.en('final');E.fase=E.vuelve=7;document.body.classList.remove('cine');entra({},'nada');menu();rehaz();
   let seg=false;escribe('<p class="que" style="font-size:clamp(22px,2.9vw,40px)">¿Sigue siendo lo que pensabas al empezar?</p><p>No hace falta contestar. Prueba ahora en papel: una sola hoja, seis verbos y sin goma hasta el final.</p>',
-    siguiente(),fila(B('Ver otra vez',()=>pelicula()),B('Solo la hoja',()=>sola(true)),B('Otra hoja',b=>{if(seg)nueva();else{seg=true;b.textContent='Sí, dejar esta'}}),B('De dónde sale esto',creditos)));ir(entera(),1200);guarda()}
+    siguiente(),fila(B('Ver otra vez',()=>pelicula()),B('Solo la hoja',()=>sola(true)),B('Otra hoja',b=>{if(seg)nueva();else{seg=true;b.textContent='Sí, dejar esta'}}),B('Al bodegón',()=>bodegon()),B('De dónde sale esto',creditos)));ir(entera(),1200);guarda()}
 function sola(x){document.body.classList.toggle('sola',x);ir(entera(),600);if(x)V.focus()}
 function creditos(){const d=document.createElement('div');d.innerHTML='<p class="dato">Dibujar no es copiar lo que ya sabes. Es la manera de averiguarlo.</p><p style="max-width:36em;margin-top:22px">La idea viene de <cite>Lines of Thought: Drawing from Michelangelo to Now</cite>, de Isabel Seligman (Thames &amp; Hudson y British Museum, 2016). El libro ordena los dibujos por la clase de pensamiento que hay detrás. Los verbos, los ejercicios y los textos de esta página son propios. Si te interesan los materiales, ve a <a href="../trazo/">Trazo</a>. Si te interesan las sombras, a <a href="../sin-linea/">Sin línea</a>.</p><p style="max-width:36em;margin-top:12px">Lo que cuenta de tus dibujos son medidas: líneas, segundos, velocidad. No interpreta quién eres ni cómo te sientes. Eso es cosa tuya.</p><p style="max-width:36em;margin-top:12px">Tu hoja se guarda solo en este navegador y no sale de tu dispositivo.</p><p class="cred">Las doce obras pertenecen al Metropolitan Museum of Art de Nueva York, que las ofrece en acceso abierto. Son reproducciones recortadas de la hoja. Los títulos en español son traducciones propias.</p>';
   d.append(Object.assign(fila(B('Volver',()=>fin(),'ll')),{style:'margin-top:26px'}));carpeta.replaceChildren(d);carpeta.hidden=false;$('#app').inert=true;carpeta.focus()}
@@ -416,6 +419,13 @@ monta();mide();hay?portada(true):bienvenida();let rz=0;addEventListener('resize'
 new ResizeObserver(()=>{if(rect&&!a&&!cine)mira(rect,quietud?500:0)}).observe(libre);
 document.fonts?.ready.then(()=>{if(!rect||cine)return;mira(rect,0);if(!quietud)paso.asentada?.()});
 }
+</script>
+<script src="../bodegon.js?v=3"></script>
+<script>
+/* se abre desde el final, o al venir de la portada con #bodegon */
+{const d=document.getElementById('bod');let hecho=false;
+window.bodegon=()=>{window.Cuenta?.en('bodegon');d.showModal();if(!hecho){hecho=true;Bodegon.taller(document.getElementById('bg'),'tanteo')}};
+document.getElementById('bod-x').onclick=()=>d.close();if(location.hash==='#bodegon')bodegon()}
 </script>
 <script src="../compartir.js" defer data-en=".seguir" data-como="despues" data-frase></script>
 </body>

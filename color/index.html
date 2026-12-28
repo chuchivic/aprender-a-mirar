@@ -581,6 +581,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
   <div class="abajo"><figure><div class="cuadro tela" style="aspect-ratio:800/480"><canvas id="tz-obra" role="img" aria-label="El cuadro que has pintado alrededor de la ventana"></canvas></div><figcaption id="tz-pie"></figcaption></figure>
   <div class="dos"><p><b>Esta noche</b><br>Una vela, un lápiz de pie y un papel blanco junto a la ventana, cuando aún quede algo de luz. Mira de qué color es la sombra.</p><p><b>En el taller</b><br>Dos tubos contrarios y blanco, nada más. Pinta algo que tengas delante y saca de ahí todos los grises.</p></div></div>
   <p>Hasta aquí, el recorrido. Pero aún queda zumo: tres propinas, en la portada.</p>
+  <div id="bodegon" style="margin-top:clamp(40px,8vw,90px);scroll-margin-top:70px"><h2>Ahora, el bodegón</h2><p>Ponle los colores que quieras: la pared, el paño, el limón y la jarra. Será tu franja en la portada.</p><div id="bg"></div></div>
   <div class="seguir"><a href="../#zumo">Seguir: las propinas</a><a href="../">Dejarlo por hoy</a></div>
 </section>
 
@@ -594,6 +595,8 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 </footer>
 <script src="../cuenta.js?v=2"></script>
 <script src="../camino.js?v=3"></script>
+<script src="../bodegon.js?v=3"></script>
+<script>Bodegon.alVer(document.querySelector('#bg'),'color')</script>
 <script src="pintura.js?v=2"></script>
 <script src="comun.js"></script>
 <script src="caso.js"></script>
