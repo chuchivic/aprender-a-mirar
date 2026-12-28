@@ -50,7 +50,7 @@ void main(){
   c*=1.+brillo*(.5+1.1*gl);
   c=mix(c,vec3(1.,.97,.90),clamp(brillo*.34,0.,.5));
   o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1);}`;
-let gl=null,U={},F=null,forma='',img={},a=0,meta=0,brillo=0,vela=1,vista=[0,0,1,1],listo=false,viva=true,abierta=false,quieta=0,datos=null;
+let gl=null,U={},F=null,forma='',img={},a=0,meta=0,brillo=0,vela=1,vista=[0,0,1,1],listo=false,viva=true,abierta=false,quieta=0,sucio=true,datos=null;
 
 /* por fetch y blob: así las texturas valen también dentro de un marco aislado */
 const carga=async s=>{let u='escena/'+s;try{const r=await fetch(u);if(r.ok)u=URL.createObjectURL(await r.blob())}catch{}
@@ -69,7 +69,7 @@ async function elige(){const f=esc.clientWidth/esc.clientHeight<.95?'alta':'anch
   $('.chips').innerHTML=F.puntos.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');listo=true;mide()}
 function mide(){if(!F)return;const W=esc.clientWidth,H=esc.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);
   /* cubrir la pantalla; si sobra alto se recorta por arriba y por abajo, y el foco no se pierde */
-  const k=Math.max(W/F.w,H/F.h)*1.012,w=W/F.w/k,h=H/F.h/k;vista=[lim(F.foco-w/2,.006,.994-w),.006+(.988-h)*.62,w,h];pide()}
+  const k=Math.max(W/F.w,H/F.h)*1.012,w=W/F.w/k,h=H/F.h/k;vista=[lim(F.foco-w/2,.006,.994-w),.006+(.988-h)*.62,w,h];sucio=true;pide()}
 const aPant=(x,y)=>[(x-vista[0])/vista[2]*esc.clientWidth,(y-vista[1])/vista[3]*esc.clientHeight];
 function coloca(){const[x0,y0,x1,y1]=F.hueco,d=a*(x1-x0)*1.02,A=aPant(x0-d,y0),B=aPant(x1-d,y1),x=Math.min(A[0],esc.clientWidth-60),w=Math.max(B[0],52)-x;hoja.style.cssText=`left:${x}px;top:${A[1]}px;width:${w}px;height:${B[1]-A[1]}px`;}
 /* la página entera cambia de luz */
@@ -79,20 +79,21 @@ function dibuja(){if(!gl){const c=cv.getContext('2d'),v=[vista[0]*F.w,vista[1]*F
     const[x0,y0,x1,y1]=F.hueco,kx=cv.width/vista[2],ky=cv.height/vista[3],X=x=>(x-vista[0])*kx,Y=y=>(y-vista[1])*ky;c.globalAlpha=1;c.drawImage(img.dia,x0*F.w,y0*F.h,(x1-x0)*F.w,(y1-y0)*F.h,X(x0),Y(y0),(x1-x0)*kx,(y1-y0)*ky);const d=a*(x1-x0);c.drawImage(a>.5?img.hd:img.hn,X(x0-d),Y(y0),(x1-x0)*kx,(y1-y0)*ky);return}
   gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U.E,...vista);gl.uniform4f(U.V,...F.hueco);gl.uniform2f(U.t,F.w,F.h);gl.uniform2f(U.R,...F.rayo);gl.uniform1f(U.a,a);gl.uniform1f(U.brillo,brillo);gl.uniform1f(U.vela,vela);gl.drawArrays(gl.TRIANGLES,0,3)}
 
-/* «muéveme»: cerrada y en reposo, la hoja cede un poco dos veces, para, y al rato repite */
+/* «muéveme»: en reposo, cerrada o abierta, la hoja cede un poco dos veces, para, y al rato repite */
 const amago=t=>{if(t<0)return 0;t%=4500;return t<600?.045*Math.sin(Math.PI*t/600):t<1e3?.022*Math.sin(Math.PI*(t-600)/400):0};
 
 /* reloj: la madera pesa, la vela tiembla y los ojos tardan en acostumbrarse */
 let pid=0,ant=0,t0=0,par=0;const pide=()=>{if(!pid&&viva)pid=requestAnimationFrame(paso)};
 function paso(t){pid=0;if(!listo)return;const dt=Math.min(50,t-ant||16);ant=t;t0+=dt;const a0=a;
   if(calma){a=meta;brillo=0;vela=1}else{
-    quieta=meta===0&&id==null?quieta+dt:0;const g=amago(quieta-1200);
-    a+=(meta+g-a)*(1-Math.exp(-dt/95));if(!g&&Math.abs(meta-a)<.0008)a=meta;
-    brillo=lim(brillo*Math.exp(-dt/520)+Math.max(0,a-a0)*1.5,0,1);vela=mez(1+.035*Math.sin(t0/130)+.03*Math.sin(t0/47+1)+.02*Math.sin(t0/310),1,a)}
-  if(meta||id!=null||calma||(par^=1))dibuja();coloca();if(a!==a0)pagina();
+    quieta=(meta===0||meta===1)&&id==null?quieta+dt:0;const g=amago(quieta-1200);
+    a+=(meta+(meta?-g:g)-a)*(1-Math.exp(-dt/95));if(!g&&Math.abs(meta-a)<.0008)a=meta;
+    brillo=lim(brillo*Math.exp(-dt/520)+(quieta?0:Math.max(0,a-a0)*1.5),0,1);vela=mez(1+.035*Math.sin(t0/130)+.03*Math.sin(t0/47+1)+.02*Math.sin(t0/310),1,a)}
+  /* abierta y quieta no hay nada que repintar; cerrada tiembla la vela, a medio ritmo */
+  if(sucio||calma||(meta<1||a!==1||a0!==1||brillo>.003)&&(meta||id!=null||(par^=1))){dibuja();sucio=false}coloca();if(a!==a0)pagina();
   if(a>.97&&!abierta){abierta=true;$('#luego').classList.remove('entre');cv.setAttribute('aria-label','El mismo bodegón a la luz de la mañana. Las sombras del paño blanco son azules y violetas.')}
   if(a<.9&&abierta){abierta=false;$('#luego').classList.add('entre');cv.setAttribute('aria-label',rotulo);oculta()}
-  if(!calma&&(a<.995||brillo>.003||a!==meta))pide()}
+  if(!calma)pide()}
 function pon(v){quieta=0;/* cerrada se ofrece abrir; en cuanto se mueve, cerrar */
   $('#antes').classList.toggle('mudo',v>.02);$('#luego').classList.toggle('mudo',v<=.02);meta=lim(v,0,1);const p=Math.round(meta*100);hoja.setAttribute('aria-valuenow',p);hoja.setAttribute('aria-valuetext',p<1?'Cerrada':p>98?'Abierta':p+' % abierta');pide()}
 
