@@ -21,6 +21,7 @@ Cómo se hace redondo algo plano, sin dibujar contornos. No tiene README.
 - `levanta()` convierte la mancha en alturas: busca la forma cuya pendiente se parece a esa sombra. Sin mancha sale un recorte plano. `malla()` hace la pieza y WebGL2 la gira.
 - `pasos` son las fotos de la mancha para «Deshacer»; limpiar y cambiar de forma también son pasos. `ej` es lo tuyo mientras se ve el ejemplo, y «Lo mío» lo devuelve.
 - `lee` es el resultado (`casi plana`, `hueca`…) y `D` lo que se dice de cada uno. Ninguno es un error.
+- Si sale `bulto`, la pieza da la vuelta entera y suena una nota. Los demás resultados solo la mueven.
 - `pinta()` es el modo de manchar y `gira()` el de girar (`modo` 0 y 1).
 
 ## Con qué se mancha

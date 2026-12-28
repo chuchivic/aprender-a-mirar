@@ -43,9 +43,6 @@ section{padding:clamp(64px,8vw,120px) var(--g)}
 #inicio canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sarto{position:absolute;right:max(1vw,calc(50vw - 860px));top:clamp(58px,8vh,90px);width:min(65vw,calc((100svh - 190px)*1.45),1150px);mix-blend-mode:multiply;pointer-events:none;user-select:none}
 #lienzo{touch-action:pan-y;cursor:crosshair;z-index:2}#eco{pointer-events:none;z-index:2}
-header{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--g);pointer-events:none}
-header a,header button{pointer-events:auto}
-nav{display:flex;gap:26px}nav a{text-decoration:none;padding:11px 0}nav a:hover{text-decoration:underline}
 .lema{position:absolute;z-index:3;left:var(--g);top:clamp(150px,27vh,260px);pointer-events:none;user-select:none;-webkit-user-select:none}
 h1{font-size:clamp(92px,13.5vw,200px);line-height:.8;letter-spacing:-.035em;margin-left:-.03em}
 .lema p{margin-top:clamp(22px,4vh,38px);font-size:clamp(21px,1.9vw,27px);line-height:1.32;max-width:13.5em}
@@ -116,7 +113,6 @@ footer .caja{display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-bet
 footer p{max-width:42em;font-size:17px}
 @media(max-width:900px){.anos{display:flex;overflow-x:auto;border:0;padding-top:8px;gap:0}.anos a{flex:0 0 132px;border-top:1.4px solid var(--tinta)}}
 @media(max-width:800px){
-nav{display:none}
 #sarto{width:108vw;right:-6vw;top:66px}
 .lema{top:calc(66px + 78vw)}h1{font-size:clamp(84px,25vw,150px)}#cred{left:var(--g);right:auto}
 .dos,.ben,.era .caja,.era.ancha .caja,.era.ancha.inv .caja{grid-template-columns:minmax(0,1fr)}
@@ -124,23 +120,20 @@ nav{display:none}
 .manos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 18px;scroll-padding-left:var(--g)}.manos figure{flex:0 0 66vw;max-width:270px;scroll-snap-align:start}
 #hojaL{max-height:none}.r{min-height:215px}#aviso{min-height:0}}
 /* tablet de pie: hojas y tiras a lo ancho */
-@media (pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1){nav:not(.anos){display:none}.era .caja,.era.ancha .caja,.era.ancha.inv .caja{grid-template-columns:minmax(0,1fr)}.inv .obra{order:0}.obra{max-width:calc(58svh*(var(--r)))}.prueba{height:240px}
+@media (pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1){.era .caja,.era.ancha .caja,.era.ancha.inv .caja{grid-template-columns:minmax(0,1fr)}.inv .obra{order:0}.obra{max-width:calc(58svh*(var(--r)))}.prueba{height:240px}
 .dos{grid-template-columns:minmax(0,1fr)}#hojaL{width:100%;max-width:60svh;margin-inline:auto}}
 @media(max-width:800px),(max-height:480px){.prueba{height:220px}}
-@media(max-width:800px),(max-height:480px),(pointer:coarse){.volver{padding:9px 0}}
+@media(max-width:800px),(max-height:480px),(pointer:coarse){}
 @media(max-height:480px) and (max-width:740px){.lema p{max-width:9.5em}}
-@media(max-height:480px){nav:not(.anos){display:none}#inicio{min-height:340px}#sarto{width:min(56vw,96svh);top:8px;right:calc(3vw + 112px)}.lema{top:clamp(56px,17svh,76px)}h1{font-size:84px}.lema p{margin-top:14px;font-size:20px}header{padding-block:6px}#baja{height:44px}
+@media(max-height:480px){#inicio{min-height:340px}#sarto{width:min(56vw,96svh);top:8px;right:calc(3vw + 112px)}.lema{top:clamp(56px,17svh,76px)}h1{font-size:84px}.lema p{margin-top:14px;font-size:20px}#baja{height:44px}
 #hojaL{max-height:calc(100svh - 90px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="../volver.css?v=3">
+<link rel="stylesheet" href="../volver.css?v=4">
 </head>
 <body>
+<button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
 <div id="inicio">
-  <header>
-    <a class="volver" href="../">Aprender a mirar</a><nav aria-label="Secciones"><a href="#maestros">Los maestros</a><a href="#linea">Tu línea</a><a href="#beneficios">Lo que te da</a><a href="#papel">En papel</a></nav>
-    <button id="sonido" aria-pressed="true">Silenciar el lápiz</button>
-  </header>
   <img id="sarto" src="img/sarto.webp" width="1900" height="1310" alt="Cabeza de niño de perfil y mano que sostiene una vara, dibujo a sanguina de Andrea del Sarto" fetchpriority="high">
   <div class="lema"><h1>Trazo</h1><p>Esta mano la dibujó Andrea del Sarto en 1510. La línea sigue. Continúala tú.</p></div>
   <canvas id="lienzo" tabindex="0" role="img" aria-label="Hoja para dibujar con sanguina. Con el teclado: flechas para trazar, espacio para levantar o apoyar."></canvas>
@@ -238,23 +231,16 @@ nav{display:none}
 <footer><div class="caja"><p>Las obras pertenecen al Metropolitan Museum of Art de Nueva York, que las ofrece en acceso abierto. En la portada, los <a href="https://www.metmuseum.org/art/collection/search/334646">Estudios de una cabeza y una mano</a> de Andrea del Sarto. A esa hoja y a las últimas manos se les ha quitado el fondo del papel; las demás son reproducciones recortadas de la hoja.</p><p>Lo que dibujas aquí no sale de tu dispositivo. <a href="#inicio">Volver a la primera línea</a></p></div></footer>
 
 <script src="../cuenta.js"></script>
-<script src="../camino.js"></script>
+<script src="../camino.js?v=2"></script>
+<script src="../roce.js"></script>
 <script src="../lapiz.js?v=2"></script>
 <script>
 {
 const{lim,mez,azar,TIPO,pincelada,Hoja,curva,raya}=Lapiz;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* sonido: ruido filtrado que sigue la velocidad de la mano */
-let au=null,gan,fil;
-Lapiz.roce=(v,u)=>{if(!au)return;const f={l:4600,p:900,t:2500}[TIPO[u].k];fil.frequency.setTargetAtTime(f*(.8+Math.min(v,3)*.2),au.currentTime,.03);gan.gain.setTargetAtTime(Math.min(v,2.5)*.07,au.currentTime,.03)};
-function abreRoce(){if(au){au.resume();return}try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
-    const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null}}
-$('#sonido').onclick=e=>{const b=e.currentTarget;if(au){au.close();au=null}else abreRoce();
-  b.setAttribute('aria-pressed',!!au);b.textContent=au?'Silenciar el lápiz':'Oír el lápiz'};
-/* el sonido viene puesto: arranca con el primer toque o tecla, que es cuando el navegador deja */
-for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,()=>{if($('#sonido').getAttribute('aria-pressed')==='true'&&!document.hidden)abreRoce()},true);
-
+/* el roce, según lo que se tenga en la mano (../roce.js) */
+Lapiz.roce=(v,u)=>Roce.pasa(v,{l:4600,p:900,t:2500}[TIPO[u].k]);
 
 /* inicio: la línea sale de la vara que sostiene la mano de Del Sarto */
 const eco=$('#eco'),ce=eco.getContext('2d'),im=$('#sarto');let vuelo=0,animando=0,frase=null,nf=0,demoS=null;const tactil=matchMedia('(pointer:coarse)').matches,pu=$('#punta');

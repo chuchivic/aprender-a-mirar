@@ -11,7 +11,7 @@
 <meta property="og:title" content="Sin línea"><meta property="og:description" content="Mancha solo la sombra de una silueta y gírala: el volumen lo has puesto tú.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
-<link rel="stylesheet" href="../volver.css?v=3">
+<link rel="stylesheet" href="../volver.css?v=4">
 <style>
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 :root{--cf:#1a120f;--ct:#f1e4c9;--t:"IM Fell Double Pica",Georgia,serif;--x:"EB Garamond",Georgia,serif;--i:#33241d;--p:#cbb999;--n:#1a120f;--c:#f1e4c9;--g:clamp(20px,5vw,72px)}
@@ -70,7 +70,7 @@ figcaption,.cred{font-size:17px;opacity:.86}
 </style>
 </head>
 <body>
-<a class="volver suelto" style="position:absolute;color:var(--c);font:500 17px/1.2 var(--x);z-index:3" href="../">Aprender a mirar</a>
+<button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
 <main>
 <section id="hero" class="osc">
   <div><h1>Sin línea</h1><p class="q">¿Cómo se hace redondo algo plano?</p>
@@ -130,8 +130,9 @@ figcaption,.cred{font-size:17px;opacity:.86}
 </section>
 </main>
 <script src="../cuenta.js"></script>
-<script src="../camino.js"></script>
-<script src="bulto.js?v=3"></script>
+<script src="../camino.js?v=2"></script>
+<script src="../roce.js"></script>
+<script src="bulto.js?v=4"></script>
 <script src="../lapiz.js?v=2"></script>
 <script>
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -145,15 +146,17 @@ const pon=()=>{g.globalCompositeOperation='source-over';g.clearRect(0,0,900,1000
 /* solo cuenta el lado de la sombra */
 const cuenta=()=>{const d=g.getImageData(560,80,340,800).data;let n=0;for(let i=3;i<d.length;i+=36)n+=d[i]>40;return n};
 const borra=(a,b)=>{g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineWidth=64;g.beginPath();g.moveTo(...a);g.lineTo(b[0]+.01,b[1]);g.stroke();$('#b-otra').hidden=false};
-const mira=()=>{if(!dicho&&cuenta()<total*.35){dicho=true;q.textContent='La línea ya no está y la jarra sigue entera. Por la derecha, el borde lo pones tú.';$('#b-una').hidden=false;$('#b-todo').hidden=true}};
+const mira=()=>{if(!dicho&&cuenta()<total*.35){dicho=true;Roce.nota();q.textContent='La línea ya no está y la jarra sigue entera. Por la derecha, el borde lo pones tú.';$('#b-una').hidden=false;$('#b-todo').hidden=true}};
 const xy=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*1000]};
 c.addEventListener('pointerdown',e=>{if(id!=null||e.button)return;e.preventDefault();id=e.pointerId;try{c.setPointerCapture(id)}catch{}ant=xy(e);borra(ant,ant)});
-c.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const p=xy(e);borra(ant,p);ant=p});
+c.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const p=xy(e);borra(ant,p);Roce.pasa(Math.hypot(p[0]-ant[0],p[1]-ant[1])/14,2800);ant=p});
 for(const n of['pointerup','pointercancel'])c.addEventListener(n,e=>{if(e.pointerId===id){id=null;mira()}});
 $('#b-todo').onclick=()=>{if(quieto){g.clearRect(0,0,900,1000);$('#b-otra').hidden=false;return mira()}let y=0;const paso=()=>{borra([0,y],[900,y]);y+=22;y<1040?requestAnimationFrame(paso):mira()};paso()};
 $('#b-una').onclick=e=>{const v=una.classList.toggle('v');e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Volver a la jarra':'Ver qué hay ahí';q.textContent=v?'Una sola mancha. El fondo y la sombra de la jarra tienen el mismo tono, sin nada que los separe.':'La línea ya no está y la jarra sigue entera. Por la derecha, el borde lo pones tú.'};
 $('#b-otra').onclick=pon;tz.onload=pon;tz.src='img/tiza.webp';
 /* con qué se mancha: un papel de prueba por material */
+/* el roce: seco el carboncillo y la barra, blando el pincel */
+Lapiz.roce=(v,u)=>Roce.pasa(v,{l:4600,p:700,t:1900}[Lapiz.TIPO[u].k]);
 const{Hoja,raya,curva,azar,mez}=Lapiz,MUESTRA={
   humo:(w,h)=>[raya('humo',w,1,w*.07,h*.14,26,h*.6,44,w*.014,(i,t)=>Math.max(.05,.98-i)*(1-.35*t))],
   aguada:(w,h)=>[curva('aguada',w,1,160,t=>[mez(w*.09,w*.58,t),h*.45+Math.sin(t*9.5)*h*.2,1-.25*t,0]),curva('aguada',w,2,60,t=>[mez(w*.68,w*.9,t),h*(.6-.3*t),.8*(1-t)+.1,0])],

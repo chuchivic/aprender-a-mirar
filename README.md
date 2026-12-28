@@ -22,7 +22,7 @@ Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron
 
 ## Por dónde vas
 
-`camino.js` apunta en el aparato la última parada y en qué parte ibas (`localStorage`, clave `por-donde`). La portada cambia con eso su frase y su botón: «Seguir con Trazo» lleva a esa parte, y si la parada estaba acabada, ofrece la siguiente. «Olvidar por dónde iba», al pie, la deja como el primer día. En Blanco, Trazo y Sin línea hay una barra que se va al bajar y vuelve al subir, con la portada y «Dónde estoy»: las cinco paradas y las partes de esa página. En Pensar a mano se abre desde los verbos, y Color tiene su propio índice.
+`camino.js` apunta en el aparato la última parada y en qué parte ibas (`localStorage`, clave `por-donde`). La portada cambia con eso su frase y su botón: «Seguir con Trazo» lleva a esa parte, y si la parada estaba acabada, ofrece la siguiente. «Olvidar por dónde iba», al pie, la deja como el primer día. Arriba de cada parada hay una barra con lo mismo en el mismo sitio: «Aprender a mirar», «Dónde estoy» (las cinco paradas y las partes de esa página) y el sonido, si lo hay. En las páginas largas se va al bajar y vuelve al subir.
 
 ## Portada
 
@@ -59,7 +59,5 @@ En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.
 - **Probar en un móvil de verdad.** Hasta ahora solo se ha visto en un navegador simulado. Sobre todo, la barra que vuelve al subir (Blanco, Trazo y Sin línea) y que la sábana de Blanco y «Juntos», de Color, quepan con sus botones.
 - **Mirar las estadísticas de Blanco** cuando haya unas semanas de datos: comparar el `llega` de cada parte y ver dónde cae.
 - **Solo si cae**, reordenar Blanco o darle un recorrido corto, como el de Color.
-- **Avisar cuando sale bien en la pintura.** En los ejercicios de óleo, al conseguir algo (por ejemplo, dar la sombra a los limones) no se nota bastante. Pensar en un check suave, o quizá un sonido muy leve, según cómo esté hecha cada experiencia. Para todas las de aprender a mirar.
-- **Sonido en Sin línea al pintar los papeles.** Al manchar no suena nada. `lapiz.js` tiene el roce vacío (`L.roce`) y solo lo rellena Trazo; Sin línea tendría que ponerle el suyo, con el sonido puesto como en el resto.
 
 «Ejemplo», en Sin línea y Pensar a mano, se queda así: «Ver un ejemplo» no cabe en el móvil.

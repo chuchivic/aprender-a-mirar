@@ -10,7 +10,7 @@
 <meta property="og:description" content="Una experiencia sobre pintura, de la llama al mediodía. Se pinta con el dedo.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/blanco.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315100b'/%3E%3Cellipse cx='15' cy='17' rx='10' ry='7.6' fill='%23e8c832' transform='rotate(-11 15 17)'/%3E%3Cellipse cx='25.3' cy='14.6' rx='2.6' ry='2' fill='%23e8c832'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../volver.css?v=3">
+<link rel="stylesheet" href="../volver.css?v=4">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
 <style>
@@ -54,7 +54,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e3b93c;cursor:po
 .des{visibility:hidden}.des.va{visibility:visible}
 .tarro::before{content:"";display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-3px;border-radius:55% 45% 52% 48%;background:var(--c);box-shadow:0 0 0 1px currentColor}
 @media(max-width:900px){#g-tonos{gap:7px}#g-tonos button{padding-inline:10px}#g-tonos .tarro::before{margin-right:6px}}
-#g-llama{position:absolute;width:22px;height:34px;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 0 14px #ff9a30)}
+#g-llama{position:absolute;width:22px;height:34px;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 0 14px #ff9a30);transform-origin:50% 90%;transition:transform 1.2s cubic-bezier(.3,1.5,.5,1),filter 1.2s}#g-llama.bien{transform:scale(1.4);filter:drop-shadow(0 0 16px #ffb350) drop-shadow(0 0 34px #ff9a30)}
 
 #s-foco,#s-foco2{--fondo:#060504;--tinta:#e9e0d0}
 #latour .caja{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,90px);align-items:center}
@@ -127,6 +127,8 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 #z-mesa{display:grid;grid-template:auto auto auto/minmax(0,1.185fr) minmax(0,1.628fr);gap:18px clamp(20px,2.6vw,36px);margin-top:26px;align-items:start}
 #z-cuadro{position:relative;aspect-ratio:960/810;overflow:hidden;box-shadow:0 24px 44px -24px #0009;background:#2a1a10}#z-cuadro img,#z-cuadro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#z-cuadro img{object-fit:cover}#z-cuadro canvas{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#z-cuadro canvas:focus-visible{outline-offset:-4px}
 #z-aqui{position:absolute;width:34px;height:34px;translate:-50% -50%;transition:width .4s,height .4s;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000a,inset 0 0 0 1.5px #0006;pointer-events:none}#z-aqui.puesta{width:15%;height:auto;aspect-ratio:1}
+/* ese es: el anillo se cierra, se abre y casi se va, y queda el color */
+#z-aqui.puesta.bien{animation:bien 1.5s ease-out forwards}@keyframes bien{25%{scale:.86;opacity:1}60%{scale:1.5;opacity:0}100%{scale:1;opacity:.3}}
 #z-mesa .tela{aspect-ratio:700/430;width:100%;border-radius:60px 24px 90px 40px/50px 30px 70px 60px;overflow:hidden}
 #z-coge{position:absolute;width:22%;aspect-ratio:1;translate:-50% -50%;border:3px solid #fff;border-radius:50%;opacity:0;scale:.7;pointer-events:none}#z-coge.va{animation:coge .6s ease-out}@keyframes coge{20%{opacity:1}100%{opacity:0;scale:1.05}}
 #z-pieles{display:flex;gap:12px}#z-pieles button{padding:0;width:66px;height:66px;min-height:0;border-radius:50%;overflow:hidden;border:0}#z-pieles button[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:3px}
@@ -168,18 +170,11 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 .pie-b{display:block;padding-top:10px;min-height:6.4em;font-weight:400;line-height:1.35}.pie-b b{display:block;font:400 25px/1.2 var(--h)}
 #q-cierre{font:400 clamp(34px,5.4vw,76px)/1.08 var(--h);max-width:17em;margin-top:clamp(70px,10vw,150px);text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.marco img,.marco::after,.pregunta{transition:none}}
-/* la barra le deja su sitio al botón del sonido */
-#camino{padding-right:max(160px,calc(5vw + 130px))}#camino:not(.fuera)~#sonido{top:max(1px,env(safe-area-inset-top))}@media(max-width:800px),(max-height:480px),(pointer:coarse){#camino{padding-right:72px}#camino:not(.fuera)~#sonido{top:max(2px,env(safe-area-inset-top))}}
-/* sonido y créditos */
-#sonido{position:fixed;z-index:6;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:#17110ce0;color:#f4e6cc;font-size:17px;padding:8px 14px 10px}#sonido[aria-pressed=true]{background:#f4e6cc;color:#17110c;border-color:#17110c}
-#sonido::after{content:": no"}#sonido[aria-pressed=true]::after{content:": sí"}
-#s-llama .volver{left:var(--g);top:max(10px,env(safe-area-inset-top));font-size:16px;padding:10px 0}#s-llama .volver,.salta,#s-llama .pie{text-shadow:0 0 3px #000,0 0 10px #000,0 0 18px #000}
+.salta,#s-llama .pie{text-shadow:0 0 3px #000,0 0 10px #000,0 0 18px #000}:root{--cs:0 0 3px #000,0 0 10px #000,0 0 18px #000}
+/* créditos */
 #creditos{background:#2a2430;color:#ece6da;padding:clamp(60px,8vw,110px) var(--g)}#creditos .caja{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,6vw,100px);max-width:1200px;margin:auto}#creditos h3{font-size:28px;margin-top:36px}#creditos div>h3:first-child{margin-top:0}#creditos p{max-width:38em}
 @media(max-width:800px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1){#creditos .caja,.pregunta .caja,#h-obras,#h-taller,#z-obra,#z-truco,#z-verdad,#d-obra,#s-obra,#s-taller,#s-bata,.obra-ancha .caja,.taller,.taller.vuelta,#latour .caja,#v-texto,#r-texto,#f-par.dos{grid-template-columns:minmax(0,1fr)}.taller.vuelta .tela{order:0}.tela{width:calc(100% - 28px)}
   .mandos p{padding-right:96px}.mandos{bottom:auto;top:clamp(20px,5vh,44px)}#latour figure{max-width:78%}.voz{min-height:0}#q-blancos{grid-template-columns:repeat(2,minmax(0,1fr))}#h-ve{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;max-width:none;align-items:center}#h-obras figure:first-child,#s-bata .tira{max-width:78%}#s-taller .tela{width:calc(100% - 28px)}}
-/* móvil: el sonido es un botón redondo que se aparta al bajar */
-@media(max-width:800px),(max-height:480px),(pointer:coarse){#sonido{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:0;transition:opacity .25s,translate .25s,visibility 0s}#sonido::after{content:"";display:block;width:24px;height:24px;margin:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4e6cc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E") center/contain}#sonido[aria-pressed=true]::after{content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317110c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z'/%3E%3Cpath d='M15.5 9.5q1.8 2.5 0 5M18.3 7q3.6 5 0 10'/%3E%3C/svg%3E")}#sonido.fuera:not(:focus-visible){opacity:0;translate:0 -60px;visibility:hidden;transition:opacity .25s,translate .25s,visibility 0s .25s}
-}
 @media(max-width:800px),(max-height:480px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1){.percance{position:static;max-width:none;justify-self:stretch;margin-inline:14px}.percance button{min-height:44px}}
 /* móvil de pie: primero se lee, luego el lienzo, y pegado a él lo que se usa al pintar */
 @media(max-width:800px) and (min-height:481px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1){.taller,#h-taller,#s-taller{gap:16px}:is(.taller,#h-taller,#s-taller)>div:not(.tela,.percance){display:contents}
@@ -201,10 +196,9 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 </style>
 </head>
 <body>
-<button id="sonido" aria-pressed="true">Sonido</button>
+<button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
 <main>
 <div id="s-llama" class="noche cuarto">
-  <a class="volver suelto" style="position:absolute" href="../">Aprender a mirar</a>
   <canvas id="llama" role="img" aria-label="Habitación a oscuras. Una llama deja ver un limón, una jarra de barro y un paño blanco."></canvas>
   <div id="asa-llama" class="asa" tabindex="0" role="application" aria-label="Llama. Muévela con las flechas."></div>
   <a class="salta" href="#escena">Ir a la ventana</a>
@@ -368,16 +362,16 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 </div></footer>
 
 <script src="../cuenta.js"></script>
-<script src="../camino.js"></script>
-<script src="sonido.js?v=2"></script>
+<script src="../camino.js?v=2"></script>
+<script src="sonido.js?v=3"></script>
 <script src="pintura.js?v=2"></script>
 <script src="limon.js"></script>
 <script src="cuarto.js"></script>
 <script src="percance.js?v=2"></script>
-<script src="mano.js?v=2"></script>
+<script src="mano.js?v=3"></script>
 <script src="../amago.js"></script>
-<script src="noche.js?v=5"></script>
-<script src="tarde.js?v=4"></script>
+<script src="noche.js?v=6"></script>
+<script src="tarde.js?v=5"></script>
 <script src="final.js?v=2"></script>
 <script src="ventana.js?v=4"></script>
 <script src="../compartir.js" defer data-en=".seguir" data-como="despues" data-frase></script>

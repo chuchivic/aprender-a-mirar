@@ -9,7 +9,7 @@
 <meta property="og:description" content="Una hoja, seis ejercicios y ninguna necesidad de saber dibujar.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/pensar-a-mano.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234a2f20'/%3E%3Crect x='5' y='7' width='22' height='18' fill='%23f3e6cc'/%3E%3Cpath d='M8 19c4-9 7-7 8-3s4 3 8-4' fill='none' stroke='%23a63d20' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../volver.css?v=3">
+<link rel="stylesheet" href="../volver.css?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
 <style>
@@ -30,18 +30,14 @@ a{color:inherit;text-underline-offset:.18em}
 
 #app{position:absolute;inset:0;display:grid;grid-template:auto 1fr/minmax(300px,25vw) minmax(0,1fr);padding:max(14px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom)) 34px;column-gap:30px;pointer-events:none}
 #app>*{pointer-events:auto}
-nav{grid-column:1/-1;display:flex;gap:clamp(2px,1.6vw,20px);align-items:center;margin-left:-10px}
+#app nav{grid-column:1/-1;display:flex;gap:clamp(2px,1.6vw,20px);align-items:center;margin-left:-10px}
 #app .volver,#carpeta .volver{padding:11px 6px;font-size:17px;text-decoration:underline;text-underline-offset:4px}
-nav button{border:0;padding:8px 10px;font:italic 400 20px/1 var(--t);min-height:44px;opacity:.82;border-radius:6px}
-nav button[aria-current=step]{opacity:1;text-decoration:underline 2px;text-underline-offset:7px}
-nav button.hecho{opacity:1}
-/* con sitio, el nombre; en móvil de pie, las tres rayas */
-nav .donde{font:500 17px/1 var(--b);opacity:1;text-decoration:underline;text-underline-offset:4px;margin-right:8px}nav .donde svg{display:none;width:22px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#app::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(max(14px,env(safe-area-inset-top)) + 52px);background:linear-gradient(#3d2618,#4a2f20);box-shadow:0 5px 16px #1a0b0473}nav{position:relative;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:none}
+#app nav button{border:0;padding:8px 10px;font:italic 400 20px/1 var(--t);min-height:44px;opacity:.82;border-radius:6px}
+#app nav button[aria-current=step]{opacity:1;text-decoration:underline 2px;text-underline-offset:7px}
+#app nav button.hecho{opacity:1}
+#app::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(max(14px,env(safe-area-inset-top)) + 52px);background:linear-gradient(#3d2618,#4a2f20);box-shadow:0 5px 16px #1a0b0473}#app nav{position:relative;overflow-x:auto;scrollbar-width:none}#app nav::-webkit-scrollbar{display:none}#app nav button{flex:none}
 #nota{position:relative;align-self:center;max-height:100%;overflow:auto;padding:26px 24px 28px;color:var(--tinta);background:#dfc197 url(img/papel.jpg);background-blend-mode:multiply;box-shadow:0 12px 34px #1a0b0480,0 0 0 1px #5a34181f;border-radius:2px}
 #nota .ll,#nota button[aria-pressed=true]{background:var(--tinta);color:var(--luz);border-color:var(--tinta)}#nota .ll:hover{background:#4a2c18}#nota :focus-visible{outline-color:#8a3a14}
-#nota .son{position:absolute;right:12px;top:8px;border:0;font-size:16px;padding:6px 8px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
-#nota>h1:first-child,#nota>h2:first-child,#nota>.que:first-child{margin-top:24px}
 #nota h1{font:400 clamp(52px,6vw,88px)/.9 var(--t);letter-spacing:-.015em;margin-bottom:20px}
 #nota h2{font:400 clamp(44px,4.6vw,66px)/.95 var(--t);margin-bottom:14px;text-wrap:balance}
 #nota p{max-width:30ch;text-wrap:pretty}#nota p+p{margin-top:9px}
@@ -85,25 +81,30 @@ nav .donde{font:500 17px/1 var(--b);opacity:1;text-decoration:underline;text-und
 @media(max-aspect-ratio:1/1),(max-width:700px) and (min-height:481px){
   body{font-size:18px}
   #app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:max(4px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));row-gap:6px}
-  nav{justify-content:space-between;gap:0;margin:0 -8px}nav .donde{margin:0;min-width:44px;display:grid;place-items:center}nav .donde svg{display:block}nav .donde span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav button{font-size:clamp(13px,3.95vw,20px);padding:6px clamp(2px,1vw,10px)}
+  #app nav{justify-content:space-between;gap:0;margin:0 -8px}#app nav button{font-size:clamp(13px,3.95vw,20px);padding:6px clamp(2px,1vw,10px)}
   #app::before{height:calc(max(4px,env(safe-area-inset-top)) + 46px)}
-  #libre{grid-row:2}#nota{grid-row:3;align-self:end;max-height:60vh;margin:0 -16px calc(-1*max(12px,env(safe-area-inset-bottom)));padding:13px 16px max(16px,env(safe-area-inset-bottom))}#nota>:first-child{margin-top:0!important}#nota:has(.son)>:first-child{padding-right:96px}#nota .son{top:4px;right:8px}#nota .fila button{padding:8px 11px}
+  #libre{grid-row:2}#nota{grid-row:3;align-self:end;max-height:60vh;margin:0 -16px calc(-1*max(12px,env(safe-area-inset-bottom)));padding:13px 16px max(16px,env(safe-area-inset-bottom))}#nota>:first-child{margin-top:0!important}#nota .fila button{padding:8px 11px}
   #nota h1{font-size:clamp(34px,11vw,56px);margin-bottom:6px}#nota h2{font-size:36px;margin-bottom:5px}#nota .que{font-size:22px}#nota p{max-width:none}
   .fila,.tono{margin-top:11px}.fila{gap:7px}button{font-size:17px;padding:8px 13px}
   #carpeta .dos{flex-direction:column}#carpeta img{max-height:62vh}
 }
-@media(max-height:480px) and (min-aspect-ratio:1/1){#nota h1{font-size:40px;margin-bottom:8px}#nota h2{font-size:32px;margin-bottom:6px}#nota .que{font-size:20px}#nota p{font-size:17px;line-height:1.3}#nota{align-self:start;padding:10px 14px 12px;margin-top:4px}#nota>:first-child{margin-top:0!important;padding-right:92px}#nota .son{top:0;right:4px}.fila{margin-top:9px;gap:6px}#nota .fila button{min-height:44px;padding:6px 11px}#nota h1{font-size:34px!important}#nota h2{font-size:28px!important}}
-@media(max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-columns:minmax(318px,38vw) minmax(0,1fr);padding:max(4px,env(safe-area-inset-top)) 16px max(6px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));column-gap:18px}#app::before{height:calc(max(4px,env(safe-area-inset-top)) + 46px)}#nota{padding:8px 12px 10px;scrollbar-width:none}#nota p{font-size:16px;line-height:1.25;max-width:none}#nota p+p{margin-top:5px}#nota .que{font-size:19px}#nota h2{margin-bottom:2px}#nota .fila{margin-top:7px;gap:5px}#reloj{margin-top:8px;max-width:none}#nota .tono{margin-top:7px}#nota .fila button{font-size:16px;padding:6px 8px}#nota .mat button{padding-inline:6px}#nota>.que:first-child{font-size:18px;padding-right:80px}#nota .fila a{font-size:16px!important;padding-inline:3px!important}}
-@media(max-width:400px) and (min-height:481px){nav button{min-width:44px;padding-inline:1px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#nota h1{font-size:40px;margin-bottom:8px}#nota h2{font-size:32px;margin-bottom:6px}#nota .que{font-size:20px}#nota p{font-size:17px;line-height:1.3}#nota{align-self:start;padding:10px 14px 12px;margin-top:4px}#nota>:first-child{margin-top:0!important}.fila{margin-top:9px;gap:6px}#nota .fila button{min-height:44px;padding:6px 11px}#nota h1{font-size:34px!important}#nota h2{font-size:28px!important}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-columns:minmax(318px,38vw) minmax(0,1fr);padding:max(4px,env(safe-area-inset-top)) 16px max(6px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));column-gap:18px}#app::before{height:calc(max(4px,env(safe-area-inset-top)) + 46px)}#nota{padding:8px 12px 10px;scrollbar-width:none}#nota p{font-size:16px;line-height:1.25;max-width:none}#nota p+p{margin-top:5px}#nota .que{font-size:19px}#nota h2{margin-bottom:2px}#nota .fila{margin-top:7px;gap:5px}#reloj{margin-top:8px;max-width:none}#nota .tono{margin-top:7px}#nota .fila button{font-size:16px;padding:6px 8px}#nota .mat button{padding-inline:6px}#nota>.que:first-child{font-size:18px}#nota .fila a{font-size:16px!important;padding-inline:3px!important}}
+@media(max-width:400px) and (min-height:481px){#app nav button{min-width:44px;padding-inline:1px}}
 @media(max-width:400px) and (min-height:481px) and (max-height:700px){#nota{padding-top:9px}#nota h2{font-size:30px;margin-bottom:2px}#nota .que{font-size:20px}#nota p{font-size:16.5px;line-height:1.3}#nota p+p{margin-top:5px}#nota .fila{gap:4px;margin-top:8px}#nota .fila button{font-size:16px;padding:7px 6px}#reloj{margin-top:9px}}
 @media(max-width:700px) and (max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-columns:286px minmax(0,1fr);padding-inline:max(8px,env(safe-area-inset-left)) 8px;column-gap:10px}#nota .fila{gap:4px}#nota .fila button{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){#carpeta{animation:none}}
+/* la barra de siempre, quieta sobre la madera: con sitio, los verbos van en medio; de pie, debajo */
+#camino.arriba{z-index:3;color:var(--luz);height:44px;top:max(14px,env(safe-area-inset-top));padding:0 34px}.sola #camino,.cine #camino{visibility:hidden}#camino a,#camino button{min-height:44px}#camino button:hover{background:none}#app nav{justify-content:center;margin:0 150px 0 170px}
+@media(max-aspect-ratio:1/1),(max-width:700px) and (min-height:481px){#camino.arriba{top:max(2px,env(safe-area-inset-top));padding:0 16px}#app nav{margin:42px -8px 0;justify-content:space-between}#app::before{height:calc(max(4px,env(safe-area-inset-top)) + 88px)}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#camino.arriba{top:max(4px,env(safe-area-inset-top));padding:0 16px;gap:10px}#camino a,#camino button{font-size:16px}#app nav{margin:0 128px 0 118px;gap:0}#app nav button{font-size:clamp(13px,2.1vw,18px);padding-inline:clamp(3px,.8vw,10px)}}
 </style>
 </head>
 <body>
 <canvas id="fondo"></canvas>
 <canvas id="vivo" tabindex="0" role="img" aria-label="La hoja. Dibuja con el dedo, el ratón o el lápiz. Con teclado: flechas para mover, espacio para apoyar o levantar."></canvas>
 <i id="punta"></i>
+<button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
 <div id="app">
   <nav aria-label="Verbos"></nav>
   <div id="nota"></div>
@@ -112,7 +113,8 @@ nav .donde{font:500 17px/1 var(--b);opacity:1;text-decoration:underline;text-und
 <div id="carpeta" hidden tabindex="-1"></div>
 
 <script src="../cuenta.js"></script>
-<script src="../camino.js"></script>
+<script src="../camino.js?v=2"></script>
+<script src="../roce.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -192,14 +194,8 @@ let gd=0;const LL='pensar-a-mano';
 function guarda(){clearTimeout(gd);gd=setTimeout(()=>{E.t=ahora();try{localStorage.setItem(LL,JSON.stringify(E,(k,v)=>k==='bb'||k==='ca'?undefined:v))}catch{}},500)}
 
 /* ---------- sonido ---------- */
-let au=null,gan,fil,quiere=true;
-const roce=v=>{if(!au)return;fil.frequency.setTargetAtTime((U==='tinta'?4300:U==='barra'?620:1000)*(.8+Math.min(v,3)*.25),au.currentTime,.03);gan.gain.setTargetAtTime(Math.min(v,2.5)*.075,au.currentTime,.03)};
-function abreRoce(){if(au){au.resume();return}try{au=new AudioContext;const n=au.createBuffer(1,au.sampleRate*2,au.sampleRate),d=n.getChannelData(0);let z=0;for(let i=0;i<d.length;i++){if(i%90===0)z=.45+Math.random()*.55;d[i]=(Math.random()*2-1)*z}
-  const s=au.createBufferSource();s.buffer=n;s.loop=true;fil=au.createBiquadFilter();fil.type='bandpass';fil.Q.value=.8;gan=au.createGain();gan.gain.value=0;s.connect(fil).connect(gan).connect(au.destination);s.start()}catch{au=null;quiere=false}}
-function sonido(b){if(au){au.close();au=null;quiere=false}else{quiere=true;abreRoce()}
-  b.textContent=quiere?'Silenciar':'Oír el roce'}
-/* el sonido viene puesto: arranca con el primer toque o tecla, que es cuando el navegador deja */
-for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,()=>{if(quiere&&!document.hidden)abreRoce()},true);
+/* el roce suena en ../roce.js; aquí, el tono de cada material */
+const roce=v=>{if(v)Roce.pasa(v,U==='tinta'?4300:U==='barra'?620:1000)};
 
 /* ---------- la mano ---------- */
 let U='carbon',a=null,br=null,brM=null,idp=null,tu=0,ts=0,vv=.5,tecla=false,kb=null,modo='nada',etq='',paso={};
@@ -286,28 +282,27 @@ const OBRAS=[
 const casa=()=>Object.assign(document.createElement('a'),{href:'../',className:'volver',textContent:'Aprender a mirar'});
 const siguiente=()=>{const d=document.createElement('div');d.className='seguir';d.innerHTML='<a href="../color/">Seguir: El color inocente</a><a href="../">Dejarlo por hoy</a>';return d};
 /* ---------- pasos ---------- */
-const nota=$('#nota'),carpeta=$('#carpeta'),nav=$('nav');let tic=0;
+const nota=$('#nota'),carpeta=$('#carpeta'),nav=$('#app nav');let tic=0;
 const B=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=()=>f(b);return b};
 const fila=(...b)=>{const d=document.createElement('div');d.className='fila';d.append(...b.filter(Boolean));return d};
-function escribe(html,...n){nota.innerHTML=html;nota.append(...n.filter(Boolean),E.fase?B(quiere?'Silenciar':'Oír el roce',sonido,'son'):'');nota.scrollTop=0}
+function escribe(html,...n){nota.innerHTML=html;nota.append(...n.filter(Boolean));nota.scrollTop=0}
 function utiles(sin){if(sin&&U==='barra')U='carbon';const f=fila();f.classList.add('mat');f.setAttribute('role','group');f.setAttribute('aria-label','Material');for(const[u,n]of[['carbon','Carbón'],...(sin?[]:[['barra','Mancha']]),['tinta','Tinta'],['color',COLORES[E.col][0]]]){const b=B(n,()=>{U=u;[...f.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});b.setAttribute('aria-pressed',U===u);f.append(b)}return f}
 const mios=(f)=>E.S.filter(s=>s&&!s.c&&f(s));
 const largo=s=>{let L=0;for(let i=1;i<s.p.length;i++)L+=Math.hypot(s.p[i][0]-s.p[i-1][0],s.p[i][1]-s.p[i-1][1]);return L};
 const dura=s=>s.p.at(-1)[3];
 function entra(p,m){clearInterval(tic);muestrario++;if(a)anula();devolver=false;document.body.classList.toggle('goma',m==='goma');punta.className='';kb=null;tecla=false;paso=p;modo=m;carpeta.hidden=true;$('#app').inert=false;V.tabIndex=0}
-const donde=()=>{const b=B('Dónde estoy',()=>window.Camino?.abre(),'donde');b.innerHTML='<svg viewBox="0 0 22 18" aria-hidden="true"><path d="M2 3h18M2 9h18M2 15h18"/></svg><span>Dónde estoy</span>';b.setAttribute('aria-haspopup','dialog');return b};
-function menu(){nav.replaceChildren(donde(),...VERBOS.map((v,i)=>{const b=B(v,()=>verbo(i));if(E.fase===i+1){b.setAttribute('aria-current','step');requestAnimationFrame(()=>nav.scrollTo(b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,0))}if(E.hechos.includes(i))b.className='hecho';return b}));}
+function menu(){nav.replaceChildren(...VERBOS.map((v,i)=>{const b=B(v,()=>verbo(i));if(E.fase===i+1){b.setAttribute('aria-current','step');requestAnimationFrame(()=>nav.scrollTo(b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2,0))}if(E.hechos.includes(i))b.className='hecho';return b}));}
 function ir(r,ms){requestAnimationFrame(()=>mira(r,ms))}
 
 const DEDO=matchMedia('(pointer:coarse)').matches?'el dedo':'el ratón o el lápiz';
 /* bienvenida: una hoja de muestra se llena sola, con los nombres de los ejercicios */
 function bienvenida(){E.fase=0;const pinta=ms=>{retira();cv.setTransform(1,0,0,1,0,0);cv.globalAlpha=1;cv.fillStyle='#7a3b1c';const l=Math.max(13,Math.min(19,(rect[2]*cam.k)/26));cv.font=`italic ${l*D}px "IM Fell Double Pica",Georgia,serif`;VERBOS.forEach((v,i)=>{const z=zona(i);cv.fillText((i+1)+'. '+v,(z[0]*cam.k+cam.x+6)*D,(z[1]*cam.k+cam.y+l+2)*D)});pasa([0,1,2,3,4].flatMap(i=>{const z=zona(i);return ejemplo(i,[z[0]+30,z[1]+40+l/cam.k,z[2]-30,z[3]-10])}),ms)};
   let ya=0;entra({asentada(){pinta(ya++?0:9000)}},'nada');menu();
-  escribe('<h1>Pensar a mano</h1><p class="que">Dibujar también sirve para averiguar qué piensas.</p><p>Son seis ejercicios cortos en una sola hoja, unos diez minutos. No hace falta saber dibujar. Al final, tu hoja se redibuja sola y ves cómo has pensado.</p>',fila(B('Empezar',()=>portada(),'ll'),casa()));ir(entera(),0)}
+  escribe('<h1>Pensar a mano</h1><p class="que">Dibujar también sirve para averiguar qué piensas.</p><p>Son seis ejercicios cortos en una sola hoja, unos diez minutos. No hace falta saber dibujar. Al final, tu hoja se redibuja sola y ves cómo has pensado.</p>',fila(B('Empezar',()=>portada(),'ll')));ir(entera(),0)}
 function portada(hay){let dicho=false;E.fase=0;window.Cuenta?.en('portada');retira();let aqui=0;entra({fina:2,abre(){clearInterval(aqui);punta.className=''},cierra(s){if(dicho||largo(s)<120)return;dicho=true;/* se puede seguir trazando */escribe('<h2>Ahí está</h2><p class="que">Todavía no sabes qué es, y ya no está solo en tu cabeza.</p><p>Esa línea se queda en la hoja. Puedes trazar más: los seis ejercicios pasarán a su alrededor.</p>',fila(B('Primer ejercicio',()=>verbo(0),'ll')));ir(entera(),300)}},hay?'nada':'dibuja');etq='tu primera línea';U='color';menu();
   const t=document.createElement('div');t.className='tono';t.setAttribute('role','radiogroup');t.setAttribute('aria-label','Tu color');
   COLORES.forEach(([n,c],i)=>{const b=B('',()=>{E.col=i;document.documentElement.style.setProperty('--col',c);[...t.children].forEach((x,j)=>x.setAttribute('aria-checked',j===i));rehaz();guarda()});b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.setAttribute('aria-checked',E.col===i);b.style.setProperty('--c',c);t.append(b)});
-  if(hay)escribe('<h1>Pensar a mano</h1><p class="que">Tu hoja sigue aquí, como la dejaste.</p>',fila(B('Seguir con mi hoja',()=>E.vuelve>6?fin():verbo(Math.max(0,(E.vuelve||1)-1)),'ll'),B('Otra hoja',nueva),casa()));
+  if(hay)escribe('<h1>Pensar a mano</h1><p class="que">Tu hoja sigue aquí, como la dejaste.</p>',fila(B('Seguir con mi hoja',()=>E.vuelve>6?fin():verbo(Math.max(0,(E.vuelve||1)-1)),'ll'),B('Otra hoja',nueva)));
   else{escribe(`<h2>Una línea para empezar</h2><p class="que">Piensa en algo que te ronde: una decisión, una persona, un enfado.</p><p>Elige un color, pon ${DEDO} en la hoja y traza una línea como te salga. Larga, corta o temblorosa. No tiene que parecerse a nada.</p>`,t);
     /* una punta que enseña el gesto hasta que tocas la hoja */
     const t0=performance.now();if(!quieto)aqui=setInterval(()=>{if(modo!=='dibuja'||E.fase||a||tecla||!nota.contains(t)){clearInterval(aqui);if(!a&&!tecla)punta.className='';return}if(quietud)return;const q=(performance.now()-t0)%2600/1700,x=E.W*(.2+.6*Math.min(q,1)),y=E.A*(.5+.05*Math.sin(q*6));lug(x*cam.k+cam.x,y*cam.k+cam.y,q<1?'ve lapiz':'')},30)}

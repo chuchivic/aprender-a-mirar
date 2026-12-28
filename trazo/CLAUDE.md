@@ -15,7 +15,7 @@ De `lapiz.js` (objeto `Lapiz`):
 - `TIPO`: los materiales. Un comentario encima explica cada letra. `k` es la familia: `t` tiza, `l` tinta, `p` pincel.
 - `pincelada(c, s)`: pinta un trazo según su material. `pinta` lo repite entero.
 - `Hoja`: un lienzo en el que se dibuja (`abre`, `sigue`, `cierra`, `limpia`, `todo`). Los trazos están en `st`. Vuelve atrás con `deshaz` (o la tecla Z); limpiar es un paso más. Con `des` se le da el botón, y con `fijo` no hay vuelta atrás.
-- `Lapiz.roce` es la función del sonido; la pone Trazo.
+- `Lapiz.roce` es la función del sonido; cada página le dice el tono de su material y suena en `../roce.js`.
 
 De `index.html`:
 

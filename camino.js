@@ -1,7 +1,8 @@
 /* Por dónde vas. Tres cosas:
    1. Apunta la última parada y en qué parte ibas (localStorage, clave por-donde: {p, s, fin}). La portada lo lee para ofrecerte seguir.
-   2. En Blanco, Trazo y Sin línea, una barra que se va al bajar y vuelve al subir.
-   3. «Dónde estoy»: las cinco paradas y las partes de esta. Pensar a mano la abre desde sus verbos con Camino.abre().
+   2. La barra: volver, «Dónde estoy» y, si la página tiene #sonido, el sonido. Arriba del todo va sin fondo; después se va al bajar y vuelve al subir.
+      En Pensar a mano no hay nada que bajar y se queda quieta. Color tiene la suya (color/indice.js), con lo mismo en el mismo sitio.
+   3. «Dónde estoy»: las cinco paradas y las partes de esta.
    Los colores los pone cada página con --cf (fondo) y --ct (texto). */
 window.Camino=(()=>{
 const K='por-donde';
@@ -36,10 +37,11 @@ const abre=()=>{if(!D){D=document.createElement('dialog');D.id='donde';D.setAttr
  D.showModal();D.scrollTop=0};
 
 /* ---- la barra ---- */
-if(S.some(x=>x[1])){const B=document.createElement('nav');B.id='camino';B.className='fuera nada';B.setAttribute('aria-label','Dónde estás');B.innerHTML='<a href="../">Aprender a mirar</a><button aria-haspopup="dialog">Dónde estoy</button>';document.body.prepend(B);
+const fija=pag==='pensar-a-mano';
+if(fija||S.some(x=>x[1])){const B=document.createElement('nav');B.id='camino';B.className='arriba';B.setAttribute('aria-label','Aprender a mirar');B.innerHTML='<a href="../">Aprender a mirar</a><button aria-haspopup="dialog">Dónde estoy</button>';document.body.prepend(B);const so=$('#sonido');if(so)B.append(so);
  B.querySelector('button').onclick=abre;let y0=scrollY;
- /* arriba del todo no hace falta: ahí está el enlace de siempre */
- addEventListener('scroll',()=>{const y=Math.max(0,scrollY),d=y-y0;if(y<innerHeight*.6){B.className='fuera nada';y0=y;return}B.classList.remove('nada');if(Math.abs(d)<8)return;B.classList.toggle('fuera',d>0);y0=y},{passive:true});
+ /* arriba del todo es parte de la página y se va con ella; al volver a subir, sale con fondo */
+ const mira=()=>{const y=Math.max(0,scrollY),d=y-y0;if(y<8){B.className='arriba';y0=y;return}if(B.classList.contains('arriba')){if(y>90){B.className='fuera nada';y0=y}return}if(Math.abs(d)<8)return;B.classList.remove('nada');B.classList.toggle('fuera',d>0);y0=y};if(!fija){addEventListener('scroll',mira,{passive:true});mira()}
  /* al ponerse a dibujar, se aparta del lienzo */
- addEventListener('pointerdown',e=>{if(e.target.closest?.('canvas'))B.classList.add('fuera')},true)}
+ addEventListener('pointerdown',e=>{if(e.target.closest?.('canvas')&&!B.classList.contains('arriba'))B.classList.add('fuera')},true)}
 return{P,lee,olvida,abre}})();

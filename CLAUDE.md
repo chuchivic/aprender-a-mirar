@@ -24,10 +24,12 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 ## Lo común
 
 - `volver.css`: el enlace a la portada y el final de cada parada (`.seguir`: «Seguir: …» y «Dejarlo por hoy»). Color y Limón no lo usan: tienen el suyo.
-- `camino.js`: por dónde vas. Va en las cinco paradas y en la portada, después de `cuenta.js`. Apunta la última parada (`por-donde`), pone la barra que vuelve al subir y abre «Dónde estoy». Las partes de cada página están en su lista `P`: si añades, quitas o cambias de `id` una sección, cámbiala también ahí. Color solo apunta; ya tiene su índice.
+- `camino.js`: por dónde vas. Va en las cinco paradas y en la portada, después de `cuenta.js`. Apunta la última parada (`por-donde`), pone la barra que vuelve al subir y abre «Dónde estoy». La barra lleva siempre lo mismo y en el mismo sitio: a la izquierda, «Aprender a mirar»; a la derecha, «Dónde estoy» y el sonido (el `<button id="sonido">` de la página, que ella recoge). Una parada nueva no se hace la suya. Las partes de cada página están en su lista `P`: si añades, quitas o cambias de `id` una sección, cámbiala también ahí. Color solo apunta: su barra está en `color/indice.js`, con lo mismo en el mismo sitio.
 - `amago.js`: la pista de lo que se arrastra. La propia cosa cede un poco, tres veces como mucho, y no vuelve en cuanto se usa. Lo llevan las franjas de la portada (ahí la pista es que se puede bajar), el foco, los lazos y el anillo de Blanco, y las telas del inicio y el anillo de Color. Si algo nuevo se arrastra y ni se mueve solo ni lo dice un texto al lado, ponle el suyo.
 - `pintura.js`: el motor de óleo. Hay dos copias idénticas, `blanco/pintura.js` y `color/pintura.js`. Si cambias una, cambia la otra y prueba las dos experiencias.
 - `lapiz.js`: los materiales y las hojas de papel de Trazo y de Sin línea. Lo de línea va en Trazo y lo de mancha en Sin línea.
+- `roce.js`: el sonido de Trazo, Sin línea y Pensar a mano (`Roce.pasa`, `Roce.nota`). Blanco tiene el suyo, con llama y viento. Color, Limón y Quedarse no suenan.
+- Cuando algo sale bien contesta el cuadro, sin check ni puntos: `Mano.acierta()` (la luz recorre la pintura), la clase `bien` y una nota baja (`nota()`). Una vez por acierto, y nada de eso toca los colores que se están comparando.
 - `cuenta.js`: las estadísticas, con GoatCounter y sin cookies. Va en las ocho páginas, antes que los demás scripts. Si añades, quitas o cambias de `id` una sección, cámbiala en su lista `PARTES`; Limón, Quedarse y Pensar a mano avisan con `Cuenta.en(nombre)`. No envíes nunca lo que alguien dibuja o escribe.
 - `blanco/cuarto.js` también lo usa la portada, que además toma imágenes de `blanco/obras/`, `color/obras/` y `trazo/img/`.
 - `limon/taller/mesa.mjs` pinta con `blanco/pintura.js`.
@@ -36,7 +38,7 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 
 ## Código
 
-- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Camino`, `Amago`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
+- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Camino`, `Amago`, `Roce`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
 - Código compacto, con nombres y comentarios en español. Sigue el estilo del archivo que toques y no lo reformatees.
 - El navegador puede guardar cada archivo diez minutos y mezclar la página nueva con un `.js` viejo. Si un cambio toca a la vez un `index.html` y un `.js` suyo, sube el número de ese `<script>` (`noche.js?v=2`), o el botón nuevo saldrá sin hacer nada.
 - Rutas relativas: el sitio cuelga de `/aprender-a-mirar/`, no de la raíz.

@@ -22,7 +22,7 @@ h1{font-size:23px}h2{font-size:clamp(32px,4.4vw,52px)}
 p{margin:0;max-width:34em;text-wrap:pretty}
 canvas{display:block;width:100%;height:100%}
 header{display:flex;justify-content:space-between;align-items:center;padding:6px max(5vw,16px)}
-header a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+header h1{min-height:44px;display:flex;align-items:center}
 #inicio{min-height:calc(100svh - 48px - clamp(56px,11svh,110px));display:flex;flex-direction:column}
 #telas{flex:1;min-height:230px;position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #telas canvas{position:absolute;inset:0}
@@ -72,9 +72,11 @@ figure{margin:0;display:grid;gap:10px}figcaption{color:var(--s);font-size:17px}
 #indice{position:sticky;top:0;z-index:20;display:flex;gap:clamp(14px,3vw,30px);align-items:center;background:var(--p);padding:0 max(5vw,16px);border-block:1px solid #0002}
 #indice a,summary{display:inline-flex;align-items:center;min-height:46px;color:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
 #indice>a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-#indice a:hover,summary:hover{text-decoration:underline;text-underline-offset:6px}
-details{margin-left:auto}summary{list-style:none}summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;margin:-4px 2px 0 10px}details[open] summary::after{rotate:225deg;margin-top:4px}
+/* volver y «Dónde estoy», como en las demás */
+#indice>.casa,summary{font-weight:500;font-size:18px;text-decoration:underline;text-underline-offset:4px}#indice>.casa{margin-right:auto}details{margin-left:auto}
+#paradas .otras{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px;border-top:1px solid #0003;margin-top:12px;padding-top:6px}#paradas .otras b{width:100%}
+#indice>a:not(.casa):hover{text-decoration:underline;text-underline-offset:6px}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
 #paradas{position:absolute;inset:100% 0 auto;background:var(--p);border-bottom:1px solid #0002;box-shadow:0 18px 30px -20px #000a;padding:14px max(5vw,16px) 24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 24px;max-height:calc(100svh - 60px);overflow:auto}
 #paradas b{display:block;font:400 24px/1.2 "IM Fell Double Pica",Georgia,serif;margin:8px 0 2px}#paradas a{display:flex;white-space:normal;min-height:44px}
 .papeles{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-width:620px}
@@ -82,7 +84,8 @@ summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-
 button:disabled{opacity:.4;cursor:default}
 #tapiz blockquote{font-size:clamp(38px,7vw,96px);line-height:1.05;margin:clamp(20px,4vw,50px) 0;max-width:min(100%,8em)}
 @media(max-width:900px){#paradas{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){#indice>a:not([aria-current]){display:none}#indice:not(:has(a[aria-current]))>a:first-of-type{display:inline-flex}#paradas{grid-template-columns:minmax(0,1fr)}#indice{gap:12px;font-size:16px}summary{font-size:0}summary::before{content:"Índice";font-size:16px}}
+@media(max-width:720px){#indice>a:not(.casa){display:none}}
+@media(max-width:600px){#paradas{grid-template-columns:minmax(0,1fr)}}
 /* el final, igual que en volver.css */
 .seguir{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-top:12px}.seguir a{display:inline-flex;align-items:center;min-height:52px;font:500 20px/1.2 "EB Garamond",Georgia,serif;color:inherit;text-underline-offset:4px}.seguir a:first-child{padding:9px 24px 12px;border-radius:15px 12px 16px 11px/12px 16px 11px 15px;background:var(--t);color:var(--p);text-decoration:none}.seguir a:hover{text-decoration:underline}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -130,6 +133,10 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 #i-mesa{display:grid;grid-template-columns:minmax(0,1.185fr) minmax(0,1.628fr);gap:18px clamp(20px,2.6vw,36px);margin-top:8px;align-items:start}
 #imitar .cuadro{aspect-ratio:960/810;overflow:hidden}#imitar .cuadro>:is(img,canvas){position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}#i-prueba:focus-visible{outline-offset:-4px}
 #i-aqui{position:absolute;width:34px;height:34px;translate:-50% -50%;transition:width .4s,height .4s;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #000a,inset 0 0 0 1.5px #0006;pointer-events:none}#i-aqui.puesta{width:15%;height:auto;aspect-ratio:1}
+/* ese es: el anillo se cierra, se abre y casi se va, y queda el color */
+#i-aqui.puesta.bien{animation:bien 1.5s ease-out forwards}@keyframes bien{25%{scale:.86;opacity:1}60%{scale:1.5;opacity:0}100%{scale:1;opacity:.3}}
+/* la ventana encendida alumbra fuera del marco; dentro no se toca nada, que ahí se están comparando colores */
+#salvar .cuadro{transition:box-shadow 1.6s}#salvar .cuadro.bien{box-shadow:0 22px 44px -26px #000b,0 0 70px 6px #ffc85c8c}@media(prefers-reduced-motion:reduce){#salvar .cuadro{transition:none}#i-aqui.bien{animation-duration:1ms}}
 #i-tabla{position:relative;aspect-ratio:700/430;border-radius:16px 12px 18px 11px;overflow:hidden;box-shadow:0 22px 44px -26px #000b}#i-tabla canvas{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #i-coge{position:absolute;width:22%;aspect-ratio:1;translate:-50% -50%;border:3px solid var(--t);border-radius:50%;opacity:0;scale:.7;pointer-events:none}#i-coge.va{animation:coge .6s ease-out}@keyframes coge{20%{opacity:1}100%{opacity:0;scale:1.05}}
 #i-cuadros{display:flex;gap:12px}#i-cuadros button{padding:0;width:66px;height:66px;border:0;border-radius:5px;overflow:hidden}#i-cuadros img{display:block;width:100%;height:100%}#i-cuadros button[aria-pressed=true]{outline:3px solid var(--t);outline-offset:3px}
@@ -147,9 +154,9 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 </style>
 </head>
 <body>
-<nav id="indice" aria-label="Índice"><a href="#entra-caso">El caso</a><a href="#entra-gramatica">La gramática</a><a href="#entra-oleo">El óleo</a><a href="#entra-cuadros">Cuadros</a><a href="#entra-turno">Tu turno</a><details><summary>Todas las paradas</summary><div id="paradas"></div></details></nav>
+<nav id="indice" aria-label="Índice"><a class="casa" href="../">Aprender a mirar</a><a href="#entra-caso">El caso</a><a href="#entra-gramatica">La gramática</a><a href="#entra-oleo">El óleo</a><a href="#entra-cuadros">Cuadros</a><a href="#entra-turno">Tu turno</a><details><summary>Dónde estoy</summary><div id="paradas"></div></details></nav>
 <div id="inicio">
-<header><a href="../">← Aprender a mirar</a><h1>El color inocente</h1></header>
+<header><h1>El color inocente</h1></header>
 <div id="telas"><canvas role="img" aria-label="Dos hebras de lana gris: una cuelga sobre una tela azul oscura y la otra sobre una tela amarilla clara"></canvas></div>
 <div class="pie">
   <h2 id="preg">¿Cuál es más clara?</h2>
@@ -586,7 +593,7 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 <p>Lo que pintas aquí no sale de tu dispositivo. El tapiz, tu ley y por dónde ibas se guardan en este navegador, para otro día.</p>
 </footer>
 <script src="../cuenta.js"></script>
-<script src="../camino.js"></script>
+<script src="../camino.js?v=2"></script>
 <script src="pintura.js?v=2"></script>
 <script src="comun.js"></script>
 <script src="caso.js"></script>
@@ -595,12 +602,12 @@ section.oleo .lado{display:contents}section.oleo:not(#paleta,#imitar,#tapiz)>h2,
 <script src="color.js?v=3"></script>
 <script src="estudio.js"></script>
 <script src="paleta.js?v=2"></script>
-<script src="imitar.js?v=4"></script>
+<script src="imitar.js?v=5"></script>
 <script src="cuadros.js"></script>
-<script src="turno.js?v=2"></script>
+<script src="turno.js?v=3"></script>
 <script src="entradas.js"></script>
 <script src="hilo.js"></script>
-<script src="indice.js"></script>
+<script src="indice.js?v=2"></script>
 <script src="mas.js"></script>
 <script src="../compartir.js" defer data-en=".seguir" data-como="despues" data-frase></script>
 </body>

@@ -33,7 +33,7 @@ De las 33 secciones se ven 14. Las otras 19 están dentro de un `.mas` al final 
 
 - `Taller` (`comun.js`): lana, telas y papeles. `alVer(elemento, f)` prepara cada sección al acercarse; `hebra` y `tejido` dibujan lana; `ENTRA` dice por dónde entra y sale la hebra en cada parte; `NEUTRO` y `GRIS` son el gris de la página, sacado de una mezcla.
 - `Estudio` (`color.js`): óleo. `lienzo` crea una superficie, `trazo` da una pincelada, `zona` limita dónde se pinta y `mano` atiende al dedo, al ratón y al lápiz.
-- Aquí no hay `Mano` ni sonido ni accidentes: son de Blanco.
+- Aquí no hay `Mano` ni sonido ni accidentes: son de Blanco. Al acertar contesta solo la imagen: el anillo de `imitar` se va y el marco de `salvar` se ilumina por fuera (clase `bien`).
 - `localStorage`, con `Taller.recuerda` y `Taller.apunta`: `color-hilos` (lo que se ha tocado, para el tapiz final), `color-inocente-ley` y `color-donde` (la última sección en la que alguien se paró; al llegar al tapiz se borra), más `color-ruta` (`corta` o `entera`). Las dos primeras estaban en `sessionStorage` y aún se leen de ahí. Lo pintado en «Salva este cuadro» no se guarda.
 
 ## Ojo
