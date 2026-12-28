@@ -59,5 +59,6 @@ En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.
 - **Probar en un móvil de verdad.** Hasta ahora solo se ha visto en un navegador simulado. Sobre todo, la barra que vuelve al subir (Blanco, Trazo y Sin línea) y que la sábana de Blanco y «Juntos», de Color, quepan con sus botones.
 - **Mirar las estadísticas de Blanco** cuando haya unas semanas de datos: comparar el `llega` de cada parte y ver dónde cae.
 - **Solo si cae**, reordenar Blanco o darle un recorrido corto, como el de Color.
+- **Sonido en Sin línea al pintar los papeles.** Al manchar no suena nada. `lapiz.js` tiene el roce vacío (`L.roce`) y solo lo rellena Trazo; Sin línea tendría que ponerle el suyo, con el sonido puesto como en el resto.
 
 «Ejemplo», en Sin línea y Pensar a mano, se queda así: «Ver un ejemplo» no cabe en el móvil.
