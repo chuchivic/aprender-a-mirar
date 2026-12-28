@@ -26,7 +26,7 @@ alVer($('#imitar'),()=>{
   let G=null;const tabla=()=>G||=(()=>{const o=[],N=[0,1,2,3,4,5,6,8];for(const w of[0,1,2,3,5,8,12,18,28,40,60])for(const y of N)for(const r of N)for(const u of N)if(w+y+r+u){const p=[w,y,r,u];o.push([p,lab(suma(p,3))])}return o})();
   const busca=()=>{const t=aLab(suyo(aqui));let b=1e9,p,e0;for(const[q,l]of tabla()){const e=d(l,t),k=e+q.reduce((a,b)=>a+b)*.03;if(k<b){b=k;p=q;e0=e}}return{p,d:e0}};
   /* el consejo sale de probar: se echa una pizca de cada tubo y se mira cuál acerca más */
-  const juzga=()=>{const c=suyo(aqui);if(!c)return;const t=aLab(c),k=P.color(),l=lab(k),E=d(l,t);if(E<6.5)return di('Ese es. Ya no se ve dónde lo has puesto. Limpia el pincel y toca otro sitio.');
+  const juzga=()=>{const c=suyo(aqui);if(!c)return;const t=aLab(c),k=P.color(),l=lab(k),E=d(l,t);anillo.classList.toggle('bien',E<6.5);if(E<6.5)return di('Ese es. Ya no se ve dónde lo has puesto. Limpia el pincel y toca otro sitio.');
     const r=busca();if(r.d>9)return di(t.L<36?'Tan oscuro no sale con estos cuatro tubos. Limpia el pincel y prueba donde dé la luz.':'Ese no sale con estos cuatro tubos. Limpia el pincel y prueba en otro sitio.');
     let b=E,i=0;O.forEach(([n],j)=>{for(const f of[.03,.08,.16]){const e=d(lab(une(k,PIG[n],f)),t);if(e<b){b=e;i=j}}});const X=O[i][1].toLowerCase(),q=E<13?'Muy cerca. ':'Se ve. ';
     if(E-b<1)return di(`${q}Con una pizca más no se arregla. Limpia el pincel y empieza por el ${O[r.p.indexOf(Math.max(...r.p))][1].toLowerCase()}.`);
@@ -36,7 +36,7 @@ alVer($('#imitar'),()=>{
   const R0=Pintura.azar(3),pelos=Array.from({length:30},(_,i)=>[i/29*2-1,R0(),(R0()-.5)*7]);let col=[0,0,0],ux,uy,largo=0;
   const cerdas=(x,y)=>{const a=Math.atan2(y-uy,x-ux),l=Math.hypot(x-ux,y-uy);if(l<1)return;const c=Math.cos(a),s=Math.sin(a);x2.lineCap='round';x2.lineWidth=2.6;for(const[o,z,v]of pelos){if(largo>90+z*260)continue;const X=-s*o*21+c*z*7,Y=c*o*21+s*z*7;x2.strokeStyle=`rgb(${col.map(q=>lim(q+v,0,255)|0)})`;x2.beginPath();x2.moveTo(ux+X,uy+Y);x2.lineTo(x+X,y+Y);x2.stroke()}largo+=l;ux=x;uy=y};
   const moja=()=>{col=css(P.color()).match(/\d+/g).map(Number);largo=0};
-  const puesto=()=>{probado=true;anillo.classList.add('puesta');puestas[cual]=x2.getImageData(0,0,CW,CH);$('#i-quita').hidden=false};
+  const puesto=()=>{probado=true;anillo.classList.remove('bien');anillo.classList.add('puesta');puestas[cual]=x2.getImageData(0,0,CW,CH);$('#i-quita').hidden=false};
   const toque=()=>{const x=aqui[0]*CW,y=aqui[1]*CH;moja();ux=x-26;uy=y+12;for(let i=1;i<=6;i++)cerdas(x-26+i*9,y+12-i*4);puesto()};
   {let id=null,pinta=false;const xy=e=>{const r=cp.getBoundingClientRect();return[lim((e.clientX-r.left)/r.width,0,1),lim((e.clientY-r.top)/r.height,0,1)]};
     cp.addEventListener('pointerdown',e=>{if(e.button||id!=null||!D[cual]||cola.length)return;V.acepta();id=e.pointerId;try{cp.setPointerCapture(id)}catch{}aqui=xy(e);anillo.classList.remove('puesta');pinta=llena;if(pinta){moja();ux=aqui[0]*CW;uy=aqui[1]*CH}muestra()});

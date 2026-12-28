@@ -20,6 +20,9 @@ return class Mano{
     if(!(this.cola.length&&(calma||this.tapa)))S.pinta()}
   /* una pincelada escrita: {q, R, l, p:[[x,y,presión]…]} o {haz:función} */
   pon(s){if(s.haz)return s.haz(this.S,this);const b=this.robot,E=this.o.E||1;b.moja(s.q,s.l,0);const[a,...c]=s.p;b.baja(this.S,a[0]*E,a[1]*E,a[2],s.R*E);for(const d of c){const u=[b.x,b.y,b.p];for(let i=1;i<=6;i++)b.mueve(mez(u[0],d[0]*E,i/6),mez(u[1],d[1]*E,i/6),mez(u[2],d[2],i/6))}b.sube()}
+  /* ha salido bien: una nota y la luz recorre la pintura una vez. No añade nada al cuadro */
+  acierta(){window.Sonido?.nota();const S=this.S;if(calma||this.luce)return;this.luce=true;const b=S.brillo,l=[...S.luz],t0=performance.now();
+    const va=t=>{const q=lim((t-t0)/1500,0,1),k=Math.sin(q*Math.PI),a=Math.sin(q*Math.PI*2)*.5;S.brillo=b*(1+1.8*k);S.luz=[l[0]*Math.cos(a)-l[1]*Math.sin(a),l[0]*Math.sin(a)+l[1]*Math.cos(a),l[2]];S.rever=true;if(q<1)requestAnimationFrame(va);else{S.brillo=b;S.luz=l;this.luce=false}};requestAnimationFrame(va)}
   R(){return this.o.ancho()*this.S.W/this.cv.clientWidth}
   escucha(){const{cv,o}=this,S=this.S;let id=null,v=0,ux,uy,ut,k=null,tecla=false;
     const punta=document.createElement('i');punta.className='punta';cv.parentNode.append(punta);

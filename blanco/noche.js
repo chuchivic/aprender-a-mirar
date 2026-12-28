@@ -34,7 +34,7 @@ let dir=[-.62,-.55,.56];
 /* el limón, solo con claro, medio y oscuro */
 {
   const LISO=Q({ocre:4,amarillo:2.2,sombra:2}),CLARO=Q({blanco:6,amarillo:2.6,ocre:1}),OSCURO=Q({sombra:6,negro:1.6,ocre:.8}),MEDIO=Q({ocre:3,amarillo:3,blanco:1.4,sombra:.4});
-  const b={claro:$('#g-claro'),medio:$('#g-medio'),oscuro:$('#g-oscuro')},T={claro:CLARO,medio:MEDIO,oscuro:OSCURO},E=.8;let cual='claro',d=dir,usa={claro:0,medio:0,oscuro:0};
+  const b={claro:$('#g-claro'),medio:$('#g-medio'),oscuro:$('#g-oscuro')},T={claro:CLARO,medio:MEDIO,oscuro:OSCURO},E=.8;let cual='claro',bien=false,d=dir,usa={claro:0,medio:0,oscuro:0};
   const pon=n=>{cual=n;pulsa(Object.values(b),b[n])};
   const llama=()=>{d=[...dir];if(d[1]>-.12)d=[Math.sign(d[0]||-1)*.8,-.2,.56];const i=$('#g-llama').style,k=Math.min(46/Math.abs(d[0]||.01),44/Math.abs(d[1]));i.left=50+d[0]*k+'%';i.top=52+d[1]*k+'%';if(m.S){m.S.luz=[...d];m.S.rever=true}};
   const base=(m)=>{const r=azar(4),S=m.S;S.zona=null;const L=[];
@@ -50,10 +50,10 @@ let dir=[-.62,-.55,.56];
     prepara:m=>{zona=new Uint8Array(800*640);for(let y=0;y<640;y++)for(let x=0;x<800;x++)zona[y*800+x]=Limon.dentro(x/E,y/E)?1:0;base(m)},
     vuelta:{ver:$('#g-ver'),des:$('#g-des'),voz:$('#g-voz'),estado:()=>({...usa}),pon:(e,ej)=>{usa=e;if(ej)texto('#g-voz','Lo tuyo, como estaba.')}},
     empieza:m=>{m.pincel.moja(T[cual],.8,0);usa[cual]++},
-    acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(!n)return;/* las tres primeras solo dicen qué se ve */if(n<4)return void texto('#g-voz',!!usa.claro+!!usa.medio+!!usa.oscuro>1?'Ya hay dos tonos. Empieza a tener un lado y otro.':usa.claro?'Una mancha clara. Ella sola todavía es plana.':usa.oscuro?'Una mancha oscura. Ella sola todavía es plana.':'El medio casi no se ve. Hará falta uno más claro o más oscuro.');
+    acaba:m=>{requestAnimationFrame(()=>{const[r,s]=juzga(),n=usa.claro+usa.medio+usa.oscuro;if(!n)return;const ya=n>=4&&s>=13&&r>.62;$('#g-llama').classList.toggle('bien',ya);if(ya&&!bien)m.acierta();bien=ya;/* las tres primeras solo dicen qué se ve */if(n<4)return void texto('#g-voz',!!usa.claro+!!usa.medio+!!usa.oscuro>1?'Ya hay dos tonos. Empieza a tener un lado y otro.':usa.claro?'Una mancha clara. Ella sola todavía es plana.':usa.oscuro?'Una mancha oscura. Ella sola todavía es plana.':'El medio casi no se ve. Hará falta uno más claro o más oscuro.');
       texto('#g-voz',s<13?'Todavía es una pegatina. Ponle más claro, o más oscuro.':r>.62?'Ya se puede coger con la mano.':r<-.15?'También es un limón, pero su llama está al otro lado.':!usa.oscuro?'Falta el oscuro, en el lado que no ve la llama.':!usa.claro?'Falta el claro, donde da la llama.':!usa.medio&&r>.3?'Va cogiendo peso. Pasa el medio por donde se juntan el claro y el oscuro.':'Va cogiendo peso. Mira dónde está la llama.')})}});
   for(const n in b){b[n].style.setProperty('--c',css(T[n]));b[n].onclick=()=>pon(n)}
-  $('#g-otra').onclick=()=>{if(!m.plano())return;usa={claro:0,medio:0,oscuro:0};llama();texto('#g-voz','Otra vez plano.')};
+  $('#g-otra').onclick=()=>{if(!m.plano())return;bien=false;$('#g-llama').classList.remove('bien');usa={claro:0,medio:0,oscuro:0};llama();texto('#g-voz','Otra vez plano.')};
   $('#g-ver').onclick=()=>m.ensena(()=>{const r=azar(9),L=[],J=a=>(r()-.5)*2*a;for(let i=0;i<120;i++){const s=J(.95),u0=-.95+r()*1.3,u1=Math.min(1.05,u0+.35+r()*.3),um=(u0+u1)/2,P=Limon.mundo(um,s*Limon.radio(um)*.94),n=Limon.normal(...P);if(!n)continue;const k=n[0]*d[0]+n[1]*d[1]+n[2]*d[2]+J(.1);
       L.push({k,q:k>.72?CLARO:k>.42?MEDIO:k>.2?LISO:OSCURO,R:k>.8?10:15,l:.75,p:[0,.33,.66,1].map(t=>{const u=mez(u0,u1,t);return[...Limon.mundo(u,s*Limon.radio(u)*.9),.6]})})}
     L.sort((a,b)=>a.k-b.k);L.push({haz:()=>texto('#g-voz','Claro, medio, oscuro. No hay más truco. Lo tuyo sigue guardado.')});m.cola=L;m.ritmo=.6;texto('#g-voz','')});
@@ -109,7 +109,7 @@ let dir=[-.62,-.55,.56];
   const dime=()=>{texto('#m-voz',k<3?`Mancha ${k+1} de 3: ${T[k][0]}.`:'');pulsa(document.querySelectorAll('#m-tres i'),null);document.querySelectorAll('#m-tres i').forEach((x,i)=>x.classList.toggle('ya',i<k))};
   const lejos=()=>{if(fuera||!m.S)return;fuera=true;const S=m.S;S.pinta();copia.width=S.W;copia.height=S.H;const x=copia.getContext('2d'),I=x.createImageData(S.W,S.H),D=I.data,l=S.luz,n=Math.hypot(...l);
     for(let j=1;j<S.H-1;j++)for(let i=1;i<S.W-1;i++){const p=j*S.W+i,h=S.h[p];if(h<.01)continue;const g=1+lim(((S.h[p-1]-S.h[p+1])*-l[0]+(S.h[p-S.W]-S.h[p+S.W])*-l[1])/n*.5,-.3,.3);for(let c=0;c<3;c++)D[p*4+c]=S.rgb[p*4+c]*g;D[p*4+3]=255*(1-Math.exp(-h*22))}
-    x.putImageData(I,0,0);e.classList.add('lejos');$('#m-aleja').textContent='Acercarse';texto('#m-voz',k?'Tres manchas. O un paño que alguien dejó en la mesa.':'La mesa está vacía. Prueba a mancharla.')};
+    x.putImageData(I,0,0);e.classList.add('lejos');$('#m-aleja').textContent='Acercarse';if(k===3)window.Sonido?.nota();texto('#m-voz',k?'Tres manchas. O un paño que alguien dejó en la mesa.':'La mesa está vacía. Prueba a mancharla.')};
   const cerca=()=>{fuera=false;e.classList.remove('lejos');$('#m-aleja').textContent='Alejarse';dime()};
   const m=new Mano(cv,{W:960,H:600,fondo:FONDO,ancho:()=>30*PX(),prepara:m=>{m.S.luz=[.6,-.55,.6]},vuelta:{ver:$('#m-ver'),des:$('#m-des'),estado:()=>k,pon:e=>{clearTimeout(tl);k=e;cerca()}},empieza:m=>{if(fuera||k>=3)return false;m.pincel.moja(T[k][1],1.15,0)},acaba:()=>{k++;dime();if(k===3)tl=setTimeout(lejos,calma?300:750)}});
   $('#m-aleja').onclick=()=>fuera?cerca():lejos();
@@ -135,7 +135,7 @@ let dir=[-.62,-.55,.56];
     if(avisa<3&&(R2<.42||C2<.74)){avisa=3;texto('#r-voz','Ya es de jabón. Dale una sola pincelada fresca, donde brilla.');b.fresca.classList.add('llama')}};
   const m=new Mano($('#relamido'),{W:800,H:640,E,fondo:Q({sombra:5,ocre:3,blanco:1.6}),ancho:()=>modo==='suave'?30*PX():8,
     espera:()=>texto('#r-voz','Un segundo, que lo termino.'),prepara:m=>nuevo(m),empieza:m=>{if(modo==='fresca')m.pincel.moja(TOQUE,1.3,0);if(!ini)ini=mide()},
-    acaba:()=>{requestAnimationFrame(()=>{if(modo==='fresca'){b.fresca.classList.remove('llama');texto('#r-voz',avisa>1?'Ha vuelto a despertar. Ahora no la repases.':'Una pincelada encima de otras. Se nota menos cuando ya hay muchas.')}else juzga()})},
+    acaba:()=>{requestAnimationFrame(()=>{if(modo==='fresca'){b.fresca.classList.remove('llama');if(avisa>1)m.acierta();texto('#r-voz',avisa>1?'Ha vuelto a despertar. Ahora no la repases.':'Una pincelada encima de otras. Se nota menos cuando ya hay muchas.')}else juzga()})},
     gesto:{baja:(a,c,p,r)=>{x=a;y=c;R=r;desp=0;modo==='suave'?funde(m.S,x,y,R,.3):m.pincel.baja(m.S,a,c,p,r,0)},
       mueve:(a,c,p)=>{if(modo!=='suave')return m.pincel.mueve(a,c,p);const d=Math.hypot(a-x,c-y),n=Math.min(8,Math.floor(d/(R*.3)));if(!n)return;for(let i=1;i<=n;i++)funde(m.S,mez(x,a,i/n),mez(y,c,i/n),R,.42);x=a;y=c;if(++desp%12===0)requestAnimationFrame(juzga)},sube:()=>{if(modo!=='suave')m.pincel.sube()}}});
   const nuevo=m=>{ini=null;avisa=0;b.fresca.classList.remove('llama');m.S.limpia();m.S.luz=[-.62,-.5,.5];m.ritmo=1.4;m.deprisa=calma;m.cola=Limon.limon().map(s=>s.reserva?{haz:S=>{S.reserva((x,y)=>Limon.dentro(x/E,y/E),200,180,620,560)}}:s);m.cola.push({haz:()=>{requestAnimationFrame(()=>{ini=mide();if(avisa<1&&$('#r-voz').textContent.startsWith('Un segundo'))texto('#r-voz','Listo. Todo tuyo.')})}})};

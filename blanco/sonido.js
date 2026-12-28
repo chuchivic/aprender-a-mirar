@@ -11,8 +11,6 @@ const roce=(v,tono=1500)=>{if(!c)return;const t=c.currentTime;rf.frequency.setTa
 b.onclick=()=>{if(c){c.close();c=null;clearTimeout(ll)}else try{enciende()}catch{c=null}b.setAttribute('aria-pressed',!!c)};
 /* el sonido viene puesto: arranca con el primer toque o tecla, que es cuando el navegador deja */
 for(const t of['pointerdown','pointerup','touchend','keydown'])addEventListener(t,()=>{if(b.getAttribute('aria-pressed')!=='true')return;if(c){if(!document.hidden)c.resume()}else try{enciende()}catch{c=null;b.setAttribute('aria-pressed',false)}},true);
-/* en móvil el botón se aparta al bajar y vuelve al subir */
-let y0=scrollY;addEventListener('scroll',()=>{const d=scrollY-y0;if(Math.abs(d)<8)return;b.classList.toggle('fuera',d>0&&scrollY>innerHeight*.4);y0=scrollY},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():c.resume()});
 new IntersectionObserver(e=>{fuego=e[0].isIntersecting;chispa()},{threshold:.25}).observe(document.querySelector('#s-llama'));
-return{roce,viento,raspa(){if(!c)return;for(let i=0;i<9;i++)setTimeout(()=>roce(2.2,3400),i*55)},get si(){return!!c}}})();
+return{roce,viento,raspa(){if(!c)return;for(let i=0;i<9;i++)setTimeout(()=>roce(2.2,3400),i*55)},/* una nota baja, cuando algo sale bien */nota(){if(!c)return;const t=c.currentTime;for(const[h,a]of[[174.6,.09],[261.6,.035]]){const o=c.createOscillator(),q=c.createGain();o.frequency.value=h;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(a,t+.03);q.gain.exponentialRampToValueAtTime(.0005,t+1.9);o.connect(q).connect(c.destination);o.start(t);o.stop(t+2)}},get si(){return!!c}}})();

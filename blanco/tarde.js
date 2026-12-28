@@ -64,7 +64,7 @@ let hayGL=false;
   /* todas las mezclas en partes enteras: sirven para la receta y para saber si un color sale con cuatro tubos */
   const NEGRO=lab(PIG.negro).L;let G4=null;const tabla=()=>G4||=(()=>{const o=[];for(let w=0;w<=20;w++)for(let y=0;y<=8;y++)for(let r=0;r<=6;r++)for(const k of[0,1,2,3,5,8]){if(w+y+r+k)o.push([[w,y,r,k],lab(Q({blanco:w+1e-6,ocre:y,bermellon:r,negro:k}))])}return o})();
   const busca=()=>{const t=aLab(suyo(aqui));let b=1e9,o,d0=0;for(const[p,l]of tabla()){const e=dista(l,t),d=e+p.reduce((a,b)=>a+b)*.05;if(d<b){b=d;o=p;d0=e}}return{p:o,d:d0}};
-  const juzga=()=>{const c=suyo(aqui);if(!c)return;const l=lab(m.pincel.color()),t=aLab(c),d=[t[0]-l.L,t[1]-l.a,t[2]-l.b],E=Math.hypot(...d);if(E<6.5)return texto('#z-voz','Ese es. Ya no se ve dónde la has puesto. Mueve el anillo y busca otro.');
+  const juzga=()=>{const c=suyo(aqui);if(!c)return;const l=lab(m.pincel.color()),t=aLab(c),d=[t[0]-l.L,t[1]-l.a,t[2]-l.b],E=Math.hypot(...d);$('#z-aqui').classList.toggle('bien',E<6.5);if(E<6.5)window.Sonido?.nota();if(E<6.5)return texto('#z-voz','Ese es. Ya no se ve dónde la has puesto. Mueve el anillo y busca otro.');
     if(t[0]<NEGRO-7)return texto('#z-voz','Eso es más oscuro que el negro del tubo. Prueba donde dé la luz.');
     if(busca().d>9)return texto('#z-voz','Ese no sale con estos cuatro tubos. Prueba en otro sitio del cuadro.');
     const A=[[Math.abs(d[0]),d[0]>0?'Está oscuro. Pide blanco.':'Está claro. Un poco de negro, con cuidado.'],[Math.abs(d[1])*1.15,d[1]>0?'Le falta rojo.':'Demasiado rojo. Tápalo con ocre o blanco.'],[Math.abs(d[2]),d[2]>0?'Le falta ocre.':'Demasiado amarillo. Blanco o negro lo enfrían.']].sort((a,b)=>b[0]-a[0]);texto('#z-voz',(E<13?'Muy cerca. ':'Se ve. ')+A[0][1])};
@@ -74,7 +74,7 @@ let hayGL=false;
   const cerdas=(x,y)=>{const a=Math.atan2(y-uy,x-ux),l=Math.hypot(x-ux,y-uy);if(l<1)return;const R=21;x2.lineCap='round';x2.lineWidth=2.6;for(const[o,z,v]of pelos){if(largo>90+z*260)continue;const X=-Math.sin(a)*o*R,Y=Math.cos(a)*o*R,q=Math.cos(a)*z*7,w=Math.sin(a)*z*7;x2.strokeStyle=`rgb(${col.map(c=>lim(c+v,0,255)|0)})`;x2.beginPath();x2.moveTo(ux+X+q,uy+Y+w);x2.lineTo(x+X+q,y+Y+w);x2.stroke()}largo+=l;ux=x;uy=y};
   const moja=()=>{const c=css(m.pincel.color()).match(/\d+/g).map(Number);col=c;largo=0};
   const toque=()=>{const[x,y]=[aqui[0]*CW,aqui[1]*CH];moja();ux=x-26;uy=y+12;for(let i=1;i<=6;i++)cerdas(x-26+i*9,y+12-i*4);puesto()};
-  const puesto=()=>{probado=true;$('#z-aqui').classList.add('puesta');puestas[cual]=x2.getImageData(0,0,CW,CH);$('#z-quita').hidden=false;window.Sonido?.roce(.8)};
+  const puesto=()=>{probado=true;$('#z-aqui').classList.remove('bien');$('#z-aqui').classList.add('puesta');puestas[cual]=x2.getImageData(0,0,CW,CH);$('#z-quita').hidden=false;window.Sonido?.roce(.8)};
   {let id=null,pinta=false;const xy=e=>{const r=cp.getBoundingClientRect();return[lim((e.clientX-r.left)/r.width,0,1),lim((e.clientY-r.top)/r.height,0,1)]};
     cp.addEventListener('pointerdown',e=>{if(e.button||id!=null||!D[cual]||m.cola.length)return;m.vuelta?.acepta();id=e.pointerId;try{cp.setPointerCapture(id)}catch{}aqui=xy(e);$('#z-aqui').classList.remove('puesta');pinta=llena;if(pinta){moja();ux=aqui[0]*CW;uy=aqui[1]*CH}muestra();if(!pinta)texto('#z-voz','Ese es el que buscas. Coge pintura.')});
     cp.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const p=xy(e);if(pinta)cerdas(p[0]*CW,p[1]*CH);else{aqui=p;muestra()}});
