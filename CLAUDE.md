@@ -37,6 +37,12 @@ Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, co
 - Las tipografías (IM Fell Double Pica para títulos, EB Garamond para texto), los márgenes y los cortes de pantalla están repetidos en cada página. Un cambio «en todas» son ocho `index.html`: repásalos uno a uno.
 - Cada experiencia tiene su paleta y su carácter. No los unifiques.
 
+## Publicar
+
+- Se publica directamente: commit y push a `main` en cuanto el cambio esté hecho, sin pedir visto bueno, salvo que se diga lo contrario. Al terminar, todo queda subido al repo, para poder seguirlo en la nube.
+- Compartir es un botón discreto al final de cada experiencia, con `compartir.js`, nunca flotando.
+- Modelo según la tarea: Opus para experiencias nuevas, 3D, física, rediseños y fallos difíciles; Sonnet, por defecto, para mejoras, arreglos, planes y documentación; Haiku para cambios mínimos y mecánicos.
+
 ## Código
 
 - Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Camino`, `Amago`, `Roce`, `Bodegon`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`, `Limones`) que usan los siguientes.
