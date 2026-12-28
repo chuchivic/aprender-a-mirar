@@ -51,7 +51,7 @@ h1{font-size:clamp(62px,min(11.4vw,20vh),190px);line-height:.88;letter-spacing:-
 #panel{position:absolute;inset:auto 0 0;background:var(--v);transform:translateY(calc((1 - var(--p,0))*101%));visibility:hidden}.asoma #panel{visibility:visible}
 .modos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .modos button{font:400 clamp(17px,2vw,27px)/1.1 var(--t);color:inherit;background:none;border:0;border-top:5px solid transparent;text-align:left;padding:13px 6px 13px 14px;min-height:58px;cursor:pointer}.modos button:first-child{padding-left:var(--g)}
-.modos button:hover{background:#fff1}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
+.modos button:hover{background:#fff1}.mios button{display:flex;flex-direction:column;gap:3px}.modos i{font-size:max(.76em,17px);color:var(--l)}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
 .dice{display:grid;padding:8px var(--g) clamp(20px,3.4vh,36px)}
 .dice>*{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 44px;align-items:center;align-content:center;visibility:hidden;opacity:0;transition:opacity .35s}
 .dice>.ve{visibility:visible;opacity:1}
@@ -112,7 +112,10 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
 #hola .fila{gap:4px 22px}
 .alto{grid-template-columns:minmax(0,1fr);align-content:start;padding-bottom:88vw}.alto img{width:104vw;right:-26vw;top:auto;bottom:-10vw;translate:none}}
 @media(max-width:700px){#juntos{grid-template-columns:minmax(0,1fr);gap:14px}#juntos .hoja{width:min(100%,calc(28svh*1.25))}#juntos figure{gap:4px}#juntos figcaption{font-size:16px}#juntos figcaption b{display:inline;font-size:20px;margin-right:8px}}
-@media(max-height:520px){.dice img{display:none}.dice .con{grid-template-columns:minmax(0,1fr) auto}#hola p{font-size:20px;max-width:26em;margin-bottom:8px}h1{font-size:min(11.4vw,18.5vh)}#hola{padding-bottom:16px}}
+@media(max-height:520px){.dice img{display:none}.dice .con{grid-template-columns:minmax(0,1fr) auto}
+/* tumbado, el panel se encoge para que se vean las franjas; el botón, encima de «Aún queda zumo» */
+.modos button{min-height:46px;padding-block:7px}.mios button{flex-direction:row;align-items:baseline;gap:9px}.dice{padding-block:0 8px}.dice>*{min-height:104px;align-content:start!important;gap:0 30px}.dice h2{font-size:26px}.dice h2+p{margin-top:2px}.dice p{font-size:17px;line-height:1.3}.dice .con .ir{grid-column:auto;align-self:start}#baja{bottom:4px;min-height:44px}
+#hola p{font-size:20px;max-width:26em;margin-bottom:8px}h1{font-size:min(11.4vw,18.5vh)}#hola{padding-bottom:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}@view-transition{navigation:none}}
 </style>
 </head>
@@ -161,10 +164,11 @@ footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justi
   <a href="#zumo">Volver a la portada</a>
 </section>
 <footer><span>Lo que dibujas se queda en tu aparato, y por dónde ibas también.<span id="se-cuenta" hidden> Para saber qué gusta, <a href="https://www.goatcounter.com/">GoatCounter</a> cuenta cuánta gente llega a cada parte, cuánto se queda y si la prueba. Sin cookies.</span></span><button class="hilo" id="olvida" hidden>Olvidar por dónde iba</button><a class="hilo" href="https://chuchivic.github.io/cacharros/">Más inventos en Cacharros</a></footer>
-<script src="cuenta.js"></script>
-<script src="camino.js?v=2"></script>
+<script src="cuenta.js?v=2"></script>
+<script src="camino.js?v=3"></script>
 <script src="amago.js"></script>
 <script src="limones.js"></script>
+<script src="bodegon.js"></script>
 <script src="blanco/cuarto.js"></script>
 <script>
 {
@@ -211,7 +215,9 @@ const paso=t=>{pid=0;const dt=Math.min(60,t-u||16);if(dt<14&&!calma)return pide(
  if(!calma)pide()};
 const F=M.slice(1).map(()=>{const i=new Image;i.alt='';$('#franjas').append(i);return i});
 /* las franjas van en el mismo encuadre que el cuarto */
-const encaja=()=>{const v=c?.vista,o=c?.m;if(!v||!o)return;F.forEach((i,k)=>{const s=`img/${o}-${M[k+1][1]}.webp`;if(P&&!i.src.endsWith(s))i.src=s;i.style.cssText=`left:${-v[0]/v[2]*100}%;top:${-v[1]/v[3]*100}%;width:${100/v[2]}%;height:${100/v[3]}%`});recorta()};
+/* la suya, si la ha dibujado; si no, la nuestra */
+const trae1=(i,k,o)=>{const n=M[k+1][1],v=Bodegon.get(n),q=n+o+(v?.t||'');if(i.dataset.q===q)return;i.dataset.q=q;const pon=u=>{if(i.dataset.q===q)i.src=u},n0=()=>pon(`img/${o}-${n}.webp`);v?Bodegon.franja(n,o).then(pon,n0):n0()};
+const encaja=()=>{const v=c?.vista,o=c?.m;if(!v||!o)return;F.forEach((i,k)=>{if(P)trae1(i,k,o);i.style.cssText=`left:${-v[0]/v[2]*100}%;top:${-v[1]/v[3]*100}%;width:${100/v[2]}%;height:${100/v[3]}%`});recorta()};
 /* cada recorte se da en la pantalla y se pasa a la foto */
 const recorta=()=>{const v=c?.vista;if(!v)return;const X=x=>v[0]+x*v[2];F.forEach((i,k)=>{const a=B[k],b=k<N-2?B[k+1]:1;i.style.clipPath=b-a<.0005?'inset(0 0 0 100%)':`inset(0 ${(1-X(b))*100}% 0 ${X(a)*100}%)`})};
 c=new Cuarto(cv,{al:()=>{encaja();pide()}});
@@ -242,7 +248,14 @@ let bajado=false;window.Amago?.(fijo,g=>{if(scrollY>1)return;fijo.classList.togg
 const mide=()=>{tx=tit.offsetLeft;ty=tit.offsetTop;ALTO=$('#panel').offsetHeight;fijo.style.setProperty('--alto',ALTO+'px');if(foco<0){meta=reparto();Z=[...meta]}abiertas();encaja()};
 addEventListener('scroll',baja,{passive:true});const roP=new ResizeObserver(mide);roP.observe($('#panel'));roP.observe(fijo);
 /* las imágenes de las franjas se traen cuando la llama ya está encendida */
-addEventListener('load',()=>setTimeout(()=>{const o=c.m||'ancha';F.forEach((i,k)=>i.src||=`img/${o}-${M[k+1][1]}.webp`)},900));
+addEventListener('load',()=>setTimeout(()=>{const o=c.m||'ancha';F.forEach((i,k)=>trae1(i,k,o))},900));
+/* cuáles son suyas: lo dicen la pestaña y el texto. Al volver de dibujar una, se abre esa */
+const suyas=()=>{Bodegon.lee();const n=M.map(m=>!!Bodegon.get(m[1]));$('.modos').classList.toggle('mios',n.some(Boolean));bs.forEach((b,k)=>{b.innerHTML=M[k][0]+(n[k]?' <i>tuya</i>':'');
+  const p=ds[k+1].querySelector('p');if(n[k])p.innerHTML=`Esta franja la has dibujado tú. <a href="${M[k][4]}#bodegon">Cambiarla</a>`;else p.textContent=M[k][3]});
+ ds[0].querySelector('p').textContent=n.some(Boolean)?'La línea ya es tuya. Las demás, de momento, son nuestras. Toca una franja y se abre.':'Este es el recorrido entero, en orden. Toca una franja y se abre.';
+ if(P)encaja();let f='';try{f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja')}catch{}const k=M.findIndex(m=>f&&m[1]===f);
+ if(k>0){const b=ds[k+1].querySelector('.ir');if(M[k+1]){b.textContent=fijo.clientWidth<700?'Siguiente':'Seguir: '+M[k+1][2];b.setAttribute('href',M[k+1][4])}setTimeout(()=>{if(P>.9)abre(k)},calma?0:900)}};
+suyas();addEventListener('pageshow',e=>{if(e.persisted)suyas()});
 
 /* ---- la mesa: nueve fotos, que se cargan al acercarse ---- */
 const ME=$('#mesa'),mi=ME.firstElementChild;let fotos=null;

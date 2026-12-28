@@ -30,6 +30,8 @@ Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron
 
 Al bajar, el mismo bodegón se abre en cinco franjas, una por parada: luz (el cuarto en vivo), línea, mancha, tanteo y color. Las franjas usan el mismo encuadre que el cuarto, así que cada cosa sigue en su sitio. Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. Línea, tanteo e hilos se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena, y la mancha con `taller/mancha.py`.
 
+Las franjas se van cambiando por las de quien visita. Al final de Trazo se repasan el limón y la jarra sobre una guía de puntos, y «Llevarlo a la portada» pone ese dibujo en la franja de la línea, encima de un cuarto sin cosas (`img/*-linea-cuarto.webp`, de `taller/bodegon.html`, modo `cuarto`). Lo lleva `bodegon.js` y se guarda en el aparato (`localStorage`, clave `mi-bodegon`). Faltan las otras cuatro franjas y poder guardar el bodegón entero como imagen.
+
 Después viene «Aún queda zumo» (`#zumo`), con las tres propinas. El medio limón (`img/medio-limon.webp`) se pinta con `taller/medio-limon.html`. En la hoja se dibuja un limón de memoria; quien lo hace puede dibujar otro después, en `index.html#final`, y ver los dos juntos. `limones.js` lleva la hoja, el trazo y la memoria: los dibujos se quedan en `localStorage` (clave `mi-limon`).
 
 En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hacia dónde baja la superficie y se busca la altura que mejor encaja, con el contorno fijo. La jarra de tiza se pinta con `taller/jarra.py`. Los once giros de `img/gira/` son capturas suyas.

@@ -6,7 +6,7 @@ Aquí solo va lo que se hace con línea. Lo que mancha (carboncillo, aguada, con
 
 ## Secciones
 
-Inicio (`#lienzo`, la línea que sigue a la de Del Sarto), `#maestros`, las seis hojas (`plata`, `pluma`, `sanguina`, `tizas`, `grafito`, `cana`), `#linea`, `#beneficios` y `#papel`.
+Inicio (`#lienzo`, la línea que sigue a la de Del Sarto), `#maestros`, las seis hojas (`plata`, `pluma`, `sanguina`, `tizas`, `grafito`, `cana`), `#linea`, `#beneficios`, `#bodegon` (la franja de la portada, con `../bodegon.js`) y `#papel`.
 
 ## Piezas
 
@@ -25,7 +25,7 @@ De `index.html`:
 
 ## Ojo
 
-- No se guarda nada: al recargar se empieza de cero.
+- No se guarda nada, salvo el bodegón cuando se lleva a la portada: al recargar se empieza de cero.
 - En el inicio, con el dedo, se dibuja tirando de la punta de la línea (`#punta`) o arrastrando de lado. Hacia abajo se baja la página, también encima de la hoja. Con ratón, lápiz y teclado se dibuja en cualquier sitio.
 - La punta de plata no lleva «Deshacer», porque no se borra. En el inicio solo está la tecla Z.
 - Los botones que aún no sirven guardan su sitio, para que la hoja no salte al aparecer.
