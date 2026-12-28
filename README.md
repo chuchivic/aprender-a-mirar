@@ -26,7 +26,7 @@ Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron
 
 ## Portada
 
-`index.html` abre con la habitación de «¿De qué color es lo blanco?» a oscuras, calculada en directo con `blanco/cuarto.js`. La llama sigue al dedo, al ratón o a las flechas, y al entrar en la experiencia continúa donde estaba (`sessionStorage`, clave `llama`).
+`index.html` abre con la habitación de «¿De qué color es lo blanco?» a oscuras, calculada en directo con `blanco/cuarto.js`. La vela se enciende sola al llegar y la llama sigue al dedo, al ratón o a las flechas. El título es blanco, pero solo recibe la luz de la llama: cambia de color según lo cerca que esté. Cuando la llama ya se ha paseado un rato, sale la pregunta, «¿Y de qué color es lo blanco?», y el botón lleva a contestarla (`blanco/#s-pregunta`), sin repetir el cuarto. Quien entra antes empieza Blanco por el principio, con la llama donde estaba (`sessionStorage`, clave `llama`).
 
 Al bajar, el mismo bodegón se abre en cinco franjas, una por parada: luz (el cuarto en vivo), línea, mancha, tanteo y color. Las franjas usan el mismo encuadre que el cuarto, así que cada cosa sigue en su sitio. Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. Línea, tanteo e hilos se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena, y la mancha con `taller/mancha.py`.
 
