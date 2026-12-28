@@ -27,7 +27,7 @@ Cómo se hace redondo algo plano, sin dibujar contornos. No tiene README.
 
 ## Con qué se mancha
 
-Los materiales y la hoja (`Lapiz.Hoja`) están en `../lapiz.js`, que también usa Trazo. `MUESTRA` tiene el ejemplo que se ve en cada papel antes de tocar; `mancha` dibuja la de tinta según `sem`.
+Los materiales y la hoja (`Lapiz.Hoja`) están en `../lapiz.js`, que también usa Trazo. `MUESTRA` tiene el ejemplo que se ve en cada papel antes de tocar; `mancha` pone la de tinta según `sem`, y `tinta` la calcula punto a punto (una vez por mancha y tamaño).
 
 ## Ojo
 
