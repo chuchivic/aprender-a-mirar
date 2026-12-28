@@ -98,7 +98,6 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e3b93c;cursor:po
 #luego p{font:400 clamp(24px,2.6vw,34px)/1.1 var(--h)}
 #luego .cab{display:flex;gap:14px 26px;align-items:center;margin-bottom:12px}#cerrar{pointer-events:auto;background:#eeecf8d9}#luego.mudo #cerrar{pointer-events:none}
 #luego.entre p,#luego.entre .chips{visibility:hidden}
-#flechas{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#eeecf8;color:#24224a;box-shadow:0 0 0 1.5px #24224a,0 3px 10px #0008;pointer-events:none;display:grid;place-items:center}#flechas svg{width:20px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 calc(var(--g)*-1);padding:3px var(--g);scrollbar-width:none}.chips button{flex:none;pointer-events:auto;background:#eeecf8d9;min-height:44px;padding:7px 14px 9px;font-size:17px}.chips button[aria-pressed=true]{background:#24224a;color:#f1effb;border-color:#24224a}
 #par{position:absolute;z-index:3;pointer-events:none;width:252px;translate:-50% 0;color:#24224a;transition:opacity .25s}
 #par i{position:absolute;left:50%;top:-34px;width:20px;height:20px;margin-left:-10px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #24224a}
@@ -272,7 +271,6 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 <div id="escena">
   <canvas id="cuadro" role="img" aria-label="Bodegón pintado al óleo: un limón, una jarra de barro y un paño blanco junto a una ventana cerrada, a la luz de una vela."></canvas>
   <div id="hoja" role="slider" tabindex="0" aria-label="Contraventana. Flechas para abrir y cerrar." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Cerrada"></div>
-  <span id="flechas" class="mudo" aria-hidden="true"><svg viewBox="0 0 20 12"><path d="M2 6h16M6 2 2 6l4 4M14 2l4 4-4 4"/></svg></span>
   <div id="antes"><p>Fuera ya es de día.</p><button id="abrir">Abrir</button></div>
   <div id="luego" class="mudo entre"><div class="cab"><p>Toca una sombra.</p><button id="cerrar">Cerrar</button></div><div class="chips" role="group" aria-label="Comparar un color de noche y de día"></div></div>
   <div id="par" class="mudo" aria-live="polite"><i></i><div><span id="pn"></span><span id="pd"></span></div></div>
@@ -380,7 +378,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 <script src="noche.js?v=4"></script>
 <script src="tarde.js?v=3"></script>
 <script src="final.js?v=2"></script>
-<script src="ventana.js?v=2"></script>
+<script src="ventana.js?v=3"></script>
 <script src="../compartir.js" defer data-en=".seguir" data-como="despues" data-frase></script>
 </body>
 </html>

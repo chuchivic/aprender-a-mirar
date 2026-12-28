@@ -6,7 +6,7 @@ const lim=(v,a,b)=>Math.max(a,Math.min(b,v)),mez=(a,b,t)=>a+(b-a)*t;
 const FORMA={
   ancha:{w:1600,h:1000,hueco:[.1625,.0948,.4221,.6063],foco:.56,rayo:[.62,.62],puntos:[['El paño al sol',.355,.79],['El paño en sombra',.80,.905],['Junto al limón',.62,.862],['La pared',.40,.70]]},
   alta:{w:960,h:1700,hueco:[.1346,.0965,.649,.4617],foco:.5,rayo:[.24,.62],puntos:[['El paño al sol',.17,.80],['El paño en sombra',.70,.825],['Junto al limón',.42,.832],['La pared',.2,.60]]}};
-const cv=$('#cuadro'),esc=$('#escena'),hoja=$('#hoja'),flechas=$('#flechas'),rotulo=cv.getAttribute('aria-label');
+const cv=$('#cuadro'),esc=$('#escena'),hoja=$('#hoja'),rotulo=cv.getAttribute('aria-label');
 const VS=`#version 300 es
 in vec2 p;uniform vec4 E;out vec2 u;void main(){u=E.xy+vec2(p.x*.5+.5,.5-p.y*.5)*E.zw;gl_Position=vec4(p,0,1);}`;
 const FS=`#version 300 es
@@ -50,7 +50,7 @@ void main(){
   c*=1.+brillo*(.5+1.1*gl);
   c=mix(c,vec3(1.,.97,.90),clamp(brillo*.34,0.,.5));
   o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1);}`;
-let gl=null,U={},F=null,forma='',img={},a=0,meta=0,brillo=0,vela=1,vista=[0,0,1,1],listo=false,viva=true,abierta=false,tocada=false,movida=false,datos=null;
+let gl=null,U={},F=null,forma='',img={},a=0,meta=0,brillo=0,vela=1,vista=[0,0,1,1],listo=false,viva=true,abierta=false,quieta=0,datos=null;
 
 /* por fetch y blob: así las texturas valen también dentro de un marco aislado */
 const carga=async s=>{let u='escena/'+s;try{const r=await fetch(u);if(r.ok)u=URL.createObjectURL(await r.blob())}catch{}
@@ -71,9 +71,7 @@ function mide(){if(!F)return;const W=esc.clientWidth,H=esc.clientHeight,d=Math.m
   /* cubrir la pantalla; si sobra alto se recorta por arriba y por abajo, y el foco no se pierde */
   const k=Math.max(W/F.w,H/F.h)*1.012,w=W/F.w/k,h=H/F.h/k;vista=[lim(F.foco-w/2,.006,.994-w),.006+(.988-h)*.62,w,h];pide()}
 const aPant=(x,y)=>[(x-vista[0])/vista[2]*esc.clientWidth,(y-vista[1])/vista[3]*esc.clientHeight];
-function coloca(){const[x0,y0,x1,y1]=F.hueco,d=a*(x1-x0)*1.02,A=aPant(x0-d,y0),B=aPant(x1-d,y1),x=Math.min(A[0],esc.clientWidth-60),w=Math.max(B[0],52)-x;hoja.style.cssText=`left:${x}px;top:${A[1]}px;width:${w}px;height:${B[1]-A[1]}px`;
-  /* las dos flechas van bajo el tirador; con la hoja fuera de la pantalla, en la tira que asoma */
-  const T=aPant(x0-d+.9*(x1-x0),y0+.62*(y1-y0));flechas.style.left=lim(T[0],17,esc.clientWidth-17)+'px';flechas.style.top=T[1]+'px';flechas.classList.toggle('mudo',movida)}
+function coloca(){const[x0,y0,x1,y1]=F.hueco,d=a*(x1-x0)*1.02,A=aPant(x0-d,y0),B=aPant(x1-d,y1),x=Math.min(A[0],esc.clientWidth-60),w=Math.max(B[0],52)-x;hoja.style.cssText=`left:${x}px;top:${A[1]}px;width:${w}px;height:${B[1]-A[1]}px`;}
 /* la página entera cambia de luz */
 const rgb=(p,q,t)=>'rgb('+p.map((v,i)=>Math.round(mez(v,q[i],t))).join()+')';
 function pagina(){const s=document.documentElement.style,t=lim(a*1.15-.05,0,1);s.setProperty('--f',rgb([21,16,11],[219,217,234],t));s.setProperty('--t',t>.45?rgb([20,18,40],[36,34,74],t):rgb([239,224,198],[255,244,225],t))}
@@ -81,27 +79,30 @@ function dibuja(){if(!gl){const c=cv.getContext('2d'),v=[vista[0]*F.w,vista[1]*F
     const[x0,y0,x1,y1]=F.hueco,kx=cv.width/vista[2],ky=cv.height/vista[3],X=x=>(x-vista[0])*kx,Y=y=>(y-vista[1])*ky;c.globalAlpha=1;c.drawImage(img.dia,x0*F.w,y0*F.h,(x1-x0)*F.w,(y1-y0)*F.h,X(x0),Y(y0),(x1-x0)*kx,(y1-y0)*ky);const d=a*(x1-x0);c.drawImage(a>.5?img.hd:img.hn,X(x0-d),Y(y0),(x1-x0)*kx,(y1-y0)*ky);return}
   gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U.E,...vista);gl.uniform4f(U.V,...F.hueco);gl.uniform2f(U.t,F.w,F.h);gl.uniform2f(U.R,...F.rayo);gl.uniform1f(U.a,a);gl.uniform1f(U.brillo,brillo);gl.uniform1f(U.vela,vela);gl.drawArrays(gl.TRIANGLES,0,3)}
 
+/* «muéveme»: cerrada y en reposo, la hoja cede un poco dos veces, para, y al rato repite */
+const amago=t=>{if(t<0)return 0;t%=4500;return t<600?.045*Math.sin(Math.PI*t/600):t<1e3?.022*Math.sin(Math.PI*(t-600)/400):0};
+
 /* reloj: la madera pesa, la vela tiembla y los ojos tardan en acostumbrarse */
 let pid=0,ant=0,t0=0,par=0;const pide=()=>{if(!pid&&viva)pid=requestAnimationFrame(paso)};
 function paso(t){pid=0;if(!listo)return;const dt=Math.min(50,t-ant||16);ant=t;t0+=dt;const a0=a;
   if(calma){a=meta;brillo=0;vela=1}else{
-    const guiño=!tocada&&a<.05?Math.max(0,Math.sin(t0/900)-.55)*.10:0;
-    a+=((tocada?meta:guiño)-a)*(1-Math.exp(-dt/(tocada?95:160)));if(Math.abs(meta-a)<.0008&&tocada)a=meta;
+    quieta=meta===0&&id==null?quieta+dt:0;const g=amago(quieta-1200);
+    a+=(meta+g-a)*(1-Math.exp(-dt/95));if(!g&&Math.abs(meta-a)<.0008)a=meta;
     brillo=lim(brillo*Math.exp(-dt/520)+Math.max(0,a-a0)*1.5,0,1);vela=mez(1+.035*Math.sin(t0/130)+.03*Math.sin(t0/47+1)+.02*Math.sin(t0/310),1,a)}
-  if(tocada||calma||(par^=1))dibuja();coloca();if(a!==a0)pagina();
+  if(meta||id!=null||calma||(par^=1))dibuja();coloca();if(a!==a0)pagina();
   if(a>.97&&!abierta){abierta=true;$('#luego').classList.remove('entre');cv.setAttribute('aria-label','El mismo bodegón a la luz de la mañana. Las sombras del paño blanco son azules y violetas.')}
   if(a<.9&&abierta){abierta=false;$('#luego').classList.add('entre');cv.setAttribute('aria-label',rotulo);oculta()}
   if(!calma&&(a<.995||brillo>.003||a!==meta))pide()}
-function pon(v){tocada=true;/* cerrada se ofrece abrir; en cuanto se mueve, cerrar */
+function pon(v){quieta=0;/* cerrada se ofrece abrir; en cuanto se mueve, cerrar */
   $('#antes').classList.toggle('mudo',v>.02);$('#luego').classList.toggle('mudo',v<=.02);meta=lim(v,0,1);const p=Math.round(meta*100);hoja.setAttribute('aria-valuenow',p);hoja.setAttribute('aria-valuetext',p<1?'Cerrada':p>98?'Abierta':p+' % abierta');pide()}
 
 /* gesto: el dedo empuja la hoja hacia la izquierda */
 let id=null,x0,m0,mov;
-const baja=e=>{if(e.button||id!=null||!listo)return;id=e.pointerId;x0=e.clientX;m0=tocada?meta:a;mov=0;try{e.currentTarget.setPointerCapture(id)}catch{}};
-const mueve=e=>{if(e.pointerId!==id)return;const w=(F.hueco[2]-F.hueco[0])/vista[2]*esc.clientWidth,d=x0-e.clientX;mov=Math.max(mov,Math.abs(d));if(mov>4){movida=true;oculta();pon(m0+d/w)}};
+const baja=e=>{if(e.button||id!=null||!listo)return;id=e.pointerId;x0=e.clientX;m0=meta;mov=0;try{e.currentTarget.setPointerCapture(id)}catch{}};
+const mueve=e=>{if(e.pointerId!==id)return;const w=(F.hueco[2]-F.hueco[0])/vista[2]*esc.clientWidth,d=x0-e.clientX;mov=Math.max(mov,Math.abs(d));if(mov>4){oculta();pon(m0+d/w)}};
 const suelta=e=>{if(e.pointerId!==id)return;id=null;if(mov>4){if(meta>.68)pon(1);else if(meta<.05)pon(0)}else if(e.type==='pointerup'&&a>.9)toca(e)};
 for(const el of[hoja,cv]){el.addEventListener('pointerdown',baja);el.addEventListener('pointermove',mueve);el.addEventListener('pointerup',suelta);el.addEventListener('pointercancel',suelta)}
-hoja.addEventListener('keydown',e=>{const v={ArrowLeft:.08,ArrowUp:.08,ArrowRight:-.08,ArrowDown:-.08,PageUp:.25,PageDown:-.25}[e.key];if(!v&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();cancelAnimationFrame(auto);movida=true;pon(v?meta+v:e.key==='End'?1:0)});
+hoja.addEventListener('keydown',e=>{const v={ArrowLeft:.08,ArrowUp:.08,ArrowRight:-.08,ArrowDown:-.08,PageUp:.25,PageDown:-.25}[e.key];if(!v&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();cancelAnimationFrame(auto);pon(v?meta+v:e.key==='End'?1:0)});
 /* el botón mueve la hoja solo; cerrar tarda la mitad */
 let auto=0;function lleva(v,ms){hoja.focus({preventScroll:true});cancelAnimationFrame(auto);if(calma)return pon(v);const v0=meta,t=performance.now();(function f(n){const k=lim((n-t)/ms,0,1);pon(mez(v0,v,k*k*(3-2*k)));if(k<1&&id==null)auto=requestAnimationFrame(f)})(t)}
 $('#abrir').onclick=()=>lleva(1,4200);$('#cerrar').onclick=()=>{oculta();lleva(0,2100)};
@@ -126,5 +127,5 @@ motor();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();listo=fals
 let cercana=false;new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){cercana=true;o.disconnect();elige().catch(()=>{})}},{rootMargin:'1800px 0px'}).observe(esc);
 new ResizeObserver(()=>{oculta();if(cercana)elige().catch(()=>{});mide()}).observe(esc);
 new IntersectionObserver(e=>{viva=e[0].isIntersecting;pide()}).observe(esc);
-window.prueba={pon,fija:v=>{tocada=true;meta=a=v;brillo=0;pagina();pide()},get a(){return a},get listo(){return listo}};
+window.prueba={pon,fija:v=>{quieta=0;meta=a=v;brillo=0;pagina();pide()},get a(){return a},get listo(){return listo}};
 }
