@@ -5,7 +5,7 @@ Cómo se hace redondo algo plano, sin dibujar contornos. No tiene README.
 ## Secciones
 
 1. `#hero`: un cuadro de La Tour. «Entorna los ojos» lo deja en manchas.
-2. `#taller`: se mancha la sombra de una silueta, se gira y tiene bulto. Está en `bulto.js`; el resto, en el `<script>` de `index.html`.
+2. `#taller`: se mancha la sombra de una silueta, se gira y tiene bulto. Está en `bulto.js`; el resto, en el `<script>` de `index.html`. La mancha se cuelga en la pared al soltar (`cuelga` en `bulto.js`), recortada a la silueta.
 3. `#goya`: una aguatinta con dos, tres o más grises.
 4. `#borde`: se borra la línea de una jarra de tiza y la jarra sigue ahí (`#tiza`).
 5. `#humo`: carboncillo y difumino, con Leonardo.

@@ -136,7 +136,7 @@ footer p{max-width:42em;font-size:17px}
 #bodegon{padding-block:40px}#bodegon .caja{grid-template:"h t" auto "h m" 1fr/minmax(0,10fr) minmax(0,11fr);gap:0 22px}#bodegon .fila{gap:8px;margin-top:8px}#hojaB{position:sticky;top:14px;margin:0;max-width:calc((100svh - 28px)*1.297)}#bodegon h2{font-size:32px}#bodegon .intro{font-size:17px;line-height:1.32;margin-top:4px}#bodegon button{padding-inline:11px;min-height:44px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="../volver.css?v=4">
+<link rel="stylesheet" href="../volver.css?v=5">
 </head>
 <body>
 <button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
@@ -253,10 +253,14 @@ footer p{max-width:42em;font-size:17px}
 <script src="../camino.js?v=3"></script>
 <script src="../roce.js"></script>
 <script src="../lapiz.js?v=2"></script>
+<script src="../cuelga.js"></script>
 <script src="../bodegon.js?v=3"></script>
 <script>
 {
 const{lim,mez,azar,TIPO,pincelada,Hoja,curva,raya}=Lapiz;
+/* lo último que trazas se cuelga en la pared (../cuelga.js). La firma o la espiral mandan sobre lo de arriba */
+const cuelga=(z,de)=>{if(de==='inicio'&&Cuelga.lee().trazo?.de==='linea')return;const t=!(de==='linea'&&z.demo)&&Cuelga.trazos(z.st.filter(s=>!s.demo));if(t)Cuelga.pon('trazo',{de,...t})},
+ descuelgaSiVacia=(z,de)=>{if((z.demo&&de==='linea'||z.st.every(s=>s.demo))&&Cuelga.lee().trazo?.de===de)Cuelga.deja('trazo')};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* la tira de trazos, cuando no cabe, se corre también con las flechas */
@@ -297,8 +301,8 @@ var H;
 H=new Hoja($('#lienzo'),{u:'sanguina',guarda:1,demo:lineaDemo,
   mide(z){if(!z.demo&&z.st[0]?.demo)z.st[0]=lineaDemo(z.w,z.h)[0];const s=z.st[0];if(z.demo&&s){if(!vuelo&&!calma){vuelo=1;z.st=[];trazaDemo(z,s)}frase=[s,FR0(z.w)]}if(!animando)dice()},
   abre(z){if(animando){cancelAnimationFrame(animando);animando=0;z.st.unshift(demoS);z.todo();z.b=pincelada(z.c,z.a)}},
-  cierra(s){frase=[s,FRASES[nf++%FRASES.length]];dice()},
-  deshecho(z){if(z.demo&&demoS)demoS=z.st[0];const s=z.st.at(-1);frase=s&&[s,s.demo?FR0(z.w):FRASES[nf++%FRASES.length]];s?dice():(escribe(),punta())}});
+  cierra(s,z){frase=[s,FRASES[nf++%FRASES.length]];dice();cuelga(z,'inicio')},
+  deshecho(z){if(z.demo&&demoS)demoS=z.st[0];const s=z.st.at(-1);frase=s&&[s,s.demo?FR0(z.w):FRASES[nf++%FRASES.length]];s?dice():(escribe(),punta());cuelga(z,'inicio');descuelgaSiVacia(z,'inicio')}});
 /* tirar de la punta: el trazo sale de donde acababa el anterior */
 {let id=null,o;pu.addEventListener('pointerdown',e=>{if(id!=null||H.a||e.button)return;id=e.pointerId;try{pu.setPointerCapture(id)}catch{}const p=[parseFloat(pu.style.left),parseFloat(pu.style.top)],q=H.xy(e);o=[p[0]-q[0],p[1]-q[1]];H.id=id;H.abre(...p,e);pu.classList.remove('pide')});
 pu.addEventListener('pointermove',e=>{if(e.pointerId!==id||!H.a)return;const l=e.getCoalescedEvents?.()||[];let q;for(const x of l.length?l:[e]){q=H.xy(x).map((v,i)=>v+o[i]);H.sigue(...q,x)}pu.style.left=q[0]+'px';pu.style.top=q[1]+'px'});
@@ -365,9 +369,11 @@ let ult=null;function cinta(r){ult=r||ult;if(!ult?.cin.length)return;const sv=$(
   sv.innerHTML=`<path d="M${a.join('L')}L${b.join('L')}Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>`}
 new ResizeObserver(()=>cinta()).observe($('#cinta'));
 
-const HL=new Hoja($('#cL'),{u:'pluma',des:$('#linea-des'),deshecho(z){clearTimeout(z.tr);z.st.length?retrata(z,z.demo):$('#dequien').textContent='Hoja limpia. Cuando quieras.'},demo:(w,h)=>{const r=azar(21);let t0=0,q=null;return[curva('pluma',w,9,420,t=>{const a=t*6.283*4.3+2,R=t*Math.min(w,h)*.38+3,k=Math.sin(t*40)*.9+(r()-.5)*.7,x=w/2+Math.cos(a)*(R+k),y=h/2+Math.sin(a)*(R*.94+k);
+const HL=new Hoja($('#cL'),{u:'pluma',des:$('#linea-des'),deshecho(z){clearTimeout(z.tr);z.st.length?(retrata(z,z.demo),cuelga(z,'linea')):$('#dequien').textContent='Hoja limpia. Cuando quieras.';descuelgaSiVacia(z,'linea')},demo:(w,h)=>{const r=azar(21);let t0=0,q=null;return[curva('pluma',w,9,420,t=>{const a=t*6.283*4.3+2,R=t*Math.min(w,h)*.38+3,k=Math.sin(t*40)*.9+(r()-.5)*.7,x=w/2+Math.cos(a)*(R+k),y=h/2+Math.sin(a)*(R*.94+k);
     if(q)t0+=Math.hypot(x-q[0],y-q[1])/(.26+.5*t+.14*Math.sin(t*23))+(Math.abs(t-.62)<.0012?420:0);q=[x,y];return[x,y,.62+.36*Math.sin(a+.7),t0]})]},
-  mide(z){if(z.demo)retrata(z,true)},cierra(s,z){clearTimeout(z.tr);z.tr=setTimeout(()=>retrata(z),500)},abre(z){clearTimeout(z.tr)}});
+  mide(z){if(z.demo)retrata(z,true)},cierra(s,z){clearTimeout(z.tr);z.tr=setTimeout(()=>retrata(z),500);cuelga(z,'linea')},abre(z){clearTimeout(z.tr)}});
+{const b=$('#otraLinea').closest('.fila');Cuelga.letrero('trazo','Ya está colgada en la pared.',b.parentElement);
+ Cuelga.letrero('trazo','En la pared cuelga tu línea.',$('#papel .seguir').parentElement,$('#papel .seguir'))}
 $('#otraLinea').onclick=()=>{HL.limpia();$('#dequien').textContent='Hoja limpia. Cuando quieras.'};
 
 /* en papel */

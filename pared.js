@@ -64,12 +64,16 @@ const saca=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}
 const hojaDe=s=>serie(s).filter(t=>t?.p?.length&&t.w>0).map(t=>t.p.map(([x,y])=>[x/t.w,y/t.w])),ALTOHOJA=640/830;
 /* las bandas del tapiz, en el orden de la página de Color, para las que se guardan sin colores (color/turno.js, COL) */
 const TAPIZ={caso:'1c1c22,2b3a6b',vecinos:'1353a5,ea622d',ley:'b23b77,008e61,ffe000',encajes:'5b2140,e9e4da',fantasma:'d74535,008e61',tono:'eeeeee,888888,222222',tres:'d74535,ffe000,0077bf',ovillo:'ffe000,d74535,1353a5',tabla:'b23b77,ea622d,008e61',cafe:'6b4a2f,c9a27a',escaparate:'0077bf,ffe000',granada:'d74535,7c8f4a,e6c27a',juntos:'1353a5,ea622d,d74535',mezclados:'ea622d,1353a5',imitar:'3f8586,ffe000,b23b77,1353a5',acordes:'55708f,d98a3d',pizca:'ea622d,4a3a5c',paleta:'b23b77,ffe000,008e61',roto:'0077bf,ffe000',veladuras:'b23b77,008e61',halo:'1f1d2c,d74535',sombra:'f1c07a,7f8fb8',sorolla:'f3efe6,89a3c4,b98f5f',vangogh:'d8ab2c,8fa3d6',delacroix:'9c2f22,2f4a30',seurat:'3a3560,e39a5a',mentir:'',salvar:'',igualar:'',transparencia:'',frontera:'',escalera:''};
+/* lo que se cuelga solo al hacerlo (clave pared, cuelga.js). {no:1}: se ha descolgado y no cuelga nada, tampoco lo de antes */
+const colgado=id=>saca('pared')?.[id],FOTOS={},fotoTuya=u=>FOTOS[u]||(FOTOS[u]=Object.assign(new Image,{onload(){pideTodo();pide()},src:u}));
 const HECHO={
  blanco(b){const m=saca('blanco')||{},A=[m.antes,m.ahora].filter(l=>Array.isArray(l)&&l.length===3&&l.every(Number.isFinite));
   if(A.length)return{q:A.length>1?'tus dos respuestas, la de antes y la de después.':'el color que dijiste que era blanco.',g:.07,p:'#efe3c8',d(c,w){A.forEach((l,i)=>{c.fillStyle=cssLab(l);c.fillRect(w*(.2+i*.31),w*.28,w*(A.length>1?.29:.6),w*.46)})}};
   if(b.luz)return{q:'la vela, donde la dejaste.',g:.07,p:'#efe3c8',d(c,w){c.fillStyle='#1b100a';c.fillRect(w*.2,w*.27,w*.6,w*.48);const r=c.createRadialGradient(w*.5,w*.5,0,w*.5,w*.5,w*.28);r.addColorStop(0,'#fff3c4');r.addColorStop(.15,'#ffc65c');r.addColorStop(1,'#ffc65c00');c.fillStyle=r;c.fillRect(w*.2,w*.27,w*.6,w*.48)}}},
- trazo(b){const T=hojaDe(b.linea?.S);if(T.length)return{q:'el bodegón que dibujaste a línea.',g:-.08,d(c,w){trazos(c,w,T,1,ALTOHOJA,'#33201a',.014)}}},
- 'sin-linea'(b){const S=serie(b.mancha?.S).filter(t=>t?.p?.length&&t.w>0&&t.t<2);if(S.length)return{q:'la sombra que le pusiste al bodegón.',g:.05,p:'#e6d6b4',d(c,w){for(const n of[1,0])trazos(c,w,hojaDe(S.filter(t=>t.t===n)),1,ALTOHOJA,n?'#8a715a':'#4a362a',.045)}}},
+ trazo(b){const v=colgado('trazo');if(v?.no)return;if(Array.isArray(v?.S)&&v.a>0&&v.b>0)return{q:'tu línea.',g:-.08,d(c,w){trazos(c,w,v.S,v.a,v.b,'#a8452c',.016)}};
+  const T=hojaDe(b.linea?.S);if(T.length)return{q:'el bodegón que dibujaste a línea.',g:-.08,d(c,w){trazos(c,w,T,1,ALTOHOJA,'#33201a',.014)}}},
+ 'sin-linea'(b){const v=colgado('sin-linea');if(v?.no)return;if(typeof v?.img==='string'&&v.img.startsWith('data:image/'))return{q:`la sombra que le pusiste ${v.de?.startsWith('el ')?'al '+v.de.slice(3):'a '+(v.de||'la jarra')}.`,g:.05,p:'#e6d6b4',i:fotoTuya(v.img),d(c,w){const i=this.i;if(!i.naturalWidth)return;const[X,Y,A,B]=DENTRO.map(n=>n*w),k=Math.min(A/i.naturalWidth,B*1.2/i.naturalHeight),a=i.naturalWidth*k,h=i.naturalHeight*k;c.drawImage(i,X+(A-a)/2,Y+(B-h)/2,a,h)}};
+  const S=serie(b.mancha?.S).filter(t=>t?.p?.length&&t.w>0&&t.t<2);if(S.length)return{q:'la sombra que le pusiste al bodegón.',g:.05,p:'#e6d6b4',d(c,w){for(const n of[1,0])trazos(c,w,hojaDe(S.filter(t=>t.t===n)),1,ALTOHOJA,n?'#8a715a':'#4a362a',.045)}}},
  'pensar-a-mano'(b){const e=saca('pensar-a-mano'),T=serie(e?.S).filter(s=>s&&!s.oc&&s.p?.length&&s.m?.length===6).map(({m,p})=>p.map(([x,y])=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]));
   if(T.length&&e.W>0&&e.A>0)return{q:'tu hoja, entera.',g:-.05,d(c,w){trazos(c,w,T,e.W,e.A,'#2b1d17',.007)}};
   const U=hojaDe(b.tanteo?.S);if(U.length)return{q:'el bodegón que tanteaste.',g:-.05,d(c,w){trazos(c,w,U,1,ALTOHOJA,'#2b1d17',.011)}}},
@@ -77,7 +81,8 @@ const HECHO={
   if(G.length)return{q:'tu tapiz.',g:.06,p:'#8c8c89',d(c,w){bandas(c,w,G)}};
   const N=[['#6d5a44','#d67880','#c99a4a','#3f4f7a'],['#e8e0cf','#78a88c','#b8473a','#e8dcb8'],['#e3c33a','#f08c28','#a9bd3a','#e58aa0'],['#a8593a','#3a5cb0','#4f7d4a','#3a302c']],C=serie(b.color?.C);
   if(C.length)return{q:'los colores que elegiste para el bodegón.',g:.06,p:'#8c8c89',d(c,w){bandas(c,w,N.map((n,i)=>n[C[i]|0]||n[0]))}}},
- limon(){const l=saca('mi-limon'),u=l?.ultimo?.S?.length?l.ultimo:l?.primero,T=serie(u?.S).filter(s=>s?.length);if(T.length)return{q:'el limón que dibujaste de memoria.',g:-.06,d(c,w){trazos(c,w,T,1,.8,'#2a211c',.016)}}},
+ limon(){const v=colgado('limon');if(v?.no)return;if(Number.isFinite(v?.x))return{q:'el Fuji, donde lo dejaste.',g:-.06,d(c,w){const[X,Y,A,B]=DENTRO.map(n=>n*w),h=A*1205/1800;c.save();c.translate(X,Y+(B-h)/2);c.beginPath();c.rect(0,0,A,h);c.clip();ola(c,A,h,lim(v.x,-430,170));c.restore()}};
+  const l=saca('mi-limon'),u=l?.ultimo?.S?.length?l.ultimo:l?.primero,T=serie(u?.S).filter(s=>s?.length);if(T.length)return{q:'el limón que dibujaste de memoria.',g:-.06,d(c,w){trazos(c,w,T,1,.8,'#2a211c',.016)}}},
  cuadro(){const m=saca('quedarse');if(!m)return;const M=serie(m.marcas),T=serie(m.trazos);if(!M.length&&!T.length&&!m.notas?.length&&!m.visto)return;
   return{q:M.length||m.notas?.length?'lo que recordaste al primer vistazo.':T.length?'el cuadro, dibujado de memoria.':'un minuto. El tuyo.',g:.05,p:'#55564c',d(c,w){trazos(c,w,T.map(t=>t.map(([x,y])=>[x*.885,y])),.885,1,'#f3ead4',.014);const k=.5*w;c.fillStyle='#f3ead4';for(const{x,y}of M){c.beginPath();c.arc(w*.5+(x-.5)*k*.885,w*.27+y*k,w*.024,0,7);c.fill()}}}}
 };
@@ -192,7 +197,7 @@ const alumbra=pw=>{g.viewport(0,0,cv.width,cv.height);g.uniform2f(U.R,W,A);g.uni
  H.forEach(o=>{if(o.sucio||o.a>.02&&o.t){o.c.getContext('2d').setTransform(1,0,0,1,0,0);PINTA[o.id](o.c.getContext('2d'),o.c.width,o.c.height,calma?o.luego?3:o.a?6:0:o.t);sube(o.T,o.c);
    if(o.sucio){const c=o.z.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,220,220);if(o.mio){nota(o.mio)(c,220);sube(o.Tz,o.z)}}o.sucio=false}
   pon(o.m?1:2,o.r,o.T,o===puerta&&!activo?Math.max(o.a,.15*pw):o.a,.1,o)});
- H.forEach(o=>{if(o.mio)pon(2,o.rz,o.Tz,o.a*.8,.12)})};
+ H.forEach(o=>{if(!o.mio)return;let q=o.rz;if(o.cae!=null){if(o.cae<0)o.cae=reloj;const t=suave((reloj-o.cae-.7)/.9),z=q[2]*(1.7-.7*t);q=[q[0]-(z-q[2])/2,q[1]-(z-q[3])/2-(1-t)*q[3]*.9,z,z];if(t>=1)o.cae=null}pon(2,q,o.Tz,o.cae!=null?.8:o.a*.8,.12)})};
 
 /* ---- dedo, ratón y teclado ---- */
 const pared=$('#pared');let id=null,p0=null,lejos=false,dedo=false;
@@ -224,8 +229,8 @@ $('#olvida').onclick=()=>{window.Camino?.olvida();lee();dice();$('#cierra').focu
 /* ---- empezar ---- */
 /* las direcciones de la portada vieja traen aquí igual */
 if(/^#(recorrido|zumo|final|mia)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
-/* de vuelta de un ejercicio: la vela va a lo que se acaba de colgar */
-const vuelta=()=>{try{const f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja');return H.find(o=>o.id===({luz:'blanco',linea:'trazo',mancha:'sin-linea',tanteo:'pensar-a-mano',color:'color'})[f])}catch{}};
+/* de vuelta de una historia donde se ha colgado algo: la vela va a ese cuadro y el papel se prende */
+const vuelta=()=>{try{const f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja');const o=H.find(o=>o.id===f&&o.mio);if(o&&!calma)o.cae=-1;return o}catch{}};
 const lista0=()=>{document.documentElement.classList.remove('viva');lee();dice()};
 if(!g)lista0();else{
  F={noche:foto('noche'),dia:foto('dia'),sarto:foto('sarto'),papel:foto('papel'),pensar:foto('pensar'),vermeer:foto('vermeer'),gira:Array.from({length:11},(_,i)=>foto('gira'+i)),ola:foto('ola'),fuji:foto('fuji'),hueco:foto('fuji-hueco'),delante:foto('ola-delante')};

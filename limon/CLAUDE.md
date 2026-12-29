@@ -9,7 +9,7 @@ Orden de carga: `mesa`, `juego`, `marco`, `vacio`, `maestros`. Es una pantalla f
 - Cada parte siguiente se engancha a `Juego`: `Juego.marco()`, `Juego.vacio()`, `Juego.maestros()`; `antes` son funciones que corren en cada fotograma, y `toca` y `frases` cambian lo que hace un toque y lo que se dice.
 - `marco.js`: las cartelas, en `CARTELA`. El marco más pequeño, en `MIN`.
 - `vacio.js`: las nueve cosas y su sitio, de pie y tumbado, en `C`.
-- `maestros.js`: las obras, en orden, con sus frases y sus medidas en píxeles de la foto, en `O`. No esperan a la mesa ni necesitan WebGL: `paso` las mueve aunque `m.listo` sea falso. El título cambia solo: «el Fuji» aquí, «el limón» en la mesa. `puerta`, en el `body`, es la primera obra, la única que lo lleva a la vista.
+- `maestros.js`: las obras, en orden, con sus frases y sus medidas en píxeles de la foto, en `O`. No esperan a la mesa ni necesitan WebGL: `paso` las mueve aunque `m.listo` sea falso. El título cambia solo: «el Fuji» aquí, «el limón» en la mesa. `puerta`, en el `body`, es la primera obra, la única que lo lleva a la vista. Donde se suelta el Fuji queda colgado en la pared (`prende`, `../cuelga.js`); «Descolgar» está en `#pared`.
 
 ## Ojo
 

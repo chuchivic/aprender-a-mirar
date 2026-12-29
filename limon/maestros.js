@@ -43,13 +43,15 @@ let luego=null;
 const toca=()=>{if(!tocado){tocado=true;q=[...p]}volviendo=false;luego=null;J.habla();J.pide()};
 const corre=(i,v)=>{q=i?[q[0],lim(v,q[0]+.16-1,0)]:[lim(v,0,1+q[1]-.16),q[1]]};
 const pon=(x,y)=>{const[a,b,c,d]=o.va;q=[lim(x,a,c),lim(y,b,d)]};
+/* donde dejas el Fuji, así cuelga en la pared (../cuelga.js) */
+let tf=0;const prende=()=>{clearTimeout(tf);const x=Math.round(q[0]);if(!k&&!volviendo)tf=setTimeout(()=>window.Cuelga?.pon('limon',{x}),250)};
 const FL={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
 /* i: null, la pieza; 0 y 1, los dos lados del cuadro */
 const mano=(e,i)=>{e.tabIndex=0;e.setAttribute('role','group');
   e.addEventListener('pointerdown',v=>{if(v.button>0||agarra)return;v.preventDefault();toca();/* el anillo del foco es para el teclado */e.classList.add('dedo');e.focus({preventScroll:true});try{e.setPointerCapture(v.pointerId)}catch{}agarra={id:v.pointerId,x:v.clientX,y:v.clientY,q:[...q],s:v.pointerType==='touch'?o.sube||0:0}});
   e.addEventListener('pointermove',v=>{if(agarra?.id!==v.pointerId)return;const dx=(v.clientX-agarra.x)/E,dy=(v.clientY-agarra.y)/E;if(i==null)pon(agarra.q[0]+dx,agarra.q[1]+dy-(Math.hypot(dx,dy)*E>6?Math.min(agarra.s/E,190):0));else corre(i,agarra.q[i]+dx/o.w);J.pide()});
-  for(const n of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,v=>{if(agarra?.id===v.pointerId){agarra=null;J.pide()}});
-  e.addEventListener('keydown',v=>{const d=FL[v.key];e.classList.remove('dedo');if(!d)return;v.preventDefault();toca();if(i==null)pon(q[0]+d[0]*50,q[1]+d[1]*50);else corre(i,q[i]+d[0]*.05)});return e};
+  for(const n of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,v=>{if(agarra?.id===v.pointerId){if(i==null&&Math.abs(q[0]-agarra.q[0])>8)prende();agarra=null;J.pide()}});
+  e.addEventListener('keydown',v=>{const d=FL[v.key];e.classList.remove('dedo');if(!d)return;v.preventDefault();toca();if(i==null){pon(q[0]+d[0]*50,q[1]+d[1]*50);if(d[0])prende()}else corre(i,q[i]+d[0]*.05)});return e};
 function cuelga(){o=O[k];p=[0,0];q=[0,0];tocado=false;volviendo=false;luego=null;agarra=null;t0=0;el={};
   const L=el.lienzo=document.createElement('div');L.id='lienzo';L.style.left=0;L.style.width='100%';el.foto=foto(o.t,true);el.foto.alt=o.alt;L.append(el.foto);tela.replaceChildren(L);
   if(o.bordes){for(const[n,i,t]of[['a',0,'El lado izquierdo'],['b',1,'El lado derecho']]){const e=el[n]=mano(document.createElement('div'),i);e.className='borde';e.setAttribute('aria-label',t+' del cuadro. Muévelo con las flechas, a izquierda y derecha.');tela.append(e)}}

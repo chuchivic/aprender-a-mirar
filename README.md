@@ -28,7 +28,7 @@ Una pared a oscuras con siete cuadros, uno por historia, y una vela que sigue al
 
 La primera vez, la vela se enciende junto a lo blanco y el botón dice «Empezar por lo blanco». Si vuelves, se enciende donde ibas. A Blanco se entra con la llama en la mano (`sessionStorage`, clave `llama`). Quien ha visto Quedarse destapado en la pared, y en grande, entra directamente a decir qué había (clave `mirado`).
 
-Al lado de cada cuadro cuelga lo que has hecho. Se lee de lo que cada historia ya guarda: `blanco`, `pensar-a-mano`, `color-hilos` y `quedarse`. Donde no hay nada propio cuelga lo que se dibujó en la portada anterior: `mi-bodegon` y `mi-limon`. La pared no escribe en ninguna de esas claves.
+Al lado de cada cuadro cuelga lo que has hecho, sin tener que pedirlo. La línea de Trazo, la mancha de Sin línea y el sitio del Fuji los apunta `cuelga.js` al hacerlos, en la clave `pared`; al final de esas tres historias se pueden descolgar, y no se borra nada. Lo demás se lee de lo que cada historia ya guardaba: `blanco`, `pensar-a-mano`, `color-hilos` y `quedarse`. Donde no hay nada propio cuelga lo que se dibujó antes: `mi-bodegon` y `mi-limon`. La pared no escribe en ninguna clave. Al volver, la vela va a lo nuevo y el papel se prende.
 
 Las imágenes están en `img/pared/`: las dos luces del cuarto de Blanco, once giros de la jarra de Sin línea, y las obras reducidas. A la sanguina de Del Sarto se le ha quitado el papel. El Fuji suelto sale de `limon/maestros/`. `hebras.webp` es una captura del cuadro de Color, para la lista.
 

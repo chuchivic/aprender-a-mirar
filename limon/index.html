@@ -66,6 +66,8 @@ header{z-index:3}
 .dedo.dedo:focus-visible{outline:none}
 #obra figcaption{font-size:16px;line-height:1.3;text-align:center;text-wrap:balance;max-width:34em;margin-top:8px}
 #pared .pie{position:static}
+.colgado{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;align-items:center;margin:0;padding:4px var(--g) 0;font-size:17px;font-style:italic}.colgado[hidden]{display:none}
+.colgado button{min-height:44px;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;font-style:normal;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #maestros{overflow-x:hidden}
 #maestros .pie{position:sticky;bottom:0;background:linear-gradient(#18211e00,#18211e 22px)}
 .tumbada #obra{position:absolute;right:16px;top:0;bottom:0;padding:0}
@@ -111,11 +113,13 @@ a:focus-visible,button:not(.asa):focus-visible{outline:2px solid currentColor;ou
   </section>
 </main>
 <script src="../cuenta.js?v=2"></script>
+<script src="../cuelga.js"></script>
 <script src="mesa.js"></script>
 <script src="juego.js?v=2"></script>
 <script src="marco.js?v=2"></script>
 <script src="vacio.js?v=2"></script>
-<script src="maestros.js?v=2"></script>
+<script src="maestros.js?v=3"></script>
+<script>{const s=document.querySelector('#pared');Cuelga.letrero('limon','En la pared cuelga tu Fuji.',s,s.querySelector('.pie'))}</script>
 <script src="../compartir.js" defer data-en="section#pared"></script>
 </body>
 </html>
