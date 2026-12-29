@@ -2,19 +2,15 @@
 
 Experiencias interactivas sobre dibujo y pintura, para el navegador. Sin compilación ni dependencias.
 
-El recorrido tiene cinco paradas:
+La portada es una pared con siete cuadros. Cada uno es una historia y se puede empezar por cualquiera. Este orden es un consejo:
 
 1. **[¿De qué color es lo blanco?](blanco/)**: qué hace la luz con las cosas. De la vela al mediodía. Es la puerta de entrada.
 2. **[Trazo](trazo/)**: con qué se hace una línea. Cuatro siglos de plumas, tizas y lápices.
 3. **[Sin línea](sin-linea/)**: cómo se hace redondo algo plano. Se mancha la sombra de una silueta y se gira. Con carboncillo, aguada y barra conté.
 4. **[Pensar a mano](pensar-a-mano/)**: para qué se dibuja. Una hoja y seis ejercicios.
 5. **[El color inocente](color/)**: por qué un color cambia según su vecino. De Chevreul al óleo.
-
-Y aún queda zumo, tres propinas:
-
-- **[¿Dónde pongo el Fuji?](limon/)**: qué cambia cuando mueves las cosas. Tres maestros desmontados y, después, tu mesa.
-- **[Quedarse](cuadro/)**: solo mirar. Un cuadro de Vermeer se deja ver cinco segundos y se va. Luego vuelve, y te quedas lo que quieras.
-- **Tu limón**: una hoja en la propia portada para dibujarlo de memoria.
+6. **[¿Dónde pongo el Fuji?](limon/)**: qué cambia cuando mueves las cosas. Tres maestros desmontados y, después, tu mesa.
+7. **[Quedarse](cuadro/)**: solo mirar. Un cuadro de Vermeer se deja ver cinco segundos y se va. Luego vuelve, y te quedas lo que quieras.
 
 **Pruébalas:** https://chuchivic.github.io/aprender-a-mirar/
 
@@ -22,25 +18,29 @@ Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron
 
 ## Por dónde vas
 
-`camino.js` apunta en el aparato la última parada y en qué parte ibas (`localStorage`, clave `por-donde`). La portada cambia con eso su frase y su botón: «Seguir con Trazo» lleva a esa parte, y si la parada estaba acabada, ofrece la siguiente. «Olvidar por dónde iba», al pie, la deja como el primer día. Arriba de cada parada hay una barra con lo mismo en el mismo sitio: «Aprender a mirar», «Dónde estoy» (las cinco paradas y las partes de esa página) y el sonido, si lo hay. En las páginas largas se va al bajar y vuelve al subir.
+`camino.js` apunta en el aparato la última parada y en qué parte ibas (`localStorage`, clave `por-donde`). La portada cambia con eso su frase y su botón: «Seguir con Trazo» lleva a esa parte, y si la parada estaba acabada, ofrece la siguiente. «Olvidar por dónde iba», en «Créditos», la deja como el primer día. Arriba de cada parada hay una barra con lo mismo en el mismo sitio: «Aprender a mirar», «Dónde estoy» (las cinco paradas y las partes de esa página) y el sonido, si lo hay. En las páginas largas se va al bajar y vuelve al subir.
 
 ## Portada
 
-`index.html` abre con la habitación de «¿De qué color es lo blanco?» a oscuras, calculada en directo con `blanco/cuarto.js`. La vela se enciende sola al llegar y la llama sigue al dedo, al ratón o a las flechas. El título es blanco, pero solo recibe la luz de la llama: cambia de color según lo cerca que esté. Cuando la llama ya se ha paseado un rato, sale la pregunta, «¿Y de qué color es lo blanco?», y el botón lleva a contestarla (`blanco/#s-pregunta`), sin repetir el cuarto. Quien entra antes empieza Blanco por el principio, con la llama donde estaba (`sessionStorage`, clave `llama`).
+Una pared a oscuras con siete cuadros, uno por historia, y una vela que sigue al dedo, al ratón o a las flechas. Cada cuadro se despierta cuando la acercas. Con el dedo, el primer toque arrima la vela y el segundo entra; el botón de abajo entra siempre.
 
-Al bajar, el mismo bodegón se abre en cinco franjas, una por parada: luz (el cuarto en vivo), línea, mancha, tanteo y color. Las franjas usan el mismo encuadre que el cuarto, así que cada cosa sigue en su sitio. Hay dos juegos de imágenes, `img/ancha-*` para pantallas apaisadas e `img/alta-*` para móviles. Línea, tanteo e hilos se dibujan con `taller/bodegon.html` a partir del volumen y el color de esa escena, y la mancha con `taller/mancha.py`.
+`index.html` es una lista con los siete enlaces, su imagen y su frase, y vale por sí sola. `pared.js` la convierte en pared si hay WebGL 2. Hay tres repartos: apaisado, tablet y móvil. Si el aparato va a tirones, se pinta con menos puntos.
 
-Las franjas se van cambiando por las de quien visita. Cada parada acaba con un ejercicio sobre el mismo bodegón: en Blanco se deja la vela en su sitio, en Trazo se repasan el limón y la jarra, en Sin línea se les pone la sombra, en Pensar a mano se tantean y en El color inocente se eligen los colores. «Llevarlo a la portada» pone el resultado en su franja, sobre un cuarto sin esas dos cosas (`img/*-cuarto.webp`, de `taller/bodegon.html`, modos `cuarto` y `cuarto-tanteo`, y de `taller/mancha.py`). Con las cinco, «Guardar la imagen» descarga el bodegón entero. Lo lleva `bodegon.js` y se guarda en el aparato (`localStorage`, clave `mi-bodegon`).
+La primera vez, la vela se enciende junto a lo blanco y el botón dice «Empezar por lo blanco». Si vuelves, se enciende donde ibas. A Blanco se entra con la llama en la mano (`sessionStorage`, clave `llama`). Quien ha visto Quedarse destapado en la pared, y en grande, entra directamente a decir qué había (clave `mirado`).
 
-Después viene «Aún queda zumo» (`#zumo`), con las tres propinas. El medio limón (`img/medio-limon.webp`) se pinta con `taller/medio-limon.html`. En la hoja se dibuja un limón de memoria; quien lo hace puede dibujar otro después, en `index.html#final`, y ver los dos juntos. `limones.js` lleva la hoja, el trazo y la memoria: los dibujos se quedan en `localStorage` (clave `mi-limon`).
+Al lado de cada cuadro cuelga lo que has hecho. Se lee de lo que cada historia ya guarda: `blanco`, `pensar-a-mano`, `color-hilos` y `quedarse`. Donde no hay nada propio cuelga lo que se dibujó en la portada anterior: `mi-bodegon` y `mi-limon`. La pared no escribe en ninguna de esas claves.
 
-En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hacia dónde baja la superficie y se busca la altura que mejor encaja, con el contorno fijo. La jarra de tiza se pinta con `taller/jarra.py`. Los once giros de `img/gira/` son capturas suyas.
+Las imágenes están en `img/pared/`: las dos luces del cuarto de Blanco, once giros de la jarra de Sin línea, y las obras reducidas. A la sanguina de Del Sarto se le ha quitado el papel. El Fuji suelto sale de `limon/maestros/`. `hebras.webp` es una captura del cuadro de Color, para la lista.
+
+Cada parada de las cinco sigue acabando con un ejercicio sobre el bodegón, que lleva `bodegon.js`. «Llevarlo a la portada» lo cuelga en la pared. Se van en la fase 3 del [plan](PLAN.md), y con ellos las imágenes que ya solo usan ellos o nadie: `img/ancha-*`, `img/alta-*`, `img/gira/`, `img/medio-limon.webp`, `img/noche.webp`, `img/pensar.jpg`, `img/trazo.jpg` y `limones.js`.
+
+En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hacia dónde baja la superficie y se busca la altura que mejor encaja, con el contorno fijo. La jarra de tiza se pinta con `taller/jarra.py`. Los once giros de `img/pared/gira*.webp` son capturas suyas.
 
 `lapiz.js` son los lápices, tintas y pinceles sobre papel. Lo usan Trazo, para la línea, y Sin línea, para la mancha.
 
-Las nueve mesas de `img/mesa/` son capturas de la mesa de «¿Dónde pongo el Fuji?». Ahora no las usa ninguna página; se guardan para enseñarlas donde no haya WebGL. `img/ola.webp` es la foto de `limon/maestros/hokusai.webp`, más pequeña.
+Las nueve mesas de `img/mesa/` son capturas de la mesa de «¿Dónde pongo el Fuji?». Ahora no las usa ninguna página; se guardan para enseñarlas donde no haya WebGL.
 
-La pared de «Quedarse» (`img/pared.webp` y `portada/quedarse.jpg`) se dibuja con `taller/pared.html`.
+La pared de «Quedarse» (`portada/quedarse.jpg` e `img/pared.webp`, que ya no se usa) se dibuja con `taller/pared.html`.
 
 La sanguina de Trazo es de Andrea del Sarto (Metropolitan Museum of Art, acceso abierto).
 
@@ -58,7 +58,7 @@ En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.
 
 ## Lo que queda
 
-- **El rediseño.** Está en [PLAN.md](PLAN.md), por fases. La portada pasa a ser una pared con siete cuadros. Lo de Blanco de aquí abajo es su fase 5.
+- **El rediseño.** Está en [PLAN.md](PLAN.md), por fases. La pared está hecha; falta que cuelgue lo que se hace en Trazo, Sin línea y el Fuji. Lo de Blanco de aquí abajo es su fase 5.
 - **Probar en un móvil de verdad.** Hasta ahora solo se ha visto en un navegador simulado. Sobre todo, la barra que vuelve al subir (Blanco, Trazo y Sin línea) y que la sábana de Blanco y «Juntos», de Color, quepan con sus botones.
 - **Mirar las estadísticas de Blanco** cuando haya unas semanas de datos: comparar el `llega` de cada parte y ver dónde cae.
 - **Solo si cae**, reordenar Blanco o darle un recorrido corto, como el de Color.

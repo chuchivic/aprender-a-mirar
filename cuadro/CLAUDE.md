@@ -9,6 +9,7 @@ Todo el código está en `quedarse.js`, con un comentario numerado en cada paso.
 - `cuenta(dura, fin, cada)`: el reloj. `VISTAZO` y `RATO` son los segundos de cada espera.
 - `PREGUNTAS`: pregunta, respuesta, encuadre y líneas que señalan. Las coordenadas están medidas en la foto.
 - `mio`: lo que hace quien visita (`marcas`, `notas`, `trazos` y `visto`, si ya se miró el minuto). Se guarda en `localStorage`, clave `quedarse`. Con algo guardado, `entrada` ofrece «Seguir con mis marcas»: va a `contraste`, o a `elegir` si no se señaló nada.
+- Desde la pared se puede llegar con el cuadro ya visto (`sessionStorage`, clave `mirado`): entonces empieza en `recuerdo(true)`, que ofrece verlo otros cinco segundos.
 
 ## Ojo
 

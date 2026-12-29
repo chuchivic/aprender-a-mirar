@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Aprender a mirar</title>
-<meta name="claude:search" content="Portada de una serie de experiencias interactivas sobre dibujo y pintura. Se entra a una habitación a oscuras con un limón, una jarra y una llama que sigue al dedo. Al bajar, el mismo bodegón se abre en cinco franjas (luz, línea, mancha, tanteo y color), una por parada del recorrido. Al final, sobre amarillo limón, «Aún queda zumo» reúne tres propinas: mover el limón, quedarse ante un cuadro y dibujar un limón de memoria.">
+<meta name="claude:search" content="Portada de «Aprender a mirar», siete historias interactivas sobre dibujo y pintura. Una pared a oscuras con siete cuadros y una vela que sigue al dedo, al ratón o a las flechas. Cada cuadro se despierta al acercarla y lleva a su historia: la luz sobre lo blanco, la línea, la mancha, pensar dibujando, el color y sus vecinos, la composición con el Fuji de Hokusai y quedarse ante un Vermeer. Lo que haces en ellas cuelga al lado.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Una habitación a oscuras, un limón y una llama que mueves tú. Cinco paradas sobre dibujo y pintura para probar con el dedo, y tres propinas.">
+<meta name="description" content="Una pared a oscuras, siete cuadros y una vela que mueves tú. Siete historias sobre dibujo y pintura para probar con el dedo.">
 <meta property="og:title" content="Aprender a mirar">
-<meta property="og:description" content="Una habitación a oscuras, un limón y una llama que mueves tú.">
+<meta property="og:description" content="Una pared a oscuras, siete cuadros y una vela que mueves tú.">
 <meta property="og:image" content="https://chuchivic.github.io/aprender-a-mirar/portada/portada.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://chuchivic.github.io/aprender-a-mirar/"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES">
@@ -15,290 +15,78 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23453d6b'/%3E%3Cpath d='M4 17c3-9 19-10 23-1 1 1 2 1 1 2-4 8-20 9-24-1z' fill='%23f5d63a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
+<script>document.documentElement.className='viva'</script>
 <style>
-:root{color-scheme:light;--g:max(5vw,20px);--t:"IM Fell Double Pica","EB Garamond",Georgia,serif;--n:#0d0906;--v:#453d6b;--l:#f5d63a;--hueso:#fbf3e2}
+:root{color-scheme:dark;--g:max(5vw,20px);--t:"IM Fell Double Pica","EB Garamond",Georgia,serif;--hueso:#fbf0dc;--vino:#2a100c;--ambar:#ffe0a3}
 @view-transition{navigation:auto}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{background:var(--n)}
-body{margin:0;background:var(--v);color:var(--hueso);font:19px/1.45 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
-p{margin:0;max-width:32em;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--l);outline-offset:3px}
-.ir{display:inline-flex;align-items:center;min-height:50px;padding:7px 24px 10px;border:0;border-radius:15px 12px 16px 11px/12px 16px 11px 15px;background:var(--l);color:#2a2348;font:500 20px/1.2 "EB Garamond",Georgia,serif;text-decoration:none;cursor:pointer}
-.ir:hover{text-decoration:underline}
-.hilo{display:inline-flex;align-items:center;font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:4px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.fila{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
+body{margin:0;background:#3a1510;color:var(--hueso);font:19px/1.35 "EB Garamond",Garamond,Georgia,serif;-webkit-text-size-adjust:100%}
+h1,h2{font-family:var(--t);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.ir{display:inline-flex;align-items:center;min-height:50px;padding:8px 24px 11px;border:0;border-radius:15px 12px 16px 11px/12px 16px 11px 15px;background:var(--hueso);color:var(--vino);font:500 20px/1.15 "EB Garamond",Garamond,Georgia,serif;text-decoration:none;cursor:pointer}
+.ir:hover{background:#fff}
+.hilo{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
-/* el cuarto: se queda quieto mientras se abren las franjas */
-#inicio{height:225vh;height:225svh;position:relative;background:var(--v)}
-#recorrido{position:absolute;top:100vh;top:100svh}
-#fijo{position:sticky;top:0;height:100vh;height:100svh;min-height:320px;overflow:clip;background:var(--n)}
-#escena{position:absolute;inset:0;transform:translateY(calc(var(--p,0)*var(--alto,0px)*-1));user-select:none;-webkit-user-select:none}
-#escena canvas,#escena .velo{position:absolute;inset:0;width:100%;height:100%;display:block}#escena canvas{touch-action:pan-y}
-#sin-luz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 70%}
-#franjas{position:absolute;inset:0;pointer-events:none}#franjas img{position:absolute;max-width:none;clip-path:inset(0 0 0 100%)}
-#asa{position:absolute;left:12%;top:30%;width:104px;height:104px;translate:-50% -34%;border-radius:50%;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}#asa:active{cursor:grabbing}
-.abierto #asa{pointer-events:none}.abierto #escena{cursor:pointer}
-#hola{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,5vh,54px) var(--g) clamp(24px,5vh,50px);background:radial-gradient(120% 60% at 0 100%,#0d0906d8,#0d090600 62%);text-shadow:0 1px 14px #0d0906a0;pointer-events:none;opacity:calc(1 - var(--p,0)*2.6)}
-#hola a{pointer-events:auto}#hola .ir{text-shadow:none}.abierto #hola{visibility:hidden}
-h1{font-size:clamp(62px,min(11.4vw,20vh),190px);line-height:.88;letter-spacing:-.02em;margin-left:-.03em}h1 span{display:block}
-/* el título es blanco, pero solo le llega la luz de la llama (--lx, --ly) */
-#hola h1{padding:.03em .03em .2em;margin-bottom:-.2em;color:transparent;text-shadow:none;background:radial-gradient(circle at var(--lx,60vw) var(--ly,40vh),#fff8e2 0,#ffe9b8 14vmax,#e6b273 30vmax,#b9844f 52vmax,#94694a 85vmax);-webkit-background-clip:text;background-clip:text}
-@media(forced-colors:active){#hola h1{color:CanvasText;background:none}}
-#hola p{font:italic 400 clamp(22px,2.1vw,30px)/1.25 var(--t);max-width:17em;margin:0 0 clamp(16px,2.6vh,26px);transition:opacity .4s}#hola p.cambia{opacity:0}
-#aviso{position:absolute;left:74%;top:44%;white-space:nowrap;font:italic 400 21px/1.2 var(--t);text-shadow:0 1px 8px #000;pointer-events:none;transition:opacity .6s}#aviso.mudo,.asoma #aviso,.oscuro #aviso{opacity:0}
+/* sin WebGL 2 o sin JavaScript: una lista con los siete */
+h1{font-size:clamp(46px,9vw,92px);padding:28px var(--g) 0}
+#cuadros{list-style:none;margin:0;padding:26px var(--g) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:34px 28px}
+#cuadros a{display:block;text-decoration:none}#cuadros img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:7px solid #6d4a1d;margin-bottom:10px}
+#cuadros b{display:block;font:400 28px/1.1 var(--t);margin-bottom:4px}#cuadros a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}#cuadros i{display:block;color:#ffdd9c}
+#luz,#vela{display:none}
 
-#panel{position:absolute;inset:auto 0 0;background:var(--v);transform:translateY(calc((1 - var(--p,0))*101%));visibility:hidden}.asoma #panel{visibility:visible}
-.modos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.modos button{font:400 clamp(17px,2vw,27px)/1.1 var(--t);color:inherit;background:none;border:0;border-top:5px solid transparent;text-align:left;padding:13px 6px 13px 14px;min-height:58px;cursor:pointer}.modos button:first-child{padding-left:var(--g)}
-.modos button:hover{background:#fff1}.mios button{display:flex;flex-direction:column;gap:3px}#guarda{justify-self:start}#guarda[hidden]{display:none}.modos i{font-size:max(.76em,17px);color:var(--l)}.modos button[aria-pressed=true]{border-color:var(--l);color:var(--l)}
-.dice{display:grid;padding:8px var(--g) clamp(20px,3.4vh,36px)}
-.dice>*{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 44px;align-items:center;align-content:center;visibility:hidden;opacity:0;transition:opacity .35s}
-.dice>.ve{visibility:visible;opacity:1}
-.dice h2{font-size:clamp(28px,3vw,42px)}.dice h2+p{margin-top:8px}.dice p{font-size:20px;max-width:40em}
-.dice .con{grid-template-columns:168px minmax(0,1fr) auto}.dice img{width:168px;height:118px;object-fit:cover;display:block}
-
-/* que se puede bajar */
-#baja{position:absolute;right:calc(var(--g) - 10px);bottom:max(12px,env(safe-area-inset-bottom));white-space:nowrap;z-index:2;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;font:italic 400 22px/1.1 var(--t);text-decoration:none;text-shadow:0 1px 10px #0d0906c0}
-/* con el cuarto cerrado, la flecha va en «Ver las cinco paradas» */
-#fijo:not(.abierto) #baja{display:none}
-.abierto #baja{text-shadow:none}#baja:hover span{text-decoration:underline;text-underline-offset:4px}
-#baja svg{width:22px;height:36px}#h-ver{gap:12px}#h-ver svg{width:17px;height:28px}
-/* el amago: asoman las franjas y el texto no se apaga */
-.amaga #hola{opacity:1}.amaga #aviso:not(.mudo){opacity:1}
-#baja svg,#h-ver svg{flex:none;fill:none;stroke:var(--l);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:baja 2.2s ease-in-out infinite}
-@keyframes baja{0%,60%,100%{transform:none}30%{transform:translateY(7px)}}
-@media(min-width:641px){.dice{padding-bottom:62px}}
-
-/* aún queda zumo */
-#zumo{position:relative;background:var(--l);color:#2a2348;padding:clamp(56px,8vw,120px) 0 clamp(60px,8vw,120px);overflow:clip}
-#zumo :focus-visible{outline-color:#2a2348}
-.alto{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 var(--g);min-height:clamp(300px,36vw,560px)}
-.alto h2{font-size:clamp(54px,8.8vw,136px);letter-spacing:-.018em;line-height:.94}.alto p{font-size:clamp(20px,1.7vw,24px);margin-top:22px;max-width:23em}
-.alto img{position:absolute;right:-9vw;top:50%;width:clamp(420px,54vw,900px);height:auto;max-width:none;translate:0 -56%}
-.alto>div{position:relative;z-index:1}
-.propinas{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto 1fr auto;gap:18px clamp(22px,3vw,48px);padding:0 var(--g);margin-top:clamp(36px,6vw,90px)}
-.propinas article{display:grid;grid-row:span 3;grid-template-rows:subgrid;justify-items:start}
-.propinas .vista{position:relative;width:100%;height:100%;overflow:hidden;display:block;box-shadow:0 26px 44px -26px #5b430099}
-.propinas .vista>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.propinas h3{font-size:clamp(28px,2.7vw,40px)}.propinas h3+p{margin-top:10px}
-.propinas article>.ir,.propinas .fila{align-self:start}.propinas .ir{background:#2a2348;color:var(--hueso)}
-#ola img{object-position:62% 100%}
-.hoja{position:relative;aspect-ratio:5/4;background:#f6ead2 url(trazo/img/papel.jpg);background-blend-mode:multiply;box-shadow:0 26px 44px -24px #5b4300b0,0 1px 0 #fff8 inset}
-.propinas .hoja{width:100%;align-self:start;rotate:-1.2deg}
-.hoja canvas{position:absolute;inset:0;width:100%;height:100%}
-.hoja canvas[tabindex]{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.hoja canvas:focus-visible{outline:0}.hoja.teclas{outline:3px solid #2a2348;outline-offset:4px}.hoja.teclas::after{content:"";position:absolute;left:var(--cx);top:var(--cy);width:14px;height:14px;margin:-7px;border:2px solid #97381f;border-radius:50%;pointer-events:none}.hoja.baja::after{background:#97381f}
-.fuera{padding:clamp(56px,8vw,120px) var(--g) clamp(30px,5vw,70px);display:grid;gap:20px}
-.fuera h2{font-size:clamp(38px,5.4vw,76px);max-width:13em}.fuera p{font-size:22px}
-footer{padding:22px var(--g) 36px;display:flex;flex-wrap:wrap;gap:4px 40px;justify-content:space-between;align-items:center;font-size:18px}
-
-/* los dos limones juntos */
-#final{min-height:100svh;background:linear-gradient(#2b2b23b0,#2b2b23b0),#35352b url(img/pared.webp) center/cover;color:#ece7da;padding:clamp(22px,4vh,52px) var(--g);display:grid;gap:20px;align-content:center;justify-items:center;text-align:center}
-#final .ir{background:#ddd8c8;color:#25251d}#final .fila{justify-content:center}
-#final .hoja{width:min(100%,calc(54svh*1.25),760px)}
-#final h2{font-size:clamp(32px,4.4vw,56px);outline:0}
-#juntos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,56px);width:min(100%,1080px)}#juntos figure{margin:0;display:grid;gap:10px;justify-items:center}#juntos figcaption b{display:block;font:400 25px/1.2 var(--t)}
-#juntos.uno{grid-template-columns:minmax(0,560px);justify-content:center}
-
-@media(max-aspect-ratio:19/20){#hola{background:linear-gradient(0deg,#0d0906d8,#0d090600 26%)}#hola>div{display:contents}#hola p{margin:16px 0 auto;max-width:15em}h1{font-size:clamp(60px,19vw,170px)}}
-@media(max-width:860px){
-.dice .con{grid-template-columns:112px minmax(0,1fr)}.dice img{width:112px;height:112px}.dice .con .ir{grid-column:1/-1;justify-self:start}
-.propinas{grid-template:none/minmax(0,1fr);gap:54px}.propinas article{grid-row:auto;grid-template-rows:auto;gap:18px}.propinas .vista{height:62vw}}
-@media(max-width:640px){
-.abierto #baja{bottom:clamp(20px,3.4vh,36px);min-height:50px;font-size:19px;gap:8px}.dice>*{align-content:space-between!important}
-.modos button,.modos button:first-child{text-align:center;padding:10px 0;font-size:17px;min-height:50px}
-.dice>*{grid-template-columns:minmax(0,1fr);justify-items:start}.dice .con{grid-template-columns:84px minmax(0,1fr);gap:12px 16px}.dice img{width:84px;height:104px}.dice p{font-size:18px;line-height:1.35}.dice h2{font-size:27px}
-#hola .fila{gap:4px 22px}
-.alto{grid-template-columns:minmax(0,1fr);align-content:start;padding-bottom:88vw}.alto img{width:104vw;right:-26vw;top:auto;bottom:-10vw;translate:none}}
-@media(max-width:700px){#juntos{grid-template-columns:minmax(0,1fr);gap:14px}#juntos .hoja{width:min(100%,calc(28svh*1.25))}#juntos figure{gap:4px}#juntos figcaption{font-size:16px}#juntos figcaption b{display:inline;font-size:20px;margin-right:8px}}
-@media(max-height:520px){.dice img{display:none}.dice .con{grid-template-columns:minmax(0,1fr) auto}
-/* tumbado, el panel se encoge para que se vean las franjas; el botón, encima de «Aún queda zumo» */
-.modos button{min-height:46px;padding-block:7px}.mios button{flex-direction:row;align-items:baseline;gap:9px}.dice{padding-block:0 8px}.dice>*{min-height:104px;align-content:start!important;gap:0 30px}.dice h2{font-size:26px}.dice h2+p{margin-top:2px}.dice p{font-size:17px;line-height:1.3}.dice .con .ir{grid-column:auto;align-self:start}#baja{bottom:4px;min-height:44px}
-#hola p{font-size:20px;max-width:26em;margin-bottom:8px}h1{font-size:min(11.4vw,18.5vh)}#hola{padding-bottom:16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}@view-transition{navigation:none}}
+/* con la vela */
+.viva,.viva body{height:100%;overflow:hidden}
+.viva body{height:100dvh;display:flex;flex-direction:column;background:#1a0c0a;user-select:none;-webkit-user-select:none}
+.viva main{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pinch-zoom;cursor:none}
+.viva #luz{display:block;position:absolute;inset:0;width:100%;height:100%}
+.viva h1,.viva #cuadros a>*{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.viva #cuadros img{display:none}
+.viva #cuadros{display:block;padding:0}
+.viva #cuadros a{position:absolute;cursor:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;border-radius:3px}.viva #cuadros a:focus-visible{outline-offset:6px}
+.viva #vela{display:block;position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+#vela svg{position:absolute;left:-42px;top:-50px;width:84px;height:150px;overflow:visible}
+#halo{position:absolute;width:320px;height:320px;left:-160px;top:-176px;background:radial-gradient(#ffcf7a66,#ff9a3c22 32%,transparent 66%);mix-blend-mode:screen}
+#pide{position:absolute;left:26px;top:-24px;white-space:nowrap;padding:7px 13px 10px;border-radius:12px 10px 13px 9px;background:#1a0c0ad9;font:italic 20px/1 var(--t);transition:opacity .5s}#pide.mudo{opacity:0}
+#zocalo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 28px;align-items:center;min-height:112px;padding:14px var(--g) max(14px,env(safe-area-inset-bottom));background:radial-gradient(60vw 150px at var(--x,30%) -30px,#8a4a2a88,transparent),linear-gradient(#3b1d16,#1f0e0b);border-top:5px solid #54291d;box-shadow:0 -1px 0 #0009,inset 0 1px 0 #a0593a55}
+.viva #zocalo{flex:none}
+#zocalo h2{font-size:clamp(25px,2.7vw,34px)}#zocalo p{margin-top:5px;max-width:62ch}#zocalo .tuyo{font-style:italic;color:#ffdd9c}
+.fila{display:flex;align-items:center;gap:8px 26px}
+#cred{width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:0;border-radius:14px 11px 15px 10px;background:var(--hueso);color:var(--vino);padding:24px clamp(18px,4vw,30px);user-select:text;-webkit-user-select:text}#cred::backdrop{background:#120706cc}
+#cred h2{font-size:30px}#cred ul{padding-left:20px;margin:12px 0 0}#cred li,#cred p{margin-top:9px}#cred .fila{margin-top:16px;flex-wrap:wrap}#cred .ir{background:#4a1d17;color:var(--hueso)}#cred :focus-visible{outline-color:#4a1d17}
+@media(max-width:500px),(max-height:480px){#vela svg{scale:.78;transform-origin:42px 50px}}
+@media(max-width:700px){#zocalo{grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:168px;padding-top:12px;gap:10px}#zocalo p{font-size:18px;line-height:1.25}.fila{justify-content:space-between}.ir{min-height:46px;padding:6px 20px 9px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#zocalo{grid-template-columns:minmax(0,1fr) auto;align-content:center;min-height:74px;padding-block:6px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}#zocalo h2{font-size:21px}#zocalo p{font-size:16px;line-height:1.2;margin-top:1px}.fila{gap:18px}.ir{min-height:44px;font-size:18px;padding:5px 18px 8px}.hilo{font-size:17px}}
 </style>
 </head>
 <body>
-<main>
-<div id="inicio">
-  <div id="fijo" class="oscuro">
-    <div id="escena">
-      <img id="sin-luz" src="img/noche.webp" alt="">
-      <canvas id="llama" role="img" aria-label="Una habitación a oscuras. Una llama deja ver un limón, una jarra de barro y un paño blanco."></canvas>
-      <div id="franjas" aria-hidden="true"></div>
-      <div id="asa" tabindex="0" role="application" aria-label="Llama. Muévela con las flechas."><span id="aviso">Mueve la llama</span></div>
-    </div>
-    <div id="hola"><h1><span>Aprender</span> <span>a mirar</span></h1><div><p id="h-p">El paño de la mesa es blanco. Estas letras también. Acércales la llama.</p>
-      <div class="fila"><a class="ir" id="h-ir" href="blanco/">Entrar en el cuarto</a><a class="hilo" id="h-ver" href="#recorrido">Ver las cinco paradas<svg viewBox="0 0 22 36" aria-hidden="true"><path d="M11.5 2C10 12 12.4 21 11 33M2.5 24.5C6 27 9 30 11 33.5c1.6-3.800 4.500-7 8.5-9.5"/></svg></a></div></div></div>
-    <div id="panel">
-      <div class="modos" role="group" aria-label="Las cinco paradas"></div>
-      <div class="dice" aria-live="polite"></div>
-    </div>
-    <a id="baja" href="#zumo"><span>Aún queda zumo</span><svg viewBox="0 0 22 36" aria-hidden="true"><path d="M11.5 2C10 12 12.4 21 11 33M2.5 24.5C6 27 9 30 11 33.5c1.6-3.800 4.500-7 8.5-9.5"/></svg></a>
-  </div>
-  <div id="recorrido"></div>
-</div>
-
-<section id="zumo">
-  <div class="alto"><div><h2>Aún queda zumo</h2><p>Tres propinas para cuando acabes el recorrido. Si las pruebas antes, nadie se va a enterar.</p></div>
-    <img src="img/medio-limon.webp" width="1200" height="1200" alt="Medio limón recién cortado, pintado a pinceladas" loading="lazy"></div>
-  <div class="propinas">
-    <article><a class="vista" id="ola" href="limon/" tabindex="-1" aria-hidden="true"><img src="img/ola.webp" alt="" loading="lazy" draggable="false"></a>
-      <div><h3>¿Dónde pongo el Fuji?</h3><p>Empujas la montaña de Hokusai y cambia el cuadro entero. Luego les mueves las cosas a Cézanne y a Degas, y montas tu mesa.</p></div><a class="ir" href="limon/">Empujar el Fuji</a></article>
-    <article><a class="vista" href="cuadro/" tabindex="-1" aria-hidden="true"><img src="img/pared.webp" alt="" loading="lazy"></a>
-      <div><h3>Quedarse</h3><p>Un solo cuadro. Lo ves cinco segundos y se va. ¿Qué había?</p></div><a class="ir" href="cuadro/">Quedarse</a></article>
-    <article><div class="hoja" id="mia"><canvas tabindex="0" role="img" aria-label="Hoja en blanco para dibujar un limón. Con teclado: flechas para mover el lápiz, espacio para apoyarlo o levantarlo."></canvas></div>
-      <div><h3 id="t-tit">Tu limón</h3><p id="t-dice" aria-live="polite">Dibújalo aquí, de memoria. Otro día dibujas otro y los ves juntos.</p></div>
-      <div class="fila"><button class="ir" id="t-ya" hidden>Este es mi limón</button><button class="hilo" id="t-des" hidden>Deshacer</button><a class="ir" id="t-otro" href="#final" hidden>Dibujar otro</a><button class="hilo" id="t-ver" hidden>Ver cómo lo hiciste</button><button class="hilo" id="t-bor" hidden>Borrar</button></div></article>
-  </div>
-</section>
-<section class="fuera"><h2>Ahora pon un limón junto a una ventana</h2><p>Míralo hasta que deje de ser solo amarillo. Luego coge un lápiz, el que haya.</p></section>
+<main id="pared">
+<h1>Aprender a mirar</h1>
+<canvas id="luz" aria-hidden="true"></canvas>
+<ul id="cuadros">
+<li><a href="blanco/" data-id="blanco"><img src="img/pared/dia.webp" width="1600" height="1000" alt="Una habitación de día: un limón, una jarra y un paño blanco sobre una mesa" loading="lazy"><b>¿De qué color es lo blanco?</b> <span>Una tela blanca, de la vela al mediodía.</span> <i></i></a></li>
+<li><a href="trazo/" data-id="trazo"><img src="img/pared/sarto.webp" width="760" height="524" alt="Cabeza de niño y mano que sostiene una vara, dibujo a sanguina de Andrea del Sarto" loading="lazy"><b>Trazo</b> <span>Una mano de Andrea del Sarto y una línea que no se acaba. Síguela tú.</span> <i></i></a></li>
+<li><a href="sin-linea/" data-id="sin-linea"><img src="img/pared/gira3.webp" width="520" height="407" alt="Una jarra de tiza blanca sobre negro" loading="lazy"><b>Sin línea</b> <span>Una silueta plana. Le pones la sombra y tiene bulto.</span> <i></i></a></li>
+<li><a href="pensar-a-mano/" data-id="pensar-a-mano"><img src="img/pared/pensar.webp" width="760" height="466" alt="Una hoja con dibujos rápidos a lápiz" loading="lazy"><b>Pensar a mano</b> <span>Una hoja y seis ejercicios. No hace falta saber dibujar.</span> <i></i></a></li>
+<li><a href="color/" data-id="color"><img src="img/pared/hebras.webp" width="534" height="576" alt="Una hebra gris sobre tela azul y otra sobre tela amarilla" loading="lazy"><b>El color inocente</b> <span>Dos hebras de lana del mismo gris. No lo parecen.</span> <i></i></a></li>
+<li><a href="limon/" data-id="limon"><img src="img/pared/ola.webp" width="900" height="603" alt="La gran ola de Hokusai, con el monte Fuji al fondo" loading="lazy"><b>¿Dónde pongo el Fuji?</b> <span>Lo puedes empujar. Un palmo a la izquierda y el cuadro es otro.</span> <i></i></a></li>
+<li><a href="cuadro/" data-id="cuadro"><img src="img/pared/vermeer.webp" width="640" height="723" alt="Mujer con toca blanca entre una ventana y una jarra, de Vermeer" loading="lazy"><b>Quedarse</b> <span>Se destapa cinco segundos. Mira.</span> <i></i></a></li>
+</ul>
+<div id="vela"><div id="halo"></div><svg viewBox="0 0 84 150" aria-hidden="true">
+<defs><linearGradient id="cera"><stop stop-color="#a9845a"/><stop offset=".4" stop-color="#f6e2b8"/><stop offset="1" stop-color="#8d6640"/></linearGradient><linearGradient id="laton"><stop stop-color="#5d3a12"/><stop offset=".35" stop-color="#e8b65a"/><stop offset=".6" stop-color="#a8741f"/><stop offset="1" stop-color="#4a2c0d"/></linearGradient><radialGradient id="fuego" cx=".5" cy=".7" r=".7"><stop stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffe28a"/><stop offset="1" stop-color="#ff9b2e"/></radialGradient></defs>
+<path d="M36 72q6-4 12 0v48H36z" fill="url(#cera)"/><path d="M36 73q-1 12 1 17 2 1 2-6z" fill="#fff1cf"/><path d="M42 72v-8" stroke="#2a1710" stroke-width="1.8"/>
+<g id="llama"><path d="M42 18c2 14 11 22 11 34a11 11.500 0 0 1-22 0c0-12 9-20 11-34Z" fill="url(#fuego)"/><path d="M36.500 57a6 6 0 0 0 11 0q-5.500-5-11 0Z" fill="#6f7fd8" opacity=".55"/></g>
+<path d="M33 112h18v10H33z" fill="url(#laton)"/><ellipse cx="42" cy="125" rx="31" ry="7" fill="url(#laton)"/><ellipse cx="42" cy="122.500" rx="25" ry="4" fill="#3b2208" opacity=".55"/><path d="M71 122c13-6 14 12 1 7" fill="none" stroke="#b98431" stroke-width="3.500"/></svg><span id="pide">Mueve la vela</span></div>
 </main>
-<section id="final" hidden>
-  <h2 tabindex="-1">Dibuja otra vez un limón</h2>
-  <div class="hoja" id="otra"><canvas tabindex="0" role="img" aria-label="Hoja en blanco. Con teclado: flechas para mover el lápiz, espacio para apoyarlo o levantarlo."></canvas></div>
-  <div class="fila" id="f-dib"><button class="ir" id="f-ya" hidden>Verlos juntos</button><button class="hilo" id="f-des" hidden>Deshacer</button></div>
-  <div id="juntos" hidden><figure><div class="hoja"><canvas role="img" aria-label="Tu primer limón"></canvas></div><figcaption><b>El primero</b><span></span></figcaption></figure><figure><div class="hoja"><canvas role="img" aria-label="Tu limón de ahora"></canvas></div><figcaption><b>El de ahora</b><span></span></figcaption></figure></div>
-  <div class="fila" id="f-fin" hidden><button class="ir" id="f-rep">Verlos dibujarse otra vez</button><button class="hilo" id="f-otro">Dibujar otro</button><button class="hilo" id="f-bor">Borrar los dos</button></div>
-  <a href="#zumo">Volver a la portada</a>
-</section>
-<footer><span>Lo que dibujas se queda en tu aparato, y por dónde ibas también. La ola es de Hokusai, h.&nbsp;1830‑1832, <a href="https://www.metmuseum.org/art/collection/search/45434">del Met</a>, dominio público.<span id="se-cuenta" hidden> Para saber qué gusta, <a href="https://www.goatcounter.com/">GoatCounter</a> cuenta cuánta gente llega a cada parte, cuánto se queda y si la prueba. Sin cookies.</span></span><button class="hilo" id="olvida" hidden>Olvidar por dónde iba</button><a class="hilo" href="https://chuchivic.github.io/cacharros/">Más inventos en Cacharros</a></footer>
-<script src="cuenta.js?v=2"></script>
+<section id="zocalo" aria-label="Lo que alumbra la vela"><div><h2 id="t">Siete historias sobre mirar</h2><p id="d">Empieza por la que quieras. Cada una va de lo suyo.</p></div>
+<div class="fila"><a class="ir" id="ir" href="blanco/">Empezar por lo blanco</a><button class="hilo" id="obras">Créditos</button></div></section>
+<dialog id="cred" aria-labelledby="cred-t"><h2 id="cred-t">De quién es cada cosa</h2><ul>
+<li>Johannes Vermeer, <i>Mujer joven con una jarra de agua</i>, hacia 1662. <a href="https://www.metmuseum.org/art/collection/search/437881">Met</a>, dominio público. El paño es nuestro.</li>
+<li>Katsushika Hokusai, <i>La gran ola de Kanagawa</i>, hacia 1830-1832. <a href="https://www.metmuseum.org/art/collection/search/45434">Met</a>, dominio público. El cielo de detrás del Fuji lo hemos pintado nosotros.</li>
+<li>Andrea del Sarto, <i>Estudios de una cabeza y una mano</i>, 1510. Sanguina. <a href="https://www.metmuseum.org/art/collection/search/334646">Met</a>, dominio público. Le hemos quitado el papel, y la línea que baja es nuestra.</li>
+<li>Los otros cuatro cuadros, los marcos y la vela son de «Aprender a mirar».</li></ul>
+<p>Lo que haces en cada historia se queda en tu aparato, y por dónde ibas también.<span id="se-cuenta" hidden> Para saber qué gusta, <a href="https://www.goatcounter.com/">GoatCounter</a> cuenta cuánta gente llega a cada parte, cuánto se queda y si la prueba. Sin cookies.</span></p>
+<div class="fila"><button class="ir" id="cierra">Cerrar</button><button class="hilo" id="olvida" hidden>Olvidar por dónde iba</button><a class="hilo" href="https://chuchivic.github.io/cacharros/">Más inventos en Cacharros</a></div></dialog>
+<script src="cuenta.js?v=3"></script>
 <script src="camino.js?v=3"></script>
-<script src="amago.js"></script>
-<script src="limones.js"></script>
-<script src="bodegon.js?v=3"></script>
-<script src="blanco/cuarto.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s),calma=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=(v,a,b)=>Math.max(a,Math.min(b,v));
-/* las paradas, en orden: pestaña, imagen de su franja, título, frase, enlace y foto */
-const M=[
- ['Luz','','¿De qué color es lo blanco?','Un paño, de la vela al mediodía. Entras con una llama, pasas por Caravaggio, Velázquez y Monet, y sales al sol de Sorolla.','blanco/','blanco/obras/sorolla-bata.webp'],
- ['Línea','linea','Trazo','Con qué se hace una línea. Plumas, tizas y una caña, de Leonardo a Van Gogh. Pruebas las suyas y descubres cómo es tu línea.','trazo/','img/trazo.jpg'],
- ['Mancha','mancha','Sin línea','Cómo se hace redondo algo plano. Manchas la sombra de una silueta, la giras y tiene bulto. Y pruebas el carboncillo y la aguada.','sin-linea/','img/gira/3.webp'],
- ['Tanteo','tanteo','Pensar a mano','Para qué se dibuja. Una hoja y seis ejercicios cortos. No hace falta saber dibujar.','pensar-a-mano/','img/pensar.jpg'],
- ['Color','hilos','El color inocente','Por qué un color cambia según su vecino. Empiezas con una hebra gris y acabas pintando al óleo.','color/','color/obras/vangogh-detalle.jpg']],N=M.length;
-$('.modos').innerHTML=M.map(m=>`<button aria-pressed="false">${m[0]}</button>`).join('');
-$('.dice').innerHTML=`<div class="ve"><div><h2>Un limón, cinco maneras de mirarlo</h2><p>Este es el recorrido entero, en orden. Toca una franja y se abre.</p></div></div>`+
- M.map(m=>`<div class="con"><img src="${m[5]}" alt="" loading="lazy"><div><h2>${m[2]}</h2><p>${m[3]}</p></div><a class="ir" href="${m[4]}">Entrar</a></div>`).join('');
-const bs=[...document.querySelectorAll('.modos button')],ds=[...$('.dice').children];
-
-/* ---- si ya has estado, se sigue por donde ibas ---- */
-let nuevo=false,luces=0,pregunta;const LUCES=1;/* luces: cuánto se ha paseado la llama, en pantallas */
-{const I={blanco:['Ibas por lo blanco. Sigue donde lo dejaste.','Seguir con la luz'],trazo:['Ibas por la línea. Sigue donde la dejaste.','Seguir con Trazo'],'sin-linea':['Ibas por la mancha. Sigue donde la dejaste.','Seguir con Sin línea'],'pensar-a-mano':['Tu hoja sigue donde la dejaste.','Seguir con la hoja'],color:['Ibas por el color. Sigue donde lo dejaste.','Seguir con el color']},
- A=['','Ya has visto la luz. Ahora toca la línea.','Ya tienes la línea. Ahora toca la mancha.','Ya tienes la línea y la mancha. Falta saber para qué usarlas.','Tu hoja está terminada. Ahora toca el color.'];
- const di=(p,b,h)=>{$('#h-p').textContent=p;$('#h-ir').textContent=b;$('#h-ir').setAttribute('href',h)},hola0=[$('#h-p').textContent,$('#h-ir').textContent,'blanco/'],
-  /* cuando ya has paseado la llama, la pregunta; y se entra a contestarla, sin repetir el cuarto */
-  hola1=['¿Y de qué color es lo blanco? Aquí, ahora, con esta luz.','Buscar ese color','blanco/#s-pregunta'],bot=[...document.querySelectorAll('.dice .con .ir')];
- const recuerda=()=>{nuevo=false;const v=window.Camino?.lee(),i=v?M.findIndex(m=>m[4]===v.p+'/'):-1;bot.forEach((b,k)=>{b.textContent='Entrar';b.setAttribute('href',M[k][4])});$('#olvida').hidden=i<0;$('#aviso').classList.toggle('mudo',i>=0);
-  if(i<0){nuevo=true;return luces>LUCES?di(...hola1):di(...hola0)}
-  if(v.fin)return i<N-1?di(A[i+1],'Seguir: '+M[i+1][2],M[i+1][4]):di('Hasta aquí, el recorrido. Pero aún queda zumo.','Ver las propinas','#zumo');
-  /* Pensar a mano y Color ya saben por dónde ibas */
-  const h=v.p+'/'+(v.s&&!/^(s-llama|inicio|hero)$/.test(v.s)&&v.p!=='color'?'#'+v.s:'');di(I[v.p][0],I[v.p][1],h);bot[i].textContent='Seguir';bot[i].setAttribute('href',h)};
- pregunta=()=>{if(!nuevo)return;const h=$('#h-p');h.classList.add('cambia');setTimeout(()=>{if(nuevo)di(...hola1);h.classList.remove('cambia')},calma?0:400)};
- recuerda();addEventListener('pageshow',e=>{if(e.persisted)recuerda()});$('#olvida').onclick=()=>{window.Camino.olvida();recuerda();$('#h-ir').focus({preventScroll:true});scrollTo({top:0,behavior:calma?'auto':'smooth'})}}
-
-/* ---- la llama ---- */
-const fijo=$('#fijo'),esc=$('#escena'),cv=$('#llama'),asa=$('#asa'),aviso=$('#aviso');
-const tit=$('#hola h1');
-let tx=0,ty=0,c,ALTO=0,prende=calma?1:0,p=[.5,.36],q=[...p],tocada=false,ve=true,pid=0,t0=0,u=0,P=0,B=[1,1,1,1];/* P: cuánto se han abierto las franjas. B: dónde acaba cada una */
-const pide=()=>{if(!pid&&ve)pid=requestAnimationFrame(paso)};
-const paso=t=>{pid=0;const dt=Math.min(60,t-u||16);if(dt<14&&!calma)return pide();u=t;t0+=dt/1000;if(!c.listo)return;
- if(!tocada&&!calma)q=[(c.m==='alta'?.34:.55)+(c.m==='alta'?.16:.08)*Math.sin(t0*.42-1.2),(c.m==='alta'?.47:.4)+.05*Math.sin(t0*.7)];
- const top=B[0]<1?Math.max(.03,B[0]-.05):.98,k=calma?1:1-Math.exp(-dt/(tocada?70:260)),z=[Math.min(q[0],top),Math.max(q[1],P*(ALTO/fijo.clientHeight+.13))];if(B[0]<1&&!tocada)z[0]=B[0]*.5;
- /* su vela: donde la dejó, apretada a lo que mida la franja */
- const su=P>.3&&!tocada&&Bodegon.get('luz');if(su){const l=c.c.limon,[x,y]=c.pant([l[0]+su.L[0],l[1]+su.L[1],2.55]);z[0]=lim(x,.05,.95)*(B[0]<1?B[0]-.02:1);z[1]=lim(y,.08,.82)}p=p.map((v,i)=>v+(z[i]-v)*k);
- const L=c.aqui(...p,2.55);L[1]=Math.max(L[1],.3);c.L=L;c.t=calma?0:t0;c.fuerza=1.55*(calma?1:1+.05*Math.sin(t0*8.3)+.04*Math.sin(t0*21+1)+.03*Math.sin(t0*3.1));
- /* al llegar, la vela se enciende sola: chispa, un tropiezo y ya */
- if(prende<1){prende=Math.min(1,prende+dt/1700);const e=prende*prende*(3-2*prende)*(1-.45*Math.exp(-(((prende-.42)/.07)**2)));c.fuerza*=.1+.9*e;c.llama=Math.min(1,.15+e)}else{c.llama=1;fijo.classList.remove('oscuro')}c.dibuja();$('#sin-luz').hidden=true;
- const[x,y]=c.pant(L);asa.style.left=x*100+'%';asa.style.top=y*100+'%';tit.style.setProperty('--lx',x*fijo.clientWidth-tx+'px');tit.style.setProperty('--ly',y*fijo.clientHeight-ty+'px');
- if(!calma)pide()};
-const F=M.slice(1).map(()=>{const i=new Image;i.alt='';$('#franjas').append(i);return i});
-/* las franjas van en el mismo encuadre que el cuarto */
-/* la suya, si la ha dibujado; si no, la nuestra */
-const trae1=(i,k,o)=>{const f=M[k+1][1],n=f==='hilos'?'color':f,v=Bodegon.get(n),q=n+o+(v?.t||'');if(i.dataset.q===q)return;i.dataset.q=q;const pon=u=>{if(i.dataset.q===q)i.src=u},n0=()=>pon(`img/${o}-${f}.webp`);v?Bodegon.franja(n,o).then(pon,n0):n0()};
-const encaja=()=>{const v=c?.vista,o=c?.m;if(!v||!o)return;F.forEach((i,k)=>{if(P)trae1(i,k,o);i.style.cssText=`left:${-v[0]/v[2]*100}%;top:${-v[1]/v[3]*100}%;width:${100/v[2]}%;height:${100/v[3]}%`});recorta()};
-/* cada recorte se da en la pantalla y se pasa a la foto */
-const recorta=()=>{const v=c?.vista;if(!v)return;const X=x=>v[0]+x*v[2];F.forEach((i,k)=>{const a=B[k],b=k<N-2?B[k+1]:1;i.style.clipPath=b-a<.0005?'inset(0 0 0 100%)':`inset(0 ${(1-X(b))*100}% 0 ${X(a)*100}%)`})};
-c=new Cuarto(cv,{al:()=>{encaja();pide()}});
-const va=(x,y)=>{const d=Math.hypot(x-q[0],y-q[1]);/* el primer salto hasta el cursor no cuenta */if(tocada&&luces<=LUCES&&(luces+=d)>LUCES)pregunta();tocada=true;q=[x,y]};
-const lleva=(e,sube)=>{const r=esc.getBoundingClientRect();aviso.classList.add('mudo');va(lim((e.clientX-r.left)/r.width,.02,.98),lim((e.clientY-r.top-(sube?58:0))/r.height,.04,.86));pide()};
-let id=null;
-fijo.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){/* el navegador avisa a veces sin que nadie mueva nada */if((tocada||e.movementX||e.movementY)&&!e.target.closest('a,button,#panel'))lleva(e)}else if(e.pointerId===id)lleva(e,true)});
-for(const el of[asa,cv]){el.addEventListener('pointerdown',e=>{if(P>.5)return;id=e.pointerId;lleva(e,e.pointerType!=='mouse');try{el.setPointerCapture(id)}catch{}});for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>id=null)}
-const FL={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-asa.addEventListener('keydown',e=>{const D=FL[e.key];if(!D)return;e.preventDefault();if(!tocada)q=[...p];aviso.classList.add('mudo');va(lim(q[0]+D[0]*.03,.02,.98),lim(q[1]+D[1]*.04,.04,.86));pide()});
-if(calma){p=[.5,.45];q=[...p]}
-new IntersectionObserver(e=>{ve=e.at(-1).isIntersecting;pide()}).observe(fijo);
-/* se entra en lo blanco con la llama donde estaba */
-document.addEventListener('click',e=>{if(e.target.closest('a[href^="blanco/"]'))try{sessionStorage.setItem('llama',JSON.stringify(P>.2?[.3,.3]:p))}catch{}});
-
-/* ---- las franjas ---- */
-let foco=-1,Z=reparto(),meta=[...Z],raf=0;
-function reparto(){return fijo.clientWidth<700?[.2,.4,.6,.8]:[.2,.59,.71,.84]}
-const abiertas=()=>{B=Z.map((z,k)=>{const s=lim((P-(k*.14))/.55,0,1),e=s*s*(3-2*s);return 1+(z-1)*e});/* entran por la derecha, una tras otra */for(let k=N-3;k>=0;k--)B[k]=Math.min(B[k],B[k+1]);recorta()};
-const anda=()=>{raf=0;let m=0;Z=Z.map((v,k)=>{const d=meta[k]-v;m=Math.max(m,Math.abs(d));return calma||Math.abs(d)<.0008?meta[k]:v+d*.12});abiertas();if(m>.0008&&!calma)raf=requestAnimationFrame(anda)};
-const abre=k=>{foco=k;const f=fijo.clientWidth<700?.075:.055;meta=k<0?reparto():Array.from({length:N-1},(_,j)=>j<k?f*(j+1):1-f*(N-1-j));bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));ds.forEach((d,j)=>d.classList.toggle('ve',j===k+1));if(!raf)raf=requestAnimationFrame(anda);pide()};
-bs.forEach((b,k)=>b.addEventListener('click',()=>abre(foco===k?-1:k)));
-esc.addEventListener('click',e=>{if(P<.9)return;const r=esc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,k=B.filter(v=>x>=v).length;abre(foco===k?-1:k)});
-const baja=()=>{const h=fijo.clientHeight,y=lim(scrollY/h,0,1);let n=calma?+(y>.5):y;if(n>.985)n=1;if(n>.3)bajado=true;fijo.classList.remove('amaga');pasa(n)};
-const pasa=n=>{if(n===P)return;const antes=P;P=n;fijo.style.setProperty('--p',P);fijo.classList.toggle('abierto',P>.6);fijo.classList.toggle('asoma',P>0);if(!antes)encaja();if(P<.3&&foco>=0)abre(-1);abiertas();pide()};
-/* que se puede bajar: las franjas asoman un poco, sin tapar los botones, y se van, hasta que alguien baja */
-let bajado=false;window.Amago?.(fijo,g=>{if(scrollY>1)return;fijo.classList.toggle('amaga',g>0);pasa(g*lim((fijo.clientHeight-$('#h-ver').getBoundingClientRect().bottom+4)/(ALTO||300),.06,.13))},{de:[$('#h-ver')],puede:()=>!bajado&&scrollY<2&&id==null});
-const mide=()=>{tx=tit.offsetLeft;ty=tit.offsetTop;ALTO=$('#panel').offsetHeight;fijo.style.setProperty('--alto',ALTO+'px');if(foco<0){meta=reparto();Z=[...meta]}abiertas();encaja()};
-addEventListener('scroll',baja,{passive:true});const roP=new ResizeObserver(mide);roP.observe($('#panel'));roP.observe(fijo);
-/* las imágenes de las franjas se traen cuando la llama ya está encendida */
-addEventListener('load',()=>setTimeout(()=>{const o=c.m||'ancha';F.forEach((i,k)=>trae1(i,k,o))},900));
-/* cuáles son suyas: lo dicen la pestaña y el texto. Al volver de dibujar una, se abre esa */
-const CINCO=['luz','linea','mancha','tanteo','color'],QUE=['La vela está donde la dejaste.','Esta franja la has dibujado tú.','Esta sombra la has puesto tú.','Aquí has tanteado tú.','Estos colores los has elegido tú.'];
-const suyas=()=>{Bodegon.lee();const n=CINCO.map(k=>!!Bodegon.get(k)),cuantas=n.filter(Boolean).length;$('.modos').classList.toggle('mios',cuantas>0);bs.forEach((b,k)=>{b.innerHTML=M[k][0]+(n[k]?` <i>${k<3?'tuya':'tuyo'}</i>`:'');
-  const p=ds[k+1].querySelector('p');if(n[k])p.innerHTML=`${QUE[k]} <a href="${M[k][4]}#bodegon">Cambiarla</a>`;else p.textContent=M[k][3]});
- const d0=ds[0].firstElementChild;d0.querySelector('h2').textContent=cuantas===5?'Tu bodegón':'Un limón, cinco maneras de mirarlo';
- d0.querySelector('p').textContent=cuantas===5?'Las cinco franjas son tuyas. Toca una para volver a ella.':cuantas?`Llevas ${['','una franja','dos franjas','tres franjas','cuatro franjas'][cuantas]}. Las demás, de momento, son nuestras.`:'Este es el recorrido entero, en orden. Toca una franja y se abre.';
- $('#guarda').hidden=cuantas<5;
- if(P)encaja();pide();let f='';try{f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja')}catch{}const k=CINCO.indexOf(f);
- if(k>=0){const b=ds[k+1].querySelector('.ir');if(M[k+1]){b.textContent=fijo.clientWidth<700?'Siguiente':'Seguir: '+M[k+1][2];b.setAttribute('href',M[k+1][4])}/* con las cinco, se enseña el bodegón entero */if(cuantas<5)setTimeout(()=>{if(P>.9)abre(k)},calma?0:900)}};
-/* la imagen: lo que se ve con las franjas abiertas y en su sitio */
-ds[0].insertAdjacentHTML('beforeend','<button class="ir" id="guarda" hidden>Guardar la imagen</button>');
-$('#guarda').onclick=async()=>{c.dibuja();const o=document.createElement('canvas'),W=o.width=cv.width,H=o.height=cv.height,g=o.getContext('2d'),v=c.vista;g.drawImage(cv,0,0);
- F.forEach((i,k)=>{if(!i.naturalWidth)return;g.save();g.beginPath();g.rect(B[k]*W,0,((k<N-2?B[k+1]:1)-B[k])*W,H);g.clip();g.drawImage(i,-v[0]/v[2]*W,-v[1]/v[3]*H,W/v[2],H/v[3]);g.restore()});
- const b=await new Promise(r=>o.toBlob(r,'image/png')),f=new File([b],'mi-bodegon.png',{type:'image/png'});
- if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-bodegon.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-suyas();addEventListener('pageshow',e=>{if(e.persisted)suyas()});
-
-/* ---- los dos limones: el primero, en la hoja del zumo; el segundo, en #final ---- */
-const L=Limones;let parar=[],para1=()=>{};
-const mia=$('#mia canvas');let h1=null;
-/* con limón guardado la hoja solo se mira */
-const cuelga=()=>{const l=L.primero;$('#t-ya').hidden=$('#t-des').hidden=true;$('#t-otro').hidden=$('#t-ver').hidden=$('#t-bor').hidden=!l;$('#t-otro').textContent=L.ultimo?'Ver los dos juntos':'Dibujar otro';
- $('#t-dice').textContent=l?(L.ultimo?'Ya has dibujado dos.':`Lo dibujaste el ${L.fecha(l.t)}.`):'Dibújalo aquí, de memoria. Otro día dibujas otro y los ves juntos.';
- $('#mia').inert=!!l;if(l)requestAnimationFrame(()=>L.pinta(mia,l.S))};
-h1=L.hoja(mia,S=>{if(L.primero)return;$('#t-ya').hidden=$('#t-des').hidden=!S.length});
-new ResizeObserver(()=>{if(L.primero)L.pinta(mia,L.primero.S)}).observe(mia);
-$('#t-des').onclick=()=>h1.deshaz();$('#t-ya').onclick=()=>{L.pon('primero',h1.S);cuelga();$('#t-otro').focus({preventScroll:true})};
-$('#t-ver').onclick=()=>{para1();if(!calma)para1=L.repite(mia,L.primero.S)};
-const h2=L.hoja($('#otra canvas'),S=>{$('#f-ya').hidden=$('#f-des').hidden=!S.length});
-const [c1,c2]=document.querySelectorAll('#juntos canvas'),[d1,d2]=document.querySelectorAll('#juntos figcaption span');
-const corre=()=>{parar.forEach(f=>f());parar=[];const p=[[c1,L.primero],[c2,L.ultimo]].filter(x=>x[1]);p.forEach(([c,l])=>calma?L.pinta(c,l.S):parar.push(L.repite(c,l.S)))};
-const juntos=si=>{$('#juntos').hidden=$('#f-fin').hidden=!si;$('#otra').hidden=$('#f-dib').hidden=si;
- $('#final h2').textContent=si?'Tus dos limones':'Dibuja otra vez un limón';if(si){d1.textContent=L.fecha(L.primero.t);d2.textContent=L.fecha(L.ultimo.t);requestAnimationFrame(corre)}};
-$('#f-des').onclick=()=>h2.deshaz();$('#f-ya').onclick=()=>{L.pon('ultimo',h2.S);juntos(true);$('#final h2').focus({preventScroll:true});scrollTo(0,0)};
-$('#f-rep').onclick=corre;$('#f-otro').onclick=()=>{h2.vacia();juntos(false)};
-const olvida=()=>{para1();L.borra();h1.vacia();h2.vacia();cuelga();if(location.hash==='#final')location.hash='zumo'};
-/* borrar pide un segundo toque */
-const segura=(b,f)=>{let t=0,antes='';b.addEventListener('click',()=>{if(t){clearTimeout(t);t=0;b.textContent=antes;return f()}antes=b.textContent;b.textContent='¿Seguro? Se pierde';t=setTimeout(()=>{t=0;b.textContent=antes},4000)})};
-segura($('#f-bor'),olvida);segura($('#t-bor'),olvida);
-let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!$('#juntos').hidden){parar.forEach(f=>f());L.pinta(c1,L.primero.S);L.pinta(c2,L.ultimo.S)}},200)});
-let enFinal=false;
-const vista=()=>{const f=location.hash==='#final';if(f&&!L.primero)return void(location.hash='zumo');$('main').hidden=$('footer').hidden=f;$('#final').hidden=!f;
- if(f){juntos(!!L.ultimo);scrollTo(0,0)}else{juntos(false);cuelga();if(enFinal&&location.hash)$(location.hash)?.scrollIntoView()}enFinal=f};
-addEventListener('hashchange',vista);vista();
-for(const a of[$('#h-ver'),$('#baja')])a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',a.hash);scrollTo({top:a.hash==='#zumo'?$('#zumo').offsetTop:fijo.clientHeight,behavior:calma?'auto':'smooth'})});
-baja();
-}
-</script>
+<script src="pared.js" onerror="document.documentElement.className=''"></script>
 </body>
 </html>

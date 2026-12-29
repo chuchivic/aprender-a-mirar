@@ -5,9 +5,10 @@
 window.Cuenta=(()=>{
 const CODIGO='aprender-a-mirar';
 /* partes de cada página: nombre, o nombre=selector si no coincide con el id. Si una va dentro de otra, después: gana la última.
-   Limón, Quedarse y Pensar a mano son una sola pantalla y dicen ellas por dónde van, con Cuenta.en(nombre) */
+   La portada, Limón, Quedarse y Pensar a mano son una sola pantalla y dicen ellas por dónde van, con Cuenta.en(nombre).
+   En la portada, cerca-trazo es que alguien ha acercado la vela a ese cuadro */
 const PARTES={
-  portada:'llama=#fijo franjas=#fijo.abierto propinas=#zumo tu-limon=#mia despedida=.fuera otro-limon=#final',
+  portada:'pared',
   blanco:'llama=#s-llama pregunta=#s-pregunta savoldo=#s-savoldo limon-con-llama=#s-savoldo_.taller latour foco=#s-foco manchas=#s-foco2 bisagra=#s-bisagra bisagra-taller=#s-bisagra_.taller suavizar=#s-relamido ventana=#escena negro nieve horas=#s-horas pintar-horas=#h-taller zorn=#s-zorn buscar-color=#z-busca truco-del-azul=#z-truco sargent=#s-doce doce-pinceladas=#s-doce_.taller sorolla=#s-mediodia sabana=#s-taller bata=#s-bata vuelta=#s-vuelta bodegon final=#s-final',
   trazo:'inicio maestros plata pluma sanguina tizas grafito cana manos=#linea tu-linea=#linea_.dos beneficios bodegon papel',
   'sin-linea':'entornar=#hero silueta=#taller goya borde humo aguada seurat conte mancha bodegon papel',

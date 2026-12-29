@@ -85,20 +85,20 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 
 ### 2. La pared
 
-- [ ] `pared.js` y la portada nueva, a partir de la maqueta: tres repartos (apaisado, tablet, móvil), la vela con dedo, ratón y flechas, y el tabulador de cuadro en cuadro.
-- [ ] La puerta: en la primera visita, la vela se enciende junto a Blanco y el botón dice «Empezar por lo blanco». Si vuelves, se enciende junto a la última historia (`por-donde`) y el botón dice «Seguir con Trazo».
-- [ ] Con el dedo, el primer toque arrima la vela y el segundo entra. El botón de abajo entra siempre.
-- [ ] Movimiento reducido: el cuadro enseña su final, sin animarse. Quedarse enseña el cuadro sin paño y la pregunta espera dentro.
-- [ ] Sin WebGL 2, los siete cuadros con su imagen, su nombre y su enlace.
-- [ ] «Créditos» en la portada: Vermeer, Hokusai y Del Sarto, con lo retocado. El cielo de detrás del Fuji es nuestro.
-- [ ] Quedarse acepta venir ya mirado desde la pared y empieza por «¿Qué has visto?». Quien entra por enlace directo tiene sus cinco segundos dentro, como hoy.
-- [ ] Los enlaces viejos (`#recorrido`, `#zumo`, `#final`) llevan a la pared.
-- [ ] `cuenta.js`: partes nuevas de la portada, con un aviso cuando se despierta cada cuadro.
+- [x] `pared.js` y la portada nueva, a partir de la maqueta: tres repartos (apaisado, tablet, móvil), la vela con dedo, ratón y flechas, y el tabulador de cuadro en cuadro.
+- [x] La puerta: en la primera visita, la vela se enciende junto a Blanco y el botón dice «Empezar por lo blanco». Si vuelves, se enciende junto a la última historia (`por-donde`) y el botón dice «Seguir con Trazo».
+- [x] Con el dedo, el primer toque arrima la vela y el segundo entra. El botón de abajo entra siempre.
+- [x] Movimiento reducido: el cuadro enseña su final, sin animarse. Quedarse enseña el cuadro sin paño y la pregunta espera dentro.
+- [x] Sin WebGL 2, los siete cuadros con su imagen, su nombre y su enlace.
+- [x] «Créditos» en la portada: Vermeer, Hokusai y Del Sarto, con lo retocado. El cielo de detrás del Fuji es nuestro.
+- [x] Quedarse acepta venir ya mirado desde la pared y empieza por «¿Qué has visto?». Quien entra por enlace directo tiene sus cinco segundos dentro, como hoy.
+- [x] Los enlaces viejos (`#recorrido`, `#zumo`, `#final`) llevan a la pared.
+- [x] `cuenta.js`: partes nuevas de la portada, con un aviso cuando se despierta cada cuadro.
 - [ ] Probarla en un teléfono de verdad, y a ser posible modesto, antes de subirla a `main`. La sombra de siete marcos se calcula en cada punto: si va justa, se bajan los puntos, como ya hace Limón.
 
 ### 3. Lo tuyo se cuelga
 
-- [ ] Clave nueva, `pared`, solo para lo que hoy no se guarda: la línea de Trazo, la jarra de Sin línea y el sitio del Fuji. Lo demás se lee de donde ya está.
+- [ ] Clave nueva, `pared`, solo para lo que hoy no se guarda: la línea de Trazo, la jarra de Sin línea y el sitio del Fuji. Lo demás se lee de donde ya está (hecho en la fase 2, con `mi-bodegon` y `mi-limon` incluidos).
 - [ ] Se cuelga solo al hacerlo, sin botón de «Llevarlo a la portada». Desde la historia se puede descolgar.
 - [ ] Al volver, la vela va a tu papel, que se está colgando.
 - [ ] Los cinco ejercicios del bodegón salen del final de las páginas, y con ellos `bodegon.js` y las imágenes de las franjas (`img/ancha-*`, `img/alta-*`, `img/medio-limon.webp`). Antes de borrar cada una, comprobar que nadie más la usa.
@@ -149,8 +149,3 @@ La pared (fase 2) y el orden nuevo de Quedarse, Opus. Lo demás de las fases 0, 
 - Cuadros cerrados con llave.
 - Una paleta común.
 - Un marco de trabajo o un paso de compilación.
-
-## Por decidir
-
-1. **¿Se retiran los ejercicios del bodegón?** Propongo que sí: sin las cinco franjas, dibujar el mismo limón al final de cada página no lleva a ningún sitio. Es lo más trabajado que se va.
-2. **¿Cómo se llama la composición?** Propongo «¿Dónde pongo el Fuji?». Si prefieres el de hoy, el cuadro de la pared puede seguir siendo la ola.

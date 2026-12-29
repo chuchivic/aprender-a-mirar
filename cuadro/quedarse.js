@@ -183,14 +183,14 @@ function echa() {
 
 /* De memoria: tocar el hueco, y nombrar si apetece */
 let elegida = null, punta = {x: .5, y: .5};
-function recuerdo() {
+function recuerdo(dePared) {
   sala.className = ''; elegida = null; punta = {x: .5, y: .5};
   nombra('Hueco del cuadro. Flechas para moverte, Intro para señalar.'); tocable(true);
   di('recuerdo', `<h2>¿Qué has visto?</h2><p id="r-guia">Toca el hueco donde recuerdes algo.</p>
     <form><input id="r-nombre" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="Escribe lo que recuerdas" placeholder="O escríbelo aquí"></form>
     <p id="notas" hidden></p>
-    <div class="fila"><button id="r-ya">No me acuerdo de nada</button><button class="hilo" id="r-quita" hidden>Quitar lo último</button></div>`,
-    {'r-ya': () => { apunta(); guarda(); contraste() }, 'r-quita': quita});
+    <div class="fila"><button id="r-ya">No me acuerdo de nada</button><button class="hilo" id="r-quita" hidden>Quitar lo último</button>${dePared === true ? '<button class="hilo" id="b-ver">Verlo otros cinco segundos</button>' : ''}</div>`,
+    {'r-ya': () => { apunta(); guarda(); contraste() }, 'r-quita': quita, ...(dePared === true && {'b-ver': vistazo})});
   const campo = $('#r-nombre');
   campo.oninput = () => { if (elegida) { elegida.n = campo.value; cuelga() } else $('#r-ya').textContent = campo.value.trim() || hay() ? 'Eso es todo' : 'No me acuerdo de nada' };
   voz.querySelector('form').onsubmit = e => { e.preventDefault(); apunta(); campo.blur() };
@@ -561,4 +561,6 @@ $('#c-borra').onclick = e => { mio = nada(); pintaHoja(); try { localStorage.rem
 document.addEventListener('visibilitychange', () => { if (!document.hidden && escena === 'quedarse' && reloj && !reloj.parado) despierta(true) });
 
 entrada();
+/* quien ya lo ha visto destapado en la portada viene a contestar */
+try { if (sessionStorage.getItem('mirado') && !deAntes()) recuerdo(true); sessionStorage.removeItem('mirado') } catch {}
 }
