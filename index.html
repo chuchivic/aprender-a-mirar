@@ -53,7 +53,7 @@ h1{font-size:clamp(46px,9vw,92px);padding:28px var(--g) 0}
 #cred{width:min(600px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:0;border-radius:14px 11px 15px 10px;background:var(--hueso);color:var(--vino);padding:24px clamp(18px,4vw,30px);user-select:text;-webkit-user-select:text}#cred::backdrop{background:#120706cc}
 #cred h2{font-size:30px}#cred ul{padding-left:20px;margin:12px 0 0}#cred li,#cred p{margin-top:9px}#cred .fila{margin-top:16px;flex-wrap:wrap}#cred .ir{background:#4a1d17;color:var(--hueso)}#cred :focus-visible{outline-color:#4a1d17}
 @media(max-width:500px),(max-height:480px){#vela svg{scale:.78;transform-origin:42px 50px}}
-@media(max-width:700px){#zocalo{grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:168px;padding-top:12px;gap:10px}#zocalo p{font-size:18px;line-height:1.25}.fila{justify-content:space-between}.ir{min-height:46px;padding:6px 20px 9px}}
+@media(max-width:700px){#guarda span{display:none}#zocalo{grid-template-columns:minmax(0,1fr);align-content:space-between;min-height:168px;padding-top:12px;gap:10px}#zocalo p{font-size:18px;line-height:1.25}.fila{justify-content:space-between}.ir{min-height:46px;padding:6px 20px 9px}}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#zocalo{grid-template-columns:minmax(0,1fr) auto;align-content:center;min-height:74px;padding-block:6px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}#zocalo h2{font-size:21px}#zocalo p{font-size:16px;line-height:1.2;margin-top:1px}.fila{gap:18px}.ir{min-height:44px;font-size:18px;padding:5px 18px 8px}.hilo{font-size:17px}}
 </style>
 </head>
@@ -77,7 +77,7 @@ h1{font-size:clamp(46px,9vw,92px);padding:28px var(--g) 0}
 <path d="M33 112h18v10H33z" fill="url(#laton)"/><ellipse cx="42" cy="125" rx="31" ry="7" fill="url(#laton)"/><ellipse cx="42" cy="122.500" rx="25" ry="4" fill="#3b2208" opacity=".55"/><path d="M71 122c13-6 14 12 1 7" fill="none" stroke="#b98431" stroke-width="3.500"/></svg><span id="pide">Mueve la vela</span></div>
 </main>
 <section id="zocalo" aria-label="Lo que alumbra la vela"><div><h2 id="t">Siete historias sobre mirar</h2><p id="d">Empieza por la que quieras. Cada una va de lo suyo.</p></div>
-<div class="fila"><a class="ir" id="ir" href="blanco/">Empezar por lo blanco</a><button class="hilo" id="obras">Créditos</button></div></section>
+<div class="fila"><a class="ir" id="ir" href="blanco/">Empezar por lo blanco</a><button class="hilo" id="guarda" aria-label="Guardar tu pared" hidden>Guardar<span> tu pared</span></button><button class="hilo" id="obras">Créditos</button></div></section>
 <dialog id="cred" aria-labelledby="cred-t"><h2 id="cred-t">De quién es cada cosa</h2><ul>
 <li>Johannes Vermeer, <i>Mujer joven con una jarra de agua</i>, hacia 1662. <a href="https://www.metmuseum.org/art/collection/search/437881">Met</a>, dominio público. El paño es nuestro.</li>
 <li>Katsushika Hokusai, <i>La gran ola de Kanagawa</i>, hacia 1830-1832. <a href="https://www.metmuseum.org/art/collection/search/45434">Met</a>, dominio público. El cielo de detrás del Fuji lo hemos pintado nosotros.</li>
@@ -87,6 +87,6 @@ h1{font-size:clamp(46px,9vw,92px);padding:28px var(--g) 0}
 <div class="fila"><button class="ir" id="cierra">Cerrar</button><button class="hilo" id="olvida" hidden>Olvidar por dónde iba</button><a class="hilo" href="https://chuchivic.github.io/cacharros/">Más inventos en Cacharros</a></div></dialog>
 <script src="cuenta.js?v=3"></script>
 <script src="camino.js?v=4"></script>
-<script src="pared.js?v=2" onerror="document.documentElement.className=''"></script>
+<script src="pared.js?v=3" onerror="document.documentElement.className=''"></script>
 </body>
 </html>

@@ -153,6 +153,7 @@ const pideTodo=()=>H.forEach(o=>o.sucio=true);
 let puerta=H[0],ibas=null,activo=null,cand=null,desde=0,tocada=false,prende=calma?1:0;
 const entra=o=>o.e.getAttribute('href');
 const lee=()=>{const b=saca('mi-bodegon')||{};H.forEach(o=>{let m=null;try{m=HECHO[o.id](b)||null}catch{}o.mio=m;o.e.querySelector('i').textContent=m?`Colgado al lado: ${m.q}`:'';o.e.setAttribute('href',o.id+'/')});
+ $('#guarda').hidden=!g||!H.some(o=>o.mio);
  const v=window.Camino?.lee(),i=v?H.findIndex(o=>o.id===v.p):-1;ibas=null;puerta=H[0];$('#olvida').hidden=i<0;
  if(i>=0){puerta=v.fin?H[i+1]||H[0]:H[i];ibas={o:H[i],fin:!!v.fin};
   /* Pensar a mano y Color ya saben por dónde ibas */
@@ -221,6 +222,17 @@ const manos=()=>{
   const o=H[6];if(h.startsWith('cuadro/')){if(tocada&&!calma&&!o.mio&&o.t>5&&grande(o))sessionStorage.setItem('mirado','1');else sessionStorage.removeItem('mirado')}}catch{}});
  document.addEventListener('visibilitychange',()=>{u=performance.now();pide()});
 };
+
+/* ---- guardar tu pared ----
+   Una foto del lienzo con todos los cuadros alumbrados y la luz en medio. El de Quedarse sale tapado si aún no te has quedado */
+const retrata=()=>{const antes=H.map(o=>[o.a,o.t,o.cae]),p=[v[0],v[1]];
+ H.forEach(o=>{o.a=1;o.cae=null;o.t={'sin-linea':.001,limon:.001,cuadro:o.mio?3:.001}[o.id]??6;o.sucio=true});v[0]=W*.5;v[1]=A*.3;alumbra(1);
+ const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);
+ H.forEach((o,i)=>{[o.a,o.t,o.cae]=antes[i];o.sucio=true});[v[0],v[1]]=p;alumbra(1);pide();return c};
+/* en el teléfono, a la hoja de compartir (desde ahí va a las fotos); si no, se descarga */
+$('#guarda').onclick=()=>{if(!lista)return;retrata().toBlob(async b=>{if(!b)return;const f=new File([b],'mi-pared.png',{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);window.Cuenta?.en('guardar')},'image/png')};
 
 /* ---- la ventanita del pie ---- */
 $('#obras').onclick=()=>$('#cred').showModal();$('#cred').addEventListener('click',e=>{if(e.target===$('#cred')||e.target.closest('#cierra'))$('#cred').close()});

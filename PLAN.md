@@ -98,15 +98,15 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 
 ### 3. Lo tuyo se cuelga
 
-- [ ] Clave nueva, `pared`, solo para lo que hoy no se guarda: la línea de Trazo, la jarra de Sin línea y el sitio del Fuji. Lo demás se lee de donde ya está (hecho en la fase 2, con `mi-bodegon` y `mi-limon` incluidos).
-- [ ] Se cuelga solo al hacerlo, sin botón de «Llevarlo a la portada». Desde la historia se puede descolgar.
-- [ ] Al volver, la vela va a tu papel, que se está colgando.
-- [ ] Los cinco ejercicios del bodegón salen del final de las páginas, y con ellos `bodegon.js` y las imágenes de las franjas (`img/ancha-*`, `img/alta-*`, `img/medio-limon.webp`). Antes de borrar cada una, comprobar que nadie más la usa.
-- [ ] Quien ya dibujó no pierde nada: lo de `mi-bodegon` y `mi-limon` cuelga en la pared hasta que haya algo más nuevo de esa historia. Las claves no se borran.
-- [ ] El final de cada historia: «Volver a la pared» y una sugerencia. Blanco sugiere Trazo; Trazo, Sin línea; Sin línea, Pensar a mano; Pensar a mano, Color; Color, el Fuji; el Fuji, Quedarse. Quedarse no sugiere nada: te manda a un museo.
-- [ ] `camino.js` y `color/indice.js`: «Dónde estoy» enseña las siete, sin propinas. Limón y Quedarse llevan la misma barra; en Quedarse se esconde mientras miras.
-- [ ] Se van las palabras «parada», «franja», «propina» y «recorrido» de las páginas, el README y `CLAUDE.md`.
-- [ ] «Guardar tu pared», como imagen, cuando haya algo colgado.
+- [x] Clave nueva, `pared`, solo para lo que hoy no se guarda: la línea de Trazo, la jarra de Sin línea y el sitio del Fuji. Lo demás se lee de donde ya está (hecho en la fase 2, con `mi-bodegon` y `mi-limon` incluidos).
+- [x] Se cuelga solo al hacerlo, sin botón de «Llevarlo a la portada». Desde la historia se puede descolgar.
+- [x] Al volver, la vela va a tu papel, que se está colgando.
+- [x] Los cinco ejercicios del bodegón salen del final de las páginas, y con ellos `bodegon.js` y las imágenes de las franjas (`img/ancha-*`, `img/alta-*`, `img/medio-limon.webp`). Antes de borrar cada una, comprobar que nadie más la usa.
+- [x] Quien ya dibujó no pierde nada: lo de `mi-bodegon` y `mi-limon` cuelga en la pared hasta que haya algo más nuevo de esa historia. Las claves no se borran.
+- [x] El final de cada historia: «Volver a la pared» y una sugerencia. Blanco sugiere Trazo; Trazo, Sin línea; Sin línea, Pensar a mano; Pensar a mano, Color; Color, el Fuji; el Fuji, Quedarse. Quedarse no sugiere nada: te manda a un museo.
+- [x] `camino.js` y `color/indice.js`: «Dónde estoy» enseña las siete, sin propinas. Limón y Quedarse llevan la misma barra; en Quedarse se esconde mientras miras.
+- [x] Se van las palabras «parada», «franja», «propina» y «recorrido» de las páginas, el README y `CLAUDE.md`.
+- [x] «Guardar tu pared», como imagen, cuando haya algo colgado.
 
 ### 4. Primero se prueba
 
