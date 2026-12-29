@@ -119,7 +119,6 @@ figcaption,.cred{font-size:17px;opacity:.86}
   <div class="f"><button data-m="aguada" aria-pressed="true">Con tinta</button><button data-m="clara" aria-pressed="false">Con blanco</button><button class="h" id="otraMancha">Otra mancha</button></div></div>
   <div><h2>La mancha también dibuja</h2><p>Leonardo aconsejaba a sus alumnos pararse ante las paredes manchadas. Decía que ahí se encuentran paisajes, batallas, caras y gestos.</p><p>A ti se te acaba de caer la tinta. Gira la cabeza, entorna los ojos y añade lo que falte. No hay botón de deshacer.</p></div>
 </section>
-<section id="bodegon" style="background:#d8c8a8"><h2>Ahora, el bodegón</h2><p style="margin-top:14px">Ponles la sombra al limón y a la jarra. La luz entra por la izquierda. Será tu franja en la portada.</p><div id="bg"></div></section>
 <section id="papel"><h2>Coge un lápiz. Ahora.</h2><p style="margin-top:16px">Lo que has hecho aquí con el dedo se aprende de verdad en un papel. Diez minutos, un limón y cualquier hoja que tengas a mano.</p>
   <ol><li>Pon un limón en la mesa, con una sola lámpara a un lado.</li><li>Tumba el lápiz y mancha con el costado de la mina, no con la punta. También vale un pincel, o el dedo, mojado en café.</li><li>Entorna los ojos y mancha la sombra: la del limón y la que cae en la mesa, de una vez.</li><li>Vuelve a manchar solo donde esté más oscuro. Lo demás, déjalo en blanco.</li></ol>
   <p class="no">Prohibido dibujar el contorno.</p>
@@ -137,8 +136,6 @@ figcaption,.cred{font-size:17px;opacity:.86}
 <script src="bulto.js?v=5"></script>
 <script>{const s=document.querySelector('#papel .seguir');Cuelga.letrero('sin-linea','En la pared cuelga tu sombra.',s.parentElement,s)}</script>
 <script src="../lapiz.js?v=2"></script>
-<script src="../bodegon.js?v=3"></script>
-<script>Bodegon.alVer(document.querySelector('#bg'),'mancha')</script>
 <script>
 {const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('[data-ojo]').forEach(b=>b.onclick=()=>{const e=$(b.dataset.ojo).classList.toggle('ent');b.textContent=e?'Ábrelos':'Entorna los ojos';if(b.dataset.si)$('#hero .que').textContent=e?b.dataset.si:b.dataset.no});

@@ -12,8 +12,7 @@ Cómo se hace redondo algo plano, sin dibujar contornos. No tiene README.
 6. `#aguada`: pincel y aguada, con Rembrandt.
 7. `#seurat`: barra negra sobre papel con relieve. Se prueba en `#conte`.
 8. `#mancha`: una mancha de tinta al azar que se convierte en algo.
-9. `#bodegon`: la sombra del limón y la jarra, para la franja de la portada (`../bodegon.js`).
-10. `#papel`: coger un lápiz de verdad.
+9. `#papel`: coger un lápiz de verdad.
 
 ## bulto.js
 
@@ -36,4 +35,4 @@ Los materiales y la hoja (`Lapiz.Hoja`) están en `../lapiz.js`, que también us
 
 - La luz entra siempre por la izquierda, en el dibujo y en el cálculo.
 - Con el dedo sobre la silueta se mancha, y sobre la pieza girada se mueve la pieza. Alrededor se baja la página: ahí la mancha no se vería (`enSilueta`, `enFigura`).
-- La portada enseña una pieza girando con fotos fijas de `img/gira/`.
+- La portada enseña una pieza girando con fotos fijas de `img/pared/gira*.webp`.

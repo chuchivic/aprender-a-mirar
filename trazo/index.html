@@ -101,11 +101,6 @@ h1{font-size:clamp(92px,13.5vw,200px);line-height:.8;letter-spacing:-.035em;marg
 .ben>img{width:100%;max-height:420px;object-fit:cover;box-shadow:0 18px 28px -18px #2f1d12a0}
 .ben p{margin-top:12px}
 
-/* tu bodegón: la hoja y sus mandos, siempre a la vez */
-#bodegon .caja{display:grid;grid-template:"h t" auto "h m" 1fr/minmax(0,1fr) minmax(0,400px);gap:0 clamp(28px,5vw,76px);align-items:start}
-#bodegon .t{grid-area:t}#bodegon .m{grid-area:m}#hojaB{grid-area:h;aspect-ratio:83/64;width:100%;max-width:calc(78svh*1.297);justify-self:end}
-#b-ya{margin-right:6px}#b-quita{border-color:transparent;padding-inline:4px;text-decoration:underline;text-underline-offset:4px}
-
 /* papel */
 #manos{width:100%;mix-blend-mode:multiply;--k:100%}
 #manos.va{-webkit-mask:linear-gradient(115deg,#000 calc(var(--k) - 6%),#0002 var(--k));mask:linear-gradient(115deg,#000 calc(var(--k) - 6%),#0002 var(--k))}
@@ -123,17 +118,16 @@ footer p{max-width:42em;font-size:17px}
 .dos,.ben,.era .caja,.era.ancha .caja,.era.ancha.inv .caja{grid-template-columns:minmax(0,1fr)}
 .inv .obra{order:0}.ben:nth-of-type(odd){margin-left:0}.ben{gap:22px}.ben>img{max-width:320px}
 .manos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding:0 var(--g) 18px;scroll-padding-left:var(--g)}.manos figure{flex:0 0 66vw;max-width:270px;scroll-snap-align:start}
-#hojaL{max-height:none}#bodegon .caja{grid-template:"t" "h" "m"/minmax(0,1fr)}#hojaB{margin-top:22px;max-width:none}#bodegon button{padding-inline:14px}.r{min-height:215px}#aviso{min-height:0}}
+#hojaL{max-height:none}.r{min-height:215px}#aviso{min-height:0}}
 /* tablet de pie: hojas y tiras a lo ancho */
 @media (pointer:coarse) and (min-width:801px) and (max-width:1100px) and (max-aspect-ratio:1/1){.era .caja,.era.ancha .caja,.era.ancha.inv .caja{grid-template-columns:minmax(0,1fr)}.inv .obra{order:0}.obra{max-width:calc(58svh*(var(--r)))}.prueba{height:240px}
-.dos{grid-template-columns:minmax(0,1fr)}#hojaL{width:100%;max-width:60svh;margin-inline:auto}
-#bodegon .caja{grid-template:"t" "h" "m"/minmax(0,1fr)}#hojaB{margin-top:26px;justify-self:start}}
+.dos{grid-template-columns:minmax(0,1fr)}#hojaL{width:100%;max-width:60svh;margin-inline:auto}}
 @media(max-width:800px),(max-height:480px){.prueba{height:220px}}
 @media(max-width:800px),(max-height:480px),(pointer:coarse){}
 @media(max-height:480px) and (max-width:740px){.lema p{max-width:9.5em}}
 @media(max-height:480px){#inicio{min-height:340px}#sarto{width:min(56vw,96svh);top:8px;right:calc(3vw + 112px)}.lema{top:clamp(56px,17svh,76px)}h1{font-size:84px}.lema p{margin-top:14px;font-size:20px}#baja{height:44px}
 #hojaL{max-height:calc(100svh - 90px)}
-#bodegon{padding-block:40px}#bodegon .caja{grid-template:"h t" auto "h m" 1fr/minmax(0,10fr) minmax(0,11fr);gap:0 22px}#bodegon .fila{gap:8px;margin-top:8px}#hojaB{position:sticky;top:14px;margin:0;max-width:calc((100svh - 28px)*1.297)}#bodegon h2{font-size:32px}#bodegon .intro{font-size:17px;line-height:1.32;margin-top:4px}#bodegon button{padding-inline:11px;min-height:44px;font-size:17px}}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="../volver.css?v=5">
@@ -224,16 +218,6 @@ footer p{max-width:42em;font-size:17px}
   <div class="ben"><img src="img/b-ojos.webp" width="465" height="465" loading="lazy" alt="Detalle del autorretrato de Durero, mirando de frente"><div><h3>Miras de verdad</h3><p>Sabes cómo es tu cara hasta que intentas dibujarla. Entonces descubres que un ojo está más bajo y que la nariz empieza donde no creías. Dibujar cambia lo que creías saber por lo que tienes delante.</p></div></div><div class="ben"><img src="img/b-ideas.webp" width="1100" height="1082" loading="lazy" alt="Detalle de los bocetos de Leonardo"><div><h3>Recuerdas más</h3><p>Lee la palabra «manzana» y se irá. Dibújala y se queda. En siete experimentos, la gente recordó mejor las palabras que había dibujado que las que había escrito, incluso con muy poco tiempo para hacerlo.</p><p class="nota"><a href="https://doi.org/10.1080/17470218.2015.1094494">Wammes, Meade y Fernandes, 2016</a></p></div></div><div class="ben"><img src="img/b-nina.webp" width="900" height="900" loading="lazy" alt="Detalle de Ingres: la niña, apoyada en la mano de su madre"><div><h3>Te calmas</h3><p>Tras 45 minutos creando algo con las manos, a cerca del 75&nbsp;% de los participantes de un estudio les había bajado el cortisol, una hormona ligada al estrés. Daba igual si tenían experiencia o no.</p><p class="nota"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5004743">Kaimal, Ray y Muniz, 2016</a>. Fueron 39 personas y sin grupo de comparación: una buena pista, no una receta.</p></div></div><div class="ben"><img src="img/b-cojines.webp" width="728" height="1000" loading="lazy" alt="Seis estudios de almohadas, de Durero"><div><h3>La mano se ocupa y la cabeza va a lo suyo</h3><p>Durero llenó el dorso de una hoja con seis almohadas arrugadas. Garabatear mientras escuchas quizá también ayude: en un experimento, quienes sombreaban figuras durante una llamada aburridísima recordaron un 29&nbsp;% más.</p><p class="nota"><a href="https://doi.org/10.1002/acp.1561">Andrade, 2010</a>, con 40 personas. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11295400">Un estudio de 2024</a>, con 222, no encontró esa ventaja. Garabatea por gusto, que ya es bastante.</p></div></div><div class="ben"><img src="img/b-grito.webp" width="522" height="900" loading="lazy" alt="Cabeza grotesca de perfil gritando, copia según Leonardo"><div><h3>Dices lo que no cabe en palabras</h3><p>Dibujamos antes de saber escribir. Una línea puede estar enfadada, cansada o contenta sin representar nada. Y a veces basta un perfil del tamaño de un pulgar para que se oiga el grito.</p><p class="nota"><a href="https://www.metmuseum.org/art/collection/search/338125">Cabeza grotesca</a>, según Leonardo da Vinci, después de 1500.</p></div></div>
 </div></section>
 
-<section id="bodegon" style="--p:#ecd9b8"><div class="caja">
-  <div class="t"><h2>Ahora, un bodegón</h2>
-  <p class="intro">Repasa el limón y la jarra con lo que más te haya gustado. No hace falta clavarlos. Tu dibujo será la franja de la línea en la portada.</p></div>
-  <div class="hoja" id="hojaB"><canvas id="cB" tabindex="0" role="img" aria-label="Hoja con un limón y una jarra en puntos, para repasarlos. Flechas para trazar, espacio para levantar o apoyar."></canvas></div>
-  <div class="m"><div class="fila" id="b-con" role="group" aria-label="Material"><button data-u="pluma" aria-pressed="true">Pluma</button><button data-u="sanguina" aria-pressed="false">Sanguina</button><button data-u="grafito" aria-pressed="false">Grafito</button><button data-u="cana" aria-pressed="false">Caña</button></div>
-  <div class="fila"><button id="b-otro">Otro papel</button><button class="des" id="b-des">Deshacer</button></div>
-  <div class="fila"><button class="lleno" id="b-ya" disabled>Llevarlo a la portada</button><button id="b-quita" hidden>Quitarlo de la portada</button></div>
-  <p class="nota" id="b-dice" aria-live="polite" style="margin-top:12px"></p></div>
-</div></section>
-
 <section id="papel" style="--p:#efdfc4"><div class="caja">
   <div class="dos" style="margin-top:0">
     <div><h2>Ahora, en papel</h2>
@@ -254,7 +238,6 @@ footer p{max-width:42em;font-size:17px}
 <script src="../roce.js"></script>
 <script src="../lapiz.js?v=2"></script>
 <script src="../cuelga.js"></script>
-<script src="../bodegon.js?v=3"></script>
 <script>
 {
 const{lim,mez,azar,TIPO,pincelada,Hoja,curva,raya}=Lapiz;
@@ -378,16 +361,6 @@ $('#otraLinea').onclick=()=>{HL.limpia();$('#dequien').textContent='Hoja limpia.
 
 /* en papel */
 let crono=null;const pon=()=>{const m=$('#manos');m.classList.toggle('va',!!crono);if(crono)m.style.setProperty('--k',(crono.k*106).toFixed(2)+'%')};
-/* tu bodegón: la hoja se guarda al llevarla a la portada (../bodegon.js) */
-{const di=t=>$('#b-dice').textContent=t,ya=()=>{const b=Bodegon.get('linea');$('#b-quita').hidden=!b;return b},
- HB=new Hoja($('#cB'),{u:'pluma',des:$('#b-des'),debajo:(c,w)=>Bodegon.guia(c,w),cambia:z=>$('#b-ya').disabled=!z.st.length}),mio=ya();
- if(mio){HB.demo=false;HB.st=mio.S.slice();if(HB.w)HB.todo();$('#b-ya').disabled=false;di('Este es el que tienes puesto. Puedes seguir con él.')}
- $('#b-con').onclick=e=>{const b=e.target.closest('button');if(!b)return;HB.u=b.dataset.u;$$('#b-con button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
- $('#b-otro').onclick=()=>{HB.limpia();di('')};
- $('#b-quita').onclick=()=>{Bodegon.quita('linea');ya();$('#b-otro').focus({preventScroll:true});di('Quitado. En la portada vuelve a estar la nuestra.')};
- /* la portada se abre por esa franja */
- $('#b-ya').onclick=()=>{if(!Bodegon.lleva('linea',{S:HB.st.map(({u,s,w,p})=>({u,s,w,p:p.map(q=>q.slice(0,3))}))}))di('Este navegador no deja guardar nada, así que no puede ir a la portada.')}}
-
 const RETOS=[['Dibuja tu mano sin mirar el papel.','Los ojos en la mano y el lápiz a su aire. No vale espiar.'],['Dibuja lo que tengas delante sin levantar el lápiz.','Si te pierdes, vuelve por la misma línea. Eso también se dibuja.'],
 ['Dibuja una taza con la otra mano.','Saldrá torpe y viva, como los dibujos de cuando tenías seis años.'],['Dibuja el hueco entre dos sillas.','Las sillas no, solo el borde del aire. Al acabar estarán ahí.'],
 ['Dibuja de memoria la puerta de tu casa.','Luego sal y compárala. ¿De qué lado estaba la cerradura?'],['Dibuja a quien tengas cerca, cinco veces.','Un minuto cada vez. La quinta no se parecerá a la primera.'],

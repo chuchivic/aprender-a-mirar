@@ -28,7 +28,6 @@ Las siete están abiertas desde el principio. El orden aconsejado es blanco, tra
 - `amago.js`: la pista de lo que se arrastra. La propia cosa cede un poco, tres veces como mucho, y no vuelve en cuanto se usa. Lo llevan el foco, los lazos y el anillo de Blanco, y las telas del inicio y el anillo de Color. Si algo nuevo se arrastra y ni se mueve solo ni lo dice un texto al lado, ponle el suyo.
 - `pintura.js`: el motor de óleo. Hay dos copias idénticas, `blanco/pintura.js` y `color/pintura.js`. Si cambias una, cambia la otra y prueba las dos experiencias.
 - `lapiz.js`: los materiales y las hojas de papel de Trazo y de Sin línea. Lo de línea va en Trazo y lo de mancha en Sin línea.
-- `bodegon.js`: «Tu bodegón». Al final de cada parada (`#bodegon`) hay un ejercicio con el limón y la jarra, y lo que sale cuelga en la pared, si esa historia no ha guardado aún nada suyo: la vela (Blanco), la línea (Trazo), la sombra (Sin línea), el tanteo (Pensar a mano, en un `dialog`) y el color (El color inocente). La hoja de Trazo está en su página; las otras cuatro las monta `Bodegon.taller`. El cuarto de detrás es nuestro (`img/*-cuarto.webp`; el color se tiñe sobre `img/*-hilos.webp`).
 - `roce.js`: el sonido de Trazo, Sin línea y Pensar a mano (`Roce.pasa`, `Roce.nota`). Blanco tiene el suyo, con llama y viento. Color, Limón y Quedarse no suenan.
 - Cuando algo sale bien contesta el cuadro, sin check ni puntos: `Mano.acierta()` (la luz recorre la pintura), la clase `bien` y una nota baja (`nota()`). Una vez por acierto, y nada de eso toca los colores que se están comparando.
 - `cuenta.js`: las estadísticas, con GoatCounter y sin cookies. Va en las ocho páginas, antes que los demás scripts. Si añades, quitas o cambias de `id` una sección, cámbiala en su lista `PARTES`; La portada, Limón, Quedarse y Pensar a mano avisan con `Cuenta.en(nombre)`. No envíes nunca lo que alguien dibuja o escribe.
@@ -46,7 +45,7 @@ Las siete están abiertas desde el principio. El orden aconsejado es blanco, tra
 
 ## Código
 
-- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Camino`, `Amago`, `Roce`, `Bodegon`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`) que usan los siguientes.
+- Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Camino`, `Amago`, `Roce`, `Cuelga`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`) que usan los siguientes.
 - Código compacto, con nombres y comentarios en español. Sigue el estilo del archivo que toques y no lo reformatees.
 - El navegador puede guardar cada archivo diez minutos y mezclar la página nueva con un `.js` viejo. Si un cambio toca a la vez un `index.html` y un `.js` suyo, sube el número de ese `<script>` (`noche.js?v=2`), o el botón nuevo saldrá sin hacer nada.
 - Rutas relativas: el sitio cuelga de `/aprender-a-mirar/`, no de la raíz.

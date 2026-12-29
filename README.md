@@ -32,15 +32,13 @@ Al lado de cada cuadro cuelga lo que has hecho, sin tener que pedirlo. La línea
 
 Las imágenes están en `img/pared/`: las dos luces del cuarto de Blanco, once giros de la jarra de Sin línea, y las obras reducidas. A la sanguina de Del Sarto se le ha quitado el papel. El Fuji suelto sale de `limon/maestros/`. `hebras.webp` es una captura del cuadro de Color, para la lista.
 
-Cada parada de las cinco sigue acabando con un ejercicio sobre el bodegón, que lleva `bodegon.js`. «Llevarlo a la portada» lo cuelga en la pared. Se van en la fase 3 del [plan](PLAN.md), y con ellos las imágenes que ya solo usan ellos o nadie: `img/ancha-*`, `img/alta-*`, `img/gira/`, `img/medio-limon.webp`, `img/noche.webp`, `img/pensar.jpg`, `img/trazo.jpg` y `limones.js`.
-
 En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hacia dónde baja la superficie y se busca la altura que mejor encaja, con el contorno fijo. La jarra de tiza se pinta con `taller/jarra.py`. Los once giros de `img/pared/gira*.webp` son capturas suyas.
 
 `lapiz.js` son los lápices, tintas y pinceles sobre papel. Lo usan Trazo, para la línea, y Sin línea, para la mancha.
 
 Las nueve mesas de `img/mesa/` son capturas de la mesa de «¿Dónde pongo el Fuji?». Ahora no las usa ninguna página; se guardan para enseñarlas donde no haya WebGL.
 
-La pared de «Quedarse» (`portada/quedarse.jpg` e `img/pared.webp`, que ya no se usa) se dibuja con `taller/pared.html`.
+La imagen de «Quedarse» (`portada/quedarse.jpg`) se dibuja con `taller/pared.html`.
 
 La sanguina de Trazo es de Andrea del Sarto (Metropolitan Museum of Art, acceso abierto).
 

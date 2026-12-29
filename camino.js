@@ -8,9 +8,9 @@ window.Camino=(()=>{
 const K='por-donde';
 /* carpeta, título y partes en el orden de la página. Una parte sin nombre se apunta, pero no sale en la lista */
 const P=[
- ['blanco','¿De qué color es lo blanco?',[['s-llama','La llama'],['s-pregunta'],['s-savoldo','El limón y la lámpara'],['latour'],['s-foco','El foco'],['s-foco2'],['s-bisagra','Los lazos'],['s-relamido','La piel'],['escena','La ventana'],['negro','El negro'],['nieve','La nieve'],['s-horas','Las horas'],['s-zorn','Cuatro tubos'],['s-doce','Doce pinceladas'],['s-mediodia','La sábana'],['s-vuelta'],['bodegon','Tu bodegón'],['s-final','Ocho blancos']]],
- ['trazo','Trazo',[['inicio','La primera línea'],['maestros','Los maestros'],['plata'],['pluma'],['sanguina'],['tizas'],['grafito'],['cana'],['linea','Tu línea'],['beneficios','Lo que te da'],['bodegon','Tu bodegón'],['papel','En papel']]],
- ['sin-linea','Sin línea',[['hero','Entornar los ojos'],['taller','La silueta'],['goya','Los grises'],['borde','El borde'],['humo','Carboncillo'],['aguada','Aguada'],['seurat','Barra negra'],['mancha','La mancha de tinta'],['bodegon','Tu bodegón'],['papel','En papel']]],
+ ['blanco','¿De qué color es lo blanco?',[['s-llama','La llama'],['s-pregunta'],['s-savoldo','El limón y la lámpara'],['latour'],['s-foco','El foco'],['s-foco2'],['s-bisagra','Los lazos'],['s-relamido','La piel'],['escena','La ventana'],['negro','El negro'],['nieve','La nieve'],['s-horas','Las horas'],['s-zorn','Cuatro tubos'],['s-doce','Doce pinceladas'],['s-mediodia','La sábana'],['s-vuelta'],['s-final','Ocho blancos']]],
+ ['trazo','Trazo',[['inicio','La primera línea'],['maestros','Los maestros'],['plata'],['pluma'],['sanguina'],['tizas'],['grafito'],['cana'],['linea','Tu línea'],['beneficios','Lo que te da'],['papel','En papel']]],
+ ['sin-linea','Sin línea',[['hero','Entornar los ojos'],['taller','La silueta'],['goya','Los grises'],['borde','El borde'],['humo','Carboncillo'],['aguada','Aguada'],['seurat','Barra negra'],['mancha','La mancha de tinta'],['papel','En papel']]],
  ['pensar-a-mano','Pensar a mano',[]],
  ['color','El color inocente',[['inicio'],['tapiz']]]];
 const RAIZ=new URL('.',document.currentScript.src).pathname,pag=location.pathname.slice(RAIZ.length).split('/')[0],yo=P.find(p=>p[0]===pag),$=s=>document.querySelector(s);
