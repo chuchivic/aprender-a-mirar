@@ -12,7 +12,7 @@ El recorrido tiene cinco paradas:
 
 Y aún queda zumo, tres propinas:
 
-- **[¿Dónde pongo el limón?](limon/)**: qué cambia cuando mueves las cosas. Una mesa, una llama y tres maestros desmontados.
+- **[¿Dónde pongo el Fuji?](limon/)**: qué cambia cuando mueves las cosas. Tres maestros desmontados y, después, tu mesa.
 - **[Quedarse](cuadro/)**: solo mirar. Un cuadro de Vermeer se deja ver cinco segundos y se va. Luego vuelve, y te quedas lo que quieras.
 - **Tu limón**: una hoja en la propia portada para dibujarlo de memoria.
 
@@ -38,7 +38,7 @@ En «Sin línea», `bulto.js` convierte la mancha en relieve: la sombra dice hac
 
 `lapiz.js` son los lápices, tintas y pinceles sobre papel. Lo usan Trazo, para la línea, y Sin línea, para la mancha.
 
-Las nueve mesas de `img/mesa/` son capturas de «¿Dónde pongo el limón?».
+Las nueve mesas de `img/mesa/` son capturas de la mesa de «¿Dónde pongo el Fuji?». Ahora no las usa ninguna página; se guardan para enseñarlas donde no haya WebGL. `img/ola.webp` es la foto de `limon/maestros/hokusai.webp`, más pequeña.
 
 La pared de «Quedarse» (`img/pared.webp` y `portada/quedarse.jpg`) se dibuja con `taller/pared.html`.
 

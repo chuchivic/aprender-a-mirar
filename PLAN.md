@@ -77,9 +77,9 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 
 ### 1. Las dos lentas
 
-- [ ] Limón: Hokusai pasa a ser el primero de los tres maestros (`O`, en `limon/maestros.js`). Ojo: el enlace a Quedarse (`k===2`) y las frases de `vuelve` van por número, no por cuadro.
-- [ ] Limón: se entra por los maestros y al acabar se pasa a la mesa. Hoy es al revés: `vacio.js` ofrece «A los maestros» y `maestros.js` termina en «Volver a la mesa». Los enlaces `#jarra`, `#marco`, `#vacio` y `#maestros` siguen valiendo.
-- [ ] Limón: título, `description`, `og:`, `claude:search` e imagen de `portada/`.
+- [x] Limón: Hokusai pasa a ser el primero de los tres maestros (`O`, en `limon/maestros.js`). Ojo: el enlace a Quedarse (`k===2`) y las frases de `vuelve` van por número, no por cuadro.
+- [x] Limón: se entra por los maestros y al acabar se pasa a la mesa. Hoy es al revés: `vacio.js` ofrece «A los maestros» y `maestros.js` termina en «Volver a la mesa». Los enlaces `#jarra`, `#marco`, `#vacio` y `#maestros` siguen valiendo.
+- [x] Limón: título, `description`, `og:`, `claude:search` e imagen de `portada/`.
 - [x] Quedarse: el orden nuevo, en `cuadro/quedarse.js`. `recuerdo` va a una escena que pone el cuadro bajo las marcas (sale de `entonces`), y de ahí a `detalles` y `acercarse`. El minuto, las preguntas y el dibujo cuelgan del final.
 - [x] Quedarse: lo guardado por quien ya vino se sigue leyendo igual (`marcas`, `notas`, `trazos`, `visto`).
 

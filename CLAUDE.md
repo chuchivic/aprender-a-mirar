@@ -16,7 +16,7 @@ Siete experiencias interactivas sobre dibujo y pintura, más una portada. HTML, 
 | `sin-linea/` | Sin línea | La mancha, el volumen y con qué se mancha | `index.html`, `bulto.js` (el relieve) y `lapiz.js`, en la raíz |
 | `pensar-a-mano/` | Pensar a mano | Para qué se dibuja | todo en `index.html` |
 | `color/` | El color inocente | El color y sus vecinos | un `.js` por parte; `comun.js` tiene lo que comparten |
-| `limon/` | ¿Dónde pongo el limón? | La composición | un `.js` por parte; ver su README |
+| `limon/` | ¿Dónde pongo el Fuji? | La composición | un `.js` por parte; ver su README |
 | `cuadro/` | Quedarse | Mirar un solo cuadro | `quedarse.js` |
 
 Las cinco paradas van en este orden: blanco, trazo, sin-linea, pensar-a-mano, color. Limón, Quedarse y «Tu limón» son propinas, fuera del recorrido.
@@ -88,6 +88,8 @@ No hay tests. Levanta un servidor en la raíz con `python3 -m http.server 8000` 
 - escritorio, 1440×900
 
 En todas: sin errores en consola, sin desplazamiento horizontal y con el gesto principal probado de verdad. Si tocas algo común, pasa por la portada y por todas las experiencias que lo usan.
+
+`node taller/revisa.mjs` abre las ocho páginas en esas siete medidas y avisa de lo roto (o solo las que le digas: `limon cuadro`). Después de él sigue haciendo falta mirar y probar el gesto.
 
 Con Playwright:
 

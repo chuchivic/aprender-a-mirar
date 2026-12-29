@@ -30,7 +30,10 @@ function chocan(){if(!jarra.hay)return;const{ux,uz,h}=hueco();if(h>=0)return;con
   limon.pos[0]-=ux*h;limon.pos[1]-=uz*h;if(v<0){const r=limon.meta?1:1.35;limon.vel[0]-=ux*v*r;limon.vel[1]-=uz*v*r}
   /* si el limón ya no cabe, la que cede es la jarra */
   if(!limon.meta||jarra.meta){encaja(limon);const q=hueco();if(q.h<-1e-4){jarra.pos[0]+=q.ux*q.h;jarra.pos[1]+=q.uz*q.h;jarra.vel=[0,0]}}}
-function paso(t){pid=0;const crudo=t-ant,dt=Math.min(40,crudo||16);ant=t;if(!m.listo)return;T+=dt/1000;const s=dt/1000;
+function paso(t){pid=0;const crudo=t-ant,dt=Math.min(40,crudo||16);ant=t;
+  /* los maestros no esperan a la mesa, ni la necesitan */
+  if(!m.listo){if(!Juego.tapada)return;T+=dt/1000;for(const f of Juego.antes)f(dt);nombra(dt);if(!calma||Juego.vivo)pide();return}
+  T+=dt/1000;const s=dt/1000;
   if(crudo<100)cuida(crudo);
   /* mientras nadie toca, el limón se pasea solo */
   if(!tocado&&!calma){const k=T-2.6;if(k>0){const f=(k%15)/5,i=Math.floor(f),e=lim((f-i)*5/2.6,0,1),q=e*e*(3-2*e),z=[[.70,1.35],[.24,1.05],[.80,2.35]],A=z[i],B=z[(i+1)%3],zz=A[1]+(B[1]-A[1])*q;limon.meta=[xEn(A[0]+(B[0]-A[0])*q,zz),zz]}}
@@ -129,20 +132,20 @@ function juntos(){const l=en(limon),j=en(jarra),rl=Math.abs(m.pant([limon.pos[0]
 function nombra(dt){if(!tocado||T<hasta)return;const z=lector?lector():jarra.hay?juntos():solo();if(!z)return;if(z!==nueva){nueva=z;espera=0}espera+=dt;const quieto=Math.hypot(...limon.vel)+Math.hypot(...jarra.vel)<.5;if((espera>(quieto?160:420)||calma)&&z!==zona){zona=z;di(FRASES[z]||Juego.frases[z])}}
 function di(t){if(voz.textContent===t)return;voz.classList.remove('entra');void voz.offsetWidth;voz.textContent=t;voz.classList.add('entra')}
 /* abajo, una sola cosa cada vez: la luz, la jarra, que la jarra se gira */
-function avisa(){let t='';if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)entra.hidden=false;else if(movidos>=2)t='Toca la pared y mueve también la luz.'}else if(etapa==='mesa'&&(jarraMovida>=5||girada&&jarraMovida>=3)){entra.textContent='Traer un marco';entra.hidden=false}else if(etapa==='mesa'&&!girada&&jarraMovida>=2)t='Toca la jarra y se da la vuelta.';
+function avisa(){let t='';if(etapa!=='mesa');else if(!jarra.hay){if(movidos>=4||luzTocada&&movidos>=1)entra.hidden=false;else if(movidos>=2)t='Toca la pared y mueve también la luz.'}else if(jarraMovida>=5||girada&&jarraMovida>=3){entra.textContent='Traer un marco';entra.hidden=false}else if(!girada&&jarraMovida>=2)t='Toca la jarra y se da la vuelta.';
   if(t)pista.textContent=t;pista.classList.toggle('sale',!!t)}
 
 /* lo que usan las partes siguientes (marco.js) */
 window.Cuenta?.en('mesa');
 window.Juego={antes:[],toca:null,xEn,avisar:avisa,limon,jarra,en,di,pide,calma,frases:{},vivo:false,get m(){return m},get W(){return W},get H(){return H},
   /* f: la función que nombra lo que se ve; sin ella, las cosas vuelven a moverse */
-  parte(n,f,t){etapa=n;window.Cuenta?.en(n);Juego.tapada=n==='pared'||n==='maestros';lector=f||null;tocado=true;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
+  parte(n,f,t){etapa=n;window.Cuenta?.en(n);Juego.tapada=n==='pared'||n==='maestros';lector=f||null;/* en la mesa recién puesta, el limón se pasea hasta que alguien lo toca */tocado=n!=='mesa'||movidos>0||jarra.hay;zona=n;nueva='';espera=0;hasta=calma?Infinity:T+3;for(const o of[limon,jarra]){o.meta=null;o.vel=[0,0];o.asa.hidden=n!=='mesa'}asaF.hidden=n!=='mesa';cv.classList.remove('encima');entra.hidden=true;if(n==='mesa')t=!m.listo&&Juego.falla||(tocado?'':t);if(t)di(t);if(n==='mesa')hasta=0;avisa();pide()},
   habla};
 /* ---- empezar ---- */
 m=new Mesa(cv,()=>{W=cv.clientWidth;H=cv.clientHeight;if(!empezado){empezado=true;limon.pos=[xEn(.70,1.35),1.35];if(calma)luz=[...quiere];setTimeout(()=>{if(!luzTocada){llamaMeta=0;pide()}},calma?0:3200);document.body.classList.add('lista');Juego.salta?.()}
   else for(const o of[limon,jarra])if(o.hay&&!o.fuera){const[a,b]=topes(o,o.pos[1]);o.pos[0]=lim(o.pos[0],a,b)}pide()});
-m.falla=()=>di('No he podido traer la pintura. Prueba a recargar la página.');
-if(!m.gl)di('Este navegador no puede encender la luz de este cuadro (necesita WebGL 2).');
+m.falla=()=>{Juego.falla='No he podido traer la pintura. Prueba a recargar la página.';if(etapa==='mesa')di(Juego.falla)};
+if(!m.gl)di(Juego.falla='Este navegador no puede encender la luz de esta mesa (necesita WebGL 2).');
 document.addEventListener('visibilitychange',()=>{ant=performance.now();pide()});
 window.prueba=(a,b,l)=>(l&&habla(),a&&(limon.pos=[xEn(a[0],a[1]),a[1]]),b&&(jarra.pos=[xEn(b[0],b[1],jarra.y),b[1]]),l&&(quiere=l,luz=[...l]),{limon:limon.pos,jarra:jarra.pos,zona,hueco:hueco().h,escala:m.escala,pl:en(limon),pj:en(jarra),L:m.L});
 }

@@ -61,19 +61,21 @@ mar.addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],Arrow
 /* ---- entrar, colgar, volver ---- */
 const pon=(q,b)=>{q.hidden=!b};
 J.marco=()=>{pon(pared,false);pon(capa,true);document.body.classList.add('fijo');tocado=false;t0=0;const U=muestras();M=U;r=[...U[0]];a=calma?[...r]:cabe([0,0,1,1]);coloca();J.parte('marco',lee,fotos.length?'Otra vez. Las cosas siguen donde estaban.':'Ahora no se mueve nada. Te mueves tú.');mar.focus({preventScroll:true})};
-const mesa=()=>{pon(capa,false);pon(pared,false);fotos=[];sitio.replaceChildren();document.body.classList.remove('fijo');J.parte('mesa');limon.asa.focus({preventScroll:true})};
+const mesa=()=>{pon(capa,false);pon(pared,false);fotos=[];sitio.replaceChildren();document.body.classList.remove('fijo');J.parte('mesa',null,'Ahora te toca. Arrastra el limón.');limon.asa.focus({preventScroll:true})};
 $('#colgar').addEventListener('click',()=>{tocado=true;const z=lee(),c=J.m.recorta(a,1000);J.cuelga(c,CARTELA[z]+(fotos.length?'':'. Óleo sobre pantalla'));
   const sigue=['Llenar la mesa',()=>{descuelga();J.vacio()}],otro=['Recortar otro',()=>{const q=[...a];J.marco();tocado=true;r=q;a=[...q]}];
   J.pared(['Ya es un cuadro.','La misma mesa. Otro cuadro.','Tres cuadros, y no has movido ni el limón.'][fotos.length-1],fotos.length<3?[otro,sigue]:[sigue,['Volver a la mesa',mesa]])});
 $('#deja-marco').addEventListener('click',mesa);
-/* la pared, para esta parte y para las siguientes: lo que se dice y dos botones [texto, qué hace] */
+/* la pared, para esta parte y para las siguientes: lo que se dice y sus botones [texto, qué hace], o [texto, adónde lleva] */
 const descuelga=()=>{fotos=[];sitio.replaceChildren();pon(pared,false);pon(capa,false)};
 J.cuelga=(c,t)=>{const f=document.createElement('figure'),p=document.createElement('figcaption');c.setAttribute('role','img');c.setAttribute('aria-label',t);p.textContent=t;f.append(c,p);fotos.push(f);sitio.append(f)};
 J.descuelga=descuelga;J.mesa=mesa;
-J.pared=(t,B)=>{pon(capa,false);pon(pared,true);document.body.classList.add('fijo');const p=pared.querySelector('.pie');p.replaceChildren(...B.map(([s,f],i)=>{const b=document.createElement('button');b.className=i?'b otro':'b';b.textContent=s;b.addEventListener('click',f);return b}));J.parte('pared',()=>'',t);reparte();p.firstChild.focus({preventScroll:true})};
+J.pared=(t,B)=>{pon(capa,false);pon(pared,true);document.body.classList.add('fijo');const p=pared.querySelector('.pie');p.replaceChildren(...B.map(([s,f],i)=>{const b=document.createElement(f.call?'button':'a');b.className=i?'b otro':'b';b.textContent=s;if(f.call)b.addEventListener('click',f);else b.href=f;return b}));J.parte('pared',()=>'',t);reparte();p.firstChild.focus({preventScroll:true})};
 /* todos con la misma cantidad de pintura, tan grandes como quepan */
 function reparte(){if(pared.hidden)return;sitio.style.paddingTop=cab.offsetHeight-8+'px';const W=sitio.clientWidth-2*parseFloat(getComputedStyle(sitio).paddingLeft);
   for(let A=Math.min(560,J.H*.62);A>=96;A*=.94){for(const f of fotos){const c=f.firstChild,q=c.width/c.height;c.style.width=Math.min(W,A*Math.sqrt(q))+'px'}if(pared.scrollHeight<=pared.clientHeight+1)break}}
-new ResizeObserver(()=>{if(!capa.hidden){r=cabe(r);M=muestras();coloca();J.pide()}reparte()}).observe(pared.parentElement);document.fonts?.ready.then(reparte);
+new ResizeObserver(()=>{if(!capa.hidden){r=cabe(r);M=muestras();coloca();J.pide()}reparte()}).observe(pared.parentElement);
+/* el botón de compartir llega ocupando toda la altura y luego encoge: entonces se vuelven a medir */
+new ResizeObserver(reparte).observe(sitio);document.fonts?.ready.then(reparte);
 window.pruebaMarco=q=>{if(q){tocado=true;r=cabe(q);a=[...r];J.habla();J.pide()}return{a,zona,L:caja(puntosL()),Q:caja(puntosJ())}};
 }

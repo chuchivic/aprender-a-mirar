@@ -57,6 +57,6 @@ window.FRASES = {
   'sin-linea': 'He manchado una sombra y de repente había un bulto. Lo he hecho yo, con estas manos.',
   'pensar-a-mano': 'He garabateado una hoja entera y resulta que estaba pensando. Quién lo iba a decir.',
   color: 'Este gris no cambia. Tus ojos van a jurar que sí. ¿A quién crees?',
-  limon: 'Llevo diez minutos moviendo un limón. Necesito una segunda opinión.',
+  limon: 'He movido el monte Fuji un palmo y he estropeado un Hokusai. Ven a verlo antes de que lo devuelva.',
   cuadro: 'He visto un cuadro cinco segundos y juraría que había un gato. Mira tú.'
 };
