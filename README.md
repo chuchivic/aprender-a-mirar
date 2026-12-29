@@ -58,6 +58,7 @@ En local: `python3 -m http.server 8000` y abre `http://localhost:8000/`.
 
 ## Lo que queda
 
+- **El rediseño.** Está en [PLAN.md](PLAN.md), por fases. Lo de Blanco de aquí abajo es su fase 4.
 - **Probar en un móvil de verdad.** Hasta ahora solo se ha visto en un navegador simulado. Sobre todo, la barra que vuelve al subir (Blanco, Trazo y Sin línea) y que la sábana de Blanco y «Juntos», de Color, quepan con sus botones.
 - **Mirar las estadísticas de Blanco** cuando haya unas semanas de datos: comparar el `llega` de cada parte y ver dónde cae.
 - **Solo si cae**, reordenar Blanco o darle un recorrido corto, como el de Color.
