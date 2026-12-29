@@ -158,9 +158,9 @@ function entrada() {
   const v = deAntes(), creditos = () => $('#creditos').showModal();
   const marcas = v && (v.marcas.length || v.notas.length || v.trazos.length);
   if (v) di('entrada', `<h1>Quedarse</h1><p>${marcas ? 'Lo que señalaste la otra vez sigue aquí.' : 'La otra vez ya te quedaste un minuto.'}</p>
-    <div class="fila"><button class="si" id="b-sigue">${marcas ? 'Seguir con mis marcas' : 'Ir a las preguntas'}</button><button id="b-ver">Empezar otra vez</button><button class="hilo" id="b-cred">Créditos</button></div>`,
-    {'b-sigue': () => trae($('#b-sigue'), () => { mio = v; v.visto ? pregunta(0) : aviso() }), 'b-ver': vistazo, 'b-cred': creditos}, false);
-  else di('entrada', `<h1>Quedarse</h1><p>Diez minutos ante un solo cuadro. Lo verás cinco segundos y se irá.</p>
+    <div class="fila"><button class="si" id="b-sigue">${marcas ? 'Seguir con mis marcas' : 'Volver al cuadro'}</button><button id="b-ver">Empezar otra vez</button><button class="hilo" id="b-cred">Créditos</button></div>`,
+    {'b-sigue': () => trae($('#b-sigue'), () => { mio = v; hay() ? contraste() : elegir() }), 'b-ver': vistazo, 'b-cred': creditos}, false);
+  else di('entrada', `<h1>Quedarse</h1><p>Un solo cuadro. Lo verás cinco segundos y se irá.</p>
     <div class="fila"><button class="si" id="b-ver">Ver el cuadro</button><button class="hilo" id="b-cred">Créditos</button></div>`,
     {'b-ver': vistazo, 'b-cred': creditos}, false);
 }
@@ -176,7 +176,7 @@ async function trae(b, sigue) {              // espera a la foto; si no llega, l
 /* 1. Un vistazo */
 function vistazo() { trae($('#b-ver'), echa) }
 function echa() {
-  mio = nada(); escena = 'vistazo';
+  mio = nada(); hechos.clear(); escena = 'vistazo';
   calla(); sala.className = 'quieta'; nombra(CUADRO); pinta(); ensena(true);
   cuenta(VISTAZO + .6, () => { ensena(false); cuenta(.7, recuerdo) });
 }
@@ -190,7 +190,7 @@ function recuerdo() {
     <form><input id="r-nombre" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="Escribe lo que recuerdas" placeholder="O escríbelo aquí"></form>
     <p id="notas" hidden></p>
     <div class="fila"><button id="r-ya">No me acuerdo de nada</button><button class="hilo" id="r-quita" hidden>Quitar lo último</button></div>`,
-    {'r-ya': () => { apunta(); guarda(); aviso() }, 'r-quita': quita});
+    {'r-ya': () => { apunta(); guarda(); contraste() }, 'r-quita': quita});
   const campo = $('#r-nombre');
   campo.oninput = () => { if (elegida) { elegida.n = campo.value; cuelga() } else $('#r-ya').textContent = campo.value.trim() || hay() ? 'Eso es todo' : 'No me acuerdo de nada' };
   voz.querySelector('form').onsubmit = e => { e.preventDefault(); apunta(); campo.blur() };
@@ -229,13 +229,33 @@ function cuelga() {
   $('#notas').hidden = !mio.notas.length; $('#notas').textContent = mio.notas.join(' · ');
 }
 
-/* 2. Quedarse */
-function aviso() {
-  capa.replaceChildren(); mira.hidden = true; tocable(false); nombra('El sitio del cuadro, vacío.');
-  di('aviso', `<h2>Ahora vuelve, y se queda un minuto.</h2><p>No hay que hacer nada, ni se moverá nada. Al acabar te aviso. Si quieres algo antes, toca.</p>
-    <div class="fila"><button class="si" id="a-si">Quedarme</button><button class="hilo" id="a-no">Ir a las preguntas</button></div>`,
-    {'a-si': quedarse, 'a-no': () => pregunta(0)});
+/* 2. El cuadro vuelve enseguida, debajo de lo que se ha señalado. La página no dice si coincide. */
+function contraste() {
+  mira.hidden = true; tocable(false); nombra(CUADRO + (mio.marcas.length ? ' Encima, lo que has señalado.' : ''));
+  cam = {x: .5, y: .5, z: 1}; destino = senal = viaje = null; lienzo.classList.remove('dentro'); pinta(); ensena(true, true);
+  di('contraste', `<h2>${hay() ? 'Aquí está. Y lo tuyo, encima.' : 'Aquí está.'}</h2><p id="notas" hidden></p>
+    <div class="fila"><button class="si" id="x-s">Siguiente</button><button id="x-v" hidden>Quitar mis marcas</button></div>`,
+    {'x-s': () => { capa.hidden = false; capa.replaceChildren(); detalles() },
+     'x-v': e => { capa.hidden = !capa.hidden; e.target.textContent = capa.hidden ? 'Poner mis marcas' : 'Quitar mis marcas' }});
+  elegida = null; cuelga();
+  if (hay() && !mio.marcas.length) voz.querySelector('h2').textContent = 'Aquí está. Tú has dicho:';
+  $('#x-v').hidden = !mio.marcas.length;
+  $('#notas').hidden = !mio.notas.length; $('#notas').textContent = mio.notas.join(' · ');
 }
+/* 5. Quien quiera, se queda. Nada de esto hace falta para acabar; lo que ya se ha hecho no se vuelve a ofrecer. */
+const hechos = new Set();
+function elegir() {
+  clearTimeout(ocultar); reloj = null; despierta(false); senal = viaje = null; sala.className = '';
+  capa.replaceChildren(); mira.hidden = hoja.hidden = true; hoja.classList.remove('abierta'); hoja.removeAttribute('tabindex');
+  tocable(false); nombra(CUADRO); ve({x: .5, y: .5, z: 1}); pinta(); ensena(true, true);
+  const quedan = [['rato', 'Un minuto', quedarse], ['preguntas', 'Cinco preguntas', () => pregunta(0)], ['dibujo', 'Dibujarlo de memoria', dibujo]].filter(([n]) => !hechos.has(n));
+  if (!quedan.length) return otraVez();
+  di('elegir', `<h2>${hechos.size ? '¿Algo más?' : 'Ya lo has visto. ¿Te quedas?'}</h2>
+    ${hechos.has('rato') ? '' : '<p>El minuto, sin hacer nada. Yo te aviso.</p>'}
+    <div class="fila">${quedan.map(([n, t], i) => `<button${i ? '' : ' class="si"'} id="l-${n}">${t}</button>`).join('')}<button class="hilo" id="l-fin">Acabar</button></div>`,
+    {...Object.fromEntries(quedan.map(([n, , f]) => ['l-' + n, f])), 'l-fin': () => hechos.size ? otraVez() : final()});
+}
+/* Un minuto */
 let ocultar = 0;
 function quedarse() {
   escena = 'quedarse'; sala.className = 'quieta'; calla(); nombra(CUADRO + ' Intro para pausar o seguir.');
@@ -246,9 +266,9 @@ function asoma() {                           // alguien ha tocado: aquí seguimo
   clearTimeout(ocultar);
   const parado = reloj?.parado;
   di('quedarse', `<h2>${parado ? 'En pausa.' : 'Sigue mirando. No hay prisa.'}</h2>
-    <div class="fila"><button id="q-p">${parado ? 'Seguir mirando' : 'Pausar'}</button><button class="hilo" id="q-s">Ir a las preguntas</button></div>`,
+    <div class="fila"><button id="q-p">${parado ? 'Seguir mirando' : 'Pausar'}</button><button class="hilo" id="q-s">Dejarlo</button></div>`,
     {'q-p': () => { reloj.parado = !parado; despierta(parado); pide(); parado ? (calla(), lienzo.focus({preventScroll: true})) : asoma() },
-     'q-s': () => pregunta(0)}, false);
+     'q-s': elegir}, false);
   if (!parado) ocultar = setTimeout(function va() {
     if (escena !== 'quedarse' || reloj?.parado) return;
     if (voz.contains(document.activeElement)) { ocultar = setTimeout(va, 3000); return }
@@ -257,12 +277,12 @@ function asoma() {                           // alguien ha tocado: aquí seguimo
 }
 function finRato() {
   clearTimeout(ocultar); despierta(false); sala.className = ''; tocable(false);
-  mio.visto = true; guarda();
+  mio.visto = true; hechos.add('rato'); guarda();
   di('finrato', `<h2>Ha pasado un minuto.</h2><div class="fila"><button class="si" id="f-s">Seguir</button><button id="f-m">Quedarme otro poco</button></div>`,
-    {'f-s': () => pregunta(0), 'f-m': quedarse});
+    {'f-s': elegir, 'f-m': quedarse});
 }
 
-/* 3. Las preguntas. La página no contesta: señala. */
+/* Las preguntas. La página no contesta: señala. */
 const PREGUNTAS = [
   {q: '¿De dónde viene la luz?', r: 'De aquí. Y debajo deja su sombra.',
    cam: {x: .5, y: .5, z: 1},
@@ -283,7 +303,7 @@ const PREGUNTAS = [
 let cual = 0;
 function pregunta(i) {
   clearTimeout(ocultar); reloj = null; despierta(false); sala.className = ''; cual = i; senal = null;
-  viaje = null; aclara(1); ensena(true); ve({x: .5, y: .5, z: 1}); pinta();
+  viaje = null; ensena(true); ve({x: .5, y: .5, z: 1}); pinta();
   tocable(true); nombra(CUADRO + ' Intro para acercarte, flechas para moverte, Escape para alejarte.');
   di('pregunta', `<h2>${PREGUNTAS[i].q}</h2><p id="p-guia"></p>
     <div class="fila"><span class="muestras" id="p-m" hidden></span><button id="p-s">${PREGUNTAS[i].b || 'Señálalo'}</button><button class="hilo" id="p-n">Siguiente</button></div>`,
@@ -294,7 +314,7 @@ function pregunta(i) {
       if (p.muestras) { $('#p-m').hidden = false; $('#p-m').innerHTML = p.muestras.map(c => `<i style="background:${c}"></i>`).join('') }
       $('#p-s').hidden = true; $('#p-n').className = 'si'; $('#p-n').focus({preventScroll: true});
     },
-    'p-n': () => i + 1 < PREGUNTAS.length ? pregunta(i + 1) : acercarse()});
+    'p-n': () => i + 1 < PREGUNTAS.length ? pregunta(i + 1) : (hechos.add('preguntas'), elegir())});
   guia();
 }
 function guia() {
@@ -318,7 +338,7 @@ function acercarse() {
   nombra(CUADRO + ' Intro para entrar por la jarra.');
   di('acercarse', `<h2>Acércate todo lo que puedas.</h2><p>Toca un sitio del cuadro. Entrarás despacio.</p>
     <div class="fila"><button id="e-j">Entrar por la jarra</button><button class="hilo" id="e-n">Siguiente</button></div>`,
-    {'e-j': () => entra(JARRA), 'e-n': detalles});
+    {'e-j': () => entra(JARRA), 'e-n': elegir});
 }
 function entra(p) {
   destino = null; cam = {x: .5, y: .5, z: 1}; viaje = {p, t: 0, va: 1}; anda();
@@ -355,10 +375,10 @@ function dentro() {
 function fuera() {
   viaje = null; tocable(true); nombra(CUADRO + ' Intro para entrar por la jarra.');
   di('acercarse', `<h2>Y desde aquí, otra vez una mujer.</h2><p>Puedes tocar otro sitio y volver a entrar.</p>
-    <div class="fila"><button class="si" id="e-n">Siguiente</button></div>`, {'e-n': detalles});
+    <div class="fila"><button class="si" id="e-n">Siguiente</button></div>`, {'e-n': elegir});
 }
 
-/* 5. Por si no lo viste. Solo lo que no se haya señalado ni escrito al principio. */
+/* 3. Por si no lo viste. Solo lo que no se haya señalado ni escrito al principio. */
 const DETALLES = [
   {d: 'Una cinta azul, fuera del cofre.', si: /cinta|lazo/i, en: [.95, .747], cam: {x: .88, y: .74, z: 3.6}, lineas: [aro(.948, .747, .036, .044)]},
   {d: 'Unas cuentas que brillan, en el borde del cofre.', si: /cuenta|perla|collar/i, en: [.98, .735], cam: {x: .9, y: .74, z: 5}, lineas: [aro(.975, .737, .021, .02)]},
@@ -368,7 +388,7 @@ const DETALLES = [
 function detalles() {
   const dicho = [...mio.marcas.map(m => m.n), ...mio.notas].join(' ');
   const quedan = DETALLES.filter(o => !o.si.test(dicho) && !mio.marcas.some(m => Math.hypot(m.x - o.en[0], m.y - o.en[1]) < .06));
-  quedan.length ? detalle(quedan, 0) : dibujo();
+  quedan.length ? detalle(quedan, 0) : acercarse();
 }
 function detalle(lista, i) {
   const o = lista[i], ultimo = i + 1 === lista.length;
@@ -376,10 +396,10 @@ function detalle(lista, i) {
   senal = {lineas: o.lineas, t: 0}; ve(o.cam);
   di('detalle', `${i ? '' : '<p>Por si no lo viste.</p>'}<h2>${o.d}</h2>
     <div class="fila"><button class="si" id="d-n">${ultimo ? 'Siguiente' : 'Otra cosa'}</button>${ultimo ? '' : '<button class="hilo" id="d-s">Ya está</button>'}</div>`,
-    {'d-n': () => ultimo ? dibujo() : detalle(lista, i + 1), ...(!ultimo && {'d-s': dibujo})});
+    {'d-n': () => ultimo ? acercarse() : detalle(lista, i + 1), ...(!ultimo && {'d-s': acercarse})});
 }
 
-/* 6. De memoria. Cuatro trazos en el hueco; después, el cuadro debajo. */
+/* De memoria. Cuatro trazos en el hueco; después, el cuadro debajo. */
 const TRAZOS = 4, NUMERO = ['', 'Te queda un trazo.', 'Te quedan dos trazos.', 'Te quedan tres trazos.', 'Cuatro trazos, los que quieras.'];
 let vivo = null;                             // el trazo que se está haciendo
 const hx = hoja.getContext('2d');
@@ -403,7 +423,7 @@ function dibujo() {
   hoja.hidden = false; hoja.style.opacity = 1; hoja.classList.add('abierta'); hoja.tabIndex = 0; pintaHoja();
   di('dibujo', `<h2>Ahora, de memoria.</h2><p id="t-guia"></p>
     <div class="fila"><button id="t-c">Saltar esto</button><button class="hilo" id="t-q" hidden>Quitar el último</button></div>`,
-    {'t-c': () => mio.trazos.length ? compara() : otraVez(), 't-q': () => { suelta(); mio.trazos.pop(); pintaHoja(); cuentaTrazos() }});
+    {'t-c': () => mio.trazos.length ? compara() : (hechos.add('dibujo'), elegir()), 't-q': () => { suelta(); mio.trazos.pop(); pintaHoja(); cuentaTrazos() }});
   cuentaTrazos();
 }
 function cuentaTrazos() {
@@ -425,7 +445,7 @@ function compara() {
   pinta(); ensena(true, true); nombra(CUADRO + ' Encima, tus trazos.');
   di('compara', `<h2>Esto es lo que se quedó contigo.</h2>
     <div class="fila"><button class="si" id="k-s">Siguiente</button><button id="k-v">Quitar mis trazos</button></div>`,
-    {'k-s': otraVez, 'k-v': e => {
+    {'k-s': () => { hechos.add('dibujo'); elegir() }, 'k-v': e => {
       const fuera = hoja.style.opacity !== '0';
       hoja.style.opacity = fuera ? 0 : 1; e.target.textContent = fuera ? 'Poner mis trazos' : 'Quitar mis trazos';
     }});
@@ -453,7 +473,7 @@ hoja.addEventListener('keydown', e => {
   mira.hidden = false; mira.style.left = punta.x * 100 + '%'; mira.style.top = punta.y * 100 + '%';
 });
 
-/* 7. Otra vez el vistazo, los mismos segundos, y al lado lo que se dijo entonces. */
+/* 6. Para quien se ha quedado: otra vez el vistazo, los mismos segundos, y al lado lo que se dijo entonces. */
 function otraVez() {
   senal = viaje = null; hoja.hidden = true; mira.hidden = true; hoja.classList.remove('abierta');
   ensena(false); tocable(false); nombra('El sitio del cuadro, vacío.');

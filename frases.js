@@ -58,5 +58,5 @@ window.FRASES = {
   'pensar-a-mano': 'He garabateado una hoja entera y resulta que estaba pensando. Quién lo iba a decir.',
   color: 'Este gris no cambia. Tus ojos van a jurar que sí. ¿A quién crees?',
   limon: 'Llevo diez minutos moviendo un limón. Necesito una segunda opinión.',
-  cuadro: 'Diez minutos, un cuadro, nada que hacer. ¿Aguantas?'
+  cuadro: 'He visto un cuadro cinco segundos y juraría que había un gato. Mira tú.'
 };

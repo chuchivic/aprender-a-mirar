@@ -13,7 +13,7 @@ El recorrido tiene cinco paradas:
 Y aún queda zumo, tres propinas:
 
 - **[¿Dónde pongo el limón?](limon/)**: qué cambia cuando mueves las cosas. Una mesa, una llama y tres maestros desmontados.
-- **[Quedarse](cuadro/)**: solo mirar. Diez minutos ante un cuadro de Vermeer.
+- **[Quedarse](cuadro/)**: solo mirar. Un cuadro de Vermeer se deja ver cinco segundos y se va. Luego vuelve, y te quedas lo que quieras.
 - **Tu limón**: una hoja en la propia portada para dibujarlo de memoria.
 
 **Pruébalas:** https://chuchivic.github.io/aprender-a-mirar/

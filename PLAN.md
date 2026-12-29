@@ -70,7 +70,7 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 
 ### 0. Red
 
-- [ ] `taller/revisa.mjs`: abre las ocho páginas en las siete medidas de `CLAUDE.md` y avisa de errores en consola, desplazamiento horizontal y botones de menos de 44 px. Sin dependencias en el repo: usa el Playwright que haya.
+- [x] `taller/revisa.mjs`: abre las ocho páginas en las siete medidas de `CLAUDE.md` y avisa de errores en consola, desplazamiento horizontal y botones de menos de 44 px. Sin dependencias en el repo: usa el Playwright que haya.
 - [ ] Trazo: la tira de manos (`.manos`) se desplaza con teclado. Es el único fallo serio que da axe en las ocho páginas, recién cargadas.
 - [ ] Trazo, Pensar a mano y Color: un `<main>`, que no tienen.
 - [ ] Apuntar las estadísticas de hoy: cuánta gente entra en cada página, cuánta prueba algo y en qué parte se va.
@@ -80,8 +80,8 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 - [ ] Limón: Hokusai pasa a ser el primero de los tres maestros (`O`, en `limon/maestros.js`). Ojo: el enlace a Quedarse (`k===2`) y las frases de `vuelve` van por número, no por cuadro.
 - [ ] Limón: se entra por los maestros y al acabar se pasa a la mesa. Hoy es al revés: `vacio.js` ofrece «A los maestros» y `maestros.js` termina en «Volver a la mesa». Los enlaces `#jarra`, `#marco`, `#vacio` y `#maestros` siguen valiendo.
 - [ ] Limón: título, `description`, `og:`, `claude:search` e imagen de `portada/`.
-- [ ] Quedarse: el orden nuevo, en `cuadro/quedarse.js`. `recuerdo` va a una escena que pone el cuadro bajo las marcas (sale de `entonces`), y de ahí a `detalles` y `acercarse`. El minuto, las preguntas y el dibujo cuelgan del final.
-- [ ] Quedarse: lo guardado por quien ya vino se sigue leyendo igual (`marcas`, `notas`, `trazos`, `visto`).
+- [x] Quedarse: el orden nuevo, en `cuadro/quedarse.js`. `recuerdo` va a una escena que pone el cuadro bajo las marcas (sale de `entonces`), y de ahí a `detalles` y `acercarse`. El minuto, las preguntas y el dibujo cuelgan del final.
+- [x] Quedarse: lo guardado por quien ya vino se sigue leyendo igual (`marcas`, `notas`, `trazos`, `visto`).
 
 ### 2. La pared
 
