@@ -105,6 +105,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#e3b93c;cursor:po
 #par span{padding:34px 10px 10px;font-size:16px;line-height:1.15;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end}#par b{font-weight:600;font-size:18px}
 
 section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:auto}
+/* primero se prueba: el taller abre la sección, con su título, y el cuadro va detrás */
+:is(.taller,#h-taller,#s-taller) h2{font-size:clamp(28px,3vw,40px);line-height:1.08}.taller:first-child,#h-taller:first-child,#s-taller:first-child,.caja>:is(.taller,#h-taller):first-child{margin-top:0}
+.despues{margin-top:clamp(60px,8vw,120px)}
 #negro .caja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px)}#negro h2+div{padding-top:6px}
 #nieve{background:#a2a2c5;color:#1f1d40}
 #nieve .caja{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,4vw,60px);align-items:end}
@@ -178,7 +181,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 @media(max-width:800px),(max-height:480px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1){.percance{position:static;max-width:none;justify-self:stretch;margin-inline:14px}.percance button{min-height:44px}}
 /* móvil de pie: primero se lee, luego el lienzo, y pegado a él lo que se usa al pintar */
 @media(max-width:800px) and (min-height:481px),(pointer:coarse) and (max-width:1100px) and (max-aspect-ratio:1/1){.taller,#h-taller,#s-taller{gap:16px}:is(.taller,#h-taller,#s-taller)>div:not(.tela,.percance){display:contents}
-:is(.taller,#h-taller,#s-taller)>div>:is(h3,h3+p,#h-ve){order:-1;margin-top:0}:is(.taller,#h-taller,#s-taller)>div:not(.tela,.percance)>*{order:1;margin-top:0!important}:is(.taller,#h-taller,#s-taller)>div>.voz{order:2}:is(.taller,#h-taller,#s-taller)>div>:is(h3,h3+p,#h-ve){order:-1}.taller>div>#d-bordes{order:0}
+:is(.taller,#h-taller,#s-taller)>div>:is(h2,h3,h2+p,h3+p,#h-ve){order:-1;margin-top:0}:is(.taller,#h-taller,#s-taller)>div:not(.tela,.percance)>*{order:1;margin-top:0!important}:is(.taller,#h-taller,#s-taller)>div>.voz{order:2}:is(.taller,#h-taller,#s-taller)>div>:is(h2,h3,h2+p,h3+p,#h-ve){order:-1}.taller>div>#d-bordes{order:0}
 .taller .tela,#h-taller .tela,#s-taller .tela{width:100%}#d-colores button,#s-colores button{padding-inline:11px}#d-colores .tarro::before,#s-colores .tarro::before{margin-right:7px}#d-colores,#s-colores{gap:7px}#d-puntos+#d-quedan{margin-top:-6px!important}.voz:empty{display:none}}
 /* móvil de pie: los colores, de tres en tres, para que quepan con el lienzo; si es bajo, la sábana encoge un poco */
 @media(max-width:800px) and (min-height:481px){#d-colores,#s-colores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#d-colores button,#s-colores button{font-size:16px;padding:6px 7px 8px;text-align:left}#d-colores .tarro::before,#s-colores .tarro::before{width:16px;height:16px;margin-right:5px}#s-colores small{padding-left:21px;font-size:14.5px;line-height:1.15}}
@@ -189,7 +192,7 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
 @media(max-height:480px) and (min-aspect-ratio:1/1){#z-gris{max-width:calc((100svh - 62px)*1.579);margin-inline:auto}.cuarto,#escena{min-height:300px}#s-llama h1{font-size:30px}.pie{padding-bottom:14px}#aviso-llama{font-size:20px}
 .mandos{top:auto;bottom:12px;width:300px}.mandos p{font-size:22px;margin-bottom:2px;padding-right:0}.mandos button{margin-top:2px}#antes{padding-bottom:16px}#antes p{font-size:28px}#luego p{font-size:22px}#luego .cab{margin-bottom:6px}#luego{padding-bottom:12px}
 .taller,.taller.vuelta,#h-taller,#s-taller{display:grid;grid-template:auto 1fr/auto minmax(0,1fr);gap:0 28px;align-items:start}:is(.taller,#h-taller,#s-taller)>.tela{order:0;grid-area:1/1/3/2;position:sticky;top:7svh;height:86svh;width:auto;max-width:52vw}:is(.taller,#h-taller,#s-taller)>div:not(.tela){grid-column:2;grid-row:2}:is(.taller,#h-taller,#s-taller)>.percance{grid-row:1;margin:0 0 12px}
-#m-escena{width:52vw!important;height:auto!important}h3{font-size:27px}.fila{margin-top:12px}.voz{margin-top:8px;min-height:1.5em}.fila button,#d-colores button,#s-colores button{padding-inline:12px}#s-colores{margin-top:12px}
+#m-escena{width:52vw!important;height:auto!important}h3{font-size:27px}.fila{margin-top:12px}.voz{margin-top:8px;min-height:1.5em}:is(.taller,#h-taller,#s-taller) h2{font-size:27px}.fila button,#d-colores button,#s-colores button{padding-inline:12px}#s-colores{margin-top:12px}
 .pregunta{padding-block:22px}.pregunta .dicho{font-size:21px;margin-top:10px}.pregunta .fila{margin-top:10px}.pregunta .caja{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.paleta{height:70svh}
 #h-ve{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;max-width:none;align-items:center;margin-top:12px}#h-son{font-size:22px;margin-top:0}#v-lupa{max-height:64svh;width:min(100%,calc(64svh*1.169))}#v-voz{margin-top:10px;min-height:1.2em;font-size:22px}.dist{margin-top:4px}#s-bisagra{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important}html{scroll-behavior:auto}}
@@ -206,16 +209,16 @@ section{padding:clamp(64px,9vw,130px) var(--g)}.caja{max-width:1200px;margin:aut
   <a id="baja" class="mudo" href="#s-pregunta" aria-label="Bajar"><svg viewBox="0 0 22 36" aria-hidden="true"><path d="M11.5 2C10 12 12.4 21 11 33M2.5 24.5C6 27 9 30 11 33.5c1.6-3.800 4.500-7 8.5-9.5"/></svg></a>
 </div>
 <section id="s-pregunta" class="pregunta"><div class="caja"><div><h2>¿De qué color es una tela blanca?</h2><p>No hay respuestas malas. Pasa el dedo por la pintura hasta dar con el tuyo.</p><p class="dicho" aria-live="polite"></p><div class="fila"><button class="ok">Esa es</button><a href="#s-savoldo" style="align-self:center;padding:10px 8px">Ahora no</a></div></div><div class="paleta"></div></div></section>
-<section id="s-savoldo" class="noche obra-ancha"><div class="caja">
-  <figure><a href="https://www.metmuseum.org/art/collection/search/437630"><img src="obras/savoldo.webp" width="1700" height="1259" loading="lazy" alt="San Mateo escribe de noche con una túnica rosa, delante de una lámpara de aceite. Detrás asoma un ángel de verde oscuro."></a><figcaption><cite>San Mateo y el ángel</cite>. Giovanni Girolamo Savoldo, hacia 1534. Óleo sobre lienzo. The Metropolitan Museum of Art.</figcaption></figure>
-  <div><h2>Una túnica y una lámpara</h2><p>Savoldo puso a Mateo a escribir de noche con una lámpara de aceite delante. La túnica entera es de la misma tela rosa. Cada pliegue que ves es un trozo de rosa más cerca o más lejos de la llama.</p><p>Tapa la lámpara con el dedo y verás que sigue sabiéndose dónde está.</p></div></div>
-  <div class="taller">
+<section id="s-savoldo" class="noche obra-ancha"><div class="taller">
     <div class="tela"><canvas id="grisalla" tabindex="0" role="img" aria-label="Lienzo con un limón plano. Flechas para mover el pincel, Espacio para apoyarlo o levantarlo."></canvas><svg id="g-llama" viewBox="0 0 22 34" aria-hidden="true"><path d="M11 1C13 10 20 15 20 23a9 9 0 0 1-18 0C2 16 9 11 11 1Z" fill="#ff9d2e"/><path d="M11 13c1 5 5 7 5 12a5 5 0 0 1-10 0c0-4 4-7 5-12Z" fill="#fff0b8"/></svg></div>
-    <div><h3>Haz redondo este limón</h3><p>Ahora es una mancha plana. Claro donde le da la llama, oscuro donde no, y medio en el paso de uno a otro. No te puedes salir.</p>
+    <div><h2>Haz redondo este limón</h2><p>Ahora es una mancha plana. Claro donde le da la llama, oscuro donde no, y medio en el paso de uno a otro. No te puedes salir.</p>
       <div id="g-tonos" class="fila" role="group" aria-label="Pincel"><button id="g-claro" class="tarro" style="--c:#efe0a0" aria-pressed="true">Claro</button><button id="g-medio" class="tarro" style="--c:#c19a3f" aria-pressed="false">Medio</button><button id="g-oscuro" class="tarro" style="--c:#2b2119" aria-pressed="false">Oscuro</button></div>
       <p id="g-voz" class="voz" aria-live="polite"></p>
       <div class="fila"><button id="g-ver">Ver un ejemplo</button><button id="g-otra">Empezar otra vez</button><button id="g-des" class="des">Deshacer</button></div></div>
   </div>
+  <div class="caja despues">
+  <figure><a href="https://www.metmuseum.org/art/collection/search/437630"><img src="obras/savoldo.webp" width="1700" height="1259" loading="lazy" alt="San Mateo escribe de noche con una túnica rosa, delante de una lámpara de aceite. Detrás asoma un ángel de verde oscuro."></a><figcaption><cite>San Mateo y el ángel</cite>. Giovanni Girolamo Savoldo, hacia 1534. Óleo sobre lienzo. The Metropolitan Museum of Art.</figcaption></figure>
+  <div><h3>Savoldo hizo lo mismo con una túnica</h3><p>Puso a Mateo a escribir de noche con una lámpara de aceite delante. La túnica entera es de la misma tela rosa. Cada pliegue que ves es un trozo de rosa más cerca o más lejos de la llama.</p><p>Tapa la lámpara con el dedo y verás que sigue sabiéndose dónde está.</p></div></div>
 </section>
 
 <section id="latour" class="noche" style="--fondo:#060504;--tinta:#e9e0d0"><div class="caja">
