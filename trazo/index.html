@@ -140,6 +140,7 @@ footer p{max-width:42em;font-size:17px}
 </head>
 <body>
 <button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
+<main>
 <div id="inicio">
   <img id="sarto" src="img/sarto.webp" width="1900" height="1310" alt="Cabeza de niño de perfil y mano que sostiene una vara, dibujo a sanguina de Andrea del Sarto" fetchpriority="high">
   <div class="lema"><h1>Trazo</h1><p>Esta mano la dibujó Andrea del Sarto en 1510. La línea sigue. Continúala tú.</p></div>
@@ -201,7 +202,7 @@ footer p{max-width:42em;font-size:17px}
 <section id="linea" style="--p:#f1e0c3"><div class="caja">
   <h2>La mano se reconoce</h2>
   <p class="intro">Tapa la firma y dará igual. En un trozo de papel del tamaño de un sello ya se sabe quién ha pasado por ahí.</p>
-  <div class="manos"><figure><img src="img/d-leonardo.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Leonardo"><figcaption><b>Leonardo</b>Era zurdo: sus sombras suelen caer hacia el lado contrario que las de casi todos.</figcaption></figure><figure><img src="img/d-durero.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Durero"><figcaption><b>Durero</b>Cruza líneas como un grabador. La sombra es una red y no tiene prisa.</figcaption></figure><figure><img src="img/d-miguel.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Miguel Ángel"><figcaption><b>Miguel Ángel</b>Frota y aprieta hasta sacar el músculo, como si el papel fuera piedra.</figcaption></figure><figure><img src="img/d-ingres.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Ingres"><figcaption><b>Ingres</b>Cada raya, una sola vez y en su sitio. O eso parece.</figcaption></figure><figure><img src="img/d-vangogh.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Van Gogh"><figcaption><b>Van Gogh</b>Nunca se queda quieto. Cada rincón lleva su propio ritmo.</figcaption></figure></div>
+  <div class="manos" role="group" aria-label="Los trazos de cinco dibujos, de cerca"><figure><img src="img/d-leonardo.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Leonardo"><figcaption><b>Leonardo</b>Era zurdo: sus sombras suelen caer hacia el lado contrario que las de casi todos.</figcaption></figure><figure><img src="img/d-durero.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Durero"><figcaption><b>Durero</b>Cruza líneas como un grabador. La sombra es una red y no tiene prisa.</figcaption></figure><figure><img src="img/d-miguel.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Miguel Ángel"><figcaption><b>Miguel Ángel</b>Frota y aprieta hasta sacar el músculo, como si el papel fuera piedra.</figcaption></figure><figure><img src="img/d-ingres.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Ingres"><figcaption><b>Ingres</b>Cada raya, una sola vez y en su sitio. O eso parece.</figcaption></figure><figure><img src="img/d-vangogh.webp" width="900" height="900" loading="lazy" alt="Detalle de los trazos de Van Gogh"><figcaption><b>Van Gogh</b>Nunca se queda quieto. Cada rincón lleva su propio ritmo.</figcaption></figure></div>
   <h2 id="tuya">¿Y la tuya?</h2>
   <p class="intro">Dibuja una espiral, o firma como firmas siempre. Sin pensarlo mucho.</p>
   <div class="dos">
@@ -245,6 +246,7 @@ footer p{max-width:42em;font-size:17px}
   <p class="intro">Ya tienes la línea. Lo siguiente te la quita.</p>
   <div class="seguir"><a href="../sin-linea/">Seguir: Sin línea</a><a href="../">Dejarlo por hoy</a></div>
 </div></section>
+</main>
 <footer><div class="caja"><p>Las obras pertenecen al Metropolitan Museum of Art de Nueva York, que las ofrece en acceso abierto. En la portada, los <a href="https://www.metmuseum.org/art/collection/search/334646">Estudios de una cabeza y una mano</a> de Andrea del Sarto. A esa hoja y a las últimas manos se les ha quitado el fondo del papel; las demás son reproducciones recortadas de la hoja.</p><p>Lo que dibujas aquí no sale de tu dispositivo. <a href="#inicio">Volver a la primera línea</a></p></div></footer>
 
 <script src="../cuenta.js?v=2"></script>
@@ -257,6 +259,8 @@ footer p{max-width:42em;font-size:17px}
 const{lim,mez,azar,TIPO,pincelada,Hoja,curva,raya}=Lapiz;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* la tira de trazos, cuando no cabe, se corre también con las flechas */
+{const m=$('.manos');new ResizeObserver(()=>m.scrollWidth>m.clientWidth+1?m.tabIndex=0:m.removeAttribute('tabindex')).observe(m)}
 /* el roce, según lo que se tenga en la mano (../roce.js) */
 Lapiz.roce=(v,u)=>Roce.pasa(v,{l:4600,p:900,t:2500}[TIPO[u].k]);
 

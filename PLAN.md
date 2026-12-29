@@ -71,8 +71,8 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 ### 0. Red
 
 - [x] `taller/revisa.mjs`: abre las ocho páginas en las siete medidas de `CLAUDE.md` y avisa de errores en consola, desplazamiento horizontal y botones de menos de 44 px. Sin dependencias en el repo: usa el Playwright que haya.
-- [ ] Trazo: la tira de manos (`.manos`) se desplaza con teclado. Es el único fallo serio que da axe en las ocho páginas, recién cargadas.
-- [ ] Trazo, Pensar a mano y Color: un `<main>`, que no tienen.
+- [x] Trazo: la tira de manos (`.manos`) se desplaza con teclado. Es el único fallo serio que da axe en las ocho páginas, recién cargadas.
+- [x] Trazo, Pensar a mano y Color: un `<main>`, que no tienen.
 - [ ] Apuntar las estadísticas de hoy: cuánta gente entra en cada página, cuánta prueba algo y en qué parte se va.
 
 ### 1. Las dos lentas

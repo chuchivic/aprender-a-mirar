@@ -97,7 +97,7 @@ a{color:inherit;text-underline-offset:.18em}
 /* la barra de siempre, quieta sobre la madera: con sitio, los verbos van en medio; de pie, debajo */
 #camino.arriba{z-index:3;color:var(--luz);height:44px;top:max(14px,env(safe-area-inset-top));padding:0 34px}.sola #camino,.cine #camino{visibility:hidden}#camino a,#camino button{min-height:44px}#camino button:hover{background:none}#app nav{justify-content:center;margin:0 150px 0 170px}
 @media(max-aspect-ratio:1/1),(max-width:700px) and (min-height:481px){#camino.arriba{top:max(2px,env(safe-area-inset-top));padding:0 16px}#app nav{margin:42px -8px 0;justify-content:space-between}#app::before{height:calc(max(4px,env(safe-area-inset-top)) + 88px)}}
-@media(max-height:480px) and (min-aspect-ratio:1/1){#camino.arriba{top:max(4px,env(safe-area-inset-top));padding:0 16px;gap:10px}#camino a,#camino button{font-size:16px}#app nav{margin:0 128px 0 118px;gap:0}#app nav button{font-size:clamp(13px,2.1vw,18px);padding-inline:clamp(3px,.8vw,10px)}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){#camino.arriba{top:max(4px,env(safe-area-inset-top));padding:0 16px;gap:10px}#camino a,#camino button{font-size:16px}#app nav{margin:0 128px 0 118px;gap:0}#app nav button{font-size:clamp(13px,2.1vw,18px);padding-inline:clamp(3px,.8vw,10px);min-width:44px}}
 /* el bodegón: el último ejercicio, encima de la hoja */
 #bod{margin:auto;width:min(1040px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);padding:18px clamp(14px,3vw,34px);border:0;border-radius:3px;color:var(--tinta);background:#dfc197 url(img/papel.jpg);background-blend-mode:multiply;overscroll-behavior:contain}#bod::backdrop{background:#140a04cc}#bod h2{font:400 36px/1.05 var(--t);margin-bottom:6px}#bod .ll{background:var(--tinta);color:var(--luz);border-color:var(--tinta)}#bod>p:last-child{margin-top:12px}
 </style>
@@ -108,11 +108,11 @@ a{color:inherit;text-underline-offset:.18em}
 <i id="punta"></i>
 <button id="sonido" aria-pressed="true" aria-label="Sonido" title="Sonido"></button>
 <dialog id="bod" aria-labelledby="bod-t"><h2 id="bod-t">Ahora, el bodegón</h2><p>Busca el limón y la jarra con muchas líneas, sin borrar. Será tu franja en la portada.</p><div id="bg"></div><p><button type="button" id="bod-x">Volver a mi hoja</button></p></dialog>
-<div id="app">
+<main id="app">
   <nav aria-label="Verbos"></nav>
   <div id="nota"></div>
   <div id="libre"></div>
-</div>
+</main>
 <div id="carpeta" hidden tabindex="-1"></div>
 
 <script src="../cuenta.js?v=2"></script>
