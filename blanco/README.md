@@ -2,6 +2,8 @@
 
 Un bodegón con un limón, una jarra y un paño blanco, pintado a lo largo de un día. Entras de noche con una llama y acabas abriendo la ventana.
 
+Donde hay que pintar, primero se pinta y el cuadro viene después. La excepción es Zorn: antes hace falta saber que son cuatro tubos, y se dice en una frase.
+
 1. **La llama** (Savoldo). Mueves una vela y aparece el volumen. Luego haces redondo un limón con tres tonos: claro, medio y oscuro.
 2. **El foco** (La Tour y Caravaggio). Colocas un solo rayo de luz y comparas lo que dejas a oscuras.
 3. **La bisagra** (Velázquez). Te acercas a unos lazos hasta que son manchas. Después, tres manchas tuyas se convierten en un paño.
