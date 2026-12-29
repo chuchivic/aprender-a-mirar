@@ -112,10 +112,10 @@ Cada fase se publica sola y deja la web entera. Un commit por punto. Las dos len
 
 Blanco es la puerta, y es la más larga: 33 pantallas. En seis secciones, lo que se toca llega entre 1,1 y 1,8 pantallas después, tras unas 100 palabras.
 
-- [ ] Blanco: en el limón de la llama, el pincel suave, las horas, las doce pinceladas y la sábana, el lienzo va primero y el cuadro después. Los textos se vuelven a escribir: «Savoldo hizo lo mismo con una túnica». Un commit por sección.
-- [ ] Zorn se queda en su orden, porque hace falta saber que son cuatro tubos, pero con una frase antes del ejercicio y el resto detrás.
-- [ ] Trazo: en cada hoja, la prueba del material sube junto a la obra, delante del texto.
-- [ ] Trazo: «Qué pasa cuando dibujas» se queda en «Miras de verdad» y «Recuerdas más». Las otras tres razones, con sus estudios, van plegadas.
+- [x] Blanco: en el limón de la llama, el pincel suave, las horas, las doce pinceladas y la sábana, el lienzo va primero y el cuadro después. Los textos se vuelven a escribir: «Savoldo hizo lo mismo con una túnica». Un commit por sección.
+- [x] Zorn se queda en su orden, porque hace falta saber que son cuatro tubos, pero con una frase antes del ejercicio y el resto detrás.
+- [x] Trazo: en cada hoja, la prueba del material sube junto a la obra, delante del texto.
+- [x] Trazo: «Qué pasa cuando dibujas» se queda en «Miras de verdad» y «Recuerdas más». Las otras tres razones, con sus estudios, van plegadas.
 
 ### 5. Blanco, corto (solo si las estadísticas lo piden)
 
