@@ -4,7 +4,7 @@ const{NEUTRO,NEUTROCSS,GRISCSS,hebra,ajusta,anima,alVer,calma,$,labDe,lin,rgbLin
 const lch=(L,c,h)=>rgbLin(lin(L,c,h)),escribe=(e,t)=>{if(e.textContent!==t)e.textContent=t},marca=(g,b)=>{for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)};
 const giro=(a,b)=>Math.abs((a-b+540)%360-180);
 const mando=(e,f)=>{let q=false;e.addEventListener('input',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;f()})}});return e};
-/* lo tejido: una entrada por parada probada */
+/* lo tejido: una entrada por cosa probada */
 let hilos={};try{const v=JSON.parse(Taller.recuerda('color-hilos'));if(v&&typeof v==='object'&&!Array.isArray(v))hilos=v}catch{}const alTejer=[];
 const teje=(id,cols)=>{hilos[id]=cols||hilos[id]||1;Taller.apunta('color-hilos',JSON.stringify(hilos));alTejer.forEach(f=>f())};
 
@@ -104,7 +104,7 @@ alVer($('#salvar'),()=>{const[o,h]=document.querySelectorAll('#salvar canvas'),v
   const V=mano(S,{vuelta:{des:$('#sv-des'),estado:()=>obra.tocada,pon:e=>{abre();if(e){obra.tocada=true;juzga();guardaObra()}else nada()}},antes:(x,y)=>{if(t||antes)abre();if(ven(x,y)){escribe(v,'Esa no. Es la única que no se toca.');return false}pincel.moja(TU[tubo][1],1.15)},despues:()=>{obra.tocada=true;juzga();guardaObra()}});
   inicio();obra.antes=foto(S);juzga();new ResizeObserver(tapa).observe(h)});
 
-/* 7. el tapiz: una banda por parada; el color entra solo donde se ha tocado algo */
+/* 7. el tapiz: una banda por cosa probada; el color entra solo donde se ha tocado algo */
 const c=n=>css(PIG[n]),COL={caso:['#1c1c22','#2b3a6b'],encajes:['#5b2140','#e9e4da'],vecinos:[c('ultramar'),c('naranja')],fantasma:[c('bermellon'),c('viridiana')],ley:[c('laca'),c('viridiana'),c('amarillo')],tono:['#eee','#888','#222'],ovillo:[c('amarillo'),c('bermellon'),c('ultramar')],tres:[c('bermellon'),c('amarillo'),c('cobalto')],tabla:[c('laca'),c('naranja'),c('viridiana')],cafe:['#6b4a2f','#c9a27a'],escaparate:[c('cobalto'),c('amarillo')],granada:[c('bermellon'),'#7c8f4a','#e6c27a'],juntos:[c('ultramar'),c('naranja'),c('bermellon')],mezclados:[c('naranja'),c('ultramar')],pizca:[c('naranja'),'#4a3a5c'],paleta:[c('laca'),c('amarillo'),c('viridiana')],imitar:['#3f8586',c('amarillo'),c('laca'),c('ultramar')],acordes:['#55708f','#d98a3d'],roto:[c('cobalto'),c('amarillo')],veladuras:[c('laca'),c('viridiana')],halo:['#1f1d2c',c('bermellon')],sombra:['#f1c07a','#7f8fb8'],sorolla:['#f3efe6','#89a3c4','#b98f5f'],delacroix:['#9c2f22','#2f4a30'],vangogh:['#d8ab2c','#8fa3d6'],seurat:['#3a3560','#e39a5a']};
 /* en el orden de la página. Las guardadas (.mas) son propina: solo ocupan sitio si se han probado */
 const TODAS=[...document.querySelectorAll('.tramo section:not(#tapiz)')],BASE=TODAS.filter(s=>!s.closest('.mas')).map(s=>s.id),bandas=()=>TODAS.map(s=>s.id).filter(i=>hilos[i]||BASE.includes(i));

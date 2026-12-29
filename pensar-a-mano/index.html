@@ -113,7 +113,7 @@ a{color:inherit;text-underline-offset:.18em}
 <div id="carpeta" hidden tabindex="-1"></div>
 
 <script src="../cuenta.js?v=2"></script>
-<script src="../camino.js?v=3"></script>
+<script src="../camino.js?v=4"></script>
 <script src="../roce.js"></script>
 <script>
 {
@@ -280,7 +280,7 @@ const OBRAS=[
   ['seurat',334652,878,1150,'Georges Seurat','1882-1883','Lápiz conté','Bordando. La madre del artista','Seurat quitó hasta la línea. Solo queda lo que la luz toca.']]];
 
 const casa=()=>Object.assign(document.createElement('a'),{href:'../',className:'volver',textContent:'Aprender a mirar'});
-const siguiente=()=>{const d=document.createElement('div');d.className='seguir';d.innerHTML='<a href="../color/">Seguir: El color inocente</a><a href="../">Dejarlo por hoy</a>';return d};
+const siguiente=()=>{const d=document.createElement('div');d.className='seguir';d.innerHTML='<a href="../">Volver a la pared</a><a href="../color/">O seguir con El color inocente</a>';return d};
 /* ---------- pasos ---------- */
 const nota=$('#nota'),carpeta=$('#carpeta'),nav=$('#app nav');let tic=0;
 const B=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=()=>f(b);return b};

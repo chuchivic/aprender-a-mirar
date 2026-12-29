@@ -18,7 +18,7 @@ Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron
 
 ## Por dónde vas
 
-`camino.js` apunta en el aparato la última parada y en qué parte ibas (`localStorage`, clave `por-donde`). La portada cambia con eso su frase y su botón: «Seguir con Trazo» lleva a esa parte, y si la parada estaba acabada, ofrece la siguiente. «Olvidar por dónde iba», en «Créditos», la deja como el primer día. Arriba de cada parada hay una barra con lo mismo en el mismo sitio: «Aprender a mirar», «Dónde estoy» (las cinco paradas y las partes de esa página) y el sonido, si lo hay. En las páginas largas se va al bajar y vuelve al subir.
+`camino.js` apunta en el aparato la última historia y en qué parte ibas (`localStorage`, clave `por-donde`). La portada cambia con eso su frase y su botón: «Seguir con Trazo» lleva a esa parte, y si estaba acabada, ofrece la siguiente. «Olvidar por dónde iba», en «Créditos», la deja como el primer día. Arriba de cada historia hay una barra con lo mismo en el mismo sitio: «Aprender a mirar», «Dónde estoy» (las siete historias y las partes de esa página) y el sonido, si lo hay. En las páginas largas se va al bajar y vuelve al subir.
 
 ## Portada
 

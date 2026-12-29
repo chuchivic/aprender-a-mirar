@@ -95,7 +95,7 @@ const H=[
  {id:'pensar-a-mano',ve:'la hoja',n:'Pensar a mano',d:'Una hoja y seis ejercicios. No hace falta saber dibujar.',ancha:[448,408,346,214],media:[36,462,258,160],alta:[92,588,186,115],m:0,s:.12},
  {id:'color',ve:'el color',n:'El color inocente',d:'Dos hebras de lana del mismo gris. No lo parecen.',ancha:[1212,70,178,214],media:[516,284,160,192],alta:[236,298,104,125],m:0,s:.2},
  {id:'limon',ve:'el Fuji',n:'¿Dónde pongo el Fuji?',d:'Lo puedes empujar. Un palmo a la izquierda y el cuadro es otro.',ancha:[1078,378,322,228],media:[504,518,190,136],alta:[18,457,176,125],m:.045,k:[.30,.13,.05],b:.5,s:.8},
- {id:'cuadro',n:'Quedarse',d:'Se destapa cinco segundos. Mira.',luego:'¿Qué había? Entra y dilo.',ancha:[956,48,220,248],media:[312,284,166,187],alta:[270,146,104,117],m:.085,k:[.028,.022,.02],b:1.2,s:1}];
+ {id:'cuadro',ve:'Quedarse',n:'Quedarse',d:'Se destapa cinco segundos. Mira.',luego:'¿Qué había? Entra y dilo.',ancha:[956,48,220,248],media:[312,284,166,187],alta:[270,146,104,117],m:.085,k:[.028,.022,.02],b:1.2,s:1}];
 const BASE={ancha:[1440,690],media:[720,690],alta:[390,722]},TITULO={ancha:[58,34,410,250,112],media:[32,30,320,170,76],alta:[16,14,360,118,56]};
 /* cada enlace de la lista pasa a ser el hueco de su cuadro */
 for(const o of H){o.a=0;o.t=0;o.e=$(`#cuadros [data-id="${o.id}"]`);o.e.draggable=false;o.c=document.createElement('canvas');o.z=document.createElement('canvas');o.z.width=o.z.height=220}
@@ -154,7 +154,7 @@ let puerta=H[0],ibas=null,activo=null,cand=null,desde=0,tocada=false,prende=calm
 const entra=o=>o.e.getAttribute('href');
 const lee=()=>{const b=saca('mi-bodegon')||{};H.forEach(o=>{let m=null;try{m=HECHO[o.id](b)||null}catch{}o.mio=m;o.e.querySelector('i').textContent=m?`Colgado al lado: ${m.q}`:'';o.e.setAttribute('href',o.id+'/')});
  const v=window.Camino?.lee(),i=v?H.findIndex(o=>o.id===v.p):-1;ibas=null;puerta=H[0];$('#olvida').hidden=i<0;
- if(i>=0){puerta=v.fin?H[i+1]:H[i];ibas={o:H[i],fin:!!v.fin};
+ if(i>=0){puerta=v.fin?H[i+1]||H[0]:H[i];ibas={o:H[i],fin:!!v.fin};
   /* Pensar a mano y Color ya saben por dónde ibas */
   if(!v.fin&&v.s&&!/^(s-llama|inicio|hero)$/.test(v.s)&&v.p!=='color')H[i].e.setAttribute('href',`${v.p}/#${v.s}`)}
  pideTodo()};
@@ -230,7 +230,7 @@ $('#olvida').onclick=()=>{window.Camino?.olvida();lee();dice();$('#cierra').focu
 /* las direcciones de la portada vieja traen aquí igual */
 if(/^#(recorrido|zumo|final|mia)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
 /* de vuelta de una historia donde se ha colgado algo: la vela va a ese cuadro y el papel se prende */
-const vuelta=()=>{try{const f=sessionStorage.getItem('franja');sessionStorage.removeItem('franja');const o=H.find(o=>o.id===f&&o.mio);if(o&&!calma)o.cae=-1;return o}catch{}};
+const vuelta=()=>{try{const f=sessionStorage.getItem('nuevo');sessionStorage.removeItem('nuevo');const o=H.find(o=>o.id===f&&o.mio);if(o&&!calma)o.cae=-1;return o}catch{}};
 const lista0=()=>{document.documentElement.classList.remove('viva');lee();dice()};
 if(!g)lista0();else{
  F={noche:foto('noche'),dia:foto('dia'),sarto:foto('sarto'),papel:foto('papel'),pensar:foto('pensar'),vermeer:foto('vermeer'),gira:Array.from({length:11},(_,i)=>foto('gira'+i)),ola:foto('ola'),fuji:foto('fuji'),hueco:foto('fuji-hueco'),delante:foto('ola-delante')};

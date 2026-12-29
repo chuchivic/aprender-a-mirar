@@ -1,12 +1,12 @@
-/* El recorrido corto y el entero: cada parte enseña lo imprescindible y guarda el resto en su .mas.
+/* La versión corta y la entera: cada parte enseña lo imprescindible y guarda el resto en su .mas.
    Se elige arriba y en el índice (.ruta), o parte por parte con el botón que hay encima de cada .mas. */
 {
 const{recuerda,apunta,calma}=Taller,K='color-ruta',M=[...document.querySelectorAll('.mas')].map(m=>{const caja=m.previousElementSibling,S=[...m.querySelectorAll('section')];return{m,S,b:caja.querySelector('button'),n:S.map(s=>s.querySelector('h2').textContent)}});
 const N=document.querySelectorAll('.tramo section').length,G=M.reduce((s,o)=>s+o.S.length,0),rutas=document.querySelectorAll('.ruta');
-for(const r of rutas){r.setAttribute('role','group');r.setAttribute('aria-label','Recorrido');r.innerHTML=`<span>Recorrido</span><button data-r="corta">Corto, ${N-G} paradas</button><button data-r="entera">Entero, ${N}</button>`}
+for(const r of rutas){r.setAttribute('role','group');r.setAttribute('aria-label','Versión');r.innerHTML=`<span>Versión</span><button data-r="corta">Corta, ${N-G} pasos</button><button data-r="entera">Entera, ${N}</button>`}
 /* si solo hay alguna parte abierta, no es ni uno ni otro */
 const dime=()=>{const a=M.filter(o=>!o.m.hidden).length;for(const r of rutas)for(const b of r.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.r==='corta'?!a:a===M.length)};
-const pon=(o,ve)=>{o.m.hidden=!ve;o.b.setAttribute('aria-expanded',ve);o.b.textContent=ve?`Recoger estas ${o.S.length}`:`Abrir ${o.S.length} paradas más`};
+const pon=(o,ve)=>{o.m.hidden=!ve;o.b.setAttribute('aria-expanded',ve);o.b.textContent=ve?`Recoger estas ${o.S.length}`:`Abrir ${o.S.length} más`};
 const abre=id=>{const e=id&&document.getElementById(id),o=e&&M.find(o=>o.m.hidden&&o.m.contains(e));if(o){pon(o,true);dime()}return o?e:null};
 /* al abrir o recoger todo, lo que se estaba mirando no se mueve de sitio */
 const ruta=r=>{const raiz=document.documentElement,y=e=>e.getBoundingClientRect(),q=[...document.querySelectorAll('#inicio,.entra,.tramo section,.mas-b')].find(e=>y(e).height&&y(e).bottom>innerHeight/2),y0=q&&y(q).top;raiz.style.overflowAnchor='none';for(const o of M)pon(o,r==='entera');dime();

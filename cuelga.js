@@ -6,11 +6,11 @@ const escribe=o=>{try{localStorage.setItem(K,JSON.stringify(o));return true}catc
 const letreros=[];
 const dice=()=>{const o=lee();for(const l of letreros){const v=o[l.id],hay=v&&!v.no;l.p.hidden=!v;l.t.textContent=hay?l.texto:'Descolgado.';l.b.hidden=!hay}};
 /* al volver a la portada, la vela va a lo que se acaba de colgar */
-const pon=(id,v)=>{const o=lee();o[id]={...v,t:Date.now()};if(!escribe(o))return;try{sessionStorage.setItem('franja',id)}catch{}dice()};
+const pon=(id,v)=>{const o=lee();o[id]={...v,t:Date.now()};if(!escribe(o))return;try{sessionStorage.setItem('nuevo',id)}catch{}dice()};
 /* como si no se hubiera hecho nada: vuelve a colgar lo que hubiera de antes */
 const deja=id=>{const o=lee();if(!o[id]||o[id].no)return;delete o[id];escribe(o);dice()};
 /* descolgar: no se borra nada de lo que cada historia guarda, solo deja de colgar */
-const quita=id=>{const o=lee();o[id]={no:1,t:Date.now()};escribe(o);try{sessionStorage.removeItem('franja')}catch{}dice()};
+const quita=id=>{const o=lee();o[id]={no:1,t:Date.now()};escribe(o);try{sessionStorage.removeItem('nuevo')}catch{}dice()};
 /* una línea que dice que está colgado, con su botón. padre: dónde va; antes: delante de qué, si no al final */
 const letrero=(id,texto,padre,antes)=>{if(!padre)return;const p=document.createElement('p'),t=document.createElement('span'),b=document.createElement('button');p.className='colgado';p.setAttribute('aria-live','polite');b.type='button';b.textContent='Descolgar';
  b.onclick=()=>{p.tabIndex=-1;p.focus({preventScroll:true});quita(id)};p.append(t,b);padre.insertBefore(p,antes||null);letreros.push({id,texto,p,t,b});dice()};

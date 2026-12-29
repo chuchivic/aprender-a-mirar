@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=IM+Fell+Double+Pica:ital@0;1&display=swap">
 <style>
 /* Los colores de la pared salen de la sombra bajo la ventana del cuadro. */
-:root{color-scheme:dark;--pared:#35352b;--luz:#ece7da;--h:"IM Fell Double Pica","EB Garamond",Georgia,serif;
+:root{color-scheme:dark;--cf:#35352b;--ct:#ece7da;--pared:#35352b;--luz:#ece7da;--h:"IM Fell Double Pica","EB Garamond",Georgia,serif;
   --lado:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -42,8 +42,8 @@ input::placeholder{color:#b9b5a4;opacity:1}
 
 #sala{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 header{flex:none;height:56px;display:flex;align-items:center;padding:0 var(--lado);transition:opacity 1.5s}
-header .volver{font:500 1.0625rem/1.2 "EB Garamond",Georgia,serif;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
-.quieta header{opacity:.55}
+/* la barra (../camino.js) se quita de en medio mientras miras */
+#camino{transition:opacity 1.5s}body:has(#sala.quieta) #camino{opacity:0;visibility:hidden;transition:opacity 1.5s,visibility 0s 1.5s}
 #sitio{flex:none;position:relative;align-self:center;width:min(100vw,56svh*.8852);aspect-ratio:3240/3660}
 @media(max-aspect-ratio:1/1){.final #sitio{width:min(100vw,40svh*.8852)}}
 a.boton.si{border-color:#ddd8c8}
@@ -86,7 +86,7 @@ dialog .fila{position:sticky;bottom:-24px;margin:0 -24px -24px;padding:12px 24px
 <body>
 <div id="pared" aria-hidden="true"><canvas id="luz" width="120" height="225"></canvas></div>
 <main id="sala">
-  <header><a class="volver" href="../">Aprender a mirar</a></header>
+  <header></header>
   <div id="sitio">
     <div id="hueco"></div>
     <canvas id="cuadro" role="img" aria-label="El sitio del cuadro, vacío."></canvas>
@@ -107,7 +107,8 @@ dialog .fila{position:sticky;bottom:-24px;margin:0 -24px -24px;padding:12px 24px
 </dialog>
 
 <script src="../cuenta.js?v=2"></script>
-<script src="quedarse.js?v=4"></script>
+<script src="../camino.js?v=4"></script>
+<script src="quedarse.js?v=5"></script>
 <script src="../compartir.js" defer data-en="body.final section#voz"></script>
 </body>
 </html>

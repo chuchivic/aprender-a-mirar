@@ -1,8 +1,8 @@
 /* Por dónde vas. Tres cosas:
-   1. Apunta la última parada y en qué parte ibas (localStorage, clave por-donde: {p, s, fin}). La portada lo lee para ofrecerte seguir.
+   1. Apunta la última historia y en qué parte ibas (localStorage, clave por-donde: {p, s, fin}). La portada lo lee para ofrecerte seguir.
    2. La barra: volver, «Dónde estoy» y, si la página tiene #sonido, el sonido. Arriba del todo va sin fondo; después se va al bajar y vuelve al subir.
-      En Pensar a mano no hay nada que bajar y se queda quieta. Color tiene la suya (color/indice.js), con lo mismo en el mismo sitio.
-   3. «Dónde estoy»: las cinco paradas y las partes de esta.
+      En Pensar a mano, el Fuji y Quedarse no hay nada que bajar y se queda quieta. Color tiene la suya (color/indice.js), con lo mismo en el mismo sitio.
+   3. «Dónde estoy»: las siete historias y las partes de esta.
    Los colores los pone cada página con --cf (fondo) y --ct (texto). */
 window.Camino=(()=>{
 const K='por-donde';
@@ -12,9 +12,11 @@ const P=[
  ['trazo','Trazo',[['inicio','La primera línea'],['maestros','Los maestros'],['plata'],['pluma'],['sanguina'],['tizas'],['grafito'],['cana'],['linea','Tu línea'],['beneficios','Lo que te da'],['papel','En papel']]],
  ['sin-linea','Sin línea',[['hero','Entornar los ojos'],['taller','La silueta'],['goya','Los grises'],['borde','El borde'],['humo','Carboncillo'],['aguada','Aguada'],['seurat','Barra negra'],['mancha','La mancha de tinta'],['papel','En papel']]],
  ['pensar-a-mano','Pensar a mano',[]],
- ['color','El color inocente',[['inicio'],['tapiz']]]];
+ ['color','El color inocente',[['inicio'],['tapiz']]],
+ ['limon','¿Dónde pongo el Fuji?',[]],
+ ['cuadro','Quedarse',[]]];
 const RAIZ=new URL('.',document.currentScript.src).pathname,pag=location.pathname.slice(RAIZ.length).split('/')[0],yo=P.find(p=>p[0]===pag),$=s=>document.querySelector(s);
-/* sin nada apuntado, vale lo que cada parada ya guardaba */
+/* sin nada apuntado, vale lo que cada historia ya guardaba */
 const lee=()=>{try{const v=JSON.parse(localStorage.getItem(K)),hay=k=>localStorage.getItem(k);if(v)return P.some(p=>p[0]===v.p)?v:null;
  const p=hay('color-donde')||hay('color-hilos')?'color':hay('pensar-a-mano')?'pensar-a-mano':hay('blanco')?'blanco':'';return p?{p}:null}catch{return null}};
 let mudo=false;
@@ -23,7 +25,8 @@ if(!yo)return{P,lee,olvida};
 
 const S=yo[2],aqui=()=>{let n='';for(const[id]of S){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=innerHeight/2)n=id}return n};
 /* llegar a la última parte es acabar */
-const apunta=fin=>{if(mudo)return;const s=aqui(),o={p:pag};if(s)o.s=s;if(fin||s&&s===S.at(-1)[0])o.fin=1;try{localStorage.setItem(K,JSON.stringify(o))}catch{}};
+/* donde no hay partes, lo acabado sigue acabado aunque se toque algo después */
+const apunta=fin=>{if(mudo||!fin&&!S.length&&lee()?.p===pag&&lee().fin)return;const s=aqui(),o={p:pag};if(s)o.s=s;if(fin||s&&s===S.at(-1)[0])o.fin=1;try{localStorage.setItem(K,JSON.stringify(o))}catch{}};
 let t=0;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(apunta,400)},{passive:true});
 addEventListener('pointerup',e=>{if(e.target.closest?.('canvas,button,input')&&!e.target.closest('#camino,#donde'))apunta()});
 document.addEventListener('click',e=>{if(e.target.closest('.seguir a'))apunta(true)});
@@ -37,11 +40,11 @@ const abre=()=>{if(!D){D=document.createElement('dialog');D.id='donde';D.setAttr
  D.showModal();D.scrollTop=0};
 
 /* ---- la barra ---- */
-const fija=pag==='pensar-a-mano';
+const fija=!S.length;
 if(fija||S.some(x=>x[1])){const B=document.createElement('nav');B.id='camino';B.className='arriba';B.setAttribute('aria-label','Aprender a mirar');B.innerHTML='<a href="../">Aprender a mirar</a><button aria-haspopup="dialog">Dónde estoy</button>';document.body.prepend(B);const so=$('#sonido');if(so)B.append(so);
  B.querySelector('button').onclick=abre;let y0=scrollY;
  /* arriba del todo es parte de la página y se va con ella; al volver a subir, sale con fondo */
  const mira=()=>{const y=Math.max(0,scrollY),d=y-y0;if(y<8){B.className='arriba';y0=y;return}if(B.classList.contains('arriba')){if(y>90){B.className='fuera nada';y0=y}return}if(Math.abs(d)<8)return;B.classList.remove('nada');B.classList.toggle('fuera',d>0);y0=y};if(!fija){addEventListener('scroll',mira,{passive:true});mira()}
  /* al ponerse a dibujar, se aparta del lienzo */
  addEventListener('pointerdown',e=>{if(e.target.closest?.('canvas')&&!B.classList.contains('arriba'))B.classList.add('fuera')},true)}
-return{P,lee,olvida,abre}})();
+return{P,lee,olvida,abre,apunta}})();

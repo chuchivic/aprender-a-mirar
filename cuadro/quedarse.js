@@ -505,8 +505,9 @@ function final() {
   pinta(); ensena(true, true); nombra(CUADRO);
   di('final', `<h2>Ahora, delante de uno de verdad.</h2>
     <p>Ve a un museo, elige un solo cuadro y quédate diez minutos. Con el móvil guardado.</p>
-    <div class="fila"><a class="boton si" href="../">Aprender a mirar</a><button class="hilo" id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
+    <div class="fila"><a class="boton si" href="../">Volver a la pared</a><button class="hilo" id="h-o">Empezar otra vez</button><button class="hilo" id="h-c">Créditos</button></div>`,
     {'h-o': entrada, 'h-c': () => $('#creditos').showModal()});
+  window.Camino?.apunta?.(true);
 }
 
 /* ---- dedo, ratón, lápiz y teclado ---- */
