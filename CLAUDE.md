@@ -60,6 +60,7 @@ Las siete están abiertas desde el principio. El orden aconsejado es blanco, tra
 - No se puntúa ni se juzga lo que hace la gente.
 - Se dice qué es interpretación, qué está retocado y qué es regla nuestra. No inventes datos de obras, autores ni fechas: compruébalos en la ficha del museo.
 - Los cuadros son de dominio público, y las fotos salen del Met en acceso abierto o de Wikimedia Commons. Antes de añadir una, comprueba la licencia de la foto, no solo la del cuadro. Toda imagen lleva su crédito en la página, dudas incluidas.
+- Una página nueva lleva `<link rel="canonical">` y su línea en `sitemap.xml`.
 - Al cambiar el contenido de una experiencia, revisa también su `description`, sus `og:`, su `claude:search` si lo tiene y su imagen en `portada/`.
 
 ## Pantallas y accesibilidad
