@@ -1,6 +1,6 @@
 # Aprender a mirar
 
-Siete experiencias interactivas sobre dibujo y pintura, y una portada: una pared a oscuras con siete cuadros. HTML, CSS y JavaScript a mano, en español. Se publica en https://chuchivic.github.io/aprender-a-mirar/.
+Siete experiencias interactivas sobre dibujo y pintura, y una portada: una pared a oscuras con siete cuadros. HTML, CSS y JavaScript a mano, en español. Se publica en https://mirar.cacharros.eu/.
 
 ## Antes de tocar nada
 
@@ -48,7 +48,7 @@ Las siete están abiertas desde el principio. El orden aconsejado es blanco, tra
 - Sin compilación, dependencias ni módulos. Los `<script>` son clásicos y su orden importa: unos dejan objetos globales (`Cuenta`, `Camino`, `Amago`, `Roce`, `Cuelga`, `Pintura`, `Lapiz`, `Mano`, `Memoria`, `Cuarto`) que usan los siguientes.
 - Código compacto, con nombres y comentarios en español. Sigue el estilo del archivo que toques y no lo reformatees.
 - El navegador puede guardar cada archivo diez minutos y mezclar la página nueva con un `.js` viejo. Si un cambio toca a la vez un `index.html` y un `.js` suyo, sube el número de ese `<script>` (`noche.js?v=2`), o el botón nuevo saldrá sin hacer nada.
-- Rutas relativas: el sitio cuelga de `/aprender-a-mirar/`, no de la raíz.
+- Rutas relativas. El sitio está en la raíz de `mirar.cacharros.eu` (lo dice `CNAME`; no lo borres) y Cacharros, en `cacharros.eu`. Son dos orígenes: no comparten `localStorage`.
 - Lo que hace quien visita se queda en su aparato. Claves de `localStorage`: `pared`, `blanco`, `mi-limon`, `mi-bodegon`, `pensar-a-mano`, `quedarse`, `por-donde` (la última historia), `no-me-cuentes` (quien no quiere salir en las estadísticas) y las de Color: `color-hilos`, `color-inocente-ley`, `color-donde` y `color-ruta`. De `sessionStorage`: `llama`, `nuevo` (a qué cuadro va la vela al volver) y `mirado` (Quedarse ya se ha visto en la pared). No las renombres ni cambies su formato sin seguir leyendo lo ya guardado. `mi-limon` ya no se escribe; la leen la pared y Sin línea.
 - Los programas de `taller/` generan imágenes. No hacen falta para ver la página; cada uno explica su uso al principio o en el README.
 

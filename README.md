@@ -12,7 +12,7 @@ La portada es una pared con siete cuadros. Cada uno es una historia y se puede e
 6. **[¿Dónde pongo el Fuji?](limon/)**: qué cambia cuando mueves las cosas. Tres maestros desmontados y, después, tu mesa.
 7. **[Quedarse](cuadro/)**: solo mirar. Un cuadro de Vermeer se deja ver cinco segundos y se va. Luego vuelve, y te quedas lo que quieras.
 
-**Pruébalas:** https://chuchivic.github.io/aprender-a-mirar/
+**Pruébalas:** https://mirar.cacharros.eu/
 
 Trazo, Pensar a mano, El color inocente y ¿De qué color es lo blanco? nacieron en [Cacharros](https://github.com/chuchivic/cacharros), donde las direcciones antiguas redirigen aquí. Los créditos de las obras están dentro de cada página.
 

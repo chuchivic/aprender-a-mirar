@@ -2,7 +2,7 @@
 
 El placer de dibujar a mano, contado con dibujos originales de los maestros antiguos. La línea que Andrea del Sarto dejó a medias en 1510 sigue por la página, y la continúas tú.
 
-**Pruébalo:** https://chuchivic.github.io/aprender-a-mirar/trazo/
+**Pruébalo:** https://mirar.cacharros.eu/trazo/
 
 - **Seis hojas, de 1482 a 1888**: punta de plata, pluma, sanguina, tres tizas, grafito y caña. Lo que va a manchas (carboncillo, aguada, conté) está en [Sin línea](../sin-linea/). Cada material se comporta de una manera y se puede probar. La prueba va junto a la obra, antes del texto.
 - **Papel de calco** sobre cada obra: la repasas y luego ves solo tu dibujo.

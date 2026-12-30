@@ -2,7 +2,7 @@
 
 Una sola hoja y seis ejercicios cortos para usar el dibujo como forma de pensar. Al final, la hoja se redibuja sola, con sus pausas y sus borrados.
 
-**Pruébalo:** https://chuchivic.github.io/aprender-a-mirar/pensar-a-mano/
+**Pruébalo:** https://mirar.cacharros.eu/pensar-a-mano/
 
 - **Soltar**: rabia, calma y miedo sin representar nada.
 - **Buscar**: la misma figura diez veces, de 15 segundos a uno. El reloj se puede quitar.
